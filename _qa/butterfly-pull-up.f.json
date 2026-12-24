@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 413.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.72,
+ "thumb": "end@0.25",
+ "pose_hash": "10c46362331fd111",
+ "view": [
+  60.0,
+  8.0
+ ],
+ "key": "butterfly-pull-up",
+ "name_en": "Butterfly Pull-up",
+ "template": "pull_up",
+ "gender": "f",
+ "seconds": 177.0,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 69548,
+ "frames": 48,
+ "unique": 48
+}
