@@ -109,14 +109,14 @@ def effort(kind, ph):
     return 0.3 + 0.7 * ease(ph)
 
 
-def encode_video(imgs, frames, out_mp4, out_thumb, thumb_idx, fps=24, crf=24):
+def encode_video(imgs, frames, out_mp4, out_thumb, thumb_idx, fps=24, crf=24, thumb_size=None):
     """5.5: H.264 MP4 at a constant 24 fps (each unique frame repeated for its duration), with the corner mark,
     no audio, fast start; plus the still WebP thumbnail. Returns (crf, bytes, frames with the mark)."""
     import shutil
     import subprocess
     import tempfile
     from PIL import Image, ImageFilter
-    from .scene import background
+    from .scene import background, STYLE
     from . import mark
     used = [im for im in imgs if im is not None]
     au = np.zeros((used[0].size[1], used[0].size[0]), np.float32)
@@ -130,7 +130,8 @@ def encode_video(imgs, frames, out_mp4, out_thumb, thumb_idx, fps=24, crf=24):
             continue
         b = background(im.size)
         b.alpha_composite(im)
-        b = b.filter(ImageFilter.UnsharpMask(radius=0.9, percent=40, threshold=2))
+        if STYLE != "v6":
+            b = b.filter(ImageFilter.UnsharpMask(radius=0.9, percent=40, threshold=2))
         b.alpha_composite(ov)
         rgb.append(b.convert("RGB"))
     tmp = tempfile.mkdtemp(prefix="v5enc")
@@ -151,7 +152,10 @@ def encode_video(imgs, frames, out_mp4, out_thumb, thumb_idx, fps=24, crf=24):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if out_thumb:
-        rgb[thumb_idx].save(out_thumb, "WEBP", quality=84, method=6, exif=mark.exif_bytes(), xmp=mark.xmp_bytes())
+        th = rgb[thumb_idx]
+        if thumb_size:
+            th = th.resize(tuple(thumb_size), Image.LANCZOS)
+        th.save(out_thumb, "WEBP", quality=84, method=6, exif=mark.exif_bytes(), xmp=mark.xmp_bytes())
     return crf, os.path.getsize(out_mp4), rgb
 
 
@@ -403,6 +407,67 @@ def solve_loop(tpl, ctx, tl, row, mirror):
     return poses
 
 
+def view_dir(az, el):
+    """Unit vector from the athlete toward the camera (azimuth from +Y toward +X, as in fit_camera)."""
+    a, e = math.radians(az), math.radians(el)
+    return np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])
+
+
+def second_view(poses, view, body, keys, weights):
+    """6.0: the second camera of an exercise.  Among cameras 60-180 degrees round from the first one it takes the one
+    that sees most of the working muscles and of the athlete, past benches, racks and towers, over the whole loop."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    from .render import equip_mesh
+    yaw, pitch = float(view[0]), float(view[1])
+    rg = body.rig
+    m = np.zeros(len(rg.verts))
+    for k, w in zip(keys, weights):
+        m = np.maximum(m, body.mus_body[k] * (1.0 if w > 0.99 else 0.5))
+    rng = np.random.default_rng(3)
+    mi = np.where(m > 0.45)[0]
+    mi = rng.choice(mi, min(140, len(mi)), replace=False) if len(mi) else mi
+    bi = rng.choice(len(rg.verts), 120, replace=False)
+    sel = [poses[0], poses[len(poses) // 2], poses[-1]]
+    score = {}
+    for p in sel:
+        v = p.verts[:len(rg.verts)]
+        V, F, n = [v], [rg.faces.tolist()], len(v)
+        for e in p.equip:
+            q = equip_mesh(e)
+            if q is None:
+                continue
+            V.append(q[0])
+            F.append([[i + n for i in f] for f in q[1]])
+            n += len(q[0])
+        tree = BVHTree.FromPolygons(np.concatenate(V).tolist(), [f for fs in F for f in fs])
+        c = v.mean(0)
+        pel = p.D[0] if p.D is not None else np.eye(3)
+        fwd, dwn = pel @ np.array([0, 1.0, 0]), pel @ np.array([0, 0, -1.0])
+        for da in (60, 80, 100, 120, 150, 180, -60, -80, -100, -120, -150):
+            for pt in (8.0, 22.0):
+                a = view_dir(yaw + da, pt)
+                cam = c + a * 4.2
+                s = 0.0
+                for idx, k in ((mi, 1.0), (bi, 0.45)):
+                    if not len(idx):
+                        continue
+                    see = 0
+                    for j in idx:
+                        d = v[j] - cam
+                        L = np.linalg.norm(d)
+                        h = tree.ray_cast(Vector(cam), Vector(d / L))
+                        see += h[0] is not None and h[3] > L - 0.02
+                    s += k * see / len(idx)
+                # never up between the legs, and rather a three-quarter back view than one straight from behind
+                s -= 1.1 * float(np.clip((a @ dwn - 0.30) / 0.35, 0, 1)) + 0.30 * float(np.clip((-(a @ fwd) - 0.74) / 0.18, 0, 1))
+                # a view well away from the first one tells more; a level camera is calmer than a high one
+                s += 0.16 * math.sin(math.radians(min(abs(da), 120)) * 0.75) - 0.02 * (pt > 10)
+                score[(da, pt)] = score.get((da, pt), 0) + s
+    (da, pt), _ = max(score.items(), key=lambda x: x[1])
+    return (yaw + da, pt) + tuple(view[2:])
+
+
 _CTX2 = {}
 
 
@@ -439,6 +504,7 @@ def main():
     ap.add_argument("--moves", required=True)
     ap.add_argument("--gender", required=True, choices=["m", "f"])
     ap.add_argument("--out", required=True)
+    ap.add_argument("--keys", action="store_true", help="--only holds keys alone, not template names")
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--end", type=int, default=10 ** 9)
     ap.add_argument("--only", default="")
@@ -446,8 +512,10 @@ def main():
     ap.add_argument("--samples", type=int, default=2)
     ap.add_argument("--skip-existing", action="store_true")
     ap.add_argument("--res", default="")
-    ap.add_argument("--style", default="v3", choices=["v3", "v4", "v5"],
+    ap.add_argument("--style", default="v3", choices=["v3", "v4", "v5", "v6"],
                     help="v4: 600x400, 36 frames, sportswear, studio light, secondary motion, 120-220 KB")
+    ap.add_argument("--angle", type=int, default=1, choices=[1, 2],
+                    help="v6: 1 = the exercise's own camera, 2 = the second camera (files <key>.b<sfx>.*)")
     ap.add_argument("--preview", action="store_true", help="render only the start / middle / end poses (sheets, no WebP)")
     args = ap.parse_args()
 
@@ -463,7 +531,7 @@ def main():
     rows = rows[args.start:args.end]
     if args.only:
         keep = set(args.only.split(","))
-        rows = [r for r in rows if r["key"] in keep or r["name_en"] in keep or r["template"] in keep]
+        rows = [r for r in rows if r["key"] in keep or (not args.keys and (r["name_en"] in keep or r["template"] in keep))]
     os.makedirs(args.out, exist_ok=True)
     frames_dir = os.path.join(args.out, "_frames")
     sheet_dir = os.path.join(args.out, "_sheet")
@@ -473,8 +541,19 @@ def main():
     sfx = "" if args.gender == "m" else ".f"
 
     from . import paint
-    v5 = args.style == "v5"
-    if v5:                     # 5.5: the v4 look, larger, 48 frames, red effort highlight, MP4 video
+    v6 = args.style == "v6"        # 6.0: new athletes, clothes and navy gym (look6, mat6, room6, muscle6)
+    v5 = args.style in ("v5", "v6")
+    if v6:
+        paint.set_style("v4")
+        scene.STYLE = "v6"
+        templates.SECONDARY = True
+        motion.set_frames(48)
+        ENC.update(max_kb=200, target_kb=110, q0=84, q_floor=66, sharpen=False, thumb_size=None)
+        if args.samples == 2:
+            args.samples = 4
+        if args.angle == 2:
+            sfx = ".b" + sfx
+    elif v5:                     # 5.5: the v4 look, larger, 48 frames, red effort highlight, MP4 video
         args.style = "v4"
         scene.HL5 = True
     if args.style == "v4":
@@ -483,21 +562,26 @@ def main():
         templates.SECONDARY = True
         motion.set_frames(48 if v5 else 36)
         ENC.update(max_kb=220, target_kb=120, q0=90, q_floor=72, sharpen=True, thumb_size=None)
-    res = tuple(int(v) for v in (args.res or ("900x600" if v5 else ("600x400" if args.style == "v4" else "480x320"))).split("x"))
+    res = tuple(int(v) for v in (args.res or ("1080x720" if v6 else "900x600" if v5 else ("600x400" if args.style == "v4" else "480x320"))).split("x"))
     if args.style == "v4" and args.samples == 2:
         args.samples = 4          # 2 samples leave stair-stepped hair / limb edges at 600x400
     scene.init(threads=args.threads, samples=args.samples, res=res)
     cy = bpy.context.scene.cycles
     try:  # albedo + normal guided denoising: crisp edges at few samples
         cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-        v4 = args.style == "v4"     # v4: accurate prefilter keeps cloth / hair / face detail (no smearing)
+        v4 = args.style in ("v4", "v6")     # v4: accurate prefilter keeps cloth / hair / face detail (no smearing)
         cy.denoising_prefilter = os.environ.get("ARTGEN_PREFILTER", "ACCURATE" if v4 else "FAST")
         cy.denoising_quality = os.environ.get("ARTGEN_DNQ", "BALANCED" if v4 else "FAST")
     except Exception:
         pass
     bpy.data.objects["floor"].scale = (9.0, 9.0, 1.0)   # floor edge far beyond the horizon of any camera
     ctx = Ctx(args.gender)
-    body = scene.BodyObjects(ctx.r, args.gender)
+    if v6:
+        from . import look6, room6
+        make_body = lambda r_, second=False: look6.Athlete(r_, args.gender, partner=second)
+    else:
+        make_body = lambda r_, second=False: scene.BodyObjects(r_, args.gender)
+    body = make_body(ctx.r)
     body2 = None
     mirror = Mirror(ctx.r)
     t_all = time.time()
@@ -507,7 +591,7 @@ def main():
         webp = os.path.join(args.out, f"{key}{sfx}.webp")
         mp4 = os.path.join(args.out, f"{key}{sfx}.mp4")
         thumb = os.path.join(args.out, f"{key}{sfx}.thumb.webp")
-        if args.skip_existing and os.path.exists(webp) and os.path.exists(thumb) and (not v5 or os.path.exists(mp4)):
+        if args.skip_existing and (v6 or os.path.exists(webp)) and os.path.exists(thumb) and (not v5 or os.path.exists(mp4)):
             continue
         t0 = time.time()
         row = spec3.expand(row)
@@ -521,7 +605,7 @@ def main():
         align_mats(poses)
         c2, pposes = solve_partner(row, poses, tl, args.gender)
         if pposes and body2 is None:
-            body2 = scene.BodyObjects(c2.r, args.gender)
+            body2 = make_body(c2.r, True)
             body2.set_highlight([])
         if body2 is not None:
             body2.show(bool(pposes))
@@ -530,13 +614,17 @@ def main():
         hl_keys, hl_w = muscles.highlight(row)
         body.set_highlight(hl_keys, hl_w)
         kind = (row.get("_tempo") or {}).get("kind", "rep")
-        pts, cam, tgt, lens = fit_view(both, row, tpl, ctx.r, args.gender)
         view = row["_view"] or tpl.view_angles()
+        if args.angle == 2:
+            view = second_view(both, view, body, hl_keys, hl_w)
+            row["_view"] = view
+        pts, cam, tgt, lens = fit_view(both, row, tpl, ctx.r, args.gender)
         scene.set_camera(cam, tgt, lens)
         set_border_np(bpy, _border_points(both, pts), cam, tgt, lens)
         bpy.data.objects["floor"].location = (float(pts[:, 0].mean()), float(pts[:, 1].mean()), 0.0)
         made = {}
         imgs = []
+        scene_bg = None
         sheet_idx = tl.sheet_indices()
         if args.preview and os.environ.get("ARTGEN_PREV_N"):
             nprev = int(os.environ["ARTGEN_PREV_N"])
@@ -546,7 +634,9 @@ def main():
                 imgs.append(None)
                 continue
             body.update(p.verts, p.D, p.Hp)
-            if v5:
+            if v6:
+                body.scale_highlight(effort(kind, tl.unique[i][1]))
+            elif v5:
                 body.set_highlight(hl_keys, hl_w, effort(kind, tl.unique[i][1]))
             if pposes:
                 body2.update(pposes[i].verts, pposes[i].D, pposes[i].Hp)
@@ -559,12 +649,21 @@ def main():
                 for o in [ob] + list(ob.children):
                     o.hide_render = hide
             fp = os.path.join(frames_dir, f"{key}{sfx}_{i}.png")
+            if v6 and scene_bg is None:
+                hide = [o for b_ in (body, body2) if b_ is not None for o in b_.objects()]
+                hide += [o for ob in made.values() for o in [ob] + list(ob.children)]
+                room6.background(fp, hide)
+                scene_bg = scene.BG6 = Image.open(fp).convert("RGBA").resize(res, Image.LANCZOS)
             scene.render_png(fp)
             imgs.append(feather(Image.open(fp).convert("RGBA"), bpy.context.scene.render))
         thumb_idx = spec3.thumb_index(row, tl)
         marked = None
         if args.preview:
             q, size = 0, 0
+        elif v6:
+            # 1080x720 MP4 and a 600x400 still; the animated pictures of 5.x stay for older apps
+            q, size, marked = encode_video(imgs, tl.frames, mp4, thumb, thumb_idx, crf=int(os.environ.get("ARTGEN_CRF", "27")), thumb_size=(600, 400))
+            marked = [im.resize((540, 360), Image.LANCZOS) if im is not None else None for im in marked]
         elif v5:
             # 900x600 MP4 for the new site and app, plus the 600x400 animated WebP and still for older apps
             _, vsize, _ = encode_video(imgs, tl.frames, mp4, None, thumb_idx)

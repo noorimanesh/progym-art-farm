@@ -1,6 +1,6 @@
 name: Render farm
 
-# ProGym exercise art 5.5 (style v5): the whole library (data/v5/all-moves.csv) split into 40 slices rendered in
+# ProGym exercise art 6.0 (style v6; 5.5 = style v5): the whole library (data/v5/all-moves.csv) split into 40 slices rendered in
 # parallel, male and female; each slice publishes its videos, pictures and checks to the branch out/<slice>.
 on:
   workflow_dispatch:
@@ -10,9 +10,13 @@ on:
         required: false
         default: ''
       style:
-        description: 'v5 (5.5 videos) or v4 (5.4 pictures)'
+        description: 'v6 (6.0 videos), v5 (5.5 videos) or v4 (5.4 pictures)'
         required: false
-        default: 'v5'
+        default: 'v6'
+      angle:
+        description: '1 = the first camera, 2 = the second camera (v6)'
+        required: false
+        default: '1'
       genders:
         description: 'm f, or one of them'
         required: false
@@ -53,14 +57,15 @@ jobs:
           TOTAL=$(($(wc -l < data/v5/all-moves.csv) - 1))
           S=$(( TOTAL * I / N )); E=$(( TOTAL * (I + 1) / N ))
           ONLY="${{ github.event.inputs.only }}"
-          STYLE="${{ github.event.inputs.style }}"; STYLE=${STYLE:-v5}
+          STYLE="${{ github.event.inputs.style }}"; STYLE=${STYLE:-v6}
+          ANGLE="${{ github.event.inputs.angle }}"; ANGLE=${ANGLE:-1}
           GS="${{ github.event.inputs.genders }}"; GS=${GS:-m f}
-          ARGS="--moves data/v5/all-moves.csv --out out --style $STYLE --threads $(nproc) --skip-existing"
+          ARGS="--moves data/v5/all-moves.csv --out out --style $STYLE --angle $ANGLE --threads $(nproc) --skip-existing"
           if [ -n "$ONLY" ]; then
             # a key list: spread over the slices, a few keys each
             K=$(python3 -c "import sys; k=[x for x in sys.argv[1].split(',') if x]; print(','.join(k[$I::40]))" "$ONLY")
             [ -n "$K" ] || exit 0
-            ARGS="$ARGS --only $K"
+            ARGS="$ARGS --keys --only $K"
           else ARGS="$ARGS --start $S --end $E"; fi
           for G in $GS; do
             python -m artgen.render3 $ARGS --gender $G 2>&1 | grep --line-buffered -E '^\[|^done|Error|Traceback' || true

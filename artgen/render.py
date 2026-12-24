@@ -283,6 +283,22 @@ def equip_points(e):
     return box @ M[:3, :3].T + M[:3, 3]
 
 
+def equip_mesh(e):
+    """World-space (vertices, faces) of a piece of equipment, or None for ropes and cables."""
+    from . import equipment as EQ
+    if e["kind"] == "_seg":
+        return None
+    g = EQ.KINDS[e["kind"]](**e.get("shape", {}))
+    V, F, n = [], [], 0
+    for vs, fs, _ in g.parts.values():
+        v = np.concatenate(vs)
+        V.append(v)
+        F += [[i + n for i in f] for f in fs]
+        n += len(v)
+    M = np.asarray(e["M"])
+    return np.concatenate(V) @ M[:3, :3].T + M[:3, 3], F
+
+
 def place_equipment(e, made, EQ):
     from mathutils import Matrix
     if e["kind"] == "_seg":

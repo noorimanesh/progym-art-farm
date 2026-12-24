@@ -13,6 +13,7 @@ ORANGE = srgb("#f39a2b")
 
 BG = (0.905, 0.91, 0.918)  # light neutral grey (sRGB) used when compositing
 STYLE = "v3"
+BG6 = None                  # v6: the room of the current exercise (PIL image), rendered once per camera
 
 
 def background(size):
@@ -21,6 +22,8 @@ def background(size):
     half a touch darker - identical for every exercise (v4)."""
     from PIL import Image
     W, H = size
+    if STYLE == "v6" and BG6 is not None:
+        return (BG6 if BG6.size == (W, H) else BG6.resize((W, H), Image.LANCZOS)).copy()
     if STYLE != "v4":
         return Image.new("RGBA", size, tuple(int(round(c * 255)) for c in BG) + (255,))
     ys = (np.arange(H) + 0.5) / H
@@ -96,7 +99,21 @@ def init(threads=1, samples=20, res=(480, 320)):
         ob.rotation_euler = _look_euler(d)
         return ob
 
-    if STYLE == "v4":
+    if STYLE == "v6":
+        from . import mat6, room6
+        mat6.reset()
+        sc.view_settings.exposure = 0.0
+        try:
+            sc.view_settings.look = "AgX - Medium High Contrast"
+        except Exception:
+            pass
+        cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 4, 2, 2
+        room6.lamps()
+        room6.build()
+        from .look6 import EQ_TONES
+        for nm, (c_, r_, m_) in EQ_TONES.items():       # equipment tones made for the navy room (looked up by name)
+            flat_material(nm, c_, rough=r_, metal=m_)
+    elif STYLE == "v4":
         sc.view_settings.exposure = -0.35
         try:
             sc.view_settings.look = "AgX - Medium High Contrast"
@@ -123,7 +140,11 @@ def init(threads=1, samples=20, res=(480, 320)):
     floor.is_shadow_catcher = True
     m = bpy.data.materials.new("floor")
     m.use_nodes = True
-    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.8, 0.8, 0.8, 1)
+    fb = m.node_tree.nodes["Principled BSDF"]
+    fb.inputs["Base Color"].default_value = (0.8, 0.8, 0.8, 1)
+    if STYLE == "v6":                   # the dark rubber floor: what it throws back on the athlete is dim and blue
+        fb.inputs["Base Color"].default_value = (0.05, 0.065, 0.085, 1)
+        fb.inputs["Roughness"].default_value = 0.5
     floor.data.materials.append(m)
 
     cam_d = bpy.data.cameras.new("cam")
@@ -145,6 +166,9 @@ def set_camera(loc, target, lens=50):
     cam.location = loc
     cam.rotation_euler = _look_euler(np.array(target) - np.array(loc))
     cam.data.lens = lens
+    if STYLE == "v6":
+        from . import room6
+        room6.place(loc, target)
     if STYLE == "v4":
         # the light rig turns with the camera, so every view gets the same key / fill / rim layout
         t = np.array(target, float)
@@ -312,6 +336,9 @@ def flat_material(name, color, rough=0.5, metal=0.0, coat=0.0):
 def bun_frame(rig):
     """Rest centre and radii of the female hair bun (head bone space)."""
     hi = rig.bi("head")
+    if STYLE == "v6":           # a top knot: seen from the front too, and clear of benches and the floor when lying
+        rest = rig.H[hi] + np.array([0, -0.052, 0.166]) * (rig.height / 1.67)
+        return hi, rest, np.array([0.047, 0.045, 0.040]) * (rig.height / 1.67)
     rest = rig.H[hi] + np.array([0, -0.085, 0.115]) * (rig.height / 1.67)
     return hi, rest, np.array([0.052, 0.046, 0.044]) * (rig.height / 1.67)
 

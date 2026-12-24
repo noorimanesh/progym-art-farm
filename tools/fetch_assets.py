@@ -41,6 +41,36 @@ for s in ("l", "r"):
         f"{T}armslegs/{s}-upperleg-muscle-incr.target",
         f"{T}armslegs/{s}-lowerleg-muscle-incr.target",
     ]
+# 6.0: the faces (artgen/look6.py FACE) and the ears' outline
+FILES += [T + f for f in (
+    "cheek/l-cheek-bones-incr.target",
+    "cheek/l-cheek-volume-decr.target",
+    "cheek/r-cheek-bones-incr.target",
+    "cheek/r-cheek-volume-decr.target",
+    "chin/chin-bones-incr.target",
+    "chin/chin-prominent-incr.target",
+    "chin/chin-triangle.target",
+    "chin/chin-width-decr.target",
+    "chin/chin-width-incr.target",
+    "ears/l-ear-trans-up.target",
+    "ears/r-ear-trans-up.target",
+    "eyebrows/eyebrows-trans-forward.target",
+    "eyes/l-eye-corner2-up.target",
+    "eyes/l-eye-height2-incr.target",
+    "eyes/l-eye-scale-incr.target",
+    "eyes/r-eye-corner2-up.target",
+    "eyes/r-eye-height2-incr.target",
+    "eyes/r-eye-scale-incr.target",
+    "head/head-oval.target",
+    "mouth/mouth-angles-up.target",
+    "mouth/mouth-cupidsbow-incr.target",
+    "mouth/mouth-lowerlip-volume-incr.target",
+    "mouth/mouth-upperlip-volume-incr.target",
+    "nose/nose-hump-incr.target",
+    "nose/nose-point-width-decr.target",
+    "nose/nose-width2-decr.target",
+    "nose/nose-width3-decr.target",
+)]
 
 
 def main(dest):

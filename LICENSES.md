@@ -38,6 +38,8 @@ and each target file states it was released as CC0.
 | `targets/bodyshapes/bodyshapes-elvs-fem-neat-hourglass.target` | female body shape |
 | `targets/armslegs/{l,r}-upperarm-muscle-incr.target` | arm muscle |
 | `targets/armslegs/{l,r}-upperarm-shoulder-muscle-incr.target` | shoulder muscle |
+| `targets/{chin,head,nose,mouth,eyebrows}/…`, `targets/{cheek,eyes}/{l,r}-…` (list in `tools/fetch_assets.py`) | 6.0: the athletes' faces |
+| `targets/ears/{l,r}-ear-trans-up.target` | 6.0: which vertices are the ear (no hair there) |
 | `targets/armslegs/{l,r}-lowerarm-muscle-incr.target` | forearm muscle |
 | `targets/armslegs/{l,r}-upperleg-muscle-incr.target` | thigh muscle |
 | `targets/armslegs/{l,r}-lowerleg-muscle-incr.target` | calf muscle |
