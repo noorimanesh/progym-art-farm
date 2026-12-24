@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": -1.3161457777023318,
+   "gap_max": -1.3161457777023318
+  },
+  "R": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "6a18111c4d7e5044",
+ "view": [
+  85,
+  8
+ ],
+ "key": "standing-hip-flexor-stretch",
+ "name_en": "Standing Hip Flexor Stretch",
+ "template": "hip_flexor_stretch",
+ "gender": "m",
+ "seconds": 114.9,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 68156,
+ "frames": 48,
+ "unique": 25
+}
