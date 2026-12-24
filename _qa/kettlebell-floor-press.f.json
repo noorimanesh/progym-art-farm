@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": -2.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "start@0.00",
+ "pose_hash": "06b4d5c66ecffb50",
+ "view": [
+  -72.0,
+  18.0
+ ],
+ "key": "kettlebell-floor-press",
+ "name_en": "Kettlebell Floor Press",
+ "template": "db_bench_press",
+ "gender": "f",
+ "seconds": 187.8,
+ "pose_seconds": 1.1,
+ "quality": 27,
+ "bytes": 77694,
+ "frames": 48,
+ "unique": 25
+}
