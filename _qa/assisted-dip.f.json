@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 348.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.85,
+ "thumb": "end@1.00",
+ "pose_hash": "c27310020f05b641",
+ "view": [
+  75,
+  8
+ ],
+ "key": "assisted-dip",
+ "name_en": "Assisted Dip",
+ "template": "dip",
+ "gender": "f",
+ "seconds": 192.6,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 89268,
+ "frames": 48,
+ "unique": 25
+}
