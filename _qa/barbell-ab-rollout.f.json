@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.74,
+ "thumb": "end@1.00",
+ "pose_hash": "aa5705daf39aee81",
+ "view": [
+  80,
+  10
+ ],
+ "key": "barbell-ab-rollout",
+ "name_en": "Barbell Ab Rollout",
+ "template": "ab_rollout",
+ "gender": "f",
+ "seconds": 248.2,
+ "pose_seconds": 2.1,
+ "quality": 27,
+ "bytes": 102042,
+ "frames": 48,
+ "unique": 25
+}

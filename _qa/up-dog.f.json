@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "4995426506fd8fb0",
+ "view": [
+  75,
+  10
+ ],
+ "key": "up-dog",
+ "name_en": "Up Dog",
+ "template": "cobra",
+ "gender": "f",
+ "seconds": 246.9,
+ "pose_seconds": 2.0,
+ "quality": 27,
+ "bytes": 121466,
+ "frames": 48,
+ "unique": 25
+}
