@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "a25a692c2caa0e66",
+ "view": [
+  85,
+  6
+ ],
+ "key": "jumping-lunge",
+ "name_en": "Jumping Lunge",
+ "template": "split_jump",
+ "gender": "f",
+ "seconds": 168.8,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 107799,
+ "frames": 48,
+ "unique": 25
+}
