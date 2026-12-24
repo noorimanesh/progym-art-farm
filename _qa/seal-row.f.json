@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 2.8,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": 420.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.76,
+ "thumb": "end@1.00",
+ "pose_hash": "5c34be1b44c7393c",
+ "view": [
+  60,
+  9
+ ],
+ "key": "seal-row",
+ "name_en": "Seal Row",
+ "template": "barbell_row",
+ "gender": "f",
+ "seconds": 265.4,
+ "pose_seconds": 1.3,
+ "quality": 27,
+ "bytes": 115474,
+ "frames": 48,
+ "unique": 25
+}

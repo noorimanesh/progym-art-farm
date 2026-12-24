@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.688305753616065e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "9997446d16e9ba95",
+ "view": [
+  90,
+  7
+ ],
+ "key": "cable-triceps-kickback",
+ "name_en": "Cable Triceps Kickback",
+ "template": "triceps_kickback",
+ "gender": "m",
+ "seconds": 228.5,
+ "pose_seconds": 1.3,
+ "quality": 27,
+ "bytes": 100684,
+ "frames": 48,
+ "unique": 25
+}

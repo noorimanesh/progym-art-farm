@@ -1,0 +1,33 @@
+{
+ "issues": [
+  "pop:lowerleg01.L@0.31:109mm,lowerleg01.R@0.31:109mm",
+  "frame:0.55"
+ ],
+ "grip_mm": 0.4,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 248.4,
+ "pops": [
+  "lowerleg01.L@0.31:109mm",
+  "lowerleg01.R@0.31:109mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.55,
+ "thumb": "end@1.00",
+ "pose_hash": "6c796850476847f2",
+ "view": [
+  90,
+  7
+ ],
+ "key": "rowing-machine",
+ "name_en": "Rowing Machine",
+ "template": "rower",
+ "gender": "f",
+ "seconds": 216.1,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 102206,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 0.5579762458801096,
+   "gap_max": 0.5579762458801096
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 0.5579762458801096,
+   "gap_max": 0.5579762458801096
+  }
+ },
+ "support_mm": 0.5,
+ "floor_mm": 207.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "14a1053d990b7de3",
+ "view": [
+  80.0,
+  8.0
+ ],
+ "key": "chest-supported-t-bar-row",
+ "name_en": "Chest-Supported T-Bar Row",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 234.3,
+ "pose_seconds": 1.2,
+ "quality": 27,
+ "bytes": 92069,
+ "frames": 48,
+ "unique": 25
+}
