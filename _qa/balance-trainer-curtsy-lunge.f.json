@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 2.7755575615628914e-13,
+   "gap_min": 0.9999947547912613,
+   "gap_max": 0.9999947547912613
+  },
+  "L": {
+   "slide": 1.7554167342883506e-13,
+   "gap_min": -2.1568311452865583,
+   "gap_max": -2.1568311452865583
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 214.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.78,
+ "thumb": "end@1.00",
+ "pose_hash": "fa0dfc9801cbc941",
+ "view": [
+  40,
+  8
+ ],
+ "key": "balance-trainer-curtsy-lunge",
+ "name_en": "Balance Trainer Curtsy Lunge",
+ "template": "curtsy_lunge",
+ "gender": "f",
+ "seconds": 103.1,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 68653,
+ "frames": 48,
+ "unique": 25
+}

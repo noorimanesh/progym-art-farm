@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 1.9354414849933268e-13,
+   "gap_min": 0.9999947547912613,
+   "gap_max": 0.9999947547912613
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 173.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "end@1.00",
+ "pose_hash": "53d7927e62857181",
+ "view": [
+  70,
+  8
+ ],
+ "key": "balance-trainer-single-leg-glute-drop",
+ "name_en": "Balance Trainer Single-Leg Glute Drop",
+ "template": "pistol_squat",
+ "gender": "f",
+ "seconds": 103.1,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 77962,
+ "frames": 48,
+ "unique": 25
+}

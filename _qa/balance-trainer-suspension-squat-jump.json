@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 258.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.69,
+ "thumb": "0.55@0.54",
+ "pose_hash": "734f292bc26a92a4",
+ "view": [
+  70.0,
+  8.0
+ ],
+ "key": "balance-trainer-suspension-squat-jump",
+ "name_en": "Balance Trainer Suspension Squat Jump",
+ "template": "x54f",
+ "gender": "m",
+ "seconds": 223.2,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 91899,
+ "frames": 48,
+ "unique": 48
+}
