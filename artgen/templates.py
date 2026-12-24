@@ -174,6 +174,7 @@ from . import tpl_lower, tpl_upper, tpl_floor, tpl_misc  # noqa: E402,F401  (reg
 from . import tpl_v3  # noqa: E402,F401  (v3 archetypes replace older ones of the same name)
 from . import tpl_x54  # noqa: E402,F401  (5.4: the moves that had no picture, one drawing each)
 from . import tpl_x54b  # noqa: E402,F401  (5.4: the last 41, machines and partner exercises)
+from . import tpl_x60  # noqa: E402,F401  (6.0: more forearm and neck moves)
 
 # explosive / ballistic archetypes: fast limb whips are part of the movement
 for _n in ("leg_swing", "jump_squat", "high_knees", "mountain_climber", "burpee", "broad_jump", "skater_jump", "jumping_jack",

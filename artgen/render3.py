@@ -310,6 +310,26 @@ def depth_ratio(pts, cam, tgt):
     return float(z.max() / max(z.min(), 1e-3))
 
 
+def focus_points(foc, poses, rig, pts, body):
+    """6.0: small movements are shown closer.  params "focus": "upper" (from the hips up), "head:0.6", "hands:0.45" or
+    "handR:0.4" (what lies within that many metres of it, over the whole loop); the rest may run out of the frame."""
+    what, _, r = foc.partition(":")
+    if what == "upper":
+        z = min(p.Hp[rig.bi("root")][2] for p in poses) - 0.16
+        return pts[pts[:, 2] > z], body[body[:, 2] > z]
+    r = float(r or 0.5)
+    c = []
+    for p in poses:
+        if what == "head":
+            c.append(p.verts[rig.vert_bone("head")].mean(0) if hasattr(rig, "vert_bone") else np.asarray(p.Hp[rig.bi("head")]) + p.D[rig.bi("head")] @ np.array([0, 0.03, 0.1]))
+        else:
+            c += [np.asarray(p.Hp[rig.bi(f"wrist.{sd}")]) for sd in ("LR" if what == "hands" else what[-1])]
+    c = np.array(c)
+    near = lambda q: np.min(np.linalg.norm(q[:, None, :] - c[None, ::3, :], axis=2), axis=1) < r
+    a, b = pts[near(pts)], body[near(body)]
+    return (a, b) if len(a) > 50 and len(b) > 10 else (pts, body)
+
+
 def fit_view(poses, row, tpl, rig=None, gender="m"):
     """Camera over the whole loop.  When the body is deep along the view (lying
     toward the camera, legs reaching at it) a close camera makes the near end
@@ -320,6 +340,9 @@ def fit_view(poses, row, tpl, rig=None, gender="m"):
     from .render import fit_camera
     pts = camera_points(poses, rig, gender, tuple((row.get("_p") or {}).get("fit_equip") or ()))
     body = np.concatenate([p.verts[::9] for p in poses])
+    foc = (row.get("_p") or {}).get("focus")
+    if foc and rig is not None:
+        pts, body = focus_points(foc, poses, rig, pts, body)
     view = row["_view"] or tpl.view_angles()
     lens = float(row.get("lens") or tpl.lens)
     m_row = float((row.get("_p") or {}).get("fit_margin") or 0.0)      # a row may ask for a wider free border

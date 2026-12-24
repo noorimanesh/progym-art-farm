@@ -1,0 +1,50 @@
+name: Release art pack
+
+# Collects the slices of one or more farm runs (a later run replaces files of an earlier one) and publishes them as a
+# release with index.json and tar parts; the site installs it with: php artisan progym:art
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: 'farm run ids, comma separated, in order'
+        required: true
+      version:
+        description: 'pack version, e.g. 6.0.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect the slices
+        shell: bash
+        run: |
+          set -euo pipefail
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          mkdir -p all
+          IFS=',' read -ra RUNS <<< "${{ github.event.inputs.runs }}"
+          for R in "${RUNS[@]}"; do
+            for B in $(git ls-remote --heads origin "out/$R/*" | awk '{print $2}'); do
+              rm -rf one && git init -q one
+              git -C one fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$B"
+              git -C one checkout -q FETCH_HEAD
+              cp one/*.mp4 one/*.webp all/ 2>/dev/null || true
+              rm -rf one
+            done
+            echo "run $R: $(ls all | wc -l) files so far"
+          done
+          du -sh all
+      - name: Make the pack
+        run: python3 tools/pack6.py all data/v5/all-moves.csv dist "${{ github.event.inputs.version }}"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="art-${{ github.event.inputs.version }}"
+          gh release delete "$T" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$T" dist/* --title "ProGym exercise videos ${{ github.event.inputs.version }}" --notes "Made by this repository's own render farm. Licences: LICENSES.md"
