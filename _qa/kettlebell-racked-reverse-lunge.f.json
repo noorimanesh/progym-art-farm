@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 1.1877473149890302e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "ada3c0ae52e2571e",
+ "view": [
+  88,
+  6
+ ],
+ "key": "kettlebell-racked-reverse-lunge",
+ "name_en": "Kettlebell Racked Reverse Lunge",
+ "template": "reverse_lunge",
+ "gender": "f",
+ "seconds": 125.5,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 85606,
+ "frames": 48,
+ "unique": 25
+}

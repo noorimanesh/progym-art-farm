@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 0.1938552970815859,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.255171589553356
+  },
+  "L": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": -1.881570339202881,
+   "gap_max": -1.881570339202881
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "4a605580e4e4a2ef",
+ "view": [
+  88,
+  6
+ ],
+ "key": "suspension-pulse-lunge",
+ "name_en": "Suspension Pulse Lunge",
+ "template": "split_squat",
+ "gender": "f",
+ "seconds": 134.0,
+ "pose_seconds": 1.2,
+ "quality": 27,
+ "bytes": 87363,
+ "frames": 48,
+ "unique": 25
+}
