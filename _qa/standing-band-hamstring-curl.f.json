@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 2.5018537765542005e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "36e4f93d6a61ce96",
+ "view": [
+  90,
+  7
+ ],
+ "key": "standing-band-hamstring-curl",
+ "name_en": "Standing Band Hamstring Curl",
+ "template": "standing_leg_curl",
+ "gender": "f",
+ "seconds": 228.5,
+ "pose_seconds": 4.7,
+ "quality": 27,
+ "bytes": 71871,
+ "frames": 48,
+ "unique": 25
+}

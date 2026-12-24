@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 0.0,
+   "gap_min": -2.932924561202526,
+   "gap_max": -2.932924561202526
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "b67310dfd6a619fb",
+ "view": [
+  60,
+  10
+ ],
+ "key": "reverse-bear-crawl",
+ "name_en": "Reverse Bear Crawl",
+ "template": "bear_crawl",
+ "gender": "f",
+ "seconds": 354.8,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 132503,
+ "frames": 48,
+ "unique": 25
+}

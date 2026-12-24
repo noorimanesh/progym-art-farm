@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.3,
+ "floor_mm": -2.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "8c0ba2f1b30c855c",
+ "view": [
+  80.0,
+  8.0
+ ],
+ "key": "bodyweight-kneeling-banded-deadlift",
+ "name_en": "Bodyweight Kneeling Banded Deadlift",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 301.9,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 111290,
+ "frames": 48,
+ "unique": 25
+}
