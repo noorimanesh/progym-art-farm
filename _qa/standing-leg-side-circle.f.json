@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 4.3885418357208765e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "bf6bc68d19e923e1",
+ "view": [
+  6,
+  6
+ ],
+ "key": "standing-leg-side-circle",
+ "name_en": "Standing Leg Side Circle",
+ "template": "hip_abduction_standing",
+ "gender": "f",
+ "seconds": 178.2,
+ "pose_seconds": 6.2,
+ "quality": 27,
+ "bytes": 73825,
+ "frames": 48,
+ "unique": 25
+}
