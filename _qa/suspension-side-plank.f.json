@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.1,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "c7110ae39c5dd4d2",
+ "view": [
+  20,
+  8
+ ],
+ "key": "suspension-side-plank",
+ "name_en": "Suspension Side Plank",
+ "template": "side_plank",
+ "gender": "f",
+ "seconds": 311.7,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 59878,
+ "frames": 48,
+ "unique": 25
+}
