@@ -1,0 +1,37 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.4,
+ "pops": [
+  "lowerarm01.L@0.50:290mm",
+  "lowerarm01.R@0.50:289mm",
+  "lowerarm01.L@0.63:302mm",
+  "lowerarm01.R@0.63:302mm"
+ ],
+ "twists": [
+  "wrist.L@0.57:115deg",
+  "wrist.L@0.63:121deg",
+  "wrist.R@0.57:115deg",
+  "wrist.R@0.63:121deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "0.74@0.75",
+ "pose_hash": "888445b15076c13b",
+ "view": [
+  62,
+  8
+ ],
+ "key": "split-jerk",
+ "name_en": "Split Jerk",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 201.9,
+ "pose_seconds": 2.6,
+ "quality": 27,
+ "bytes": 86427,
+ "frames": 48,
+ "unique": 25
+}

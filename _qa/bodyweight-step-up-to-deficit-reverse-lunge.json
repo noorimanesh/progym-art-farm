@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.8619006149354548e-13,
+   "gap_min": 1.0000122998679861,
+   "gap_max": 1.0000122998680139
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "7d16c712a54e7f51",
+ "view": [
+  75.0,
+  8.0
+ ],
+ "key": "bodyweight-step-up-to-deficit-reverse-lunge",
+ "name_en": "Bodyweight Step Up to Deficit Reverse Lunge",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 179.2,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 92222,
+ "frames": 48,
+ "unique": 25
+}
