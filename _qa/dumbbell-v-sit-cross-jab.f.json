@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.3,
+ "floor_mm": -2.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "7c75f930a1cb9704",
+ "view": [
+  35.0,
+  12.0
+ ],
+ "key": "dumbbell-v-sit-cross-jab",
+ "name_en": "Dumbbell V-Sit Cross Jab",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 213.3,
+ "pose_seconds": 0.6,
+ "quality": 27,
+ "bytes": 137804,
+ "frames": 48,
+ "unique": 25
+}
