@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.07694526896894036,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.293427526950836
+  },
+  "R": {
+   "slide": 0.07694526896894036,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.293427526950836
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "21020ab55a63291d",
+ "view": [
+  90,
+  7
+ ],
+ "key": "jefferson-curl",
+ "name_en": "Jefferson Curl",
+ "template": "standing_forward_bend",
+ "gender": "f",
+ "seconds": 89.4,
+ "pose_seconds": 1.3,
+ "quality": 27,
+ "bytes": 83740,
+ "frames": 48,
+ "unique": 25
+}
