@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 4.4,
+ "feet": {
+  "R": {
+   "slide": 5.721958498152797e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "84c06f1d2e41c5f6",
+ "view": [
+  80,
+  8
+ ],
+ "key": "kettlebell-single-leg-deadlift",
+ "name_en": "Kettlebell Single-Leg Deadlift",
+ "template": "single_leg_rdl",
+ "gender": "f",
+ "seconds": 138.2,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 99848,
+ "frames": 48,
+ "unique": 25
+}

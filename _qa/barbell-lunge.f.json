@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.0170589995134095e-13,
+   "gap_min": -1.881570339202881,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "33c856e60cde23d4",
+ "view": [
+  35.0,
+  10.0
+ ],
+ "key": "barbell-lunge",
+ "name_en": "Barbell Lunge",
+ "template": "forward_lunge",
+ "gender": "f",
+ "seconds": 173.6,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 113472,
+ "frames": 48,
+ "unique": 25
+}
