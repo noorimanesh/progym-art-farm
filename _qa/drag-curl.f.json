@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 8.355534721610419e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 8.355534721610419e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "61ad65c14815b8ca",
+ "bar_moved_mm": 39.2,
+ "view": [
+  55,
+  8
+ ],
+ "key": "drag-curl",
+ "name_en": "Drag Curl",
+ "template": "barbell_curl",
+ "gender": "f",
+ "seconds": 153.5,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 84010,
+ "frames": 48,
+ "unique": 25
+}
