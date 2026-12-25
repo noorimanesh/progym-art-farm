@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "start@0.00",
+ "pose_hash": "57362bb74ca006c8",
+ "view": [
+  142.0,
+  22.0
+ ],
+ "key": "rack-pull",
+ "name_en": "Rack Pull",
+ "template": "deadlift",
+ "gender": "m",
+ "seconds": 179.1,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 120872,
+ "frames": 48,
+ "unique": 25
+}

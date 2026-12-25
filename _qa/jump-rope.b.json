@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.25@0.25",
+ "pose_hash": "0e8d4a5c2f6f2281",
+ "view": [
+  140.0,
+  8.0
+ ],
+ "key": "jump-rope",
+ "name_en": "Jump Rope",
+ "template": "jump_rope",
+ "gender": "m",
+ "seconds": 190.7,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 82358,
+ "frames": 48,
+ "unique": 48
+}
