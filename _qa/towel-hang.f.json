@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 224.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.66,
+ "thumb": "end@1.00",
+ "pose_hash": "476d875d8876ae4b",
+ "view": [
+  25.0,
+  8.0
+ ],
+ "key": "towel-hang",
+ "name_en": "Towel Hang",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 142.7,
+ "pose_seconds": 1.1,
+ "quality": 27,
+ "bytes": 40446,
+ "frames": 48,
+ "unique": 25
+}
