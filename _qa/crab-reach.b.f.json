@@ -1,0 +1,31 @@
+{
+ "issues": [
+  "twist:wrist.R@0.57:79deg"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [
+  "wrist.R@0.57:79deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "3a5ec3a1159e4872",
+ "view": [
+  -70.0,
+  22.0
+ ],
+ "key": "crab-reach",
+ "name_en": "Crab Reach",
+ "template": "reverse_plank",
+ "gender": "f",
+ "seconds": 164.5,
+ "pose_seconds": 0.8,
+ "quality": 27,
+ "bytes": 122862,
+ "frames": 48,
+ "unique": 25
+}

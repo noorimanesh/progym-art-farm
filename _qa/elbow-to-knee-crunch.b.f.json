@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": -2.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "e90cc564e4c847b8",
+ "view": [
+  270.0,
+  8.0
+ ],
+ "key": "elbow-to-knee-crunch",
+ "name_en": "Elbow to Knee Crunch",
+ "template": "crunch",
+ "gender": "f",
+ "seconds": 133.7,
+ "pose_seconds": 0.8,
+ "quality": 27,
+ "bytes": 93801,
+ "frames": 48,
+ "unique": 25
+}

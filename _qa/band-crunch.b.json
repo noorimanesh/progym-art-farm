@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.3,
+ "floor_mm": -2.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "820a9242ce87c4f7",
+ "view": [
+  -70.0,
+  8.0
+ ],
+ "key": "band-crunch",
+ "name_en": "Band Crunch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 154.2,
+ "pose_seconds": 1.1,
+ "quality": 27,
+ "bytes": 87371,
+ "frames": 48,
+ "unique": 25
+}

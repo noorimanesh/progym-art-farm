@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "d0c0a3170ec783d3",
+ "view": [
+  210.0,
+  22.0
+ ],
+ "key": "scissor-crossover-kick",
+ "name_en": "Scissor Crossover Kick",
+ "template": "flutter_kick",
+ "gender": "m",
+ "seconds": 178.2,
+ "pose_seconds": 0.8,
+ "quality": 27,
+ "bytes": 117144,
+ "frames": 48,
+ "unique": 25
+}
