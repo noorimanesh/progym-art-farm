@@ -1008,7 +1008,7 @@ def lying_leg_curl(c, t, L, row):
     def lg(sd):
         return dict(thigh=np.array([SIDES[sd] * 0.06, -1, -0.04]), knee=k, kbend=np.array([0, 0, 1]),
                     fdir=np.array([0, -0.3, -1]))
-    arms = arm_ik(lambda D, Hp, c_, sd: fam.shoulder(D, Hp, c, sd) + np.array([SIDES[sd] * 0.09, 0.27 * c.S, -0.2 * c.S]), (0, 1, 0),
+    arms = arm_ik(lambda D, Hp, c_, sd: fam.shoulder(D, Hp, c, sd) + np.array([SIDES[sd] * 0.09, 0.27 * c.S, -0.2 * c.S]), (-0.75, 0.65, 0),
                   (1, -0.35, 0.1), curl=0.9, fing=(0, 0.25, -1))
     if "band" in n and "ball" not in n:
         # prone on the mat, forehead on the folded forearms; one ankle curls

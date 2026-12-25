@@ -449,7 +449,8 @@ def bt_cable_crunch_bend(c, t, L, row):
 
     def tgt(D, Hp, c_, sd):
         return c.lmk(D, Hp, "forehead") + X * SIDES[sd] * 0.11 - Y * 0.02 + Z * 0.02
-    arms = arm_ik(tgt, (0, 1, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], 0.2, 0.4]), curl=0.9, fing=(0, -1, 0))
+    bpol = lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.6, 0.7, -0.6])
+    arms = arm_ik(tgt, lambda D, Hp, c_, sd: fam.easy_thumb(c, D, Hp, sd, tgt(D, Hp, c, sd), bpol(D, Hp, c, sd)), bpol, curl=0.9)
     eq = [E("cable_tower", np.array([0, pul[1] - 0.12, 0]), R=fam.rz(0), eid="tower", pulley_h=pul[2]),
           seg("ropeL", pul, "gripL", 0.012, "rope"), seg("ropeR", pul, "gripR", 0.012, "rope")]
     return _dome_back(c, t, L, spine=(L(-12, 22), L(0, 18 * sgn), 0), hold="none", arms=arms, equip=eq,
@@ -527,8 +528,16 @@ def db_halo_oblique(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         hd = c.lmk(D, Hp, "head_top") - Z * 0.1
         return hd + np.array([0.0, 0.18, 0.0]) + X * SIDES[sd] * 0.03
-    arms = arm_ik(tgt, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.8, -0.45, -0.4]), curl=0.9)
-    fr = c.stand(legs, arms=arms, spine=(10 * k, -28 * k, 0), equip=[H("dumbbell", "C", "vert", eid="db")], planted=("L",))
+    def tgt(D, Hp, c_, sd):         # the halo ends in front of the face; it stays there while the body bends
+        return D[c.r.bi("spine01")] @ (np.array([SIDES[sd] * 0.042, 0.215 * c.S, -0.105 * c.S])) + c.lmk(D, Hp, "head_top")
+    up_ = lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([0.0, 0.25, 1.0]))
+    arms = arm_ik(tgt, up_, lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.75, 0.0, -0.75]), curl=0.9)
+
+    def bell(D, Hp, c_, ex):
+        m = 0.5 * (tgt(D, Hp, c, "L") + tgt(D, Hp, c, "R"))
+        d, ax = up_(D, Hp, c, "R"), D[c.r.bi("spine01")] @ X
+        return E("dumbbell", m + d * 0.02, np.stack([d, -np.cross(ax, d), ax], axis=1), eid="db", dyn=True)
+    fr = c.stand(legs, arms=arms, spine=(10 * k, -28 * k, 0), equip=[bell], planted=("L",))
     return fr
 
 

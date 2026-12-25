@@ -884,27 +884,28 @@ def reverse_plank(c, t, L, row):
         pitch = L(-60, -78)
         pz = L(0.2, 0.47) * c.S
 
-        def reach_t(D, Hp, c_, sd):
+        from .tpl_x65 import _turn
+
+        def reach_t(D, Hp, c_, sd):         # off the floor, forward past the hip and up over the face to beyond the head
             sh = fam.shoulder(D, Hp, c, "R")
             base = np.array([0.2 * c.S, -0.42 * c.S, 0.004])
             if u <= 1e-6:
                 return base
-            # swing about the shoulder (direction and distance blended) so the
-            # hand never has to reach past the arm's length on the way up
-            d0, l0 = unit(base - sh), np.linalg.norm(base - sh)
-            d1, l1 = unit(np.array([-0.5, -0.1, 0.85])), c.Lpf * 0.8
-            dm = unit(d0 * (1 - u) + d1 * u + np.array([0.6, 0, 0]) * math.sin(math.pi * u))
-            return sh + dm * min(l0 * (1 - u) + l1 * u, c.Lpf * 0.85)
-        def fg(D, Hp, c_, sd):
-            ad = unit(reach_t(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, "R"))
-            return unit(np.array([0, -1.0, 0]) * (1 - u) + ad * u)
+            d0, l0 = unit(base - sh), float(np.linalg.norm(base - sh))
+            m, d1 = unit(np.array([0.55, 0.60, 0.45])), unit(np.array([-0.52, -0.62, 0.60]))
+            d = _turn(d0, m, u / 0.45) if u < 0.45 else _turn(m, d1, (u - 0.45) / 0.55)
+            q = l0 * (1 - u) + c.Lp * 0.975 * u
+            if d[2] < -0.05:
+                q = min(q, (sh[2] - 0.05 - 0.10 * min(1.0, u / 0.12)) / -d[2])      # clear of the floor as soon as it leaves
+            return sh + d * q
+        rp = lambda D, Hp, c_, sd: np.array([0.55, -0.8 * (1 - u) - 0.2 * u, -0.45 * u])
 
         def tb(D, Hp, c_, sd):
-            f = fg(D, Hp, c_, sd)
-            v = np.array([1.0, 0, 0]) * (1 - u) + np.array([0, 1.0, 0.1]) * u
-            return unit(v - f * np.dot(v, f))
-        arms["R"] = arm_ik(reach_t, tb, (0, -1, 0.0), key="palm", curl=0.05 + 0.15 * u, fing=fg, sides="R")["R"]
-        spine = (0, 0, -15 * u)
+            v = np.array([-1.0, 0, 0]) * (1 - u) + fam.easy_thumb(c, D, Hp, "R", reach_t(D, Hp, c, "R"), rp(D, Hp, c, "R"), 0.6) * u
+            return unit(v)
+        far = arm_ik(reach_t, tb, rp, key="palm", curl=0.05 + 0.10 * u, fing=(0.35, 1, 0) if u < 0.04 else None, sides="R")["R"]
+        arms["R"] = far
+        spine = (0, 0, -16 * u)
     return c.stand(legs, pz=pz, py=0.0, pel=(pitch, 0, 0), arms=arms, balance=None, reach=False, spine=spine,
                    equip=[MAT(0.2)], neck=(L(20, -10), 0, 0), planted=())
 

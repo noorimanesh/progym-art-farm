@@ -718,6 +718,16 @@ def _strap_lean(c, t, L, down, hands_h=0.95):
     fr = fam.plank(c, down=down, hands_h=hands_h, feet_w=0.24 * c.S, equip=[], neck=(-6, 0, 0), hands_on=True,
                    fingers="fwd")
     anchor = np.array([0.0, -0.75, 2.45])          # behind the athlete: the straps come over the shoulders
+    b0 = fr.build
+
+    def build():                                   # fists on the handles, in line with the forearms
+        spec, eq, ex = b0()
+        for sd in "LR":
+            a = spec["arm"][sd]
+            if "palm" in a:
+                spec["arm"][sd] = dict(grip=np.asarray(a["palm"], float), thumb=np.array([-SIDES[sd], 0.0, 0.0]), pole=a["pole"], curl=0.9)
+        return spec, eq, ex
+    fr.build = build
     return _with_eq(fr, [dict(E("trx_anchor", anchor * np.array([1, 1, 0]), eid="trx", h=2.45), fit=True),
                          seg("strapL", anchor, ("gripL", (0, 0, 0)), 0.012, "strap"),
                          seg("strapR", anchor, ("gripR", (0, 0, 0)), 0.012, "strap")])
@@ -1771,10 +1781,10 @@ def _row_one(c, t, L, stance, src, palm_up=False, kneel=False):
         sh = fam.shoulder(D, Hp, c, "R")
         reach = sh + unit(src - sh) * c.Lh * 0.98
         Rb = D[c.r.bi("spine01")]
-        rowed = sh + Rb @ np.array([0.1, -0.02, -0.33])
+        rowed = sh + Rb @ (np.array([0.075, 0.075, -0.315]) * c.S)
         return reach * (1 - u) + rowed * u
     thumb = (lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([0, 0.2, 1]) * (1 - u) + np.array([1, 0, 0]) * u)) if palm_up else (0, 0, 1)
-    armR = arm_ik(g, thumb, (0.5, -0.4, -1), curl=0.9, sides="R")
+    armR = arm_ik(g, thumb, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.45 - 0.15 * u, -0.4 - 0.6 * u, -1.0 + 1.0 * u]), curl=0.9, sides="R")
     armL = arm_fk((0.15, 0.3, -1), elbow=40, sides="L")
     if kneel:
         T1 = c.r.dims["R"]["T1"]

@@ -306,8 +306,8 @@ def power_clean(c, t, L, row):
                 lo = m - Z * c.Lh * 0.95
                 hi = c.lmk(D, Hp, "chest_hi") + Y * 0.08
                 return lo * (1 - L(0, 1)) + hi * L(0, 1) + X * SIDES[sd] * 0.045
-        arms = arm_ik(tgt, (-1, 0, 0), (1, -0.3, 0.8), curl=0.9, fing=(0, 0, -1))
-        eq = [H("kettlebell", "C", "kb", eid="kb")] if kb else [H("barbell", "C", "bar", eid="bar")]
+        arms = arm_ik(tgt, (-1, 0, 0) if not kb else (-0.9, -0.05, -0.45), (1, -0.3, 0.8), curl=0.9, fing=(0, 0, -1))
+        eq = [H("kettlebell", "C", "kb_hang", eid="kb")] if kb else [H("barbell", "C", "bar", eid="bar")]
         return c.stand(legs, hk=L(0.8 if kb else 0.88, 0.99), pel=(L(25, -2), 0, 0), arms=arms,
                        equip=eq, neck=(L(-15, 0), 0, 0))
     if jerk:
@@ -354,20 +354,37 @@ def kb_windmill(c, t, L, row):
 
 @tpl("kb_halo", "front3q")
 def kb_halo(c, t, L, row):
+    """The bell upside down by its horns goes once round the head: in front with the bell up, behind the neck with the bell down;
+    the elbows point where the bell is not."""
     a = 2 * math.pi * t
     legs = c.feet(w=c.hw * 1.3)
+    sa, ca = math.sin(a), math.cos(a)
+    back = 0.5 - 0.5 * ca                              # 0 in front of the face, 1 behind the neck
+    q = math.radians(-58 * sa)                          # the handle turns with the bell: the near hand goes behind, the far one in front
+    ax = np.array([math.cos(q), math.sin(q), 0.0])
+    d = unit(Z * ca + np.array([sa, 0.25 * ca, 0.0]) * (0.35 + 0.65 * abs(sa)))       # where the bell points
+    d = unit(d - ax * float(d @ ax))
+    plate, db = "plate" in eqw(row), "dumbbell" in eqw(row)
+
+    def mid(D, Hp):
+        hd = c.lmk(D, Hp, "head_top")
+        return hd + np.array([(0.205 if not plate else 0.24) * sa, 0.215 * ca * (1.0 if ca > 0 else 0.80), -0.105 - 0.075 * back]) * c.S
 
     def tgt(D, Hp, c_, sd):
-        hd = c.lmk(D, Hp, "head_top") - Z * 0.1
-        return hd + np.array([0.18 * math.sin(a), 0.18 * math.cos(a) - 0.0, 0.0]) + X * SIDES[sd] * 0.03
-    def pole(D, Hp, c_, sd):    # elbows out to the side and away from where the bell is
-        return unit(np.array([SIDES[sd] * 0.8, 0, -0.4]) - np.array([math.sin(a), math.cos(a), 0]) * 0.45)
-    arms = arm_ik(tgt, (0, 0, 1), pole, curl=0.9)
-    eq = [H("kettlebell", "C", "kb_up", eid="kb")]
-    if "plate" in eqw(row):
-        eq = [H("plate_held", "C", "ball", eid="pl")]
-    if "dumbbell" in eqw(row):
-        eq = [H("dumbbell", "C", "vert", eid="db")]
+        return mid(D, Hp) + ax * SIDES[sd] * (0.042 if not plate else 0.15)
+
+    def pole(D, Hp, c_, sd):
+        s = SIDES[sd]
+        same = max(0.0, s * sa)                         # the bell is on the side of this arm
+        return unit(np.array([s * (0.75 + 0.2 * same - 0.35 * max(0.0, -s * sa)), 0.55 * back + 0.45 * max(0.0, -s * sa) - 0.1 * same, -0.75 + 1.75 * back]))
+    arms = arm_ik(tgt, lambda D, Hp, c_, sd: d, pole, curl=0.9)
+    M = np.stack([ax, np.cross(-d, ax), -d], axis=1)
+    if plate:
+        eq = [lambda D, Hp, c_, ex: E("plate_held", mid(D, Hp), np.stack([ax, np.cross(d, ax), d], axis=1), eid="pl", dyn=True)]
+    elif db:                # by one end: the handle hangs from both palms
+        eq = [lambda D, Hp, c_, ex: E("dumbbell", mid(D, Hp) + d * 0.02, np.stack([d, np.cross(ax, d) * -1.0, ax], axis=1), eid="db", dyn=True)]
+    else:
+        eq = [lambda D, Hp, c_, ex: E("kettlebell", mid(D, Hp), M, eid="kb", dyn=True)]
     return c.stand(legs, arms=arms, equip=eq)
 
 

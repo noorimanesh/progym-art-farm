@@ -56,6 +56,32 @@ def arm_ik(target_fn, thumb, pole, curl=0.85, key="grip", fing=None, sides="LR")
     return {sd: mk(sd) for sd in sides}
 
 
+def elbow_at(c, sh, hand, pole, sd="R"):
+    """Where the elbow of an arm is (two bones, hand point at the wrist side of the fist)."""
+    dm = c.r.dims[sd]
+    a, b = dm["L1"], float(np.linalg.norm(c.r.joint(f"wrist.{sd}") - c.r.joint(f"lowerarm01.{sd}")))
+    d = np.asarray(hand, float) - sh
+    n = min(max(float(np.linalg.norm(d)), abs(a - b) + 1e-3), a + b - 1e-3)
+    u = unit(d)
+    al = (a * a - b * b + n * n) / (2 * n)
+    p = np.asarray(pole, float) - u * float(np.asarray(pole, float) @ u)
+    return sh + u * al + unit(p) * math.sqrt(max(a * a - al * al, 0.0))
+
+
+def easy_thumb(c, D, Hp, sd, hand, pole, w=1.0):
+    """The thumb of a forearm that is not turned: palms face each other (w 1) or, with w 0, the palm of a pulling hand
+    (backwards when the arm hangs, forward when it is up); in the frame of the chest, so it holds for any position of the body."""
+    s = SIDES[sd]
+    R0 = D[c.r.bi("spine01")]
+    sh = shoulder(D, Hp, c, sd)
+    f = R0.T @ unit(np.asarray(hand, float) - elbow_at(c, sh, hand, pole, sd))
+    q = (1 - w) * np.array([0.0, f[2], -f[1]]) + w * np.array([-s, 0.0, 0.0])
+    q = q - f * float(q @ f)
+    if np.linalg.norm(q) < 1e-3:
+        q = np.array([0.0, -0.3, 1.0]) - f * float(np.array([0.0, -0.3, 1.0]) @ f)
+    return R0 @ unit(s * np.cross(f, unit(q)))
+
+
 def hand_on_hip(c, sides="L"):
     """The hand lies on the side of the hip, fingers forward and down, and the elbow points away from the body, however
     the body lies: everything is given in the frame of the pelvis (a pole in world directions sends the elbow of a body
@@ -156,7 +182,7 @@ def press_bar(c, press, kind="bench", gw=None, plates=1, bar="barbell", grip="pr
                 bot = bot - Rt @ Z * 0.075 * c.S
             dirv = Rt @ Y
         else:
-            bot = c.lmk(D, Hp, "front_rack") + Rt @ Y * 0.02 + Rt @ Z * 0.045 * c.S
+            bot = c.lmk(D, Hp, "front_rack") + Rt @ Y * 0.035 + Rt @ Z * 0.068 * c.S
             dirv = Rt @ Z
         mid = sh_mid(D, Hp, c)
         h = math.sqrt(max(c.Lh ** 2 - max(gw / 2 - c.sw / 2, 0) ** 2, 0.01)) * 0.975

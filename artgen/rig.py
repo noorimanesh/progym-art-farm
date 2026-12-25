@@ -336,19 +336,28 @@ class Rig:
             key = "grip" if "grip" in A else ("palm" if "palm" in A else "wrist")
             fa_guess = unit(target - S)
             for turn in range(2):
-                for _ in range(3):
+                for step in range(16):
                     Fh = self.hand_axes(fing if fing is not None else fa_guess, thumb, sd)
                     if fing is not None:
                         Fh = self._wrist(Fh, fa_guess, key, sd)
                     Rh = Fh @ hr["F"].T
                     Wt = target - (Rh @ hr[key] if key != "wrist" else 0)
                     E, Wc, err = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
-                    fa_guess = unit(Wc - E)
+                    fa_new = unit(Wc - E)
+                    off = float(fa_new @ fa_guess)
+                    if step < 3:
+                        fa_guess = fa_new
+                    else:                       # an arm folded in front of the body jumps between two answers: go half way
+                        fa_guess = unit(fa_new + fa_guess) if off > -0.9 else fa_new
+                    if step >= 2 and off > 0.9995:
+                        break
                 if turn == 0:
                     new = self._elbow(sd, S, Wt, Fh, pole, dm, torso_R, fing is not None)
                     if new is None:
                         break
                     pole = new
+            if key == "palm" and fing is not None:
+                Fh, Wt = self._lay(sd, S, target, Fh, pole, dm, hr)
         E, Wc, err = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
         info["ik_err"] = max(info["ik_err"], err)
         info.setdefault("arm_err", {})[sd] = err
@@ -407,6 +416,33 @@ class Rig:
             R = rot(n, math.copysign(turn, a))
             return np.stack([R @ y, R @ t, n], axis=1)
         return Fh
+
+    def _lay(self, sd, S, target, Fh, pole, dm, hr):
+        """A flat palm keeps its place and its surface; when the forearm would be wrung, the hand turns on the surface until the
+        forearm can take it."""
+        n = Fh[:, 2]
+
+        def at(d):
+            F = rot(n, d) @ Fh
+            Wt = target - F @ hr["F"].T @ hr["palm"]
+            E, Wc, _ = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
+            _, f1, _, _, tw = self._hinge(sd, S, E, Wc, pole, F)
+            be = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(f1, F[:, 0]))))))
+            return F, Wt, (max(0.0, abs(tw) - TWIST) / 14.0) ** 2 + (max(0.0, be - WRIST) / 10.0) ** 2, abs(tw)
+        F0, W0, c0, tw0 = at(0.0)
+        mem = self.__dict__.setdefault("_laid", {})
+        if tw0 <= TWIST + 8:
+            mem[sd] = 0.0
+            return F0, W0
+        last = mem.get(sd, 0.0)
+        cost = lambda d: at(d)[2] + (d / 75.0) ** 2 + ((d - last) / 80.0) ** 2
+        _, d = min((cost(float(q)), float(q)) for q in range(-170, 171, 10))
+        st = 5.0
+        while st > 0.4:
+            _, d = min((cost(q), q) for q in (d - st, d, d + st))
+            st *= 0.5
+        mem[sd] = d
+        return at(d)[:2]
 
     def _hinge(self, sd, S, E, Wc, pole, Fh):
         """(upper arm direction, forearm direction, rotation of the upper arm, of the forearm as a hinge, and how far the

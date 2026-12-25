@@ -826,8 +826,8 @@ def _between(A, B, k):
 @x("turkish-get-up")
 def get_up(c, t, L, row):
     """The bell stays above the right shoulder on a straight arm all the way: up on the left elbow, on the left hand, hips up, the
-    left leg sweeps under the body to the knee, the trunk straightens, and the legs stand up."""
-    u = L(0.0, 1.0)
+    left leg sweeps under the body to the knee, the trunk straightens, and the legs stand up; then the same way down (cycle)."""
+    u = float(_cyc(t, (0.0, 0.0), (0.02, 0.0), (0.49, 1.0), (0.55, 1.0), (0.98, 0.0), (1.0, 0.0)))
     S = c.S
     T = (0.0, 0.17, 0.30, 0.43, 0.59, 0.74, 0.96)
     hand = np.array([-0.585, -0.115, 0.004]) * np.array([S, S, 1.0])

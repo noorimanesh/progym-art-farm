@@ -405,6 +405,7 @@ def solve_loop(tpl, ctx, tl, row, mirror):
     poses = [None] * len(tl.unique)
     warm = None
     ctx.r._swing = {}
+    ctx.r._laid = {}
     ctx.r._twist = {}            # forearm-twist continuity starts fresh for every move (deterministic)
     ctx.__dict__.pop("_cache", None)
     order = sorted(range(len(tl.unique)), key=lambda i: (tl.unique[i][2] == "L", tl.unique[i][1]))
@@ -515,6 +516,7 @@ def solve_partner(row, poses, tl, gender):
     c2 = _CTX2[gender]
     c2.r._twist = {}
     c2.r._swing = {}
+    c2.r._laid = {}
     c2.__dict__.pop("_cache", None)
     out, warm = [], None
     for i, (_, ph, side) in enumerate(tl.unique):

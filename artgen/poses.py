@@ -404,7 +404,7 @@ class Ctx:
                     R = np.stack([t, y, np.cross(t, y)], axis=1)
                 elif loc == "kb":    # handle along thumb axis, bell beyond the fist
                     R = np.stack([t, np.cross(-y, t), -y], axis=1)
-                elif h in "LR" and (loc == "kb_up" or isinstance(loc, tuple)):
+                elif h in "LR" and isinstance(loc, (str, tuple)) and (loc == "kb_up" or loc[0] == "kbr"):
                     # one bell by its handle: it hangs from the fist as its weight wants, until it lies on the back of the forearm
                     # ("kbr", angle): turned that far from "in line with the arm" (0) to "on the forearm" (118 degrees)
                     back = SIDES[h] * np.cross(y, t)

@@ -287,7 +287,8 @@ def crunch(c, t, L, row, prev):
         def tgt(D, Hp, c_, sd):
             return c.lmk(D, Hp, "forehead") + X * SIDES[sd] * 0.09 + Y * 0.02 - Z * 0.05
         # fists on the rope, thumbs up along it; the elbows point down in front of the chest
-        arms = arm_ik(tgt, lambda D, Hp, c_, sd: unit(pul - c.lmk(D, Hp, "forehead")), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.35, 0.7, -0.9]), curl=0.9)
+        cpol = lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.35, 0.7, -0.9])
+        arms = arm_ik(tgt, lambda D, Hp, c_, sd: fam.easy_thumb(c, D, Hp, sd, tgt(D, Hp, c, sd), cpol(D, Hp, c, sd)), cpol, curl=0.9)
 
         def junction(pts, D, Hp, c_, p=pul):
             g = pts["gripC"]

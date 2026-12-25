@@ -970,6 +970,9 @@ def battle_ropes(c, t, L, row):
         return fam.shoulder(D, Hp, c, sd) + off
 
     arms = arm_ik(tgt, (0, 0, 1), (1, -0.6, -0.4), curl=0.9, fing=(0, 1, -0.3))
+    if mode == "slam":              # from overhead to the hips: the thumb goes with the forearm
+        spol = lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.6, -0.4])
+        arms = arm_ik(tgt, lambda D, Hp, c_, sd: fam.easy_thumb(c, D, Hp, sd, tgt(D, Hp, c, sd), spol(D, Hp, c, sd), 0.8), spol, curl=0.9)
     hk = 0.82 if mode != "slam" else 0.86 - 0.06 * max(0.0, -math.cos(ph))
     fr = c.stand(legs, hk=hk, pel=(20, 0, 0), arms=arms, neck=(-10, 0, 0),
                  equip=[E("battle_rope_anchor", anchor, eid="anch")])
@@ -1062,8 +1065,8 @@ def burpee(c, t, L, row):
             p = air * (1 - hw) + (flo + np.array([0, 0, 0.1])) * hw
             d = p - sh
             p = sh + unit(d) * min(np.linalg.norm(d), c.Lh * 0.97)     # never beyond reach
-            return dict(grip=p, thumb=Y * (1 - hw) + Z * 0.0 + np.array([-SIDES[sd] * hw, 0, 0]) + 1e-3 * Z,
-                        pole=np.array([SIDES[sd] * 0.4, -1, 0.2]), curl=0.4 * (1 - hw))
+            po = np.array([SIDES[sd] * 0.4, -1, 0.2])
+            return dict(grip=p, thumb=unit(fam.easy_thumb(c, D, Hp, sd, p, po, 0.8) * (1 - hw) + np.array([-SIDES[sd] * hw, 0, 0]) + 1e-3 * Z), pole=po, curl=0.4 * (1 - hw))
         return f
     arms = {"L": mk("L"), "R": mk("R")}
     fr = keyed_stand(c, kv, arms=arms, equip=[E("mat", (0, -0.2 if not broad else 0.2, 0), eid="mat")])
@@ -1373,7 +1376,7 @@ def _v_bar_pull_up(c, t, L, row):
     bar_h = gh + ring + 0.02
     gw = 0.1
     grip = np.array([0, 0.0, gh])
-    arms = arm_ik(lambda D, Hp, c_, sd: grip + X * SIDES[sd] * gw / 2, lambda D, Hp, c_, sd: Y,
+    arms = arm_ik(lambda D, Hp, c_, sd: grip + X * SIDES[sd] * gw / 2, lambda D, Hp, c_, sd: -Y,
                   lambda D, Hp, c_, sd: -Z * 0.5 + Y * 0.8 + X * SIDES[sd] * 0.2, curl=0.9,
                   fing=lambda D, Hp, c_, sd: Z)
     legs = legs_fk((0.06, L(0.05, 0.12), -1), knee=L(15, 40), kbend=(0, -1, 0), fdir=(0, 0.4, -1))
@@ -1933,8 +1936,8 @@ def _half_kneel_band(c, t, L, row, mode):
             near = c.bp(D, Hp, "spine02", np.array([SIDES[sd] * 0.15 * c.S, c.r.joint("spine02")[1] + 0.08,
                                                    c.z_nip - 0.1]))
             return far * (1 - u) + near * u
-        arms = arm_ik(tgt, lambda D, Hp, c_, sd: unit(Y + Z * 0.3), lambda D, Hp, c_, sd: unit(Z - Y * 0.6 + X * SIDES[sd] * 0.3),
-                      curl=0.85, fing=lambda D, Hp, c_, sd: unit(-Z + X * -SIDES[sd] * 0.2))
+        kpol = lambda D, Hp, c_, sd: unit(Z * 0.5 - Y * 1.0 + X * SIDES[sd] * 0.3)
+        arms = arm_ik(tgt, lambda D, Hp, c_, sd: fam.easy_thumb(c, D, Hp, sd, tgt(D, Hp, c, sd), kpol(D, Hp, c, sd)), kpol, curl=0.85)
     eq = [seg(f"mb{sd}", foot + np.array([SIDES[sd] * 0.04, 0, 0]), f"grip{sd}", 0.007, "band") for sd in "LR"]
     return kneeling(c, t, L, row, arms=arms, equip=eq, half=True, pitch=4 if mode == "curl" else 20)
 
@@ -2150,8 +2153,8 @@ def _suspension_stand(c, t, L, row, kind):
         return sh + w * c.Lh * 0.95
     arms = arm_ik(tgt_r, lambda D, Hp, c_, sd: Z, lambda D, Hp, c_, sd: -Z * 0.3 + X * 0.6 - Y * 0.4, curl=0.9,
                   sides="R")
-    arms.update(arm_ik(tgt_l, lambda D, Hp, c_, sd: Y, lambda D, Hp, c_, sd: -Y * 0.5 - X * 0.5, curl=0.2,
-                       sides="L"))
+    pol = -Y * 0.5 - X * 0.5
+    arms.update(arm_ik(tgt_l, lambda D, Hp, c_, sd: fam.easy_thumb(c, D, Hp, "L", tgt_l(D, Hp, c, "L"), pol, 0.7), pol, curl=0.2, sides="L"))
     return c.stand(legs, pz=pel[2], py=pel[1], pel=(-lean * 0.8, 0, yaw * 0.4), spine=(-lean * 0.2, 0, yaw * 0.6),
                    neck=(lean * 0.5, 0, yaw * 0.2), arms=arms, equip=_strap_eq(anchor, "R"), balance=None,
                    reach=False, planted=())
@@ -2319,8 +2322,8 @@ def reverse_plank(c, t, L, row):
     if not ("suspension" in name or "trx" in name):
         return _old_reverse_plank(c, t, L, row)
     from .tpl_floor import MAT
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2 * c.S, -0.42 * c.S, 0.004]), (1, 0, 0),
-                  (0, -1, 0.0), key="palm", curl=0.05, fing=(0, -1, 0))
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2 * c.S, -0.42 * c.S, 0.004]), (-0.65, 0.75, 0),
+                  (0, -1, 0.0), key="palm", curl=0.05, fing=(0.75, 0.65, 0))
     fy = 0.85 * c.S
     legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.1, fy, CRADLE_H + 0.075]), fdir=np.array([0, 0.25, 1]),
                      fup=np.array([0, -1, 0.1]), pole=np.array([0, 0, 1])) for sd in "LR"}
