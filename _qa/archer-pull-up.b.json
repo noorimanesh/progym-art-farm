@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 4.6,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 446.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.72,
+ "thumb": "end@1.00",
+ "pose_hash": "a61a7fd3c126466e",
+ "view": [
+  -135.0,
+  8.0
+ ],
+ "key": "archer-pull-up",
+ "name_en": "Archer Pull-up",
+ "template": "pull_up",
+ "gender": "m",
+ "seconds": 175.8,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 69388,
+ "frames": 48,
+ "unique": 25
+}

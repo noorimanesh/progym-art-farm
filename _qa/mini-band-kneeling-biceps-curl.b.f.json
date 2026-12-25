@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 6.1,
+ "floor_mm": 4.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "6337407defe2e166",
+ "view": [
+  -25.0,
+  8.0
+ ],
+ "key": "mini-band-kneeling-biceps-curl",
+ "name_en": "Mini Band Kneeling Biceps Curl",
+ "template": "db_curl",
+ "gender": "f",
+ "seconds": 259.2,
+ "pose_seconds": 8.2,
+ "quality": 27,
+ "bytes": 59774,
+ "frames": 48,
+ "unique": 25
+}
