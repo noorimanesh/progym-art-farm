@@ -557,7 +557,7 @@ def straddle_fold(c, t, L, row, side=None):
         p = along(D, Hp, c_, sd)
         if sd == side:
             return p
-        own = 0.425 * (c.J(D, Hp, f"lowerleg01.{sd}") + c.J(D, Hp, f"upperleg02.{sd}")) + 0.15 * c.J(D, Hp, f"foot.{sd}") + Z * 0.080 + Y * 0.06      # each hand starts on its own thigh
+        own = 0.425 * (c.J(D, Hp, f"lowerleg01.{sd}") + c.J(D, Hp, f"upperleg02.{sd}")) + 0.15 * c.J(D, Hp, f"foot.{sd}") + Z * 0.092 + Y * 0.06      # each hand starts on its own thigh
         v = smooth(min(1.0, u / 0.8))
         q = own * (1 - v) + p * v + np.array([0.0, 0.24, 0.06]) * c.S * math.sin(math.pi * v)
         sh = fam.shoulder(D, Hp, c, sd)
@@ -569,7 +569,7 @@ def straddle_fold(c, t, L, row, side=None):
         a = c.J(D, Hp, f"foot.{side}")
         k = 0.5 * (c.J(D, Hp, f"lowerleg01.{side}") + c.J(D, Hp, f"upperleg02.{side}"))
         sh = fam.shoulder(D, Hp, c, sd)
-        off = Z * 0.075 + Y * 0.06 if sd == side else Z * 0.10 - Y * 0.02
+        off = Z * 0.092 + Y * 0.06 if sd == side else Z * 0.10 - Y * 0.02
 
         def at(w):
             return k * (1 - w) + a * w + off
@@ -732,17 +732,17 @@ def hip_flexor_stretch(c, t, L, row):
 def pigeon_pose(c, t, L, row):
     legs = {"R": dict(thigh=np.array([0.15, 1.0, -0.15]), knee=110, kbend=np.array([-1, -0.3, 0]),
                       fdir=np.array([-1, 0.1, 0]), fup=np.array([0, -0.2, 1])),
-            "L": dict(thigh=np.array([-0.1, -1.0, -0.15]), knee=5, kbend=np.array([0, 0, 1]),
-                      fdir=np.array([0, -0.2, -1]) * -1, fup=np.array([0, -1, 0.2]))}
+            "L": dict(thigh=np.array([-0.1, -1.0, -0.13]), knee=6, kbend=np.array([0, 0, 1]),
+                      fdir=np.array([0, -1.0, -0.12]), fup=np.array([0, 0.12, -1.0]))}         # the back of the foot on the mat
     if "90/90" in (row.get("name_en") or ""):
         return ninety_ninety(c, t, L, row)
     if "lying" in eqw(row) or "figure four" in eqw(row) or "seated" in eqw(row):
         return figure_four(c, t, L, row)
-    # the right hand walks forward beside the front knee, the left one in front of the shin
-    spot = {"R": (L(0.37, 0.24), L(0.36, 0.78)), "L": (-0.19, L(0.60, 0.78))}
+    # both hands walk forward on the floor in front of the bent leg
+    spot = {"R": (L(0.40, 0.26), L(0.62, 0.80)), "L": (-0.19, L(0.63, 0.80))}
     arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, spot[sd][0] * c.S, spot[sd][1] * c.S), (-1, 0, 0), (0.6, -1, 0.5),
                   key="palm", curl=0.05, fing=(0, 1, 0))
-    return fam.floor_body(c, pitch=L(40, 60), legs=legs, arms=arms, spine=(L(0, 20), 0, 0), equip=[MAT(0.2)])
+    return fam.floor_body(c, pitch=L(51, 63), legs=legs, arms=arms, spine=(L(3, 20), 0, 0), neck=(L(-14, 0), 0, 0), equip=[MAT(0.2)])
 
 
 def ninety_ninety(c, t, L, row):

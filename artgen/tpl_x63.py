@@ -726,7 +726,7 @@ def ball_side_crunch(c, t, L, row):
     roll = 54.0
     a = math.radians(roll)
     pel = np.array([-math.cos(a) * 0.475, 0.0, 0.33 + math.sin(a) * 0.475])
-    legs = {"L": c.foot(-0.98 * c.S, 0.24 * c.S, 12), "R": c.foot(-0.92 * c.S, -0.20 * c.S, -4)}
+    legs = {"L": c.foot(-0.86 * c.S, 0.24 * c.S, 12), "R": c.foot(-0.82 * c.S, -0.20 * c.S, -4)}
     return c.stand(legs, px=float(pel[0]), py=0.0, pz=float(pel[2]), pel=(0, roll, 0), spine=(4, 30 - 58 * k, 0), neck=(0, -8, 0), hold="head", balance=None, reach=False, equip=[_ball()])
 
 

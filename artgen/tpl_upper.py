@@ -679,7 +679,7 @@ def wrist_curl(c, t, L, row):
         def f(D, Hp, c_, sd=sd, s=s):
             k = c.J(D, Hp, f"lowerleg01.{sd}")
             el = k + np.array([-s * 0.02, -0.33, 0.1])
-            wr = k + np.array([-s * 0.02, 0.06 if "dumbbell" not in n else 0.10, 0.07])
+            wr = k + np.array([-s * 0.02, 0.06 if "dumbbell" not in n else 0.150, 0.075])
             ua = unit(el - fam.shoulder(D, Hp, c, sd))
             ang = math.degrees(math.acos(np.clip(np.dot(ua, unit(wr - el)), -1, 1)))
             # palm up: the thumb points outward; palm down: inward.  Both rise from a lowered to a lifted hand

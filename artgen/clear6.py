@@ -364,13 +364,19 @@ class Taut:
             return None, None
         m = float(e["r"]) + 0.0025
         push, _ = self._out(tree, V, N, L[mid], m)
-        if push.max() < 0.007 + m and start is None:
+        side = e.get("side")
+        if push.max() < 0.007 + m and start is None and side is None:
             return None, None
         Q = L.copy()
-        if start is not None:
+        if side is not None:                            # laid over the body from this side: from its far surface back to the line
+            t = np.linspace(0.0, 1.0, 70)[:, None, None] * np.asarray(side, float)
+            P = L[mid][None] + t
+            x, _ = self._out(tree, V, N, P.reshape(-1, 3), m)
+            hit = x.reshape(len(t), len(mid)) > 0
+            far = np.where(hit.any(0), len(t) - 1 - hit[::-1].argmax(0), 0)
+            Q[mid] += t[far, 0]
+        elif start is not None:
             Q += np.stack([np.interp(u[:, 0], np.linspace(0, 1, len(start)), start[:, k]) for k in range(3)], 1)
-        elif e.get("side") is not None:
-            Q += np.sin(np.pi * u) * np.asarray(e["side"], float)
         for it in range(140):
             Q[1:-1] += 0.5 * (0.5 * (Q[:-2] + Q[2:]) - Q[1:-1]) * 0.98
             x, w = self._out(tree, V, N, Q[mid], m)

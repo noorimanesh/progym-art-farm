@@ -84,7 +84,7 @@ def kb_clean(c, t, L, row):
     sides = "R" if single else "LR"
     u = L(0.0, 1.0)
     R_ = c.Lh / c.S
-    xh = -(c.sw / 2 / c.S) * (0.86 if single else -0.10)          # one bell hangs in the middle, two beside the thighs
+    xh = -(c.sw / 2 / c.S) * (0.86 if single else -0.42)          # one bell hangs in the middle, two beside the thighs
     # where the bells start
     if kb:
         lo = lambda D, Hp, sd: 0.5 * (c.J(D, Hp, "upperleg01.L") + c.J(D, Hp, "upperleg01.R")) + np.array([0.0, 0.015, -0.27]) * c.S
@@ -99,7 +99,7 @@ def kb_clean(c, t, L, row):
     P0 = 52 if kb else (40 if hang else 50)
     H0 = 0.80 if kb else (0.88 if hang else 0.64)
     if jerk:
-        rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.20, (xh, 0.10, -0.96 * R_)), (0.31, (xh * 0.6, 0.25, -0.34)), (0.42, (-0.03, 0.165, -0.005)), (0.60, (-0.03, 0.165, -0.005)), (0.70, (0.02, 0.12, 0.26)), (0.80, (0.02, 0.0, 0.97 * R_)), (1.0, (0.02, 0.0, 0.975 * R_))]
+        rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.20, (xh, 0.10, -0.96 * R_)), (0.31, (xh * 0.6, 0.25, -0.34)), (0.42, ((-0.03, 0.165, -0.005) if kb else (0.030, 0.165, 0.030))), (0.60, ((-0.03, 0.165, -0.005) if kb else (0.030, 0.165, 0.030))), (0.70, (0.02, 0.12, 0.26)), (0.80, (0.02, 0.0, 0.97 * R_)), (1.0, (0.02, 0.0, 0.975 * R_))]
         pole = [(0.0, (0.7, -0.7, 0.0)), (0.20, (0.7, -0.7, 0.0)), (0.31, (0.9, -0.5, -0.1)), (0.42, (0.22, 0.20, -1.0)), (0.60, (0.22, 0.20, -1.0)), (0.74, (0.75, 0.2, -0.5)), (1.0, (0.8, -0.3, 0.0))]
         palm = [(0.0, w0), (0.20, w0), (0.42, 0.95), (0.62, 0.95), (0.80, 0.5), (1.0, 0.5)]
         bell = [(0.0, 0.0), (0.33, 0.0), (0.44, RACK), (1.0, RACK)]
@@ -419,8 +419,8 @@ def meadows(c, t, L, row):
         u = unit(q[1] - q[0])
         n = unit(np.cross(X, u))
         n = n if n[2] > 0 else -n
-        m = q[0] + (q[1] - q[0]) * 0.80 + n * 0.095 * c.S
-        spec["arm"]["L"] = dict(palm=m + X * 0.055, thumb=unit(u + X * 0.2), fing=unit(X * 0.95 - u * 0.15), pole=np.array([-0.8, 0.1, -0.4]), curl=0.3)
+        m = q[0] + (q[1] - q[0]) * 0.80 + n * 0.112 * c.S
+        spec["arm"]["L"] = dict(palm=m + X * 0.055, thumb=unit(u + X * 0.2), fing=unit(X * 0.95 - u * 0.15), pole=np.array([-1.0, 0.2, 0.35]), curl=0.3)
         h = pull(D, Hp, c, "R")
         u_ = unit(piv - h)
         v = unit(np.cross(Z, u_))
@@ -631,7 +631,7 @@ def back_machine(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         o = "L" if sd == "R" else "R"
         R0 = D[c.r.bi("spine01")]
-        return fam.shoulder(D, Hp, c, o) + R0 @ (np.array([SIDES[sd] * 0.045, 0.115 + (0.035 if sd == "R" else 0.0), -0.075]) * c.S)
+        return fam.shoulder(D, Hp, c, o) + R0 @ (np.array([SIDES[sd] * 0.045, 0.152 + (0.035 if sd == "R" else 0.0), -0.070]) * c.S)
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.0, 0.2, 1.0]), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.7, 0.8, -1.0]), curl=0.15, key="palm", fing=lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([-SIDES[sd], 0.15, 0.35])))
     legs = {sd: dict(ball=np.array([SIDES[sd] * 0.13 * c.S, 0.56 * c.S, 0.055 + SOLE]), yaw=6, heel=0, surf=0.055, pole=np.array([SIDES[sd] * 0.15, 1.0, 0.6])) for sd in "LR"}
     fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=34 - 40 * k, spine=(22 - 24 * k, 0, 0), neck=(-8 * (1 - k), 0, 0), arms=arms, legs=legs, equip=[E("seat_machine", (0, 0, 0), eid="mach", back=False), E("plyo_box", (0, 0.60 * c.S, 0), eid="fp", size=(0.52, 0.30, 0.055))])

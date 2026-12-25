@@ -1921,7 +1921,9 @@ def fire_hydrant(c, t, L, row):
             "R": dict(thigh=unit(np.array([0.06 + rx_, -1, rz_])), knee=90, kbend=np.array([0, 0, 1]),
                       fdir=np.array([0, 0.2, 1]))}
     arms = arm_fk((0.3, 0.25, -1.0), elbow=95, bend=(0, 1, 0), thumb="up", world=True)
-    return fam.floor_body(c, pitch=82, legs=legs, arms=arms, spine=(-8, 0, 0), neck=(-12, 0, 0), equip=[MAT(0.0)])
+    fr = fam.floor_body(c, pitch=69, legs=legs, arms=arms, spine=(-9, 0, 0), neck=(-12, 0, 0), equip=[MAT(0.0)])
+    fr.settle = [("floor_part", c._region("noarms"), s[1]) if s[0] == "floor" else s for s in fr.settle]
+    return fr
 
 
 # ================================================================== half-kneeling mini-band curl / row
@@ -2226,7 +2228,7 @@ def pistol_squat(c, t, L, row):
     legs["L"] = lf
     neck = (L(0, -14), 0, 0)
     if "kettlebell" in name or n.strip().startswith("kettlebell"):
-        fr = c.stand(legs, pz=pz, pel=(pitch, 0, 0), hold="kb_goblet", load=0.2, wsupport=None, neck=neck)
+        fr = c.stand(legs, pz=pz, pel=(pitch, 0, 0), hold=("kb_goblet", dict(f=L(0.02, 0.14), u=L(0.0, 0.07))), load=0.2, wsupport=None, neck=neck)
     elif "smith" in n:
         # the machine stands beside the athlete (bar running front to back on
         # the right), so the free leg reaches forward clear of the frame; the

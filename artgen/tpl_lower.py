@@ -429,6 +429,8 @@ def deadlift(c, t, L, row):
         eq.append(E("rack", (0, 0.05, 0), eid="rack", safeties=start_z - 0.04, hooks=1.3 * c.S))
     if "band" in n:
         k = dict(arm_ang=L(-6, 15), noeq="barbell" not in n)
+        if "barbell" not in n and not gw:
+            k["gw"] = c.sw * 1.15 + 0.13            # the hands pass outside the knees
         if gw:
             k["gw"] = c.sw * 0.6
         return c.stand(legs, pel=(L(45, 1), 0, 0), neck=(L(-30, 0), 0, 0), hold=("bar_hang", k),
@@ -1017,8 +1019,7 @@ def lying_leg_curl(c, t, L, row):
         legs = {sd: dict(lg(sd), thigh=np.array([SIDES[sd] * 0.06, -1, -0.1]), fdir=np.array([0, -1.0, -0.3]))
                 for sd in "LR"}
         legs["L"]["knee"] = 5
-        arms = fam.arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.06, 0.74 * c.S, 0.075]), (0, -1, 0),
-                          (1, -0.3, 0.25), key="palm", curl=0.2, fing=(-1, 0.3, 0))
+        arms = fam.under_brow(c)
         post_y = -1.3 * c.S        # a heavy kettlebell on the floor behind the feet holds the band
 
         def ank(pts, D, Hp, c_):

@@ -1129,8 +1129,7 @@ def superman(c, t, L, row):
         # against a band looped round the ankle and anchored low behind the feet
         legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.06, -1, -0.1 + (0.24 * lift if sd == "R" else 0.0)]),
                          knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, -1.0, -0.3])) for sd in "LR"}
-        arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.06, 0.74 * c.S, 0.075]), (0, -1, 0),
-                      (1, -0.3, 0.25), key="palm", curl=0.2, fing=(-1, 0.3, 0))
+        arms = fam.under_brow(c)
         post_y = -1.3 * c.S        # a heavy kettlebell on the floor behind the feet holds the band
 
         def ank(pts, D, Hp, c_):

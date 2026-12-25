@@ -274,6 +274,8 @@ class Ctx:
             Lg["knee"] = k0 + hi
             D, Hp, info = r.solve(spec)
             verts = r.skin(D, Hp)
+        if verts[:, 2].min() < -0.008 and verts[:, 2].min() > -0.6 and not getattr(fr, "free_feet_ok", False):
+            D, Hp, info, verts = self._over_floor(spec, D, Hp, info, verts)
         equip = self._attach(self._follow(equip, spec, info), D, Hp)
         info["spec"] = spec
         info["extra"] = extra
@@ -282,6 +284,89 @@ class Ctx:
         info["adj"] = self.adj.copy()
         info["contacts"] = list(getattr(fr, "contacts", []))
         return Pose(D, Hp, verts, equip, info)
+
+    def _over_floor(self, spec, D, Hp, info, verts):
+        """A foot, a knee, a hand or an elbow that would sink into the floor rests on it."""
+        r = self.r
+        low = lambda v, m: float(v[m, 2].min())
+        for sd, L in list(spec.get("leg", {}).items()):
+            m = self._foot_mask(sd) if "thigh" not in L else self._leg_mask(sd)
+            if low(verts, m) >= -0.008:
+                continue
+            if "thigh" in L:                               # the straight or bent leg is lifted in the hip
+                d = unit(np.asarray(L["thigh"], float))
+                ax = np.cross(d, Z)
+                if np.linalg.norm(ax) < 0.05:
+                    continue
+                ax = unit(ax)
+                old = {k: np.asarray(L[k], float) for k in ("thigh", "kbend", "fdir", "fup") if L.get(k) is not None}
+                lo, hi = 0.0, 50.0
+                for _ in range(11):
+                    a = 0.5 * (lo + hi)
+                    for k, v in old.items():
+                        L[k] = rot(ax, a) @ v
+                    D, Hp, info = r.solve(spec)
+                    verts = r.skin(D, Hp)
+                    if low(verts, m) < -0.002:
+                        lo = a
+                    else:
+                        hi = a
+            else:
+                k = "ankle" if "ankle" in L else "ball"
+                for _ in range(4):
+                    e = -0.002 - low(verts, m)
+                    if e < 0.001:
+                        break
+                    L[k] = np.asarray(L[k], float) + np.array([0.0, 0.0, e])
+                    D, Hp, info = r.solve(spec)
+                    verts = r.skin(D, Hp)
+        for sd, A in list(spec.get("arm", {}).items()):
+            m = self._arm_mask(sd)
+            if low(verts, m) >= -0.012:
+                continue
+            S = Hp[r.bi(f"upperarm01.{sd}")]
+            if "ua" in A:
+                d = unit(np.asarray(A["ua"], float))
+                ax = np.cross(d, Z)
+            else:
+                d = np.asarray(A.get("grip", A.get("palm", A.get("wrist"))), float) - S
+                p = np.asarray(A.get("pole", -Y), float)
+                ax = np.cross(orth(p, unit(d)), Z)
+                ax = unit(d) * (1.0 if float(ax @ d) >= 0 else -1.0)       # the elbow swings up about the line from the shoulder to the hand
+            if np.linalg.norm(ax) < 0.05:
+                continue
+            ax = unit(ax)
+            old = {k: np.asarray(A[k], float) for k in (("ua", "bend") if "ua" in A else ("pole",)) if A.get(k) is not None and not isinstance(A[k], str)}
+            if not old:
+                continue
+            lo, hi = 0.0, 75.0
+            for _ in range(9):
+                a = 0.5 * (lo + hi)
+                for k, v in old.items():
+                    A[k] = rot(ax, a) @ v
+                D, Hp, info = r.solve(spec)
+                verts = r.skin(D, Hp)
+                if low(verts, m) < -0.004:
+                    lo = a
+                else:
+                    hi = a
+        return D, Hp, info, verts
+
+    def _leg_mask(self, sd):
+        k = f"_lm{sd}"
+        if k not in self.__dict__:
+            r = self.r
+            cols = [i for i, n in enumerate(r.names) if n.startswith(("upperleg02", "lowerleg", "foot", "toe")) and n.endswith("." + sd)]
+            self.__dict__[k] = np.where(np.asarray(r.W[:, cols].sum(1)).ravel() > 0.5)[0]
+        return self.__dict__[k]
+
+    def _arm_mask(self, sd):
+        k = f"_am{sd}"
+        if k not in self.__dict__:
+            r = self.r
+            cols = [i for i, n in enumerate(r.names) if n.startswith(("upperarm02", "lowerarm", "wrist", "metacarpal", "finger")) and n.endswith("." + sd)]
+            self.__dict__[k] = np.where(np.asarray(r.W[:, cols].sum(1)).ravel() > 0.5)[0]
+        return self.__dict__[k]
 
     @staticmethod
     def _steered(fr):

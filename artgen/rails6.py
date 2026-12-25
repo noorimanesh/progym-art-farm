@@ -76,6 +76,9 @@ def on_rails(ctx, tpl, fr, row, t=0.0):
     def build():
         spec, eq, ex = b()
         eq = [dict(e, M=_moved(e, y)) if e["kind"] == "smith" and e.get("M") is not None else e for e in eq]
+        if key == "smith-machine-hang-power-clean":           # the hips stay behind the rails until the bar has passed them
+            w = min(1.0, max(0.0, (t - 0.36) / 0.24))
+            spec["pelvis"] = np.asarray(spec["pelvis"], float) - np.array([0.0, 0.062 * ctx.S * (1.0 - w * w * (3 - 2 * w)), 0.0])
         if key in HANDS:
             _held(ctx, spec)
             D, Hp = ctx.torso(spec)

@@ -505,7 +505,7 @@ def prone_flutter(c, t, L, row):
     """Face down with the forehead on the hands: both straight legs are held just off the floor and flutter up and down."""
     u = L(-1.0, 1.0)
     legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.05, -1, 0.10 + 0.10 * (u if sd == "R" else -u)]), knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, -1.0, -0.1]), fup=np.array([0, 0.1, -1.0])) for sd in "LR"}
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.055, 0.74 * c.S, 0.07]), (0, 1, 0), (1, -0.3, 0.25), key="palm", curl=0.2, fing=(-1, 0.3, 0))
+    arms = fam.under_brow(c)
     return c.stand(legs, pz=0.15, pel=(90, 0, 0), arms=arms, neck=(-24, 0, 0), balance=None, reach=False, equip=[MAT(0.2)], settle=[("floor_part", c._region("noarms"), -0.002)], planted=())
 
 

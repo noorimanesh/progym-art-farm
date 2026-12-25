@@ -41,6 +41,8 @@ class Tpl:
         if hold and t > 1e-6:
             fr0 = self.fn(ctx, 0.0, lambda a, b: tuple(a) if isinstance(a, (tuple, list)) else a, row)
             fr = _freeze_side(fr, fr0, hold)
+        if row.get("key") in BACK_DOWN:                      # the trunk lies on the floor, the arms beside it carry nothing
+            fr.settle = [("floor_part", ctx._region("noarms"), s_[1]) if s_[0] == "floor" else s_ for s_ in fr.settle]
         from . import overlay, rails6, face6
         fr = face6.round_the_face(ctx, rails6.on_rails(ctx, self, fr, row, t), row)
         pose = ctx.run(fr, warm=warm)
@@ -59,6 +61,7 @@ class Tpl:
 
 
 DOME_H = 0.21
+BACK_DOWN = {"lying-leg-raise", "flutter-kicks", "leg-raises-with-stability-ball", "mini-band-scissor-kick", "scissor-crossover-kick", "mini-band-hip-flexor", "side-lying-neck-raise", "partner-hamstring-stretch"}
 SECONDARY = False       # v4: small secondary motion (head follow, breathing, torso counter-move)
 
 

@@ -95,6 +95,14 @@ def hand_on_hip(c, sides="L"):
                   key="palm", curl=0.3, fing=lambda D, Hp, c_, sd: fr(D) @ np.array([-SIDES[sd] * 0.2, 0.8, -0.55]), sides=sides)
 
 
+def under_brow(c):
+    """Face down, the hands on top of each other under the forehead, elbows out to the sides (the body lies along +Y)."""
+    def tgt(D, Hp, c_, sd):
+        f = c.lmk(D, Hp, "forehead")
+        return np.array([SIDES[sd] * 0.060, f[1] - 0.004, 0.006 if sd == "L" else 0.030])
+    return arm_ik(tgt, (0, -1, 0), (1, 0.1, 0.12), key="palm", curl=0.05, fing=(-1, 0.12, 0))
+
+
 def hip_crease(c, D, Hp, r, sink=0.022):
     """Where a round thing of radius r (a bar pad, a dumbbell) lies across the hips: on the front of the straight body, and in the
     fold between the belly and the thighs when the hips are bent.  Returns its middle and the way out of the body."""

@@ -535,22 +535,25 @@ def plank_hip_dip(c, t, L, row):
     """Forearm plank, feet together: the hips turn so one hip moves toward the floor while the shoulders stay
     still (alternating sides)."""
     fr = fam.plank(c, elbows=True, feet_w=0.1 * c.S, equip=[E("mat", (0, -0.4, 0), eid="mat")], hands_on=True)
-    return _roll_body(fr, L(0.0, 30.0), 0.8)
+    return _roll_body(fr, L(0.0, 24.0), 0.8)
 
 
 @x("plank-surrender")
 def plank_surrender(c, t, L, row):
     """Forearm plank: one knee lowers gently to the floor, then presses back up (alternating lead leg)."""
     k = L(0.0, 1.0)
+    fr = fam.plank(c, elbows=True, feet_w=0.16 * c.S, equip=[E("mat", (0, -0.4, 0), eid="mat")], hands_on=True, hip_raise=-0.012 * k)
+    b0 = fr.build
 
-    def knee(D):
-        R0 = D[c.r.bi("root")]
-        # the thigh turns down to the floor, the shin folds back along it (knee bend toward the feet)
-        a = math.radians(44 * k)          # the knee just reaches the floor; the shin lies back along it
-        return dict(thigh=unit(R0 @ np.array([0.03, math.sin(a), -math.cos(a)])), knee=4 + 44 * k, kbend=R0 @ np.array([0, -0.3, -1]),
-                    fdir=R0 @ np.array([0, -0.2, -1]))
-    fr = fam.plank(c, elbows=True, feet_w=0.16 * c.S, equip=[E("mat", (0, -0.4, 0), eid="mat")], hands_on=True,
-                   legs_over={"R": knee}, hip_raise=-0.02 * k)
+    def build():
+        spec, eq, ex = b0()
+        R = dict(spec["leg"]["R"])
+        q = "ball" if "ball" in R else "ankle"
+        R[q] = np.asarray(R[q], float) + Y * 0.050 * c.S * k              # the toes stay on the floor, the knee sinks to it
+        R["pole"] = np.array([0.02, -0.05, -1.0])
+        spec["leg"]["R"] = R
+        return spec, eq, ex
+    fr.build = build
     fr.planted = ["L"]
     return fr
 
@@ -1333,9 +1336,7 @@ def reach_open(c, t, L, row):
     k = L(0.0, 1.0)
 
     def hand(D, Hp, c_):
-        Rh = D[c.r.bi("head")]
-        p = c.bp(D, Hp, "head", c.lm["nape"][1]) + Rh @ np.array([0.02, -0.03, 0.0])
-        return dict(palm=p, thumb=Rh @ -Z, fing=Rh @ np.array([-1, 0, 0]), pole=D[c.r.bi("spine01")] @ np.array([1, 0, 0.3]), curl=0.2)
+        return dict(c.hold("head", D, Hp)[0]["R"], pole=D[c.r.bi("spine01")] @ np.array([1, 0, 0.3]))
     return quadruped(c, t, L, row, arms_over={"R": hand}, spine=(0, 0, L(-15, 55)), neck=(-5, 0, L(-10, 35)))
 
 

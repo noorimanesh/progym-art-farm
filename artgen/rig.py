@@ -485,6 +485,7 @@ class Rig:
             q = torso_R.T @ (E - S)                       # an elbow inside the trunk is no way out
             c += (max(0.0, -s * q[0] - 0.05) / 0.03) ** 2 * (1.0 if -0.14 < q[1] < 0.13 and q[2] < 0.05 else 0.0)
             c += (max(0.0, -s * q[0] - inner) / 0.04) ** 2       # nor one that crosses to the other side while the hand does not
+            c += (max(0.0, min(0.045, S[2] - 0.02, Wt[2]) - E[2]) / 0.03) ** 2     # nor one in the floor
             return c
         if bad(0.0) < 0.02:
             self.__dict__.setdefault("_swing", {})[sd] = 0.0
