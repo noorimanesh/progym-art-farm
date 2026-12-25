@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "347764003d0a4532",
+ "view": [
+  260.0,
+  22.0
+ ],
+ "key": "reverse-snow-angel",
+ "name_en": "Reverse Snow Angel",
+ "template": "superman",
+ "gender": "m",
+ "seconds": 163.6,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 97543,
+ "frames": 48,
+ "unique": 25
+}

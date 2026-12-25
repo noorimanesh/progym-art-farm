@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "f04dd1a38f4b996a",
+ "view": [
+  -70.0,
+  22.0
+ ],
+ "key": "prone-y-t-w-raise",
+ "name_en": "Prone Y-T-W Raise",
+ "template": "superman",
+ "gender": "m",
+ "seconds": 220.7,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 118706,
+ "frames": 48,
+ "unique": 25
+}

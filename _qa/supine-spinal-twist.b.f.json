@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": -2.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "7cb4d157a7960462",
+ "view": [
+  -100.0,
+  8.0
+ ],
+ "key": "supine-spinal-twist",
+ "name_en": "Supine Spinal Twist",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 232.7,
+ "pose_seconds": 1.3,
+ "quality": 27,
+ "bytes": 158234,
+ "frames": 48,
+ "unique": 25
+}

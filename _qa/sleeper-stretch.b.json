@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "0997751af17ae357",
+ "view": [
+  -108.0,
+  8.0
+ ],
+ "key": "sleeper-stretch",
+ "name_en": "Sleeper Stretch",
+ "template": "arm_stretch",
+ "gender": "m",
+ "seconds": 253.8,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 132459,
+ "frames": 48,
+ "unique": 25
+}

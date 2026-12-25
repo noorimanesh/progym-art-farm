@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": -2.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "7a02802bc4a8a798",
+ "view": [
+  -70.0,
+  8.0
+ ],
+ "key": "foam-roll-quads",
+ "name_en": "Foam Roll Quads",
+ "template": "foam_roll",
+ "gender": "m",
+ "seconds": 147.4,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 93520,
+ "frames": 48,
+ "unique": 25
+}
