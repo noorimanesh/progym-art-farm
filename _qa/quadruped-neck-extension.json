@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.19,
+ "thumb": "end@1.00",
+ "pose_hash": "62ea5087aab8f3fe",
+ "view": [
+  80.0,
+  8.0
+ ],
+ "key": "quadruped-neck-extension",
+ "name_en": "Quadruped Neck Extension",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 205.9,
+ "pose_seconds": 0.9,
+ "quality": 27,
+ "bytes": 97909,
+ "frames": 48,
+ "unique": 25
+}
