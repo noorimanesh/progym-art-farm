@@ -268,6 +268,9 @@ def russian_twist(c, t, L, row):
         return c.lmk(D, Hp, "goblet") + Rt @ Y * reach - Z * 0.05 + Rt @ X * SIDES[sd] * 0.08
     arms = arm_ik(tgt, (0, 0, 1), (1, -0.4, -0.6), key="palm", curl=0.3, fing=(0, 1, 0.3))
     eq = [H("medball", "C", "ball", eid="mb", off=(0, 0.0, 0))] if "medicine" in n or "weighted" in n or "plate" in n or "dumbbell" in n else []
+    if not eq and "cable" not in n and "band" not in n and "ball" not in n:       # nothing to hold: the hands are clasped
+        from .tpl_x64 import _clasp
+        arms = _clasp(c, 0.29, -0.10)
     if "ball" in n and "medicine" not in n and "balance" not in n:
         return ball_crunch(c, t, L, row, twist=True)
     if "cable" in n or "band" in n:
@@ -1172,9 +1175,9 @@ def side_arms(c, D, Hp, top="floor"):
     return a
 
 
-def side_lying(c, legs, arms=None, roll=-90, equip=(), spine=(0, 0, 0), knees=None):
+def side_lying(c, legs, arms=None, roll=-90, equip=(), spine=(0, 0, 0), knees=None, neck=(0, 0, 0)):
     """Lying on the left side (right side up), facing +Y."""
-    return fam.floor_body(c, pitch=0, roll=roll, legs=legs, arms=arms, spine=spine, equip=[MAT(0)] + list(equip))
+    return fam.floor_body(c, pitch=0, roll=roll, legs=legs, arms=arms, spine=spine, neck=neck, equip=[MAT(0)] + list(equip))
 
 
 @tpl("clam", (10, 30))

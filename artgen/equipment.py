@@ -531,7 +531,7 @@ def lying_curl(**_):
     return g
 
 
-def seat_machine(seat_h=0.5, back=True, **_):
+def seat_machine(seat_h=0.5, back=True, frame=True, **_):
     """Generic plate-loaded / selectorised upper-body machine frame.  User sits
     facing +Y, seat centre at origin."""
     g = Geo()
@@ -539,6 +539,9 @@ def seat_machine(seat_h=0.5, back=True, **_):
     if back:
         g.box(PAD, (0, -0.24, seat_h + 0.38), (0.42, 0.08, 0.66), rx(-8))
     g.cyl(FRAME, (0, 0, seat_h - 0.08), (0, 0, 0.06), 0.045)
+    if not frame:           # only the seat on its foot
+        g.box(FRAME, (0, 0.10, 0.03), (0.5, 0.9, 0.06))
+        return g
     g.box(FRAME, (0, 0.05, 0.03), (0.9, 1.1, 0.06))
     for x in (-0.42, 0.42):
         upright(g, x, -0.3, 1.9, 0.08)

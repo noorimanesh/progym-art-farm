@@ -572,7 +572,7 @@ def windmill(c, t, L, row):
         p = hip * (1 - q) + ank * q + np.array([-0.03 - 0.075 * (1 - k), 0.105, 0.0]) * c.S
         d = p - sh
         return sh + d * min(1.0, c.Lp * 0.985 / np.linalg.norm(d))
-    arms = arm_ik(up, (0, 1, 0), (0, 0.2, -1), curl=0.9, sides="R", fing=(0, 0, 1))
+    arms = arm_ik(up, (-0.92, -0.40, 0), (0, 0.2, -1), curl=0.9, sides="R", fing=(0, 0, 1))
     arms.update(arm_ik(down, (0, 0.8, 0.6), (-0.8, -0.6, 0.0), curl=0.25, sides="L", key="palm", fing=lambda D, Hp, c_, sd: unit(np.array([-0.10, 0.12, -1.0]))))
     eq = []
     if "kettlebell" in row["key"]:

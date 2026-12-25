@@ -30,38 +30,66 @@ def _J(ctx, p, name):
     return p.Hp[ctx.r.bi(name)]
 
 
+def _orth(v, n):
+    v = np.asarray(v, float)
+    return v - n * float(v @ n)
+
+
+# part: (from, to, how far from "from" towards "to", widest radius of the part, thickness of the cloth or shoe over the skin)
+BAND_AT = {"knees": ("lowerleg01", "upperleg01", 0.165, 0.125, 0.007), "thighs": ("lowerleg01", "upperleg01", 0.45, 0.165, 0.020),
+           "ankles": ("foot", "lowerleg01", 0.165, 0.085, 0.006), "feet": ("foot", "toe3-1", 0.55, 0.090, 0.016), "wrists": ("wrist", "lowerarm01", 0.10, 0.060, 0.005)}
+
+
+def _limb(ctx, sd, arm):
+    """The skin points of one arm or one leg (the same ones every time)."""
+    ch = ctx.__dict__.setdefault("_cache", {})
+    if ("limb", sd, arm) not in ch:
+        v = np.asarray(ctx.r.verts)
+        x = v[:, 0] * (1 if sd == "R" else -1)
+        hip = float(ctx.r.joint("upperleg01.R")[2])
+        ch[("limb", sd, arm)] = np.where(x > 0.30 if arm else (x > 0.0) & (x < 0.40) & (v[:, 2] < hip - 0.02))[0]
+    return ch[("limb", sd, arm)]
+
+
+def _round(ctx, p, sd, where, other):
+    """Half of a loop round the outside of a limb: the outline of the limb in the plane across it, seen away from the other limb."""
+    a_, b_, k, rmax, off = BAND_AT[where]
+    A, B = _J(ctx, p, f"{a_}.{sd}"), _J(ctx, p, f"{b_}.{sd}")
+    c, ax = A + (B - A) * k, unit(B - A)
+    V = np.asarray(p.verts)[_limb(ctx, sd, where == "wrists")] - c
+    h = V @ ax
+    for w in (0.012, 0.025, 0.05):
+        P = V[(np.abs(h) < w) & (np.linalg.norm(V, axis=1) < rmax)]
+        if len(P) >= 8:
+            break
+    P = P - np.outer(P @ ax, ax)
+    o = _orth(c - other, ax)
+    if np.linalg.norm(o) < 0.02:
+        o = _orth(np.array([1.0 if sd == "R" else -1.0, 0, 0]), ax)
+    o = unit(o)
+    f = np.cross(ax, o)
+    pts = []
+    for th in np.radians(np.arange(-90, 91, 15)):
+        d = o * np.cos(th) + f * np.sin(th)
+        pts.append(c + (P[np.argmax(P @ d)] if len(P) else d * 0.05) + d * off)
+    q = np.array(pts)
+    q[1:-1] = 0.25 * q[:-2] + 0.5 * q[1:-1] + 0.25 * q[2:] + 0.004 * np.array([unit(x - c) for x in q[1:-1]])
+    return c, ax, f, q
+
+
 def mini_band(ctx, p, where):
-    r = ctx.r
-    leg_ax = None
-    if where == "ankles":
-        a, b = _J(ctx, p, "foot.L") + np.array([0, 0, 0.05]), _J(ctx, p, "foot.R") + np.array([0, 0, 0.05])
-        shin = unit(_J(ctx, p, "lowerleg01.L") - _J(ctx, p, "foot.L") + _J(ctx, p, "lowerleg01.R") - _J(ctx, p, "foot.R"))
-        if shin[2] < 0.8:
-            # lying / legs not upright: the loop sits up the shins from the ankles, not above them
-            a = _J(ctx, p, "foot.L") + unit(_J(ctx, p, "lowerleg01.L") - _J(ctx, p, "foot.L")) * 0.06
-            b = _J(ctx, p, "foot.R") + unit(_J(ctx, p, "lowerleg01.R") - _J(ctx, p, "foot.R")) * 0.06
-            leg_ax = shin
-    elif where == "wrists":
-        a, b = _J(ctx, p, "wrist.L"), _J(ctx, p, "wrist.R")
-    elif where == "feet":
-        a = 0.5 * (_J(ctx, p, "foot.L") + _J(ctx, p, "toe3-1.L"))
-        b = 0.5 * (_J(ctx, p, "foot.R") + _J(ctx, p, "toe3-1.R"))
-    elif where == "thighs":
-        a = 0.5 * (_J(ctx, p, "upperleg02.L") + _J(ctx, p, "lowerleg01.L"))
-        b = 0.5 * (_J(ctx, p, "upperleg02.R") + _J(ctx, p, "lowerleg01.R"))
-    else:   # just above the knees
-        a = _J(ctx, p, "lowerleg01.L") * 0.85 + _J(ctx, p, "upperleg02.L") * 0.15
-        b = _J(ctx, p, "lowerleg01.R") * 0.85 + _J(ctx, p, "upperleg02.R") * 0.15
-    ax = unit(b - a)
-    # the loop wraps the outside of both limbs: two strands, front and back
-    up = np.array([0, 0, 1.0]) if abs(ax[2]) < 0.9 else np.array([0, 1.0, 0])
-    if leg_ax is not None and np.linalg.norm(np.cross(leg_ax, ax)) > 0.3:
-        up = leg_ax           # strands in front of / behind the legs, across the leg line
-    fwd = unit(np.cross(up, ax))
+    """A real loop: it lies on the outside of both limbs and runs straight between them, in front and behind."""
+    ca, cb = [(_J(ctx, p, f"{BAND_AT[where][0]}.{sd}") + (_J(ctx, p, f"{BAND_AT[where][1]}.{sd}") - _J(ctx, p, f"{BAND_AT[where][0]}.{sd}")) * BAND_AT[where][2]) for sd in "LR"]
+    _, xa, fa, A = _round(ctx, p, "L", where, cb)
+    _, xb, fb, B = _round(ctx, p, "R", where, ca)
+    if float(fa @ fb) < 0:              # both halves counted from the same strand
+        B = B[::-1]
     out = []
-    rr = 0.055
-    for k, s in (("f", 1), ("b", -1)):
-        out.append(_seg(f"mb{k}", a + fwd * s * rr - ax * 0.05, b + fwd * s * rr + ax * 0.05, 0.007, "band"))
+    for m, w in enumerate((-0.0065, 0.0065)):       # two cords side by side: a flat band
+        loop = [q + xa * w for q in A] + [q + xb * w * (1 if float(xa @ xb) > 0 else -1) for q in B[::-1]]
+        loop = [np.array([q[0], q[1], max(q[2], 0.007)]) for q in loop]
+        loop.append(loop[0])
+        out += [_seg(f"mb{m}_{i}", loop[i], loop[i + 1], 0.0068, "band") for i in range(len(loop) - 1)]
     return out
 
 

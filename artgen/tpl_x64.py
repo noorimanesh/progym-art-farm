@@ -293,7 +293,7 @@ def calf_high_pull(c, t, L, row):
         b = c.lmk(D, Hp, "chest") + R0 @ (np.array([s * 0.165, 0.075, 0.015]) * c.S)
         p = a + (b - a) * k
         return p + R0 @ Y * 0.03 * math.sin(math.pi * k)
-    arms = arm_ik(tgt, (-1, 0, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 1.0, -0.25 + 0.15 * k, -0.5 + 1.0 * k]), curl=0.9)
+    arms = arm_ik(tgt, (-1, 0, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 1.0, -0.25 + 0.15 * k, -0.5 + 1.0 * k]), curl=0.9, fing=(0, 0.08, -1))
     return c.stand(_toes(c, heel=28 * k), hk=0.985, pz=None if k < 1e-6 else c.pz * 0.985 + c.ankle_rise(28 * k), pel=(3, 0, 0), arms=arms, equip=[H("dumbbell", "L"), H("dumbbell", "R")], balance=None, reach=False)
 
 
@@ -388,7 +388,7 @@ def _bell_deadlift(c, t, L, row, w, toe, sides, x0, both=False):
     arms = arm_ik(tgt, th, (0.7, -1.0, 0.1), curl=0.9, sides=sides)
     if sides == "R":
         arms.update(arm_fk((0.30, 0.10, -1), elbow=14, sides="L"))
-    eq = [H("kettlebell", "C", "kb", eid="kb")] if both else [H("kettlebell", q, "kb") for q in sides]
+    eq = [H("kettlebell", "C", "kb_hang", eid="kb")] if both else [H("kettlebell", q, "kb_hang") for q in sides]
     wide = w > c.hw * 2
     hk = (0.985 if not wide else 0.955) - (0.36 if not wide else 0.40) * d
     fr = c.stand(legs, hk=hk, pel=(2 + (52 if not wide else 38) * d, 0, 0), spine=(4 * d, 0, 0), neck=(-24 * d, 0, 0), arms=arms, equip=eq, balance="com", load=0.2)
@@ -451,7 +451,7 @@ def lunge_rot(c, t, L, row):
     def build():
         spec, eq, ex = b0()
         sp = list(spec.get("spine", (0, 0, 0)))
-        sp[2] = -44 * tw
+        sp[2] = 44 * tw
         spec["spine"] = tuple(sp)
         return spec, eq, ex
     fr.build = build
@@ -509,14 +509,14 @@ def bt_rear_kick(c, t, L, row):
     R_["ball"] = R_["ball"] + np.array([0, 0, DOME])
     R_["surf"] = DOME
     p0 = np.array([-c.hw * 0.5, -0.02, DOME + 0.10])
-    p1 = np.array([-c.hw * 0.55, -0.78 * c.S, 0.205])
+    p1 = np.array([-c.hw * 0.55, -0.66 * c.S, 0.082 + c.ankle_rise(56)])
     p2 = np.array([-c.hw * 0.35, 0.74 * c.S, DOME + 0.60 * c.S])
     p = p0 * (1 - k) + p1 * k + Z * 0.07 * math.sin(math.pi * k) * (1 if t < 0.36 else 0.6)
     p = p * (1 - kick) + p2 * kick
-    f1 = unit(np.array([0, 0.45 + 0.55 * (1 - k), -0.95 * k])) if kick < 1e-3 else unit(np.array([0, 1 - 0.55 * kick, 0.85 * kick]))
+    f1 = unit(np.array([0, math.cos(math.radians(56 * k)), -math.sin(math.radians(56 * k))])) if kick < 1e-3 else unit(np.array([0, 1 - 0.55 * kick, 0.85 * kick]))
     legs = {"R": R_, "L": dict(ankle=p, fdir=f1, pole=np.array([-0.05, 1.0, 0.15 + 0.4 * kick]))}
     arms = dict(arm_fk((0.16, 0.10 + 0.55 * kick, -1), elbow=30, curl=0.5, sides="R"), **arm_fk((0.16, 0.10 - 0.4 * kick, -1), elbow=30, curl=0.5, sides="L"))
-    return c.stand(legs, pz=c.pz * (0.985 - 0.30 * k) + DOME * (1 - 0.0 * k), py=-0.16 * k * c.S, px=w * 0.5 * (1 - k), pel=(3 + 10 * k - 8 * kick, 0, 0), arms=arms, balance=None, reach=False, planted=(), equip=[E("bosu", (w * 0.4, 0, 0), eid="bosu")])
+    return c.stand(legs, pz=c.pz * (0.985 - 0.35 * k) + DOME, py=-0.19 * k * c.S, px=w * 0.5 * (1 - k), pel=(3 + 10 * k - 8 * kick, 0, 0), arms=arms, balance=None, reach=False, planted=(), equip=[E("bosu", (w * 0.4, 0, 0), eid="bosu")])
 
 
 @x("deficit-reverse-lunge")

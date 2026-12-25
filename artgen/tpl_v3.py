@@ -951,9 +951,9 @@ def battle_ropes(c, t, L, row):
     def hand_off(sd):
         s = SIDES[sd]
         if mode == "slam":
-            # overhead -> slam down (to the right side for outside slams); kept within reach
+            # overhead -> slam down (outside slams: out to both sides); kept within reach
             out = 0.32 * (1 - math.cos(ph)) / 2 if "outside" in n else 0.0
-            return np.array([out - 0.04 * s * 0, 0.26, 0.42 * math.cos(ph) + 0.06])
+            return np.array([out * s, 0.26, 0.42 * math.cos(ph) + 0.06])
         if mode == "lateral":
             return np.array([0.18 * math.sin(ph) * s * 0 + 0.18 * math.sin(ph), 0.42, -0.35])
         if mode == "spiral":
@@ -981,17 +981,17 @@ def battle_ropes(c, t, L, row):
                 def f(pts, D, Hp, c_):
                     g = pts[f"grip{sd}"] + np.array([0, 0.06, -0.02])
                     a = anchor + np.array([SIDES[sd] * 0.06, 0, 0])
-                    w = k / 14.0
+                    w = k / 30.0
                     base = g * (1 - w) + a * w
                     base[2] = (g[2] * (1 - w) + a[2] * w) - 0.25 * math.sin(math.pi * w) * (1 - w) * 0 - 0.12 * math.sin(math.pi * w)
                     base[2] = max(base[2], 0.02)
                     kk = 0 if (sd == "R" or mode in ("slam", "lateral")) else math.pi
-                    amp = (0.16 if mode != "lateral" else 0.0) * (1 - w) ** 1.3
-                    lat = (0.16 if mode == "lateral" else 0.0) * (1 - w) ** 1.3
+                    amp = (0.16 if mode != "lateral" else 0.0) * (1 - w) ** 1.3 * min(1.0, w * 7.0)       # the rope starts in the fist
+                    lat = (0.16 if mode == "lateral" else 0.0) * (1 - w) ** 1.3 * min(1.0, w * 7.0)
                     wave = math.sin(ph + kk - w * 3 * 2 * math.pi)
                     return base + np.array([lat * wave, 0, amp * wave * (1 if base[2] > 0.05 else 0.3)])
                 return f
-            for k in range(14):
+            for k in range(30):
                 out.append(seg(f"br{sd}{k}", pt(k), pt(k + 1), 0.018, "rope"))
         return out
     return _wrap_build(fr, post)
@@ -1638,7 +1638,7 @@ def arm_stretch_side(c, t, L, row):
                           fdir=np.array([0, -0.8, -0.3])) for sd in "LR"}
     book = "open book" in name
     u = L(0.0, 1.0)
-    fr = side_lying(c, {}, arms=None, spine=(0, 0, 0) if not book else (0, 0, -35 * u))
+    fr = side_lying(c, {}, arms=None, spine=(0, 0, 0) if not book else (0, 0, 46 * u), neck=(0, 0, 0) if not book else (0, 0, 30 * u))
     b0 = fr.build
 
     def build():

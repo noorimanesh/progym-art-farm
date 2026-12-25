@@ -988,48 +988,6 @@ def pike(c, t, L, row, prev):
 
 
 # ================================================================== dumbbell cleans and snatches
-@override("kb_clean")
-def kb_clean(c, t, L, row, prev):
-    """Dumbbell clean / hang snatch: the bells start at the sides of the
-    thighs (one bell: between the knees) and travel up in front of the body
-    to the rack or overhead, never through the trunk."""
-    n = eqw(row)
-    if "dumbbell" not in n or "kettlebell" in n or "jerk" in n or "press" in n:
-        return prev(c, t, L, row)
-    snatch = "snatch" in n
-    single = "single" in n
-    sides = "R" if single else "LR"
-    legs = c.feet(w=c.hw * 1.6, toe=14)
-    u = L(0, 1)
-
-    def tgt(D, Hp, c_, sd):
-        m = fam.shoulder(D, Hp, c, sd)
-        Rt = D[c.r.bi("spine01")]
-        root = c.J(D, Hp, "root")
-        hang_y = max(root[1] + 0.16, m[1] + 0.02)          # under the shoulders, in front of the thighs
-        if single:
-            lo = np.array([root[0] + 0.02, hang_y, c.z_hip * 0.5])
-        else:
-            lo = np.array([m[0] + SIDES[sd] * 0.05, hang_y - 0.06, c.z_hip * 0.55])
-        hi = m + Z * c.Lh * 0.95 + Y * 0.02 if snatch else m + Y * 0.12 - Z * 0.06 + X * SIDES[sd] * 0.02
-        ctrl = np.array([m[0] + SIDES[sd] * 0.04, m[1] + 0.42, 0.5 * (lo[2] + hi[2]) - 0.05])
-        p = lo * (1 - u) ** 2 + 2 * ctrl * u * (1 - u) + hi * u * u        # out in front, not through the trunk
-        d = p - m
-        return m + unit(d) * min(np.linalg.norm(d), c.Lh * 0.96)
-
-    def fing(D, Hp, c_, sd):
-        a = math.pi * u
-        return unit(-Z * math.cos(a) + Y * math.sin(a) * 0.9 + 1e-6 * Y)
-    # thumbs point in toward the midline: never along the fingers, which turn from down to
-    # forward to up (thumb and fingers parallel gave the dumbbell a flat matrix: it vanished)
-    arms = arm_ik(tgt, (-1, 0, 0.15), (1, -0.5, -0.3), curl=0.9, sides=sides, fing=fing)
-    if single:
-        arms.update(arm_fk((0.3, 0.1, -1), elbow=12, sides="L"))
-    eq = [H("dumbbell", sd) for sd in sides]
-    return c.stand(legs, hk=L(0.8, 0.95 if snatch else 0.92), pel=(L(42, 2), 0, 0), arms=arms, equip=eq,
-                   balance="com", load=0.15, neck=(L(-22, 0), 0, 0))
-
-
 # ================================================================== dumbbell punches
 @override("chest_press_standing")
 def chest_press_standing(c, t, L, row, prev):

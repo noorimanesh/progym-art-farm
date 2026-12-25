@@ -968,6 +968,8 @@ def farmer_walk(c, t, L, row):
     hold = "kb_side" if "kettlebell" in n else "db_side"
     if "single" in n:
         hold = "suitcase"
+        if "kettlebell" not in n:       # one heavy dumbbell at the right side
+            return c.stand(legs, pz=c.pz * 0.985, arms=arm_fk((0.17, 0.0, -1), elbow=6, thumb="fwd", curl=0.9), equip=[H("dumbbell", "R")], planted=(), load=0.15, balance="com")
     if "pinch" in n and "plate" in n:
         # a weight plate pinched by its rim at each side, the disc in the sagittal plane
         Rp = ((0.0, 1.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 0.0, 1.0))

@@ -329,7 +329,7 @@ def turkish_get_up(c, t, L, row):
     """Supine with the bell pressed up -> seated on the left elbow/hand."""
     legs = {"R": dict(ball=np.array([0.15, 0.55 * c.S, SOLE]), yaw=10, heel=0, pole=np.array([0.3, 0.2, 1])),
             "L": dict(thigh=np.array([-0.25, 1.0, L(0.05, 0.15)]), knee=5, kbend=np.array([0, 0, -1]))}
-    arms = {"R": lambda D, Hp, c_: dict(grip=fam.shoulder(D, Hp, c, "R") + Z * c.Lh * 0.97, thumb=Y, fing=Z,
+    arms = {"R": lambda D, Hp, c_: dict(grip=fam.shoulder(D, Hp, c, "R") + Z * c.Lh * 0.97, thumb=unit(-Y * 0.75 - X * 0.65), fing=Z,
                                         pole=-Z + X * 0.5, curl=0.9),
             "L": lambda D, Hp, c_: dict(palm=np.array([-0.45 * c.S, L(-0.15, 0.05), 0.004]), thumb=Y, fing=-X + Y * 0.3,
                                         pole=Z + Y * 0.2, curl=0.05)}

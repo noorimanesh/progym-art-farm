@@ -518,7 +518,7 @@ def db_curl(c, t, L, row):
     arms = curl_arms(L, th, ua=ua, bend=(-0.6, 0.8, 0) if cross else (0, 1, 0))
     eq = [H("dumbbell", "L"), H("dumbbell", "R")]
     if "kettlebell" in n:
-        eq = [H("kettlebell", "L", "kb"), H("kettlebell", "R", "kb")]
+        eq = [H("kettlebell", "L", "kb_up"), H("kettlebell", "R", "kb_up")]
     if "cable" in n or "band" in n:
         eq = []
     if single:

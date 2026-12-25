@@ -404,8 +404,24 @@ class Ctx:
                     R = np.stack([t, y, np.cross(t, y)], axis=1)
                 elif loc == "kb":    # handle along thumb axis, bell beyond the fist
                     R = np.stack([t, np.cross(-y, t), -y], axis=1)
-                elif loc == "kb_up":  # bottoms-up / racked: bell above the fist
+                elif h in "LR" and (loc == "kb_up" or isinstance(loc, tuple)):
+                    # one bell by its handle: it hangs from the fist as its weight wants, until it lies on the back of the forearm
+                    # ("kbr", angle): turned that far from "in line with the arm" (0) to "on the forearm" (118 degrees)
+                    back = SIDES[h] * np.cross(y, t)
+                    if isinstance(loc, tuple):
+                        a = float(loc[1])
+                    else:
+                        gp = -Z + t * float(Z @ t)
+                        a = math.degrees(math.atan2(float(gp @ back), float(gp @ y))) if np.linalg.norm(gp) > 0.15 else 118.0
+                        a = 118.0 if a > 118.0 or a < -90.0 else a
+                    d = y * math.cos(math.radians(a)) + back * math.sin(math.radians(a))
+                    R = np.stack([t, np.cross(-d, t), -d], axis=1)
+                elif loc == "kb_up":  # held by the horns upside down
                     R = np.stack([t, np.cross(y, t), y], axis=1)
+                elif loc == "kb_hang":  # the bell hangs straight down, whatever the slant of the hands
+                    xa = t if h in "LR" else unit(pts["gripR"] - pts["gripL"])
+                    xa = unit(xa - Z * float(xa @ Z))
+                    R = np.stack([xa, np.cross(Z, xa), Z], axis=1)
                 elif loc == "ball":
                     R = np.eye(3)
                 elif loc == "bar":    # bar through both fists
@@ -668,7 +684,7 @@ class Ctx:
         elif name in ("db_shoulder", "kb_rack"):
             for sd in "LR":
                 s = SIDES[sd]
-                p = sh[sd] + fwd * 0.11 + up * 0.03 + lat * s * 0.03     # elbow not folded past ~155 deg
+                p = sh[sd] + (fwd * 0.11 + up * 0.03 + lat * s * 0.03 if name == "db_shoulder" else fwd * 0.155 - up * 0.01 - lat * s * 0.03)     # elbow not folded past ~155 deg
                 arms[sd] = dict(grip=p, thumb=-lat * s * 0.35 - fwd * 1.0, fing=up, pole=-up + fwd * 0.6 + lat * s * 0.2,      # palms in
                                 curl=0.85)
                 eq.append(H("dumbbell", sd) if name == "db_shoulder" else H("kettlebell", sd, "kb_up"))
@@ -679,7 +695,7 @@ class Ctx:
                     arms[sd] = dict(ua=self.arm_dir(D, (0.9, 0.1, 0.1), sd), elbow=10, bend=fwd, thumb="fwd", curl=0.1)
                     continue
                 p = sh[sd] + up * self.Lh * 0.97 + lat * s * 0.07
-                arms[sd] = dict(grip=p, thumb=fwd, fing=up, pole=lat * s * 0.6 - fwd * 0.6, curl=0.85)
+                arms[sd] = dict(grip=p, thumb=-lat * s * 0.75 - fwd * 0.65, fing=up, pole=lat * s * 0.8 - fwd * 0.3, curl=0.85)      # palms half forward, half in
                 kind = "dumbbell" if name.startswith("db") else "kettlebell"
                 eq.append(H(kind, sd, "db" if kind == "dumbbell" else "kb_up"))
         elif name == "landmine":

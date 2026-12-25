@@ -419,7 +419,7 @@ def archer_pull(c, t, L, row):
         b = fam.shoulder(D, Hp, c, "R") + R0 @ (np.array([0.005, 0.13, -0.005]) * c.S)
         return a + (b - a) * k
     arms = dict(arm_ik(far, (0, 0, 1), (-1, -0.3, -0.8), curl=0.9, sides="L"), **arm_ik(near, (0, 0, 1), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([1.0, -0.9 * k - 0.1, 0.05]), curl=0.9, sides="R"))
-    return _stand(c, t, L, arms=arms, legs=c.feet(w=c.hw * 1.3, toe=8, split=0.10 * c.S), spine=(0, 0, L(4, -18)), neck=(0, 0, L(-4, 16)),
+    return _stand(c, t, L, arms=arms, legs=c.feet(w=c.hw * 1.3, toe=8, split=0.10 * c.S), spine=(0, 0, L(-4, 18)), neck=(0, 0, L(4, -16)),
                   equip=[seg("band", "gripL", "gripR", 0.009, "band")])
 
 
@@ -597,7 +597,7 @@ def obl_crunch(c, t, L, row):
     towards the left knee."""
     k = L(0.0, 1.0)
     legs, eq = _raised_calves(c, 0.42)
-    fr = supine_legs(c, legs, spine=(30 * k, 0, 32 * k), neck=(8 * k, 0, 0), hold="head", equip=eq)
+    fr = supine_legs(c, legs, spine=(30 * k, 0, -32 * k), neck=(8 * k, 0, 0), hold="head", equip=eq)
     return _swap_arms(c, fr, arm_ik(lambda D, Hp, c_, sd: np.array([-0.52 * c.S, fam.shoulder(D, Hp, c, "L")[1] + 0.12, 0.012]), (0, 1, 0), (0.2, -0.3, 1.0), key="palm", curl=0.1, fing=(1, 0.15, 0), sides="L"))
 
 
@@ -610,7 +610,7 @@ def decline_obl(c, t, L, row):
 
     def build():
         spec, eq, ex = b0()
-        spec["spine"] = (34 * k, 0, 36 * k)
+        spec["spine"] = (34 * k, 0, -36 * k)
         D, Hp = c.torso(spec)
         spec["arm"], _, _ = c.hold("head", D, Hp)
         return spec, eq, ex
@@ -623,7 +623,7 @@ def elbow_knee(c, t, L, row):
     """The right ankle rests across the left knee, the left hand behind the head, the right arm on the floor: the left elbow turns
     towards the right knee."""
     k = L(0.0, 1.0)
-    fr = supine_knees(c, t, L, row, hold="head", spine=(32 * k, 0, -34 * k), neck=(8 * k, 0, 0))
+    fr = supine_knees(c, t, L, row, hold="head", spine=(32 * k, 0, 34 * k), neck=(8 * k, 0, 0))
     b0 = fr.build
 
     def build():
@@ -709,7 +709,7 @@ def ball_bicycle(c, t, L, row):
         f0 = np.asarray(spec["leg"][sd]["ball"], float) + np.array([0, -0.06, 0.07])
         up = np.array([0.0, 0.42 * c.S, 0.62 * c.S]) + np.array([s * 0.10, 0.18, 0.18]) * c.S
         spec["leg"][sd] = dict(ankle=f0 + (up - f0) * k, fdir=unit(np.array([0, 0.9, 0.1 - 0.7 * k])), fup=unit(np.array([0, 0.1 * k, 1.0])), pole=np.array([0, -0.1, 1.0]))
-        spec["spine"] = (-6 + 34 * k, 0, -s * 34 * k)
+        spec["spine"] = (-6 + 34 * k, 0, s * 34 * k)
         D, Hp = c.torso(spec)
         spec["arm"], _, _ = c.hold("head", D, Hp)
         return spec, eq, ex
