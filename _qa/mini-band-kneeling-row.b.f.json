@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 6.1,
+ "floor_mm": 4.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "0284681fd0406208",
+ "view": [
+  140.0,
+  8.0
+ ],
+ "key": "mini-band-kneeling-row",
+ "name_en": "Mini Band Kneeling Row",
+ "template": "barbell_row",
+ "gender": "f",
+ "seconds": 302.9,
+ "pose_seconds": 10.1,
+ "quality": 27,
+ "bytes": 70886,
+ "frames": 48,
+ "unique": 25
+}

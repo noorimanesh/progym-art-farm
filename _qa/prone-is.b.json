@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "b62b743f999983e4",
+ "view": [
+  -70.0,
+  22.0
+ ],
+ "key": "prone-is",
+ "name_en": "Prone I's",
+ "template": "superman",
+ "gender": "m",
+ "seconds": 321.0,
+ "pose_seconds": 2.0,
+ "quality": 27,
+ "bytes": 145753,
+ "frames": 48,
+ "unique": 25
+}
