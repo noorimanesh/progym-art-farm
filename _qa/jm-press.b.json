@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "frame:0.46"
+ ],
+ "grip_mm": 2.2,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.4,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.46,
+ "thumb": "start@0.00",
+ "pose_hash": "eb7b500dd6f93dab",
+ "bar_moved_mm": 2.2,
+ "view": [
+  178.0,
+  22.0
+ ],
+ "key": "jm-press",
+ "name_en": "JM Press",
+ "template": "bench_press",
+ "gender": "m",
+ "seconds": 171.0,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 104737,
+ "frames": 48,
+ "unique": 25
+}

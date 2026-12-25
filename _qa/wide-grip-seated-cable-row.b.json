@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.3,
+ "floor_mm": 168.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "fe3fb2f1afc05d2d",
+ "view": [
+  232.0,
+  22.0
+ ],
+ "key": "wide-grip-seated-cable-row",
+ "name_en": "Wide-Grip Seated Cable Row",
+ "template": "cable_row",
+ "gender": "m",
+ "seconds": 202.4,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 134972,
+ "frames": 48,
+ "unique": 25
+}
