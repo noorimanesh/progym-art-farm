@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 5.721958498152797e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.721958498152797e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.85,
+ "thumb": "end@1.00",
+ "pose_hash": "9b9ee9975215e0a5",
+ "bar_moved_mm": 94.1,
+ "view": [
+  0.0,
+  8.0
+ ],
+ "key": "barbell-front-raise",
+ "name_en": "Barbell Front Raise",
+ "template": "front_raise",
+ "gender": "f",
+ "seconds": 301.5,
+ "pose_seconds": 4.6,
+ "quality": 27,
+ "bytes": 100285,
+ "frames": 48,
+ "unique": 25
+}
