@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:117mm"
+ ],
+ "grip_mm": 117.2,
+ "feet": {
+  "L": {
+   "slide": 1.1188630228279524e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1188630228279524e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "c1f67be922c9f897",
+ "bar_moved_mm": 264.1,
+ "view": [
+  15.0,
+  8.0
+ ],
+ "key": "kettlebell-gorilla-row",
+ "name_en": "Kettlebell Gorilla Row",
+ "template": "db_row",
+ "gender": "f",
+ "seconds": 122.5,
+ "pose_seconds": 3.1,
+ "quality": 27,
+ "bytes": 107720,
+ "frames": 48,
+ "unique": 25
+}
