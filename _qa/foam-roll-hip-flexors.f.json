@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "e68efff581e82c4a",
+ "view": [
+  80,
+  10
+ ],
+ "key": "foam-roll-hip-flexors",
+ "name_en": "Foam Roll Hip Flexors",
+ "template": "foam_roll",
+ "gender": "f",
+ "seconds": 149.4,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 85765,
+ "frames": 48,
+ "unique": 25
+}

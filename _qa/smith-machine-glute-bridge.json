@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:gripR:212mm",
+  "frame:0.53"
+ ],
+ "grip_mm": 212.1,
+ "feet": {
+  "L": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -1.2,
+ "floor_mm": -3.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.53,
+ "thumb": "end@1.00",
+ "pose_hash": "76dec53cda41a532",
+ "bar_moved_mm": 213.6,
+ "view": [
+  16.0,
+  28.0
+ ],
+ "key": "smith-machine-glute-bridge",
+ "name_en": "Smith Machine Glute Bridge",
+ "template": "glute_bridge",
+ "gender": "m",
+ "seconds": 255.0,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 126201,
+ "frames": 48,
+ "unique": 25
+}
