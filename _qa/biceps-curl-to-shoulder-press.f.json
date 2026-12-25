@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:19mm"
+ ],
+ "grip_mm": 19.1,
+ "feet": {
+  "L": {
+   "slide": 6.397344083151129e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 6.397344083151129e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "7ea62be971c71974",
+ "bar_moved_mm": 85.8,
+ "view": [
+  15.0,
+  8.0
+ ],
+ "key": "biceps-curl-to-shoulder-press",
+ "name_en": "Biceps Curl To Shoulder Press",
+ "template": "db_curl",
+ "gender": "f",
+ "seconds": 82.1,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 81841,
+ "frames": 48,
+ "unique": 25
+}
