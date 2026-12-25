@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "pop:foot.L@0.50:69mm,foot.R@0.50:69mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [
+  "foot.L@0.50:69mm",
+  "foot.R@0.50:69mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "639f426c4019f324",
+ "view": [
+  205.0,
+  22.0
+ ],
+ "key": "band-leg-press",
+ "name_en": "Band Leg Press",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 242.4,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 118248,
+ "frames": 48,
+ "unique": 25
+}
