@@ -391,6 +391,19 @@ def keyed_stand(c, kv, equip=(), arms=None):
     return fr
 
 
+def key_of(c, fr):
+    """Key values of keyed_stand read from another frame (a plank, an inverted V): pelvis, lean, feet and heels."""
+    a, c.adj = c.adj, np.zeros(3)
+    spec = fr.build()[0]
+    c.adj = a
+    out = dict(py=float(spec["pelvis"][1]), pz=float(spec["pelvis"][2]), pitch=float(spec["pel"][0]))
+    for sd in "LR":
+        b = np.asarray(spec["leg"][sd]["ball"], float)
+        out["f" + sd] = (float(b[0]), float(b[1] - c.ball_y), float(b[2] - SOLE))
+        out["h" + sd] = float(spec["leg"][sd].get("heel", 0.0))
+    return out
+
+
 @tpl("box_jump", (82, 8), fast=True)
 def box_jump(c, t, L, row):
     """Cyclic: dip, jump, land softly on the box, stand, step down backward."""
@@ -554,7 +567,7 @@ def olympic(c, t, L, row):
     w = c.hw * (2.4 if sumo else 1.15)
     hang = "pvc_hang" if imp == "pvc" else "bar_hang"
     oh = "oh_pvc" if imp == "pvc" else "oh_bar"
-    top_bar = c.z_sh - c.Lh - 0.012
+    top_bar = c.hang_z(gw=gw, arm_ang=14)
     z0 = {"floor": PLATE_R, "blocks": 0.5 * c.S, "hang": top_bar - 0.16, "low_hang": 0.5 * c.S, "rack": 0}[start]
     if imp == "pvc" and start == "floor":
         z0 = 0.2
@@ -569,15 +582,15 @@ def olympic(c, t, L, row):
              (1.0, dict(hold=oh_, pitch=0, heel=0, neck=0, hk=0.99))]
         ext = K[2][1]
     K = K if start == "rack" else []
-    p0 = {"floor": 40, "blocks": 32, "hang": 22, "low_hang": 34, "rack": 0}[start]
+    p0 = {"floor": 54, "blocks": 44, "hang": 30, "low_hang": 46, "rack": 0}[start] - (12 if sumo else 0)
     hk0 = None if start in ("floor", "blocks", "low_hang") else 0.88
     if start != "rack":
         K.append((0.0, dict(hold=hang, bar_z=z0, pitch=p0, heel=0, neck=-25, arm_ang=-6)))
     if start != "rack":
-        if start in ("floor", "blocks"):
-            K.append((0.22, dict(hold=hang, bar_z=0.5 * c.S if start == "floor" else 0.58 * c.S, pitch=32, heel=0, neck=-20,
-                                 arm_ang=-8)))
-        ext = dict(hold=hang, bar_z=top_bar + 0.035, pitch=-6, heel=30, neck=-4, arm_ang=2, hk=1.0)
+        if start in ("floor", "blocks", "low_hang"):        # the back keeps its angle until the bar has passed the knees
+            K.append((0.24, dict(hold=hang, bar_z=(0.56 if start == "floor" else 0.62) * c.S, pitch=p0 - (8 if start == "floor" else 6),
+                                 heel=0, neck=-24, arm_ang=-9)))
+        ext = dict(hold=hang, bar_z=top_bar + 0.05, pitch=-6, heel=30, neck=-4, arm_ang=12, hk=1.0)
         if lift == "pull":
             K.append((1.0, ext))
         elif lift == "high_pull":
@@ -672,7 +685,7 @@ def handstand(c, t, L, row):
     wall = "wall" in n
     down = L(0.0, 1.0) if push else L(0.0, 0.04)
     hw = c.sw * 1.15
-    sh_top = c.Lpf * 0.94
+    sh_top = c.straight(body_rot(180, 0, 0), 0.98)
     sh_bot = 0.395 * c.S
     sz = sh_top * (1 - down) + sh_bot * down
     sh_r = c.r.joint("upperarm01.R")
@@ -882,11 +895,14 @@ def plank(c, t, L, row):
 
         def tap(D, Hp, c_, sd):
             base = np.array([hw / 2, 0.0, hh + 0.004])
-            top = fam.shoulder(D, Hp, c, "L") + np.array([0.03, 0.0, 0.06])
-            return base * (1 - u) + top * u + Z * 0.08 * math.sin(math.pi * u)
-        th = unit(np.array([-1 + u * 0.6, 0.15, u]))
-        arms_over = arm_ik(tap, tuple(th), (0.6, -0.5, 0.4), curl=0.05 + 0.3 * u, key="palm", sides="R",
-                           fing=(-0.8 * u, 1 - 0.6 * u, 0.4 * u))
+            Rt = D[c.r.bi("spine01")]          # on the front of the left shoulder, on the shirt
+            top = fam.shoulder(D, Hp, c, "L") + Rt @ np.array([-0.005, 0.105, -0.015])
+            m = base * (1 - u) + top * u
+            return m + (Rt @ Y) * 0.07 * math.sin(math.pi * u)
+        k = min(1.0, u * 1.6)
+        th = unit(np.array([-1.0, 0.15, 0.0]) * (1 - k) + np.array([-0.25, 1.0, 0.1]) * k)
+        arms_over = arm_ik(tap, tuple(th), (0.25 + 0.35 * k, -1.0 + 0.55 * k, 0.25 - 1.45 * k), curl=0.05 + 0.2 * u, key="palm", sides="R",
+                           fing=tuple(unit(np.array([0.0, 1.0, 0.0]) * (1 - k) + np.array([-1.0, 0.1, 0.35]) * k)))
         return fam.plank(c, down=0.0, hand_w=hw, hands_h=hh, feet_h=fh, equip=eq, hands_on=True, arms_over=arms_over,
                          feet_w=0.4 * c.S)
     if fh and "ball (shins)" in n:
@@ -908,8 +924,8 @@ def hack_squat_machine(c, t, L, row):
 
     def tgt(D, Hp, c_, sd):
         Rt = D[c.r.bi("spine01")]
-        return fam.shoulder(D, Hp, c, sd) + Rt @ Z * 0.11 + Rt @ Y * 0.06 + Rt @ X * SIDES[sd] * 0.03
-    arms = arm_ik(tgt, (0, 1, 0), (1, -0.6, -0.4), curl=0.9, fing=(0, 0.2, -1))
+        return fam.shoulder(D, Hp, c, sd) + Rt @ Z * 0.05 + Rt @ Y * 0.115 + Rt @ X * SIDES[sd] * 0.05      # the handles in front of the pads
+    arms = arm_ik(tgt, (0, 0.25, 1), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.35, 0.25, -1.0]), curl=0.9)
     sled = dict(kind="hack_sled", M=np.eye(4), id="sled", shape={}, bone="spine01",
                 bone_pt=np.array([0, c.r.joint("spine01")[1] - 0.13, c.z_sh]))
     eq = [E("hack_frame", (0, 0.3, 0), eid="hf"), sled]
@@ -986,32 +1002,45 @@ def burpee(c, t, L, row):
     """Stand, squat and plant the hands, jump the feet back to a plank,
     (push-up), jump the feet in, jump up with the arms overhead, land."""
     n = words(row)
-    push = "push-up" in n or "push up" in n or P(row, "push")
+    nm = (row.get("name_en") or "").lower()
+    high, broad = "high jump" in nm, "broad jump" in nm
+    push = True                                     # every burpee of the list has its push-up
     w = c.hw * 0.6
-    hy = 0.36 * c.S
+    y0 = 0.52 * c.S if broad else 0.0               # broad jump: lands further on; the feet come back in behind the hands
+    hy = 0.36 * c.S + y0
     fy_back = -0.8 * c.S
     S = c.S
-    stand = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.97, py=0.0, pitch=3, hw=0.0, ua=(0.12, 0.05, -1), el=12,
+    stand = dict(fL=(-w, y0, 0), fR=(w, y0, 0), pz=c.pz * 0.97, py=y0, pitch=3, hw=0.0, ua=(0.12, 0.05, -1), el=12,
                  neck=0, hL=0, hR=0)
     tor = 0.5 * S                                   # pelvis -> shoulder line
     def over_hands(pitch, sh_z):                    # pelvis so the shoulders sit right above the hands
         a = math.radians(pitch)
         return dict(py=hy - tor * math.sin(a), pz=sh_z - tor * math.cos(a), pitch=pitch)
-    squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), hw=1.0, ua=(0.1, 0.6, -0.8), el=10, neck=-25, hL=30, hR=30,
-                 **over_hands(76, c.Lpf * 0.95))
-    plank = dict(fL=(-w * 0.8, hy - 1.38 * S, 0), fR=(w * 0.8, hy - 1.38 * S, 0), hw=1.0, ua=(0.1, 0.3, -1), el=5,
-                 neck=-15, hL=70, hR=70, **over_hands(76, c.Lpf * 0.97))
-    bottom = dict(plank, **over_hands(84, 0.3 * S))
+    squat = dict(fL=(-w, y0, 0), fR=(w, y0, 0), hw=1.0, ua=(0.1, 0.6, -0.8), el=10, neck=-25, hL=30, hR=30,
+                 **over_hands(76, c.straight(k=0.95)))
+    straight = lambda dn: key_of(c, fam.plank(c, down=dn, hand_y=hy, hand_w=c.sw * 1.2, feet_w=2 * w * 0.8, hands_on=True))
+    plank = dict(hw=1.0, ua=(0.1, 0.3, -1), el=5, neck=-15, **straight(0.0))        # one straight line from the head to the heels
+    bottom = dict(plank, **straight(0.95))
+    fb = plank["fR"][1]
     jump = dict(fL=(-w, 0, 0.22), fR=(w, 0, 0.22), pz=c.pz + 0.26, py=0.0, pitch=-2, hw=0.0, ua=(0.15, 0.1, 1.0),
                 el=8, neck=0, hL=45, hR=45, gL=0, gR=0)
-    mid = dict(plank, fL=(-w * 0.9, (hy - 1.38 * S) * 0.5, 0.12), fR=(w * 0.9, (hy - 1.38 * S) * 0.5, 0.12), gL=0, gR=0,
-               hL=50, hR=50, **dict(over_hands(72, c.Lpf * 0.96), pz=over_hands(72, c.Lpf * 0.96)["pz"] + 0.12))
+    if high:                                        # knees towards the chest at the top
+        jump = dict(jump, fL=(-w, 0.10, 0.66), fR=(w, 0.10, 0.66), pz=c.pz + 0.32, pitch=16, ua=(0.2, 0.95, -0.25), hL=25, hR=25)
+    if broad:
+        jump = dict(jump, fL=(-w, 0.36 * S, 0.17), fR=(w, 0.36 * S, 0.17), pz=c.pz * 0.98 + 0.17, py=0.30 * S, pitch=16, ua=(0.15, 0.9, 0.35), hL=20, hR=20)
+    mid = dict(plank, fL=(-w * 0.9, fb * 0.5, 0.12), fR=(w * 0.9, fb * 0.5, 0.12), gL=0, gR=0,
+               hL=50, hR=50, **dict(over_hands(72, c.straight(k=0.97)), pz=over_hands(72, c.straight(k=0.97))["pz"] + 0.12))
     K = [(0.0, stand), (0.14, squat), (0.21, mid), (0.28, dict(plank, gL=0, gR=0)), (0.36, plank)]
     if push:
         K += [(0.46, bottom), (0.56, plank)]
     t_in = K[-1][0] + 0.12
-    K += [(t_in - 0.06, mid), (t_in, dict(squat, gL=0, gR=0)), (t_in + 0.12, dict(jump, pz=c.pz * 0.9)), (min(0.95, t_in + 0.24), jump),
-          (1.0, stand)]
+    load = dict(jump, fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.72, py=-0.02, pitch=34, ua=(0.15, -0.6, -0.8), hL=0, hR=0, gL=1, gR=1)
+    in_ = dict(squat, gL=0, gR=0)
+    if broad:
+        in_ = dict(in_, fL=(-w, 0, 0), fR=(w, 0, 0), py=hy - 0.24 * S - tor * math.sin(math.radians(72)), pitch=72)
+        mid = dict(mid, py=mid["py"] - 0.1 * S)
+    K += [(t_in - 0.06, mid), (t_in, in_), (t_in + 0.10, load), (min(0.93, t_in + 0.22), jump),
+          (0.975, dict(stand, pz=c.pz * 0.84, pitch=22, ua=(0.15, 0.4, -0.8)) if broad or high else stand), (1.0, stand)]
     for _, d in K:
         for k in ("gL", "gR"):
             d.setdefault(k, 1.0)
@@ -1036,7 +1065,7 @@ def burpee(c, t, L, row):
                         pole=np.array([SIDES[sd] * 0.4, -1, 0.2]), curl=0.4 * (1 - hw))
         return f
     arms = {"L": mk("L"), "R": mk("R")}
-    fr = keyed_stand(c, kv, arms=arms, equip=[E("mat", (0, -0.2, 0), eid="mat")])
+    fr = keyed_stand(c, kv, arms=arms, equip=[E("mat", (0, -0.2 if not broad else 0.2, 0), eid="mat")])
     if hw > 0.3:   # hands reach the floor: the body lowers / slides toward them as needed
         fr.cons.append(("reach_arms", -Z, ["L", "R"]))
     return fr
@@ -1139,16 +1168,40 @@ def glute_ham_raise(c, t, L, row):
     """Tall kneeling with the ankles locked under a padded bar; the body
     lowers forward as one straight line to the hands-catch (Nordic), or
     leans back (reverse Nordic)."""
-    from .tpl_floor import kneeling
+    from .tpl_floor import MAT
     n = words(row)
     rev = "reverse" in n
+    ghd = "ghd" in n
+
+    def line(a, arms, equip, neck=0.0, knee_z=None):
+        """The body straight from the knees to the head, leaning a degrees to the front about the knees; shins level."""
+        ra = math.radians(a)
+        legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.08, -math.sin(ra), -math.cos(ra)]), knee=92 - a, kbend=np.array([0, -1, 0.02]),
+                         fdir=np.array([0, -1, -0.3]) if knee_z is None else np.array([0, -0.35, -1])) for sd in "LR"}
+        fr = c.stand(legs, pz=c.r.dims["R"]["T1"] * math.cos(ra) + (0.08 if knee_z is None else knee_z), py=c.r.dims["R"]["T1"] * math.sin(ra),
+                     pel=(a, 0, 0), neck=(neck, 0, 0), arms=arms, balance=None, reach=False, equip=equip, planted=(),
+                     settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)] if knee_z is None else [])
+        fr.cons.append(("joint", "lowerleg01.R", 1, 0.0))
+        if knee_z is not None:
+            fr.cons.append(("joint", "lowerleg01.R", 2, knee_z))
+        return fr
     if rev:
-        arms = arm_fk((0.15, 0.4, -0.6), elbow=20, thumb="up")
-        return kneeling(c, t, L, row, arms=arms, pitch=L(2, -32), spine=(0, 0, 0))
-    a = L(4, 72)
-    # hands come forward to catch near the bottom
-    arms = arm_fk((0.15, L(0.3, 0.95), L(-0.9, -0.1)), elbow=L(70, 25), thumb="up")
-    fr = kneeling(c, t, L, row, arms=arms, pitch=a, spine=(0, 0, 0))
+        return line(L(2, -46), arm_fk((0.15, 0.4, -0.6), elbow=20, thumb="up"), [MAT(0.0)], neck=L(0, 8))
+    if ghd:                  # knees behind the round pad, feet between the rollers: from upright to level
+        return line(L(3, 82), fam.arm_fk((0.18, 0.55, -0.85), elbow=128, bend=(-0.75, 0.3, 0.9), thumb="up", curl=0.35),
+                    [E("ghd", (0, 0.03, 0), R=rz(180), eid="ghd", d=c.r.dims["R"]["T2"] + 0.05, h=1.03)], neck=L(0, -14), knee_z=1.04)
+    a = L(4, 66)
+
+    def catch(D, Hp, c_, sd):          # hands ready in front of the chest; near the bottom they catch the body on the floor
+        sh = fam.shoulder(D, Hp, c, sd)
+        Rt = D[c.r.bi("spine01")]
+        w = min(1.0, max(0.0, (t - 0.45) / 0.5))
+        w = w * w * (3 - 2 * w)
+        ready = sh + Rt @ np.array([-SIDES[sd] * 0.02, 0.30, -0.16]) * c.S
+        return ready * (1 - w) + np.array([SIDES[sd] * 0.25 * c.S, sh[1] + 0.15 * c.S, 0.005]) * w
+    u = L(0.0, 1.0)
+    arms = arm_ik(catch, (-1, 0.2, 0.2 * (1 - u)), (0.5, -0.8, -0.2), key="palm", curl=0.08, fing=(0, 0.25 + 0.75 * u, 1.0 - u))
+    fr = line(a, arms, [MAT(0.35)], neck=L(0, -18))
 
     def post(spec, eq, ex):
         def heel_bar(pts, D, Hp, c_, s=1):
@@ -1537,7 +1590,9 @@ def standing_still(c, t, L, row):  # noqa: C901
         tilt = L(0, 45)
         def hand(D, Hp, c_, sd):
             return c.lmk(D, Hp, "head_top") + X * 0.0 - Z * 0.02
-        arms = arm_ik(hand, (0, 1, 0), (-0.2, 0.3, 1), key="palm", curl=0.2, fing=(1, 0, 0.3), sides="L")
+        def fing(D, Hp, c_, sd):                 # over the crown towards the other ear
+            return D[c.r.bi("head")] @ np.array([1.0, 0.0, -0.25])
+        arms = arm_ik(hand, (0, 1, 0), (-0.75, 0.1, 0.9), key="palm", curl=0.2, fing=fing, sides="L")
         arms.update(arm_fk((0.12, 0.0, -1), elbow=10, thumb="fwd", sides="R"))
         return c.stand(c.feet(w=c.hw * 1.1, toe=8), arms=arms, neck=(0, tilt, 0))
     return _old_standing_still(c, t, L, row)

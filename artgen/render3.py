@@ -368,7 +368,7 @@ def align_mats(poses, min_deg=25.0):
     the mat is more than min_deg off its long axis, the mat is turned to that
     axis and centred under the body (one placement for the whole loop)."""
     mats = [e for p in poses for e in p.equip if e["kind"] == "mat"]
-    if not mats:
+    if not mats or any(e.get("fixed") for e in mats):
         return False
     v = np.concatenate([p.verts[::7] for p in poses[:: max(1, len(poses) // 6)]])
     if np.percentile(v[:, 2], 90) > 0.95:          # standing / kneeling tall: the mat stays as placed
@@ -404,6 +404,7 @@ def solve_loop(tpl, ctx, tl, row, mirror):
     solution mirrored (exactly symmetric reps)."""
     poses = [None] * len(tl.unique)
     warm = None
+    ctx.r._swing = {}
     ctx.r._twist = {}            # forearm-twist continuity starts fresh for every move (deterministic)
     ctx.__dict__.pop("_cache", None)
     order = sorted(range(len(tl.unique)), key=lambda i: (tl.unique[i][2] == "L", tl.unique[i][1]))
@@ -513,6 +514,7 @@ def solve_partner(row, poses, tl, gender):
         _CTX2[gender] = Ctx(gender)
     c2 = _CTX2[gender]
     c2.r._twist = {}
+    c2.r._swing = {}
     c2.__dict__.pop("_cache", None)
     out, warm = [], None
     for i, (_, ph, side) in enumerate(tl.unique):
@@ -600,7 +602,7 @@ def main():
     bpy.data.objects["floor"].scale = (9.0, 9.0, 1.0)   # floor edge far beyond the horizon of any camera
     ctx = Ctx(args.gender)
     if v6:
-        from . import look6, room6
+        from . import look6, rest6, room6
         from .clear6 import Clear
         make_body = lambda r_, second=False: look6.Athlete(r_, args.gender, partner=second)
     else:
@@ -611,10 +613,10 @@ def main():
     t_all = time.time()
     n_done = 0
     left = {"made": {}}
-    clear = None
+    clear = rest = None
 
     def work(row):
-        nonlocal body2, n_done, clear
+        nonlocal body2, n_done, clear, rest
         key = row["key"]
         webp = os.path.join(args.out, f"{key}{sfx}.webp")
         mp4 = os.path.join(args.out, f"{key}{sfx}.mp4")
@@ -635,6 +637,9 @@ def main():
         if v6 and row["template"] not in ("wrist_curl",) and os.environ.get("ARTGEN_CLEAR", "1") == "1":
             clear = clear or Clear(body)        # a bar in both hands lies on the clothes, not in them
             moved = clear.loop(poses, [u for u, _ in tl.frames], front="cross-body" in key or "clean" in key or "snatch" in key)
+            if key in rest6.HANDS:              # a hand that rests on the body lies on it
+                rest = rest or rest6.Rest(clear)
+                moved = max(moved, rest.loop(poses, [u for u, _ in tl.frames], rest6.HANDS[key]))
         c2, pposes = solve_partner(row, poses, tl, args.gender)
         if pposes and body2 is None:
             body2 = make_body(c2.r, True)

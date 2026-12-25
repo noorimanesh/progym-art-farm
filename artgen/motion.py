@@ -85,13 +85,14 @@ def _split_ms(total, n_ecc, n_con, ratio):
     return con * ratio, con
 
 
-def timeline(kind="rep", first="ecc", hold_a=200, hold_b=200, ratio=1.45, linear=False, n=None):
-    """Build the unique phases and the frame sequence for one loop."""
+def timeline(kind="rep", first="ecc", hold_a=200, hold_b=200, ratio=1.45, linear=False, n=None, slow=1.0):
+    """Build the unique phases and the frame sequence for one loop.  slow (cycles only): the loop lasts that much longer,
+    with that many more frames (two people who take turns)."""
     E = (lambda u: u) if linear else ease
     if kind == "cycle":
-        k = n or N_CYCLE
+        k = n or round(N_CYCLE * slow)
         uniq = [(f"c{i}", i / k, None) for i in range(k)]
-        frames = [(i, LOOP_MS // k) for i in range(k)]
+        frames = _round([(i, LOOP_MS * slow / k) for i in range(k)]) if slow != 1.0 else [(i, LOOP_MS // k) for i in range(k)]
         return Timeline(uniq, frames, kind)
     if kind == "alt":
         m = n or N_ALT

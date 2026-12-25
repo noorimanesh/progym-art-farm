@@ -1020,17 +1020,17 @@ def shrug_machine(**_):
     return g
 
 
-def ghd(**_):
-    """Glute-ham developer: long frame along Y, a round hip pad, a foot plate with ankle rollers in front."""
+def ghd(d=0.8, h=0.63, **_):
+    """Glute-ham developer: long frame along Y, a round hip pad, a foot plate with ankle rollers d in front of it, h high."""
     g = Geo()
     g.box(FRAME, (0, 0.35, 0.05), (0.14, 1.7, 0.1))
     for y in (-0.45, 1.15):
         g.box(FRAME, (0, y, 0.03), (0.7, 0.1, 0.06))
     g.cyl(FRAME, (0, 0.0, 0.1), (0, 0.0, 0.84), 0.04)
     g.cyl(PAD, (-0.2, 0.0, 0.88), (0.2, 0.0, 0.88), 0.11, n=24)
-    g.cyl(FRAME, (0, 0.8, 0.1), (0, 0.8, 0.7), 0.04)
-    g.box(FRAME, (0, 0.86, 0.6), (0.36, 0.04, 0.28), rx(20))
-    for z, y in ((0.56, 0.78), (0.7, 0.8)):
+    g.cyl(FRAME, (0, d, 0.1), (0, d, h + 0.07), 0.04)
+    g.box(FRAME, (0, d + 0.06, h - 0.03), (0.36, 0.04, 0.28), rx(20))
+    for z, y in ((h - 0.07, d - 0.02), (h + 0.07, d)):
         g.cyl(PAD, (-0.17, y, z), (0.17, y, z), 0.045, n=18)
     return g
 

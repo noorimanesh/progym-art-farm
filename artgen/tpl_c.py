@@ -886,12 +886,12 @@ def _pike_hands_up(c, hand_y, hz, feet_y, heel, guess):
     hj_r = c.r.joint("upperleg01.R")
     an_r = c.r.joint("foot.R")
     leg = np.linalg.norm(hj_r - an_r) * 0.99
-    arm = c.Lpf * 0.97
     a_h = math.radians(heel)
     A = np.array([feet_y + c.ball_y * 0 - c.ball_y * math.cos(a_h) + c.ball_y, an_r[2] * math.cos(a_h) + c.ball_y * math.sin(a_h)])
     best = None
     for pitch in np.linspace(60, 175, 231):
         R = body_rot(pitch, 0, 0)
+        arm = c.straight(R, 0.98)
         oh = (R @ (hj_r - c.r.pc_rest))[[1, 2]]
         os_ = (R @ (sh_r - c.r.pc_rest))[[1, 2]]
         B = np.array([hand_y, hz]) - (os_ - oh)          # hip must be `arm` from here

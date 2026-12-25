@@ -56,6 +56,19 @@ def arm_ik(target_fn, thumb, pole, curl=0.85, key="grip", fing=None, sides="LR")
     return {sd: mk(sd) for sd in sides}
 
 
+def hand_on_hip(c, sides="L"):
+    """The hand lies on the side of the hip, fingers forward and down, and the elbow points away from the body, however
+    the body lies: everything is given in the frame of the pelvis (a pole in world directions sends the elbow of a body
+    that lies on its side into the back).  The palm is on the shirt, not under it."""
+    def fr(D):
+        return D[c.r.bi("root")]
+
+    def g(D, Hp, c_, sd):
+        return Hp[c.r.bi("root")] + fr(D) @ (np.array([SIDES[sd] * 0.199, 0.055, 0.075]) * c.S)
+    return arm_ik(g, lambda D, Hp, c_, sd: fr(D) @ np.array([0.0, 0.3, 1.0]), lambda D, Hp, c_, sd: fr(D) @ np.array([SIDES[sd], -0.55, 0.0]),
+                  key="palm", curl=0.3, fing=lambda D, Hp, c_, sd: fr(D) @ np.array([-SIDES[sd] * 0.2, 0.8, -0.55]), sides=sides)
+
+
 def tf(D, c, vec, bone="spine01", sd="R"):
     """torso-frame vector (right-arm convention) -> world."""
     v = np.array(vec, float)
@@ -345,7 +358,7 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
     def shoulder_h(dn):
         if elbows:
             return hands_h + c.r.dims["R"]["L1"] + 0.09
-        top = hands_h + c.Lpf * 0.985 * math.sqrt(max(1 - ((hand_w - c.sw) / 2 / c.Lpf) ** 2, 0.5))
+        top = hands_h + c.straight() * math.sqrt(max(1 - ((hand_w - c.sw) / 2 / c.Lpf) ** 2, 0.5))
         bottom = hands_h + 0.235 * c.S
         return top * (1 - dn) + bottom * dn
 
@@ -467,9 +480,9 @@ def hang(c, pull=0.0, gw=None, grip="pro", bar_h=None, legs=None, eq=True, rings
     bar = np.array([0, 0.0, bar_h])
     if arms is None:
         arms = arm_ik(lambda D, Hp, c_, sd: bar + X * SIDES[sd] * gw / 2,
-                      lambda D, Hp, c_, sd: -SIDES[sd] * X * (1 if grip == "pro" else -1) if grip != "neutral" else Y,
+                      lambda D, Hp, c_, sd: -SIDES[sd] * X * (1 if grip == "pro" else -1) if grip != "neutral" else -Y,       # palms facing each other
                       lambda D, Hp, c_, sd: (-Z * 0.5 + Y * 0.8 + X * SIDES[sd] * 0.2) if grip == "neutral" else
-                      (-Z * 0.5 + X * SIDES[sd] * 0.8 + (-Y * 0.6 if grip == "sup" else Y * 0.0)),
+                      ((-Z * 0.9 + Y * 0.6 + X * SIDES[sd] * 0.2) if grip == "sup" else (-Z * 0.8 + X * SIDES[sd] * 0.8 + Y * 0.12)),
                       curl=0.9, fing=lambda D, Hp, c_, sd: Z)
     # shoulder height below bar (straight arms at pull 0)
     hang_d = math.sqrt(max((c.Lh * hang_k) ** 2 - max(gw / 2 - c.sw / 2, 0) ** 2, 0.01))
@@ -483,6 +496,8 @@ def hang(c, pull=0.0, gw=None, grip="pro", bar_h=None, legs=None, eq=True, rings
     if eq:
         eqs.append(dict(E("pullup_station", (0, 0, 0), eid="station", height=bar_h, width=1.3), fit=fit))
     eqs += list(extra_eq)
+    if eq:          # at the top the shoulders are a hand's breadth behind the bar, the elbows under it
+        py = py - (0.10 if grip != "pro" else 0.07) * c.S * pull
     fr = c.stand(lg, pz=pz0, py=py, px=px, pel=pel, spine=spine, neck=neck, arms=arms, balance=None, reach=False,
                  equip=eqs, planted=())
     fr.cons.append(shoulder_level(c, lambda: bar_h - d))

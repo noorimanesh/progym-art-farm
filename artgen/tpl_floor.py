@@ -256,14 +256,15 @@ def russian_twist(c, t, L, row):
         tw = L(-58, 58)       # a big turn: the ball goes out wide to the partner's side
     tw = L(-38, 38)
     raised = "decline" not in n
-    legs = {sd: dict(ball=np.array([SIDES[sd] * 0.1 * c.S, 0.48 * c.S, SOLE + (0.08 if raised else 0)]), yaw=0,
+    far = 0.60 if "balance" not in n else 0.48         # room for the hands between the chest and the thighs
+    legs = {sd: dict(ball=np.array([SIDES[sd] * 0.1 * c.S, far * c.S, SOLE + (0.08 if raised else 0)]), yaw=0,
                      heel=-20 if raised else 0, pole=np.array([0, 0.3, 1])) for sd in "LR"}
 
-    reach = 0.36 if nm == "partner russian twist" else 0.14       # handing it over: arms long
+    reach = 0.36 if nm == "partner russian twist" or "cable" in n or "band" in n else 0.20       # handing it over, or against a cable: arms long
 
     def tgt(D, Hp, c_, sd):
         Rt = D[c.r.bi("spine01")]
-        return c.lmk(D, Hp, "goblet") + Rt @ Y * reach - Z * 0.08 + Rt @ X * SIDES[sd] * 0.08
+        return c.lmk(D, Hp, "goblet") + Rt @ Y * reach - Z * 0.05 + Rt @ X * SIDES[sd] * 0.08
     arms = arm_ik(tgt, (0, 0, 1), (1, -0.4, -0.6), key="palm", curl=0.3, fing=(0, 1, 0.3))
     eq = [H("medball", "C", "ball", eid="mb", off=(0, 0.0, 0))] if "medicine" in n or "weighted" in n or "plate" in n or "dumbbell" in n else []
     if "ball" in n and "medicine" not in n and "balance" not in n:
@@ -324,6 +325,26 @@ def hip_band(c, y=0.0, half=0.58, z=0.27):
     return eq
 
 
+def on_hips(c, ball=False):
+    """A dumbbell lying across the hips (or a medicine ball on them) and both hands holding it from the sides."""
+    r = 0.115 if ball else 0.062
+    half = r if ball else 0.150
+
+    def mid(D, Hp):
+        return c.lmk(D, Hp, "hip_front") + D[c.r.bi("root")] @ np.array([0.0, r - 0.024, 0.015])
+
+    def palm(D, Hp, c_, sd):
+        return mid(D, Hp) + X * SIDES[sd] * (half + 0.006)
+
+    def load(D, Hp, c_, ex):
+        R0 = D[c.r.bi("root")]
+        M = np.stack([X, R0 @ Y, np.cross(X, R0 @ Y)], axis=1)
+        return E("medball" if ball else "dumbbell", mid(D, Hp), M, eid="mb" if ball else "db", dyn=True)
+    arms = arm_ik(palm, lambda D, Hp, c_, sd: D[c.r.bi("root")] @ Y, (1, -0.35, 0.25), key="palm", curl=0.3 if ball else 0.45,
+                  fing=lambda D, Hp, c_, sd: -(D[c.r.bi("root")] @ Z))
+    return arms, [load]
+
+
 @tpl("glute_bridge", "side")
 def glute_bridge(c, t, L, row):
     n = eqw(row)
@@ -350,9 +371,7 @@ def glute_bridge(c, t, L, row):
         if "smith" in n:
             eq.append(E("smith", (0, 0.4, 0), eid="smith"))
     elif "dumbbell" in n or "medicine" in n:
-        arms = arm_ik(lambda D, Hp, c_, sd: c.lmk(D, Hp, "hip_front") + X * SIDES[sd] * 0.06,
-                      (0, 1, 0), (1, 0, 0.3), curl=0.9)
-        eq = [H("dumbbell", "C", "db", eid="db")] if "dumbbell" in n else [H("medball", "C", "ball", eid="mb")]
+        arms, eq = on_hips(c, "medicine" in n)
     nm = (row.get("name_en") or "").lower()
     if "band" in n and "mini" not in n and "mini band" not in nm:
         eq = eq + hip_band(c)
@@ -419,9 +438,8 @@ def hip_thrust(c, t, L, row):
                       curl=0.9)
         eq.append(H("barbell", "C", "bar", eid="bar"))
     elif "dumbbell" in n or "medicine" in n or "kettlebell" in n:
-        arms = arm_ik(lambda D, Hp, c_, sd: c.lmk(D, Hp, "hip_front") + X * SIDES[sd] * 0.06, (0, 1, 0), (1, 0, 0.3),
-                      curl=0.9)
-        eq.append(H("dumbbell", "C", "db", eid="db") if "medicine" not in n else H("medball", "C", "ball", eid="mb"))
+        arms, more = on_hips(c, "medicine" in n)
+        eq += more
     if "ball" in n and "medicine" not in n:
         return ball_bridge(c, t, L, row, thrust=True)
     if "foam" in n:
@@ -526,11 +544,13 @@ def plank(c, t, L, row):
 
         def tap(D, Hp, c_, sd):
             base = np.array([hw / 2, 0.0, 0.004])
-            top = fam.shoulder(D, Hp, c, "L") + np.array([0.03, 0.0, 0.06])
-            return base * (1 - u) + top * u + Z * 0.08 * math.sin(math.pi * u)
-        th = unit(np.array([-1 + u * 0.6, 0.15, u]))
-        arms_over = arm_ik(tap, tuple(th), (0.6, -0.5, 0.4), curl=0.05 + 0.3 * u, key="palm", sides="R",
-                           fing=(-0.8 * u, 1 - 0.6 * u, 0.4 * u))
+            Rt = D[c.r.bi("spine01")]          # on the front of the left shoulder, on the shirt
+            top = fam.shoulder(D, Hp, c, "L") + Rt @ np.array([-0.005, 0.105, -0.015])
+            return base * (1 - u) + top * u + (Rt @ Y) * 0.07 * math.sin(math.pi * u)
+        k = min(1.0, u * 1.6)
+        th = unit(np.array([-1.0, 0.15, 0.0]) * (1 - k) + np.array([-0.25, 1.0, 0.1]) * k)
+        arms_over = arm_ik(tap, tuple(th), (0.25 + 0.35 * k, -1.0 + 0.55 * k, 0.25 - 1.45 * k), curl=0.05 + 0.2 * u, key="palm", sides="R",
+                           fing=tuple(unit(np.array([0.0, 1.0, 0.0]) * (1 - k) + np.array([-1.0, 0.1, 0.35]) * k)))
         return fam.plank(c, down=0.0, elbows=False, equip=[MAT(-0.4)] + eq, arms_over=arms_over,
                          feet_w=0.4 * c.S, hands_on=True)
     if "pull through" in n or "pull-through" in n or "pull through" in (row.get("name_en") or "").lower():
@@ -652,8 +672,7 @@ def side_plank(c, t, L, row):
     arms = {"R": arm_fk((0.0, 0.0, -1), elbow=90, bend=(0, 1, 0), thumb="up", curl=0.3, world=True, sides="R")["R"]}
     arms["R"] = lambda D, Hp, c_: dict(ua=-Z, elbow=88, bend=Y, thumb=Z, curl=0.3, fing=Y + X * 0.3)
     arms.update(arm_fk((0.05, 0.0, 1.0), elbow=5, thumb="fwd", world=False, sides="L") if straight else
-                fam.arm_ik(lambda D, Hp, c_, sd: c.bp(D, Hp, "root", np.array([-0.17, 0.0, c.z_hip + 0.08])),
-                           (0, -1, 0), (-1, -0.5, 0.3), key="palm", curl=0.2, sides="L"))
+                fam.hand_on_hip(c))
     lg = {}
     for sd in "LR":
         lg[sd] = dict(thigh=None)
@@ -695,7 +714,7 @@ def mountain_climber(c, t, L, row):
     hw = None
     if any(e["kind"] == "bosu" for e in seq):
         hw = 0.44
-    fr = fam.plank(c, down=0.12, equip=[MAT(-0.4)] + seq, spine=(14 * kk, 0, 0), legs_over=None, hands_h=hh, feet_h=fh, hand_w=hw,
+    fr = fam.plank(c, down=0.02, equip=[MAT(-0.4)] + seq, spine=(14 * kk, 0, 0), legs_over=None, hands_h=hh, feet_h=fh, hand_w=hw,
                    hands_on=bool(seq) or None,
                    hip_raise=(0.015 + 0.08 * kk) * (0.3 if hh or fh else 1.0))
     b0 = fr.build
@@ -731,7 +750,7 @@ def pike(c, t, L, row, press=False, walk=False, dist=None, hip_h=None, heel=None
         return trx_plank(c, t, L, row)
     feet_y = 0.0
     if dist is None:
-        dist = 1.3 * c.S if not walk else L(0.9, 1.5) * c.S
+        dist = 1.36 * c.S if not walk else L(0.96, 1.55) * c.S
     hand_y = feet_y + dist
     if hip_h is None:
         hip_h = L(1.05, 1.0) * c.S if not walk else L(1.1, 0.8) * c.S
@@ -758,7 +777,8 @@ def pike(c, t, L, row, press=False, walk=False, dist=None, hip_h=None, heel=None
             pel = np.array([0, pel[1], ank[1] + math.sqrt(leg ** 2 - dy ** 2) - off[2]])
         pz_of[pitch] = pel[2]
         S = pel + R @ (sh_r - c.r.pc_rest)
-        want = c.Lpf * (0.98 if not press else L(0.98, 0.55))
+        to = np.array([0.0, hand_y - S[1], -S[2]])
+        want = c.straight(R, 0.98, to) if not press else L(c.straight(R, 0.98, to), c.Lpf * 0.55)
         d = np.linalg.norm((S - np.array([S[0], hand_y, 0.0]))[[1, 2]])
         # small pull toward a pitch that falls as the hands walk out: picks the
         # same branch from frame to frame when two pitches reach equally well
@@ -800,7 +820,7 @@ def bear_crawl(c, t, L, row):
     pz = T1 + 0.06 + 0.08
     sh_r = c.r.joint("upperarm01.R")
     dd = np.linalg.norm((sh_r - c.r.pc_rest)[[1, 2]])
-    pitch = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.Lpf * 0.96 - pz) / dd))))
+    pitch = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=0.96) - pz) / dd))))
     hand_y = (body_rot(pitch, 0, 0) @ (sh_r - c.r.pc_rest))[1] + 0.03
 
     def hand_r(D, Hp, c_, sd):
@@ -834,8 +854,8 @@ def reverse_plank(c, t, L, row):
     else:
         legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.1, 0.8 * c.S, 0.075]), fdir=np.array([0, 0.3, 1]),
                          fup=np.array([0, -1, 0.1]), pole=np.array([0, 0, 1])) for sd in "LR"}
-        pitch = L(-50, -78)
-        pz = L(0.18, 0.42) * c.S
+        pitch = L(-50, -79)
+        pz = L(0.18, 0.455) * c.S
     spine = (0, 0, 0)
     if elbows and not crab:
         # forearms flat on the mat under the shoulders: the shoulder height is
@@ -890,12 +910,12 @@ def quadruped(c, t, L, row, legs_over=None, arms_over=None, spine=(0, 0, 0), hov
     pz = T1 + 0.06 + (0.08 if hover else 0)
     sh_r = c.r.joint("upperarm01.R")
     d = np.linalg.norm((sh_r - c.r.pc_rest)[[1, 2]])
-    sz = c.Lpf * 0.96 - drop
+    sz = c.straight(k=0.96) - drop
     pitch = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (sz - pz) / d))))
     R = body_rot(pitch, 0, 0)
     S = R @ (sh_r - c.r.pc_rest)
     hand_y = S[1] + 0.03
-    arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.55, hand_y), (-1, 0.2, 0),
+    arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.55, hand_y, k=0.99 * c.straight(k=1.0) / c.Lpf), (-1, 0.2, 0),
                   (0.2, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0))
     if arms_over:
         arms.update(arms_over)
@@ -973,7 +993,7 @@ def cat_cow(c, t, L, row):
         return thread_needle(c, t, L, row)
     sp = L(-22, 28)
     # the pelvis tilts against the spine so the shoulders stay over the hands
-    return quadruped(c, t, L, row, spine=(sp, 0, 0), neck=(L(-30, 30), 0, 0), sit_back=0.8 * sp, drop=0.05)
+    return quadruped(c, t, L, row, spine=(sp, 0, 0), neck=(L(-30, 30), 0, 0), sit_back=0.8 * sp, drop=0.015)
 
 
 def thread_needle(c, t, L, row):
@@ -1017,7 +1037,7 @@ def adductor_rockback(c, t, L, row):
     sh_r = c.r.joint("upperarm01.R")
     d = np.linalg.norm((sh_r - c.r.pc_rest)[[1, 2]])
     pz0 = T1 + 0.06
-    pitch0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.Lpf * 0.96 - pz0) / d))))
+    pitch0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=0.96) - pz0) / d))))
     S0 = body_rot(pitch0, 0, 0) @ (sh_r - c.r.pc_rest)
     hand_y = S0[1] + 0.03
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * c.sw * 0.55, hand_y, 0.004]), (-1, 0.2, 0),
@@ -1051,7 +1071,7 @@ def child_pose(c, t, L, row):
                   (-1, 0, 0), (0.2, 0, 1), key="palm", curl=0.0, fing=(0, 1, 0))
     sh_r = c.r.joint("upperarm01.R")
     d = np.linalg.norm((sh_r - c.r.pc_rest)[[1, 2]])
-    p0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.Lpf * 0.93 - T1 - 0.06) / d))))   # all-fours start
+    p0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=0.95) - T1 - 0.06) / d))))   # all-fours start
     return c.stand(legs, pz=L(T1 + 0.06, 0.3), py=L(0.0, -0.32), pel=(L(p0, 80), 0, 0), spine=(L(0, 26), 0, 0),
                    neck=(L(0, 15), 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.1)],
                    settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)], planted=())
@@ -1075,7 +1095,7 @@ def superman(c, t, L, row):
     alt = "alternating" in n
     lift = L(0, 1)
     legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.06, -1, 0.02 + 0.25 * lift * (1 if not alt or sd == "L" else 0)]),
-                     knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, -0.2, -1]) * -1, fup=np.array([0, -1, 0.3]))
+                     knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, -1, -0.45]))
             for sd in "LR"}
     y_t = (0.0, 0.0)
     if "y" in n.split() or "prone y" in n or "scaption" in n:
@@ -1113,7 +1133,7 @@ def superman(c, t, L, row):
                        equip=eq, settle=[("floor_part", c._region("noarms"), -0.002)], planted=())
     if "neck" in nm:      # prone, forehead lifts off the mat; arms and legs stay down
         legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.06, -1, 0.02]), knee=4, kbend=np.array([0, 0, 1]),
-                         fdir=np.array([0, 0.2, 1]), fup=np.array([0, -1, 0.3])) for sd in "LR"}
+                         fdir=np.array([0, -1, -0.45])) for sd in "LR"}
         arms = arm_fk((0.15, -1.0, 0.03), elbow=6, thumb="in", world=True)
         return fam.floor_body(c, pitch=90, legs=legs, arms=arms, spine=(L(0, -6), 0, 0), neck=(L(10, -35), 0, 0),
                               equip=eq)
@@ -1124,7 +1144,7 @@ def superman(c, t, L, row):
         sw = L(-1.0, 1.0) if swim else lift
         up = {"R": max(0.0, sw), "L": max(0.0, -sw) if swim else 0.0}
         legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.06, -1, 0.02 + 0.28 * up["L" if sd == "R" else "R"]]),
-                         knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, 0.2, 1]), fup=np.array([0, -1, 0.3]))
+                         knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, -1, -0.45]))
                 for sd in "LR"}
         arms = {}
         for sd in "LR":
@@ -1136,6 +1156,19 @@ def superman(c, t, L, row):
 
 
 # ================================================================ side lying
+def side_arms(c, D, Hp, top="floor"):
+    """Arms of a body that lies on its left side: the left palm under the side of the head with the elbow beyond it, the
+    right palm on the floor in front of the chest with the elbow in front (or on the hip)."""
+    R0 = D[c.r.bi("root")]
+    hd = c.bp(D, Hp, "head", np.array([-0.086 * c.S, c.r.joint("head")[1] - 0.01, c.z_head + 0.055 * c.S]))
+    sh = c.J(D, Hp, "upperarm01.R")
+    a = {"L": dict(palm=hd, thumb=R0 @ np.array([0.0, 1.0, -0.2]), fing=R0 @ np.array([0.0, -0.45, 1.0]), pole=R0 @ np.array([-0.15, 0.5, 1.0]), curl=0.18)}
+    if top == "floor":
+        a["R"] = dict(palm=np.array([sh[0], sh[1], 0.0]) + R0 @ np.array([0.0, 0.31 * c.S, -0.10 * c.S]) + Z * 0.004, thumb=R0 @ Z, fing=R0 @ np.array([0, 1.0, 0.45]),
+                      pole=R0 @ np.array([0.55, 1.0, -0.25]), curl=0.06)
+    return a
+
+
 def side_lying(c, legs, arms=None, roll=-90, equip=(), spine=(0, 0, 0), knees=None):
     """Lying on the left side (right side up), facing +Y."""
     return fam.floor_body(c, pitch=0, roll=roll, legs=legs, arms=arms, spine=spine, equip=[MAT(0)] + list(equip))
@@ -1177,10 +1210,7 @@ def clam(c, t, L, row):
             pole = rot(ax, -open_deg) @ p0
         legs["R"] = dict(ankle=tgt, fdir=toes, fup=-shL, pole=pole)
         spec["leg"] = legs
-        spec["arm"] = {"L": dict(ua=unit(R0 @ np.array([-0.1, 0.1, 1.0])), elbow=110, bend=R0 @ np.array([1, 0.2, 0]),
-                                 thumb=R0 @ Y, curl=0.3),
-                       "R": dict(palm=c.bp(D, Hp, "root", np.array([0.0, 0.18, c.z_hip + 0.12])) + Z * 0.0,
-                                 thumb=-Z, fing=R0 @ Y, pole=R0 @ np.array([1, -0.5, 0]), curl=0.1)}
+        spec["arm"] = side_arms(c, D, Hp)
         return spec, eq, ex
     fr.build = build
     return fr
@@ -1206,10 +1236,7 @@ def side_leg_raise(c, t, L, row):
                            kbend=np.array([0, -1, 0]))
         spec["leg"] = fam.legs_rel(c, D, lr)
         R0 = D[c.r.bi("root")]
-        spec["arm"] = {"L": dict(ua=unit(R0 @ np.array([-0.1, 0.1, 1.0])), elbow=110, bend=R0 @ np.array([1, 0.2, 0]),
-                                 thumb=R0 @ Y, curl=0.3),
-                       "R": dict(palm=c.J(D, Hp, "upperarm01.R") * np.array([1, 1, 0]) + np.array([0.15, 0.2, 0.004]), thumb=-X, fing=Y,
-                                 pole=np.array([0, -0.3, 1]), curl=0.1)}
+        spec["arm"] = side_arms(c, D, Hp)
         return spec, eq, ex
     fr.build = build
     return fr
@@ -1370,7 +1397,7 @@ def elev_pike(c, u, row, mode):
     pc = r.pc_rest
     tl = np.linalg.norm((sh_r - hj_r)[[1, 2]])
     leg = np.linalg.norm(hj_r - an_r) * 0.99
-    S = np.array([0.0, 0.02, c.Lpf * 0.975 * math.sqrt(max(1 - ((hw - c.sw) / 2 / c.Lpf) ** 2, 0.5))])
+    S = np.array([0.0, 0.02, (c.Lpf * 0.98 + c.girdle((0.0, 1.0 - 0.8 * u, u))) * math.sqrt(max(1 - ((hw - c.sw) / 2 / c.Lpf) ** 2, 0.5))])
     ank_z = 0.68 if mode == "ball" else 0.47
     # straight plank: hips on the line from the shoulders to the ankles
     dz = S[2] - ank_z
@@ -1429,9 +1456,9 @@ def ball_pull_in(c, t, L, row):
     u = L(0.0, 1.0)
     hw = c.sw * 1.15
     sh_r = c.r.joint("upperarm01.R")
-    sz = c.Lpf * 0.97
     pitch = 101.0 + 33.0 * u
     R = body_rot(pitch, 0, 0)
+    sz = c.straight(R, 0.98)
     S = np.array([sh_r[0], 0.0, sz])
     pel = S - R @ (sh_r - c.r.pc_rest)
     ball_y = (-0.95 + 0.2 * u) * c.S

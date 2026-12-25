@@ -135,6 +135,32 @@ class Ctx:
         D, Hp, _ = self.r.solve(s)
         return D, Hp
 
+    def girdle(self, d):
+        """How far the shoulder joint moves along a straight arm that points in direction d (frame of the chest, right side) when
+        the shoulder girdle goes with it (Rig.solve): a body on straight arms stands that much further from its hands."""
+        d = unit(np.asarray(d, float))
+        e = float(np.clip(0.3 * (math.degrees(math.asin(np.clip(d[2], -1, 1))) + 15), 0, 22))
+        p = float(np.clip(12 * d[1], -6, 10))
+        v = self.r.joint("upperarm01.R") - self.r.joint("clavicle.R")
+        return float((rot(Y, -e) @ rot(Z, p) @ v - v) @ d)
+
+    def straight(self, R=None, k=0.985, to=(0.0, 0.0, -1.0)):
+        """Distance from the shoulders to the hands when a body with chest frame R stands on straight arms, palms on the floor
+        (to: where the arms point in the room; straight down unless told otherwise)."""
+        d = (0, 1, 0) if R is None else np.asarray(R, float).T @ unit(np.asarray(to, float))
+        return self.Lpf * k + self.girdle(d)
+
+    def hang_z(self, name="bar_hang", hk=0.996, pitch=1, **k):
+        """Height of a bar that hangs in both hands when the body has stood up straight, knees locked."""
+        k = {a: b for a, b in k.items() if b is not None}
+        ck = ("hang_z", name, hk, pitch, tuple(sorted(k.items())))
+        cache = self.__dict__.setdefault("_cache", {})
+        if ck not in cache:
+            D, Hp = self.torso(dict(pelvis=np.array([0.0, 0.0, self.pz * hk]), pel=(pitch, 0, 0), leg={
+                sd: dict(thigh=np.array([0.0, 0.0, -1.0]), knee=2) for sd in "LR"}))
+            cache[ck] = float(self.hold(name, D, Hp, k)[2]["bar"][2])
+        return cache[ck]
+
     def ankle_rise(self, heel):
         fr = self.r.foot_rest["R"]
         v = fr["ankle"] - fr["ball"]
@@ -178,13 +204,15 @@ class Ctx:
     # ------------------------------------------------------------ pipeline
     def run(self, fr, iters=7, warm=None):
         r = self.r
-        self.adj = np.zeros(3) if warm is None else np.asarray(warm, float).copy()
+        self.adj = np.zeros(3) if warm is None else np.asarray(warm, float) * self._steered(fr)
         if warm is not None:
             iters = max(iters, 10)
         D = Hp = None
+        lock = getattr(fr, "lock", not any(cn[0] == "reach_arms" for cn in fr.cons))      # (hands on a fixed bar stay where they are)
         for outer in range(10 if fr.settle else 1):
             for it in range(iters):
                 spec, equip, extra = fr.build()
+                spec["lock"] = lock
                 D, Hp, info = r.solve(spec)
                 delta = np.zeros(3)
                 for c in fr.cons:
@@ -212,6 +240,7 @@ class Ctx:
                 break
             self.adj = self.adj + delta
         spec, equip, extra = fr.build()
+        spec["lock"] = lock
         D, Hp, info = r.solve(spec)
         verts = r.skin(D, Hp)
         # a free (FK) leg must not dig its foot into the floor: bend the knee
@@ -243,7 +272,7 @@ class Ctx:
             Lg["knee"] = k0 + hi
             D, Hp, info = r.solve(spec)
             verts = r.skin(D, Hp)
-        equip = self._attach(equip, D, Hp)
+        equip = self._attach(self._follow(equip, spec, info), D, Hp)
         info["spec"] = spec
         info["extra"] = extra
         info["planted"] = fr.planted
@@ -251,6 +280,23 @@ class Ctx:
         info["adj"] = self.adj.copy()
         info["contacts"] = list(getattr(fr, "contacts", []))
         return Pose(D, Hp, verts, equip, info)
+
+    @staticmethod
+    def _steered(fr):
+        """The directions (x, y, z) in which this frame itself decides where the pelvis goes.  Only there may the solution of
+        the phase before serve as a start: anywhere else the pelvis would stay pushed where that phase had needed it."""
+        ax = np.zeros(3)
+        for c in fr.cons:
+            if c[0] == "com":
+                ax[list(c[2])] = 1
+            elif c[0] == "joint":
+                ax[c[2]] = 1
+            elif c[0] == "call":
+                ax[:] = 1
+        for s in fr.settle:
+            n = np.abs(unit(np.asarray(s[2], float))) if s[0] == "plane" else np.array([0, 0, 1.0])
+            ax[n > 0.02] = 1
+        return ax
 
     def _region(self, name):
         if not hasattr(self, "_rg"):
@@ -287,6 +333,25 @@ class Ctx:
         hr = r.hand_rest[sd]
         i = r.bi(f"wrist.{sd}")
         return Hp[i] + D[i] @ hr["grip"], D[i] @ hr["F"]
+
+    @staticmethod
+    def _follow(equip, spec, info):
+        """A bar or ball that is placed by itself between both hands goes up with them (see Rig._lockout)."""
+        sh = info.get("arm_shift") or {}
+        a = spec.get("arm", {})
+        if len(sh) < 2 or not all("grip" in a.get(sd, {}) for sd in "LR"):
+            return equip
+        d = 0.5 * (sh["L"] + sh["R"])
+        g = 0.5 * (np.asarray(a["L"]["grip"], float) + np.asarray(a["R"]["grip"], float))
+        out = []
+        for e in equip:
+            if e.get("kind") != "_seg" and e.get("M") is not None and not e.get("hand") and not e.get("bone") and e.get("pivot") is None and \
+                    np.linalg.norm(np.asarray(e["M"], float)[:3, 3] - g) < 0.13:
+                M = np.asarray(e["M"], float).copy()
+                M[:3, 3] += d
+                e = dict(e, M=M)
+            out.append(e)
+        return out
 
     def _attach(self, equip, D, Hp):
         out = []
@@ -471,9 +536,11 @@ class Ctx:
         elif name == "hips":
             for sd in "LR":
                 s = SIDES[sd]
-                p = self.bp(D, Hp, "root", np.array([s * 0.15 * self.S, 0.0, self.z_hip + 0.1]))
-                arms[sd] = dict(palm=p + lat * s * 0.02, thumb=-fwd, fing=-up * 0.3 + fwd, pole=lat * s - fwd * 0.3,
-                                curl=0.2)
+                # on the side of the hip, on the clothes: fingers forward and down, elbow out (frame of the pelvis)
+                Rp, i = D[r.bi("root")], r.bi("root")
+                p = Hp[i] + Rp @ (np.array([s * 0.199, 0.055, 0.075]) * self.S)
+                arms[sd] = dict(palm=p, thumb=Rp @ np.array([0.0, 0.3, 1.0]), fing=Rp @ np.array([-s * 0.2, 0.8, -0.55]),
+                                pole=Rp @ np.array([s, -0.55, 0.0]), curl=0.3)
         elif name == "fwd":
             for sd in "LR":
                 arms[sd] = dict(ua=self.arm_dir(D, (0.05, 1, 0.05), sd), elbow=5, bend=up, thumb="up", curl=0.1)
@@ -528,6 +595,14 @@ class Ctx:
                 eq.append(E("dumbbell", c, frame3(up, fwd), eid="db", dyn=True))
             else:
                 eq.append(E("kettlebell", c + up * 0.05, frame3(lat, fwd), eid="kb", dyn=True))
+            ex["load"] = c
+        elif name == "mb_oh":            # a medicine ball held overhead in straight arms, palms on its sides
+            mid = 0.5 * (sh["L"] + sh["R"])
+            c = mid + Z * (self.Lh * 0.93) + fwd * 0.03
+            for sd in "LR":
+                s = SIDES[sd]
+                arms[sd] = dict(palm=c + lat * s * 0.112, thumb=-fwd, fing=Z, pole=lat * s * 0.6 + fwd * 0.8, curl=0.25)
+            eq.append(E("medball", c, frame3(lat, fwd), eid="mb", dyn=True))
             ex["load"] = c
         elif name in ("medball", "plate_chest"):
             c = self.lmk(D, Hp, "goblet") + fwd * 0.04

@@ -44,7 +44,8 @@ def band_to_feet(c, legs, sides="LR"):
     out = []
     for sd in sides:
         b = legs[sd]["ball"] if "ball" in legs.get(sd, {}) else np.array([SIDES[sd] * 0.15, 0, 0])
-        out.append(seg(f"band{sd}", f"grip{sd}", b + np.array([0, -0.05, 0.004]), 0.008, "band"))
+        yaw = math.radians(legs[sd].get("yaw", 0) * SIDES[sd]) if "ball" in legs.get(sd, {}) else 0.0
+        out.append(seg(f"band{sd}", f"grip{sd}", b + np.array([math.sin(yaw) * 0.035, math.cos(yaw) * 0.035, 0.004]), 0.008, "band"))
     return out
 
 
@@ -59,7 +60,7 @@ def squat_hold(c, row, default="fwd"):
         if "kettlebell" in n:
             return "kb_oh1", 0.3
         if "medicine" in n:
-            return "medball", 0.2
+            return "mb_oh", 0.2
         return "oh_bar", 0.4
     if "zercher" in n:
         return "zercher", 0.5
@@ -144,9 +145,11 @@ def sumo_squat(c, t, L, row):
     if has(row, "dumbbell", "kettlebell"):
         kb = has(row, "kettlebell")
 
+        a = math.radians(L(19, 6))           # in front of the thighs, not between them
+
         def tgt(D, Hp, c_, sd):
             m = fam.sh_mid(D, Hp, c)
-            return m - Z * (c.Lh * 0.97) + X * SIDES[sd] * 0.035
+            return m + (Y * math.sin(a) - Z * math.cos(a)) * (c.Lh * 0.97) + X * SIDES[sd] * 0.035
         arms = arm_ik(tgt, (0, 1, 0), (1, -0.3, 0), curl=0.85, fing=(0, 0, -1))
         eq = [H("kettlebell" if kb else "dumbbell", "C", "kb" if kb else "vert", eid="w",
                 off=(0, 0, 0) if kb else (0, 0, -0.1))]
@@ -264,8 +267,14 @@ def lunge_core(c, t, L, row, split, back_heel=55, depth=0.6, front="R", move=Non
     if h == "band_sh":
         extra += band_to_feet(c, legs, sides=front)
     wsup = (0.42, 0.58) if front == "R" else (0.58, 0.42)
-    return legs, dict(hk=L(0.985, depth) if move is None else None, pel=(L(2, pitch), 0, 0), hold=h, load=load,
-                      equip=extra, planted=planted, wsupport=wsup, neck=(L(0, -8), 0, 0))
+    kw = dict(hk=L(0.985, depth) if move is None else None, pel=(L(2, pitch), 0, 0), hold=h, load=load,
+              equip=extra, planted=planted, wsupport=wsup, neck=(L(0, -8), 0, 0))
+    if has(row, "trx"):                  # both hands on the handles in front of the chest, the straps run up and forward
+        reach = 0.72
+        kw["hold"] = "none"
+        kw["arms"] = trx_arms(c, reach)
+        kw["equip"] = kw["equip"] + trx_straps(c, np.array([0.0, 1.35 * c.S, 2.4]))
+    return legs, kw
 
 
 @tpl("split_squat", (88, 6))
@@ -274,10 +283,6 @@ def split_squat(c, t, L, row):
     if has(row, "smith"):
         kw["hold"] = "smith_bar"
         kw["equip"].append(E("smith", (0, 0.0, 0), eid="smith"))
-    if has(row, "trx"):
-        kw["hold"] = "none"
-        kw["arms"] = trx_arms(c, 0.55)
-        kw["equip"] += trx_straps(c)
     return c.stand(legs, **kw)
 
 
@@ -376,13 +381,24 @@ def step_up(c, t, L, row):
 
 
 # ================================================================== hinges
+def pull(c, z, top, pitch):
+    """A bar pulled up from the floor, by its height: the back keeps its angle until the bar has passed the knees, then
+    the hips come through; the bar stays close to the shins and ends against the thighs.  -> (pitch of the back, angle of
+    the arms, 0..1 how far the body has come up)."""
+    knee = 0.56 * c.S
+    on = float(np.clip((z - knee) / max(top - knee, 0.05), 0, 1))
+    on = on * on * (3 - 2 * on)
+    low = float(np.clip((z - PLATE_R) / (knee - PLATE_R), 0, 1))
+    return (pitch - 4 * low) * (1 - on) + 1 * on, -10 * (1 - on) + 15 * on, on
+
+
 @tpl("deadlift", (62, 8))
 def deadlift(c, t, L, row):
     n = eqw(row)
     if "trap bar" in n or "hex" in n:
         legs = c.feet(w=c.hw * 1.15, toe=10)
         return c.stand(legs, pel=(L(32, 1), 0, 0), neck=(L(-25, 0), 0, 0), hold="trap", balance="bar",
-                       bar_z=L(PLATE_R, c.z_sh - c.Lh - 0.012))
+                       bar_z=L(PLATE_R, c.hang_z("trap")))
     if "dumbbell" in n or "kettlebell" in n:
         if "suitcase" in n or "single" in n:
             legs = c.feet(w=c.hw * 1.0, toe=8)
@@ -400,28 +416,33 @@ def deadlift(c, t, L, row):
     if "snatch" in n:
         gw = c.sw * 2.2
     legs = c.feet(w=w, toe=toe)
-    k = dict(arm_ang=L(-9, 0))
-    if gw:
-        k["gw"] = gw
-    start_z = PLATE_R
+    start_z, top_z = PLATE_R, c.hang_z(gw=gw, arm_ang=15)
     eq = []
     if "elevated" in n or "deficit" in n:
         for sd in legs:
             legs[sd]["ball"] = legs[sd]["ball"] + np.array([0, 0, 0.1])
             legs[sd]["surf"] = 0.1
+        top_z += 0.1
         eq.append(E("step", (0, 0.0, 0), eid="plat", height=0.1))
     if "rack pull" in n:
         start_z = 0.5 * c.S
         eq.append(E("rack", (0, 0.05, 0), eid="rack", safeties=start_z - 0.04, hooks=1.3 * c.S))
     if "band" in n:
-        legs2 = legs
-        return c.stand(legs, pel=(L(45, 1), 0, 0), neck=(L(-30, 0), 0, 0), hold=("bar_hang", dict(arm_ang=L(-6, 0), noeq="barbell" not in n)),
-                       balance="bar", hk=L(0.68, 0.99), equip=band_to_feet(c, legs))
+        k = dict(arm_ang=L(-6, 15), noeq="barbell" not in n)
+        if gw:
+            k["gw"] = c.sw * 0.6
+        return c.stand(legs, pel=(L(45, 1), 0, 0), neck=(L(-30, 0), 0, 0), hold=("bar_hang", k),
+                       balance="bar", shoulder_y=L(0, 0.04), hk=L(0.68, 0.99), equip=band_to_feet(c, legs))
     hold = "bar_hang"
     if "pvc" in n:
         hold = "pvc_hang"
-    return c.stand(legs, pel=(L(52 if "sumo" not in n else 34, 1), 0, 0), neck=(L(-38, 0), 0, 0),
-                   hold=(hold, k), balance="bar", bar_z=L(start_z, c.z_sh - c.Lh - 0.012), equip=eq)
+    z = L(start_z, top_z)
+    pitch, ang, on = pull(c, z, top_z, 42 if "sumo" in n else 55)
+    k = dict(arm_ang=ang)
+    if gw:
+        k["gw"] = gw
+    return c.stand(legs, pel=(pitch, 0, 0), neck=(-0.72 * pitch, 0, 0),
+                   hold=(hold, k), balance="bar", shoulder_y=0.045 * on, bar_z=z, equip=eq)
 
 
 @tpl("romanian_deadlift", (62, 8))
@@ -429,23 +450,24 @@ def romanian_deadlift(c, t, L, row):
     n = eqw(row)
     legs = c.feet(w=c.hw * 1.0 + 0.02, toe=6)
     stiff = "stiff" in n
-    hold = ("bar_hang", dict(arm_ang=L(0, -4)))
+    ang = L(15, -9)                  # against the thighs at the top, close to the shins at the bottom
+    hold = ("bar_hang", dict(arm_ang=ang))
     if "dumbbell" in n:
         hold = ("db_side", dict(spread=0.1, fy=0.06))
     elif "kettlebell" in n or "medicine" in n:
         hold = "kb_side" if "kettlebell" in n else "medball"
     elif "pvc" in n:
-        hold = ("pvc_hang", dict(arm_ang=L(0, -4)))
+        hold = ("pvc_hang", dict(arm_ang=ang))
     elif "landmine" in n:
         hold = "landmine"
     elif "band" in n and "barbell" not in n:
-        hold = ("bar_hang", dict(arm_ang=L(0, -4), noeq=True))   # band under the feet, handles in the hands
+        hold = ("bar_hang", dict(arm_ang=ang, noeq=True))   # band under the feet, handles in the hands
     eq = []
     if "band" in n:
         eq = band_to_feet(c, legs)
     if "smith" in n:
         eq.append(E("smith", (0, 0.05, 0), eid="smith"))
-        hold = ("bar_hang", dict(arm_ang=L(0, -4)))
+        hold = ("bar_hang", dict(arm_ang=ang))
     return c.stand(legs, hk=L(0.985, 0.93 if stiff else 0.88), pel=(L(2, 72 if stiff else 66), 0, 0),
                    spine=(L(0, 6), 0, 0), neck=(L(0, -30), 0, 0), hold=hold, balance="com", load=0.25, equip=eq)
 
@@ -492,7 +514,8 @@ def single_leg_rdl(c, t, L, row):
 @tpl("kb_swing", "side")
 def kb_swing(c, t, L, row):
     legs = c.feet(w=c.hw * 1.6, toe=18)
-    single = "single" in eqw(row) or "alternating" in eqw(row)
+    nm = (row.get("name_en") or "").lower().replace("-", " ")
+    single = "one arm" in nm or "single arm" in nm or "alternating" in nm      # ("kettlebell single" is the bell, not the hand)
     american = "american" in eqw(row)
     ang = L(-0.9, 0.0 if not american else 1.0)  # arm direction: back between legs -> forward/up
 
@@ -506,7 +529,7 @@ def kb_swing(c, t, L, row):
     sides = "R" if single else "LR"
     arms = arm_ik(tgt, (0, 0, 1), (1, 0, 0.3), curl=0.9, sides=sides)
     if single:
-        arms.update(arm_fk((0.2, 0.0, -1), elbow=10, sides="L"))
+        arms.update(arm_fk((0.62, -0.3, -1), elbow=14, sides="L"))
     eq = [H("kettlebell", "R" if single else "C", "kb", eid="kb", off=(0, 0, 0.02))]
     return c.stand(legs, hk=L(0.8, 0.99), pel=(L(62, -2), 0, 0), spine=(L(4, 0), 0, 0), neck=(L(-30, 0), 0, 0),
                    arms=arms, equip=eq, balance="com", load=0.1)
@@ -983,8 +1006,8 @@ def lying_leg_curl(c, t, L, row):
     def lg(sd):
         return dict(thigh=np.array([SIDES[sd] * 0.06, -1, -0.04]), knee=k, kbend=np.array([0, 0, 1]),
                     fdir=np.array([0, -0.3, -1]))
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.12, 0.65, 0.8]), (-1, 0, 0), (0.4, -1, 0.6),
-                  curl=0.9, fing=(0, 0, 1))
+    arms = arm_ik(lambda D, Hp, c_, sd: fam.shoulder(D, Hp, c, sd) + np.array([SIDES[sd] * 0.09, 0.27 * c.S, -0.2 * c.S]), (0, 1, 0),
+                  (1, -0.35, 0.1), curl=0.9, fing=(0, 0.25, -1))
     if "band" in n and "ball" not in n:
         # prone on the mat, forehead on the folded forearms; one ankle curls
         # against a band running back to a low post behind the feet

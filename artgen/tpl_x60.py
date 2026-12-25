@@ -161,10 +161,7 @@ def _head_loop(c, fr, anchor, front):
 
 def _hips(c):
     """Hands on the hips: the body stays still and only the head moves."""
-    def g(D, Hp, c_, sd):
-        return Hp[c.r.bi("root")] + D[c.r.bi("root")] @ np.array([SIDES[sd] * 0.17 * c.S, 0.03, 0.06 * c.S])
-    return arm_ik(g, lambda D, Hp, c_, sd: -Y, lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.55, 0]), key="palm", curl=0.35,
-                  fing=lambda D, Hp, c_, sd: np.array([-SIDES[sd] * 0.5, 0.75, -0.45]))
+    return fam.hand_on_hip(c, sides="LR")
 
 
 @x("standing-band-neck-flexion")
@@ -208,8 +205,8 @@ def side_neck(c, t, L, row):
         spec["leg"] = fam.legs_rel(c, D, {sd: dict(thigh=np.array([SIDES[sd] * 0.03, 0.5 if sd == "R" else 0.35, -1]), knee=58 if sd == "R" else 42,
                                                    kbend=np.array([0, -1, 0]), fdir=np.array([0, 1, -0.3])) for sd in "LR"})
         spec["arm"] = {"L": dict(ua=unit(R0 @ np.array([-0.06, 1.0, 0.12])), elbow=24, bend=R0 @ np.array([0.2, 0.1, 1]), thumb=R0 @ X, curl=0.25),
-                       "R": dict(palm=c.J(D, Hp, "upperarm01.R") * np.array([1, 1, 0]) + np.array([0.12, 0.26, 0.004]), thumb=-X, fing=Y,
-                                 pole=np.array([0, -0.3, 1]), curl=0.1)}
+                       "R": dict(palm=c.J(D, Hp, "upperarm01.R") * np.array([1, 1, 0]) + np.array([0.10, 0.37 * c.S, 0.004]), thumb=-X, fing=Y,
+                                 pole=np.array([0.1, 1.0, 0.5]), curl=0.1)}
         spec["neck"] = (0, L(-26, 16), 0)
         return spec, eq, ex
     fr.build = build

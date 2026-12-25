@@ -19,6 +19,10 @@ Z = np.array([0, 0, 1.0])
 SIDES = {"L": -1, "R": 1}
 
 
+TWIST = 100.0       # a forearm turns this far from the neutral grip either way (degrees)
+WRIST = 86.0        # and a wrist bends this far
+
+
 def unit(v):
     v = np.asarray(v, dtype=float)
     n = np.linalg.norm(v)
@@ -247,7 +251,12 @@ class Rig:
                 Dloc[ic] = Rc @ torso_R
                 Dloc[self.bi(f"shoulder01.{sd}")] = Dloc[ic]
                 fk()
-                ua_dir = self._solve_arm(sd, A, D, Hp, Dloc, torso_R, info)
+                S_now = Hp[self.bi(f"upperarm01.{sd}")].copy()
+                if it == 0:
+                    S_low, B = S_now, A
+                elif spec.get("lock", True):
+                    B = self._lockout(sd, A, S_low, S_now, auto_e, info)
+                ua_dir = self._solve_arm(sd, B, D, Hp, Dloc, torso_R, info)
                 fk()
                 loc = torso_R.T @ ua_dir
                 elev = math.degrees(math.asin(max(-1, min(1, loc[2]))))
@@ -266,6 +275,22 @@ class Rig:
         self._last = (D.copy(), Hp.copy())
         info["com"] = self.com(D, Hp)
         return D.copy(), Hp.copy(), info
+
+    def _lockout(self, sd, A, S0, S1, e, info):
+        """A straight arm overhead stays straight: raising the arm lifts the shoulder by some centimetres, and a grip that was
+        meant at arm's length goes up with it (instead of leaving the elbow bent)."""
+        if "grip" not in A or "ua" in A or e < 9:
+            return A
+        hr, dm = self.hand_rest[sd], self.dims[sd]
+        full = dm["L1"] + dm["L2"] + float(hr["grip"] @ hr["F"][:, 0])
+        T = np.asarray(A["grip"], float)
+        ss = lambda x, a, b: (lambda q: q * q * (3 - 2 * q))(min(1.0, max(0.0, (x - a) / (b - a))))
+        w = ss(np.linalg.norm(T - S0) / full, 0.86, 0.94) * ss(e, 9, 17)
+        if w <= 0:
+            return A
+        d = (S1 - S0) * w
+        info.setdefault("arm_shift", {})[sd] = d
+        return dict(A, grip=T + d)
 
     # ------------------------------------------------------------- limbs
     def _ik(self, S, T, L1, L2, pole):
@@ -310,38 +335,34 @@ class Rig:
             target = A.get("grip", A.get("palm", A.get("wrist")))
             key = "grip" if "grip" in A else ("palm" if "palm" in A else "wrist")
             fa_guess = unit(target - S)
-            for _ in range(3):
-                Fh = self.hand_axes(fing if fing is not None else fa_guess, thumb, sd)
-                Rh = Fh @ hr["F"].T
-                Wt = target - (Rh @ hr[key] if key != "wrist" else 0)
-                E, Wc, err = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
-                fa_guess = unit(Wc - E)
+            for turn in range(2):
+                for _ in range(3):
+                    Fh = self.hand_axes(fing if fing is not None else fa_guess, thumb, sd)
+                    if fing is not None:
+                        Fh = self._wrist(Fh, fa_guess, key, sd)
+                    Rh = Fh @ hr["F"].T
+                    Wt = target - (Rh @ hr[key] if key != "wrist" else 0)
+                    E, Wc, err = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
+                    fa_guess = unit(Wc - E)
+                if turn == 0:
+                    new = self._elbow(sd, S, Wt, Fh, pole, dm, torso_R, fing is not None)
+                    if new is None:
+                        break
+                    pole = new
         E, Wc, err = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
         info["ik_err"] = max(info["ik_err"], err)
         info.setdefault("arm_err", {})[sd] = err
         Rh = Fh @ hr["F"].T
         # upper arm
-        a0, b0 = unit(Er - Sr), orth(Wr - Er, unit(Er - Sr))
-        a1 = unit(E - S)
-        b1 = orth(Wc - E, a1)
-        if np.linalg.norm(b1) < 1e-6:
-            b1 = orth(-pole, a1)
-        Rua = frame(a1, b1) @ frame(a0, b0).T
+        a1, f1, Rua, Rh_hinge, ang = self._hinge(sd, S, E, Wc, pole, Fh)
+        if "ua" in A and abs(ang) > TWIST:           # a free hand turns no further than the forearm can take it
+            Rb = rot(f1, math.copysign(TWIST, ang) - ang)
+            Fh, Rh, ang = Rb @ Fh, Rb @ Rh, math.copysign(TWIST, ang)
         for b in ("upperarm01", "upperarm02"):
             Dloc[self.bi(f"{b}.{sd}")] = Rua
         # shoulder01 bone: half-way between clavicle and arm for smoother deltoid
         ic = self.bi(f"clavicle.{sd}")
         Dloc[self.bi(f"shoulder01.{sd}")] = Dloc.get(ic, torso_R)
-        # forearm: hinge then distribute twist toward the hand
-        n0 = np.cross(a0, b0)
-        n1 = np.cross(a1, b1)
-        f0 = unit(Wr - Er)
-        f1 = unit(Wc - E)
-        Rh_hinge = frame(f1, np.cross(n1, f1)) @ frame(f0, np.cross(n0, f0)).T
-        t_rest = orth(hr["F"][:, 1], f0)
-        t_hinge = orth(Rh_hinge @ t_rest, f1)
-        t_goal = orth(Fh[:, 1], f1)
-        ang = math.degrees(math.atan2(np.dot(np.cross(t_hinge, t_goal), f1), np.dot(t_hinge, t_goal)))
         # forearm twist near +-180 degrees: keep the branch closest to the
         # previous solve so the forearm does not spin round between frames
         last = getattr(self, "_twist", {}).get(sd)
@@ -354,6 +375,92 @@ class Rig:
         Dloc[self.bi(f"lowerarm02.{sd}")] = rot(f1, ang * 0.8) @ Rh_hinge
         Dloc[self.bi(f"wrist.{sd}")] = Rh
         return a1
+
+    def _wrist(self, Fh, fa, key, sd):
+        """The hand as asked for, within the reach of the wrist.  A fist round a handle may turn about the handle: at most 60
+        degrees away from the line of the forearm.  A flat palm may turn on its surface: until the wrist bends no more than it can."""
+        y, t, n = Fh[:, 0], Fh[:, 1], Fh[:, 2]
+        if key == "grip":
+            q = fa - t * float(fa @ t)
+            m = float(np.linalg.norm(q))
+            if m < 0.25:
+                return Fh
+            q = q / m
+            a = math.degrees(math.atan2(float(np.dot(np.cross(q, y), t)), float(q @ y)))
+            lim = 60.0 + 120.0 * min(1.0, max(0.0, (0.5 - m) / 0.25))          # (a forearm along the handle: any way round)
+            if abs(a) <= lim:
+                return Fh
+            return self.hand_axes(rot(t, math.copysign(lim, a)) @ q, t, sd)
+        if key == "palm":
+            be = math.degrees(math.acos(max(-1.0, min(1.0, float(fa @ y)))))
+            if be <= WRIST + 6:
+                return Fh
+            q = fa - n * float(fa @ n)
+            m = float(np.linalg.norm(q))
+            if m < 0.12:
+                return Fh
+            q = q / m
+            a = math.degrees(math.atan2(float(np.dot(np.cross(y, q), n)), float(y @ q)))
+            c = math.cos(math.radians(WRIST + 6)) / m                      # the turn at which the bend is just allowed
+            lim = math.degrees(math.acos(max(-1.0, min(1.0, c))))
+            turn = max(0.0, abs(a) - lim)
+            R = rot(n, math.copysign(turn, a))
+            return np.stack([R @ y, R @ t, n], axis=1)
+        return Fh
+
+    def _hinge(self, sd, S, E, Wc, pole, Fh):
+        """(upper arm direction, forearm direction, rotation of the upper arm, of the forearm as a hinge, and how far the
+        forearm then has to twist to bring the hand to Fh)."""
+        hr = self.hand_rest[sd]
+        Sr, Er, Wr = self.joint(f"upperarm01.{sd}"), self.joint(f"lowerarm01.{sd}"), self.joint(f"wrist.{sd}")
+        a0, b0 = unit(Er - Sr), orth(Wr - Er, unit(Er - Sr))
+        a1 = unit(E - S)
+        b1 = orth(Wc - E, a1)
+        if np.linalg.norm(b1) < 1e-6:
+            b1 = orth(-np.asarray(pole, float), a1)
+        n0, n1 = np.cross(a0, b0), np.cross(a1, b1)
+        f0, f1 = unit(Wr - Er), unit(Wc - E)
+        R = frame(f1, np.cross(n1, f1)) @ frame(f0, np.cross(n0, f0)).T
+        t_hinge = orth(R @ orth(hr["F"][:, 1], f0), f1)
+        t_goal = orth(Fh[:, 1], f1)
+        ang = math.degrees(math.atan2(np.dot(np.cross(t_hinge, t_goal), f1), np.dot(t_hinge, t_goal)))
+        return a1, f1, frame(a1, b1) @ frame(a0, b0).T, R, ang
+
+    def _elbow(self, sd, S, Wt, Fh, pole, dm, torso_R, bent):
+        """The elbow swings about the line from the shoulder to the wrist, away from where it was asked to be, as far as the
+        forearm needs to hold the hand like this without being wrung (or the wrist without being broken).  None = fine."""
+        ax = np.asarray(Wt, float) - S
+        n = float(np.linalg.norm(ax))
+        if n < 1e-6 or not getattr(self, "swing", True):
+            return None
+        ax = ax / n
+        p0 = orth(pole, ax)
+        if np.linalg.norm(p0) < 1e-6:
+            return None
+        s = SIDES[sd]
+
+        def bad(d):
+            p = rot(ax, d) @ p0
+            E, Wc, _ = self._ik(S, Wt, dm["L1"], dm["L2"], p)
+            _, f1, _, _, tw = self._hinge(sd, S, E, Wc, p, Fh)
+            be = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(f1, Fh[:, 0])))))) if bent else 0.0
+            c = (max(0.0, abs(tw) - TWIST) / 14.0) ** 2 + (max(0.0, be - WRIST) / 10.0) ** 2
+            q = torso_R.T @ (E - S)                       # an elbow inside the trunk is no way out
+            c += (max(0.0, -s * q[0] - 0.05) / 0.03) ** 2 * (1.0 if -0.14 < q[1] < 0.13 and q[2] < 0.05 else 0.0)
+            return c
+        if bad(0.0) < 0.02:
+            self.__dict__.setdefault("_swing", {})[sd] = 0.0
+            return None
+        last = self.__dict__.setdefault("_swing", {}).get(sd, 0.0)
+        cost = lambda d: bad(d) + (d / 55.0) ** 2 + ((d - last) / 70.0) ** 2
+        g = [(cost(d), d) for d in range(-150, 151, 10)]
+        _, d = min(g)
+        st = 5.0
+        while st > 0.3:
+            _, d = min((cost(x), x) for x in (d - st, d, d + st))
+            st *= 0.5
+        self._swing[sd] = d
+        return rot(ax, d) @ p0
 
     @staticmethod
     def _thumb(spec, sd, fa, ua, bend, torso_R):
@@ -461,6 +568,8 @@ class Rig:
         n0, n1 = np.cross(a0, b0), np.cross(a1, b1)
         s0, s1 = unit(Ar - Kr), unit(Ac - K)
         Rsh = frame(s1, np.cross(n1, s1)) @ frame(s0, np.cross(n0, s0)).T
+        if "ball" not in L:                 # a foot in the air, on its instep or under a pad
+            Rf = Rsh @ self._ankle(Rsh.T @ Rf, fr["F"][:, 0])
         fx_rest = orth(fr["F"][:, 0], s0)
         fx_h = orth(Rsh @ fx_rest, s1)
         fx_goal = orth(Rf @ fr["F"][:, 0], s1)
@@ -477,6 +586,29 @@ class Rig:
         for i, nm in enumerate(self.names):
             if nm.startswith("toe") and nm.endswith("." + sd) and self.names[self.P[i]] != f"foot.{sd}":
                 Dloc[i] = Rf @ tl
+
+    @staticmethod
+    def _ankle(R, toe):
+        """The nearest position a real ankle can take.  R: how the foot is turned against the shin (standing = identity).
+        The toes stay on the front side of the shin (pointed at most 65 degrees, pulled up at most 35), they turn in or out
+        by 40 degrees at most, and the sole never faces the front of the leg - so a foot behind a kneeling or prone body lies
+        on its instep."""
+        d, u = R @ toe, R @ Z
+        side, front, down = float(d[0]), abs(float(d[1])), -float(d[2])
+        flat = math.hypot(side, front)
+        th = math.radians(min(65.0, max(-35.0, math.degrees(math.atan2(down, flat)))))
+        ph = math.degrees(math.atan2(side, max(front, 1e-6))) * min(1.0, flat / 0.35)
+        ph = math.radians(min(40.0, max(-40.0, ph)))
+        h = np.array([math.sin(ph), math.cos(ph), 0.0])
+        d1 = math.cos(th) * h - math.sin(th) * Z
+        u1 = math.cos(th) * Z + math.sin(th) * h
+        v = orth(u, d1)
+        ps = math.degrees(math.atan2(float(np.dot(np.cross(u1, v), d1)), float(np.dot(u1, v)))) if np.linalg.norm(v) > 1e-6 else 0.0
+        if abs(ps) > 90.0:
+            ps -= math.copysign(180.0, ps)
+        u2 = rot(d1, min(25.0, max(-25.0, ps))) @ u1
+        t0 = unit(np.asarray(toe, float) * np.array([1.0, 1.0, 0.0]))
+        return frame(d1, u2) @ frame(t0, Z).T
 
     # ------------------------------------------------------------ outputs
     def com(self, D, Hp):

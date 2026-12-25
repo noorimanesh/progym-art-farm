@@ -124,7 +124,7 @@ def apply(ctx, pose, row):
         has_band = True
     # ---- long bands with an anchor or under the feet
     has_strap = _has(segs, lambda e: e.get("mat") == "strap")
-    if not has_band and not has_strap and ("band" in w and "mini band" not in w):
+    if not has_band and not has_strap and ("band" in w and "mini band" not in w) and not name.startswith("partner"):      # (the partner holds it)
         grips = [_grip(ctx, pose, sd) for sd in "LR"]
         if "under feet" in w or "band_feet" in w or "band under" in w:
             for i, sd in enumerate("LR"):

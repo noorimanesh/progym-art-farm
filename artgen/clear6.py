@@ -28,6 +28,11 @@ def _back(x, seq, n):
     return o / np.maximum(c, 1)
 
 
+def held(e):
+    """In the hands: hung on one or both of them, or a bar placed in the room that both hands are led to."""
+    return e.get("hand") in ("L", "R", "C") or bool(e.get("kind") in BARS and e.get("dyn") and e.get("id") == "bar")
+
+
 def _rot(axis, a):
     x, y, z = axis
     K = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
@@ -98,7 +103,8 @@ class Clear:
 
     # -------------------------------------------------------------------------------------------- the whole loop
     def bars(self, p):
-        return [e for e in p.equip if e.get("kind") in BARS and e.get("hand") == "C" and e.get("M") is not None and "pivot" not in e]
+        return [e for e in p.equip if e.get("kind") in BARS and e.get("hand") not in ("L", "R") and held(e)
+                and e.get("M") is not None and "pivot" not in e]
 
     def turn(self, p, e, a, ax, sh):
         """Both arms and what they hold turned by a (radians) about the line through the shoulders along the bar."""
@@ -119,7 +125,7 @@ class Clear:
                     if np.linalg.norm((q - old) - ((q - old) @ ax) * ax) < 0.07 and abs((q - old) @ ax) < 0.45:
                         y[k] = go(q)            # a cable or band that ends at the bar
                 eq.append(y)
-            elif x.get("hand") in ("L", "R", "C") and x.get("M") is not None and "pivot" not in x:
+            elif held(x) and x.get("M") is not None and "pivot" not in x:
                 M = np.asarray(x["M"], float).copy()
                 M[:3, :3] = R @ M[:3, :3]
                 M[:3, 3] = go(M[:3, 3])
@@ -133,7 +139,7 @@ class Clear:
         """poses: the unique poses of an exercise; seq: their order in the video.  Returns the largest move in millimetres."""
         if not any(self.bars(p) for p in poses):
             return 0.0
-        fr, side = {}, 0.0
+        fr, side, lift = {}, 0.0, 0.0
         for i, p in enumerate(poses):
             b = self.bars(p)
             if b:
@@ -141,7 +147,9 @@ class Clear:
                 fr[i] = self.frame(p, b[0]) + (be,)
                 if be is not None:                      # in front of the body or behind it: over the whole loop
                     side -= float(np.clip(be.mean(), -0.1, 0.1))
-        side = 1.0 if side >= 0 else -1.0
+                    if b[0].get("hand") != "C":         # a bar pulled up from the floor always passes in front of the legs
+                        lift += float(fr[i][1] @ (p.D[self.rg.bi("root")] @ np.array([0.0, 1.0, 0.0])))
+        side = (1.0 if side >= 0 else -1.0) if abs(lift) < 1e-6 else (1.0 if lift > 0 else -1.0)
         ang = np.array([self.cut(p, self.bars(p)[0], side) / max(fr[i][4], 0.2) if i in fr else 0.0 for i, p in enumerate(poses)])
         if ang.max() < 0.004:
             return 0.0

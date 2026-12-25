@@ -46,6 +46,8 @@ def expand(row):
         t["hold_b"] = int(row["_p"]["hold_b"])
     if row["_p"].get("hold_a") is not None:
         t["hold_a"] = int(row["_p"]["hold_a"])
+    if row["_p"].get("slow"):
+        t["slow"] = float(row["_p"]["slow"])
     row["_tempo"] = t
     fz = row["_p"].get("freeze")
     if fz:

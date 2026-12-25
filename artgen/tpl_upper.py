@@ -262,9 +262,10 @@ def lateral_raise(c, t, L, row):
     if "plate" in n:
         eq = []
     if "cable" in n:
-        arms = arm_fk((L(-0.25, 1.0), L(0.1, 0.12), L(-1, 0.02)), elbow=L(12, 18), thumb="fwd", curl=0.85, sides="R")
+        y0 = -0.34 if "behind" in n else 0.36
+        arms = arm_fk((L(-0.25, 1.0), L(y0, 0.12), L(-1, 0.02)), elbow=L(12, 18), thumb="fwd", curl=0.85, sides="R")
         arms.update(arm_fk((0.2, 0.15, -1), elbow=60, sides="L"))
-        pul = np.array([-0.45, 0.05, 0.15])
+        pul = np.array([-0.45, -0.2 if "behind" in n else 0.2, 0.15])         # the cable runs in front of the legs, or behind them
         eq = [H("dumbbell", "R", eid="h", shape_head=0.0)] if False else []
         extra = [E("cable_tower", pul + np.array([0, -0.12, -0.15]), eid="tower", pulley_h=0.15),
                  seg("cable", pul, "gripR", 0.006, "darksteel")]
@@ -363,12 +364,14 @@ def upright_row(c, t, L, row):
     n = eqw(row)
     gw = c.sw * 0.7
     legs, peq = stand_feet(c, row)
+    two = "one-arm" not in n and "single" not in n
+    low = math.radians(16 if two else 20)
 
     def tgt(D, Hp, c_, sd):
         m = fam.sh_mid(D, Hp, c)
-        lo = m - Z * c.Lh * 0.97 + Y * 0.06
-        hi = c.lmk(D, Hp, "front_rack") + Y * 0.04 + Z * 0.02
-        return lo * (1 - L(0, 1)) + hi * L(0, 1) + X * SIDES[sd] * gw / 2
+        lo = m + (Y * math.sin(low) - Z * math.cos(low)) * c.Lh * 0.97       # in front of the thighs
+        hi = c.lmk(D, Hp, "front_rack") + Y * (0.04 if two else 0.085) + Z * 0.02
+        return lo * (1 - L(0, 1)) + hi * L(0, 1) + Y * 0.05 * math.sin(math.pi * L(0, 1)) + X * SIDES[sd] * gw / 2
     arms = arm_ik(tgt, (-1, 0, 0), (1, -0.4, 0.6), curl=0.9, fing=(0, 0, -1))
     eq = [H("barbell", "C", "bar", eid="bar")]
     if "dumbbell" in n:
@@ -699,9 +702,17 @@ def barbell_row(c, t, L, row):
     arms, eq = row_bar(c, L(0, 1), grip=grip)
     if "smith" in n:
         eq.append(E("smith", (0, 0.1, 0), eid="smith"))
-    if "trap" in n:
-        arms, eq = row_db(c, L(0, 1), spread=0.06, thumb="neutral")
-        eq = [H("trapbar", "C", "bar", eid="trap")]
+    if "trap" in n:          # standing inside the frame: the back at 45 degrees, the handles come up to the sides of the waist
+        k = L(0.0, 1.0)
+
+        def side(D, Hp, c_, sd):
+            sh = fam.shoulder(D, Hp, c, sd)
+            lo = sh - Z * c.Lh * 0.97 + X * SIDES[sd] * 0.03
+            hi = np.array([SIDES[sd] * (c.sw / 2 + 0.05), sh[1] - 0.24 * c.S, sh[2] - 0.30 * c.S])
+            return lo * (1 - k) + hi * k
+        arms = arm_ik(side, (0, 1, 0), (0.35, -1.0, 0.5), curl=0.9, fing=(0, 0, -1))
+        return c.stand(legs, hk=0.9, pel=(46, 0, 0), spine=(4, 0, 0), neck=(-22, 0, 0), arms=arms,
+                       equip=[H("trapbar", "C", "bar", eid="trap")] + peq, balance="com", load=0.25)
     if "band" in n:
         eq = band_to_feet(c, legs)
     return c.stand(legs, hk=0.84 if not pendlay else 0.86, pel=(68 if not pendlay else 82, 0, 0), spine=(4, 0, 0),

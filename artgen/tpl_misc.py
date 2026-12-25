@@ -611,7 +611,7 @@ def side_lying_groin(c, t, L, row):
     """Side-lying groin stretch: on the left side, head on the lower arm, the
     bottom leg long; the top foot stands on the mat in front of the bottom
     knee and the top hand draws that knee open toward the ceiling and back."""
-    from .tpl_floor import side_lying
+    from .tpl_floor import side_arms, side_lying
     op = math.radians(L(5.0, 70.0))
     fr = side_lying(c, {}, arms=None)
     b0 = fr.build
@@ -632,8 +632,7 @@ def side_lying_groin(c, t, L, row):
         legs["R"] = dict(ankle=ank, fdir=unit(fwd * 0.6 - head * 0.8), fup=unit(-up * 0.2 + fwd * 0.2 + head * 0.9), pole=pole)
         spec["leg"] = legs
         kR = _knee_of(hipR, ank, pole, dmR["T1"], dmR["T2"])
-        spec["arm"] = {"L": dict(ua=unit(R0 @ np.array([-0.1, 0.1, 1.0])), elbow=110, bend=R0 @ np.array([1, 0.2, 0]),
-                                 thumb=R0 @ Y, curl=0.3),
+        spec["arm"] = {"L": side_arms(c, D, Hp, top=None)["L"],
                        "R": dict(palm=hipR + L(0.72, 0.42) * (kR - hipR) + up * 0.07, thumb=head, fing=-up,
                                  pole=unit(-fwd + up * 0.3), curl=0.6)}
         return spec, eq, ex
@@ -815,7 +814,7 @@ def arm_stretch(c, t, L, row):
         arms = arm_fk((L(0.3, -0.85), 1.0, 0.0), elbow=8, thumb="up", sides="R")
         el = fk_point(arms["R"], "elbow")
         arms.update(arm_ik(lambda D, Hp, c_, sd: el(D, Hp) + Y * 0.03 - X * 0.02, (0, 0, 1),
-                           (-1, -0.6, -0.4), key="palm", curl=0.4, sides="L"))
+                           (-0.7, 0.35, -0.8), key="palm", curl=0.4, sides="L"))
     return c.stand(legs, arms=arms)
 
 

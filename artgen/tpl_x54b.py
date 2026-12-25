@@ -7,7 +7,7 @@ from .poses import SOLE, _bar_R
 from .rig import unit
 from . import fam
 from .fam import arm_fk, arm_ik, legs_fk
-from .tpl_v3 import keyed_stand, _interp
+from .tpl_v3 import keyed_stand, key_of, _interp
 from .tpl_x54 import x, _keys, _with_eq, MATP, DOME, ARMS_RUN
 from .tpl_floor import supine_legs, palms_floor, quadruped, MAT
 
@@ -237,6 +237,11 @@ def _over(c, hy, pitch, sh_z):
     return dict(py=hy - tor * math.sin(a), pz=sh_z - tor * math.cos(a), pitch=pitch)
 
 
+def _plank_key(c, hy, down=0.0, hands_h=0.0, w=None, fw=None):
+    """A straight plank (down 0) or the bottom of its push-up (down 1) with the hands at hy, as key values."""
+    return key_of(c, fam.plank(c, down=down, hand_y=hy, hands_h=hands_h, hand_w=w, feet_w=fw, hands_on=True))
+
+
 def _bt_burpee(c, t, L, row, push):
     """Balance trainer burpee: the trainer held by its edges overhead (dome down), set on the floor in a squat,
     feet jumped back to a plank with the hands on its edges (a push-up), feet jumped in, stand and lift it."""
@@ -247,12 +252,12 @@ def _bt_burpee(c, t, L, row, push):
     up = dict(uL=(0.25, 0.05, 1.0), uR=(0.25, 0.05, 1.0), mL=0.0, mR=0.0, el=8)
     floor = dict(pL=edge["L"], pR=edge["R"], mL=1.0, mR=1.0)
     stand = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.97, py=0.0, pitch=3, **up)
-    squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), neck=-25, hL=30, hR=30, **floor, **_over(c, hy, 70, H0 + c.Lpf * 0.95))
-    plank = dict(fL=(-w * 0.8, fb, 0), fR=(w * 0.8, fb, 0), neck=-15, hL=70, hR=70, palm=1.0, **floor,
-                 **_over(c, hy, 76, H0 + c.Lpf * 0.97))
-    bottom = dict(plank, **_over(c, hy, 82, H0 + 0.3 * S))
+    squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), neck=-25, hL=30, hR=30, **floor, **_over(c, hy, 70, H0 + c.straight(k=0.96)))
+    plank = dict(neck=-15, palm=1.0, **floor, **_plank_key(c, hy, 0.0, H0, 0.58, 1.6 * w))
+    bottom = dict(plank, **_plank_key(c, hy, 0.8, H0, 0.58, 1.6 * w))
+    fb = plank["fR"][1]
     mid = dict(plank, fL=(-w * 0.9, fb * 0.5, 0.12), fR=(w * 0.9, fb * 0.5, 0.12), gL=0, gR=0, hL=50, hR=50,
-               **dict(_over(c, hy, 72, H0 + c.Lpf * 0.96)))
+               **dict(_over(c, hy, 72, H0 + c.straight(k=0.97))))
     mid["pz"] += 0.12
     lift = dict(stand, pz=c.pz * 0.8, pitch=30, uL=(0.2, 0.8, 0.0), uR=(0.2, 0.8, 0.0), el=10)
     K = [(0.0, stand), (0.12, lift), (0.22, dict(squat, palm=0.0)), (0.27, dict(squat, palm=1.0)), (0.33, mid), (0.40, plank)]
@@ -297,9 +302,10 @@ def devil_press(c, t, L, row):
     fb = hy - 1.38 * S
     dbp = {sd: _db_floor(c, hy, sd) for sd in "LR"}
     on = dict(pL=dbp["L"], pR=dbp["R"], mL=1.0, mR=1.0)
-    plank = dict(fL=(-w * 0.7, fb, 0), fR=(w * 0.7, fb, 0), neck=-15, hL=70, hR=70, **on, **_over(c, hy, 76, 0.11 + c.Lpf * 0.97))
-    bottom = dict(plank, **_over(c, hy, 86, 0.11 + 0.22 * S))
-    squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), neck=-25, hL=20, hR=20, **on, **_over(c, hy, 62, 0.11 + c.Lpf * 0.9))
+    plank = dict(neck=-15, **on, **_plank_key(c, hy, 0.0, 0.11, c.sw * 1.24, 1.4 * w))
+    bottom = dict(plank, **_plank_key(c, hy, 1.0, 0.03, c.sw * 1.24, 1.4 * w))
+    fb = plank["fR"][1]
+    squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), neck=-25, hL=20, hR=20, **on, **_over(c, hy, 62, 0.11 + c.straight(k=0.91)))
     mid = dict(plank, fL=(-w * 0.9, fb * 0.5, 0.12), fR=(w * 0.9, fb * 0.5, 0.12), gL=0, gR=0, hL=50, hR=50)
     mid["pz"] += 0.12
     swing = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.82, py=-0.12, pitch=62, neck=-20, uL=(0.05, -0.55, -0.85),
@@ -328,11 +334,12 @@ def man_maker(c, t, L, row):
     fb = hy - 1.38 * S
     dbp = {sd: _db_floor(c, hy, sd) for sd in "LR"}
     on = dict(pL=dbp["L"], pR=dbp["R"], mL=1.0, mR=1.0)
-    plank = dict(fL=(-w * 0.9, fb, 0), fR=(w * 0.9, fb, 0), neck=-15, hL=70, hR=70, **on, **_over(c, hy, 76, 0.11 + c.Lpf * 0.97))
-    bottom = dict(plank, **_over(c, hy, 84, 0.11 + 0.3 * S))
+    plank = dict(neck=-15, **on, **_plank_key(c, hy, 0.0, 0.11, c.sw * 1.24, 1.8 * w))
+    bottom = dict(plank, **_plank_key(c, hy, 0.75, 0.11, c.sw * 1.24, 1.8 * w))
+    fb = plank["fR"][1]
     rowR = dict(plank, pR=(dbp["R"][0] + 0.03, hy - 0.22, 0.42), mR=1.0)
     rowL = dict(plank, pL=(dbp["L"][0] - 0.03, hy - 0.22, 0.42), mL=1.0)
-    squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), neck=-25, hL=20, hR=20, **on, **_over(c, hy, 62, 0.11 + c.Lpf * 0.9))
+    squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), neck=-25, hL=20, hR=20, **on, **_over(c, hy, 62, 0.11 + c.straight(k=0.91)))
     mid = dict(plank, fL=(-w * 0.9, fb * 0.5, 0.12), fR=(w * 0.9, fb * 0.5, 0.12), gL=0, gR=0, hL=50, hR=50)
     mid["pz"] += 0.12
     rack = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.97, py=0.0, pitch=3, uL=(0.35, 0.55, 0.1), uR=(0.35, 0.55, 0.1),
@@ -565,18 +572,25 @@ def walkout_push(c, t, L, row):
     """Stand, fold from the hips until the hands reach the floor, walk the hands out to a push-up position, one
     push-up, walk the hands back to the feet and stand (cycle)."""
     S, w = c.S, c.hw * 0.55
-    hy = 1.38 * S - 0.06
+    from .tpl_floor import pike
+    p0 = _plank_key(c, 0.0, w=c.sw * 1.2, fw=1.6 * w)
+    hy = -p0["fR"][1]                            # the feet stay where they are, the hands walk out to a plank
     feet = dict(fL=(-w, 0, 0), fR=(w, 0, 0))
+
+    def vee(d):                                   # inverted V with straight legs, the hands d in front of the feet
+        k = key_of(c, pike(c, 0.0, lambda a, b: a, {"name_en": "", "equipment": ""}, walk=True, dist=d * S, heel=max(0.0, 60 * (d - 0.8))))
+        dy = -k["fR"][1]
+        return dict(k, py=k["py"] + dy, fL=(-w, 0, 0), fR=(w, 0, 0))
 
     def hands(y, lift=(0.0, 0.0)):
         return dict(pL=(-c.sw * 0.6, y, 0.004 + lift[0]), pR=(c.sw * 0.6, y, 0.004 + lift[1]), mL=1.0, mR=1.0, palm=1.0)
     stand = dict(feet, pz=c.pz * 0.97, py=0.0, pitch=3)
-    fold = dict(feet, pz=c.pz * 0.84, py=-0.1, pitch=112, neck=20, hL=0, hR=0, **hands(0.42))
-    walk1 = dict(feet, pz=c.pz * 0.86, py=0.05, pitch=95, neck=10, **hands(0.8))
-    walk2 = dict(feet, pz=c.pz * 0.7, py=0.3, pitch=82, neck=0, hL=30, hR=30, **hands(1.1))
-    plank = dict(feet, hL=70, hR=70, neck=-15, **hands(hy), **_over(c, hy, 76, c.Lpf * 0.97))
-    plank["fL"], plank["fR"] = (-w * 0.8, 0, 0), (w * 0.8, 0, 0)
-    bottom = dict(plank, **_over(c, hy, 84, 0.3 * S))
+    off = c.ball_y                                # (the hands are measured from the ankles there)
+    fold = dict(vee(0.50), neck=20, **hands(0.50 * S + off))
+    walk1 = dict(vee(0.80), neck=12, **hands(0.80 * S + off))
+    walk2 = dict(vee(1.12), neck=2, **hands(1.12 * S + off))
+    plank = dict(neck=-15, **hands(hy), **_plank_key(c, hy, 0.0, w=c.sw * 1.2, fw=1.6 * w))
+    bottom = dict(plank, **_plank_key(c, hy, 0.95, w=c.sw * 1.2, fw=1.6 * w))
     K = [(0.0, stand), (0.12, dict(fold, palm=0.0, mL=0.6, mR=0.6)), (0.18, fold), (0.27, walk1), (0.34, walk2), (0.42, plank),
          (0.52, bottom), (0.62, plank), (0.70, walk2), (0.77, walk1), (0.84, fold), (0.9, dict(fold, palm=0.0, mL=0.6, mR=0.6)),
          (1.0, stand)]
@@ -754,7 +768,7 @@ def handstand_walk(c, t, L, row):
         return u * step
     yb = 0.5 * (hy("L") + hy("R"))
     lift = {sd: 0.05 * math.sin(math.pi * ((hy(sd) / step) % 1.0)) for sd in "LR"}
-    sz = c.Lpf * 0.94
+    sz = c.straight(body_rot(180, 0, 0), 0.98)
     sh_r = c.r.joint("upperarm01.R")
     sh_mid_r = np.array([0, sh_r[1], sh_r[2]])
     R = body_rot(180, 0, 0)

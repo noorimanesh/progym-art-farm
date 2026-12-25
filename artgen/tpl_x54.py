@@ -384,8 +384,7 @@ def side_plank_x(c, t, L, drop=0.0, elev=0.06, knees=False, top_arm="hip", top_l
     elif callable(top_arm):
         arms["L"] = top_arm
     else:
-        arms.update(fam.arm_ik(lambda D, Hp, c_, sd: c.bp(D, Hp, "root", np.array([-0.17, 0.0, c.z_hip + 0.08])),
-                               (0, -1, 0), (-1, -0.5, 0.3), key="palm", curl=0.2, sides="L"))
+        arms.update(fam.hand_on_hip(c))
     if arms_extra:
         arms.update(arms_extra)
 
@@ -484,9 +483,9 @@ def band_sp_row(c, t, L, row):
         sh = fam.shoulder(D, Hp, c, "L")
         reach = sh + unit(anchor - sh) * c.Lh * 0.95
         Rb = D[c.r.bi("spine01")]
-        rowed = sh + Rb @ np.array([0.05, 0.1, -0.12])
-        g = reach * (1 - u) + rowed * u
-        return dict(grip=g, thumb=Rb @ Z, pole=Rb @ np.array([0.3, -0.6, -0.6]), curl=0.9)
+        rowed = sh + Rb @ np.array([-0.07, 0.03, -0.27]) * c.S          # beside the ribs, not in them
+        g = reach * (1 - u) + rowed * u + Rb @ np.array([-0.05, 0.05, 0.0]) * math.sin(math.pi * u)
+        return dict(grip=g, thumb=Rb @ Z, pole=Rb @ np.array([-0.35, -1.0, -0.2]), curl=0.9)
     fr = side_plank_x(c, t, L, top_arm=arm)
     return _with_eq(fr, [E("band_anchor", anchor * np.array([1, 1, 0]) + np.array([0, 0.05, 0]), eid="post", h=anchor[2]),
                          seg("band", anchor, ("gripL", (0, 0, 0)), 0.008, "band")])
@@ -594,19 +593,29 @@ def stir_pot(c, t, L, row):
 def susp_bodysaw(c, t, L, row):
     """Toes in the suspension cradles about 30 cm off the floor, forearm plank: the forearms push the body back
     and forth (the shoulders move behind the elbows and back over them)."""
-    d = L(0.0, 0.2 * c.S)
+    d = L(0.0, 0.19 * c.S)
     fh = 0.3
-    fr = fam.plank(c, elbows=True, feet_h=fh, equip=[E("mat", (0, -0.4, 0), eid="mat")], hands_on=True)
+    up = c.r.dims["R"]["L1"]
+    dz = up - math.sqrt(max(up * up - d * d, 0.0))              # the elbows stay where they are: the shoulders sink a little on the way back
+
+    def straight(sd):
+        def f(D):
+            R0 = D[c.r.bi("root")]
+            return dict(thigh=unit(R0 @ np.array([SIDES[sd] * 0.02, 0.0, -1.0])), knee=2, kbend=R0 @ np.array([0, -1, 0]), fdir=np.array([0, -0.25, -1.0]))
+        return f
+    fr = fam.plank(c, elbows=True, feet_h=fh, equip=[E("mat", (0, -0.4, 0), eid="mat")], hands_on=True, legs_over={sd: straight(sd) for sd in "LR"})
     b0 = fr.build
 
     def build():
+        lean = math.degrees(math.asin(dz / (1.3 * c.S)))
         spec, eq, ex = b0()
-        spec["pelvis"] = np.asarray(spec["pelvis"], float) + np.array([0, -d, 0])
-        for sd, Lg in spec.get("leg", {}).items():
-            if isinstance(Lg, dict) and "ball" in Lg:
-                Lg["ball"] = np.asarray(Lg["ball"], float) + np.array([0, -d, 0])
+        spec["pelvis"] = np.asarray(spec["pelvis"], float) + np.array([0, -d, -0.62 * dz])
+        spec["pel"] = (spec["pel"][0] + lean, 0, 0)
+        D, _ = c.torso(spec)
+        spec["leg"] = {sd: straight(sd)(D) for sd in "LR"}
         return spec, eq, ex
     fr.build = build
+    fr.cons.append(("joint", "upperarm01.R", 2, up - dz + 0.09))
     anchor = np.array([0, -1.0 * c.S - 0.2, 2.4])
 
     def straps(spec, eq, ex):
@@ -1139,11 +1148,16 @@ def supine_twist(c, t, L, row):
     """On the back with the arms out to the sides, knees bent: both knees fall to one side toward the floor and
     the head turns the other way."""
     k = L(0.0, 1.0)
-    a = math.radians(70 * k)
-    th = (math.sin(a) * 0.75 + 0.03, -0.35, math.cos(a) * 0.95)
-    legs = legs_fk(th, knee=100, kbend=(math.sin(a) * 0.4, 1, -math.cos(a)))
+    a = math.radians(78 * k)                     # both knees go to the same side (the athlete's right, the camera's side)
+    legs = {}
+    for sd in "LR":                              # the feet stay where they are and roll onto their sides
+        top = sd == "L"
+        an0 = np.array([SIDES[sd] * 0.075, 0.40 * c.S, c.ankle_h + 0.004])
+        an1 = np.array([0.13 if top else 0.21, (0.44 if top else 0.40) * c.S, 0.135 if top else 0.062])
+        legs[sd] = dict(ankle=an0 * (1 - k) + an1 * k, fdir=np.array([0.35 * k, 1.0, 0.0]), fup=np.array([math.sin(a), 0.0, math.cos(a)]),
+                        pole=np.array([math.sin(a), 0.15, math.cos(a) + 0.03]))
     arms = arm_fk((1.0, 0.0, 0.02), elbow=6, thumb="up", world=True)
-    return fam.floor_body(c, pitch=-90, roll=-18 * k, legs=legs, arms=arms, spine=(0, 0, -10 * k), neck=(0, 0, -50 * k), equip=[MAT(0.1)])
+    return fam.floor_body(c, pitch=-90, roll=0, yaw=0, legs=legs, arms=arms, spine=(0, 0, 0), neck=(0, 0, 52 * k), equip=[MAT(0.1)])
 
 
 @x("single-leg-glute-bridge-with-external-rotation")
@@ -1505,12 +1519,25 @@ def lunge_ankle(c, t, L, row):
     legs = {"L": dict(ball=np.array([-c.hw * 0.45, fy + c.ball_y, SOLE]), yaw=4, heel=0, surf=0.0),
             "R": dict(thigh=d, knee=flex, kbend=shin, fdir=np.array([0, -0.3, 1]), fup=np.array([0, -1, 0.2]))}
     armR = arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "foot.R") + np.array([0.05, 0.02, 0.02]), (0, 0, 1), (1, -0.3, -0.2), curl=0.9, sides="R")
-    armL = arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "lowerleg01.L") + np.array([-0.02, 0.0, 0.08]), (-1, 0.2, 0), (-0.2, -1, 0.3), key="palm",
-                  curl=0.1, fing=(0, 1, -0.2), sides="L")
+    def on_thigh(k_, dx=0.0):        # the palm lies on the front thigh, k_ of the way from the knee to the hip
+        def f(D, Hp, c_, sd):
+            kn, hp = np.array([-c.hw * 0.45, fy - 0.02, 0.0]), c.J(D, Hp, "upperleg01.L")
+            T, S_ = c.r.dims["L"]["T1"], c.r.dims["L"]["T2"]
+            an = np.array([-c.hw * 0.45, fy, c.ankle_h])
+            v = an - hp                                       # the knee of the planted leg (it points forward)
+            d_ = float(np.linalg.norm(v))
+            a_ = (T * T - S_ * S_ + d_ * d_) / (2 * d_)
+            h_ = math.sqrt(max(T * T - a_ * a_, 0.0))
+            u_ = v / d_
+            w_ = unit(Y - u_ * float(Y @ u_))
+            kn = hp + u_ * a_ + w_ * h_
+            return kn * (1 - k_) + hp * k_ + np.array([dx, 0.0, 0.066 * c.S])
+        return f
+    armL = arm_ik(on_thigh(0.16), (1, 0.2, 0), (-0.5, -1, 0.1), key="palm", curl=0.12, fing=(0, 1, -0.25), sides="L")
     eq = [MAT(0.1)]
     if couch:
         eq.append(E("wall", (0, py - 0.36 - 0.12, 0), eid="wall"))
-        armR = arm_fk((0.2, 0.1, -1), elbow=15, sides="R")
+        armR = arm_ik(on_thigh(0.42, 0.03), (-1, 0.2, 0), (0.6, -1, 0.1), key="palm", curl=0.12, fing=(-0.35, 1, -0.2), sides="R")
     fr = c.stand(legs, pz=pz, py=py, pel=(L(28, 2), 0, 0), spine=(L(10, -6), 0, 0), arms=dict(armR, **armL), balance=None, reach=True,
                  planted=("L",), equip=eq)
     return fr
