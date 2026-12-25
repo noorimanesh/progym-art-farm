@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:24mm"
+ ],
+ "grip_mm": 24.5,
+ "feet": {
+  "L": {
+   "slide": 8.777083671441753e-14,
+   "gap_min": -0.36434481665492074,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 8.777083671441753e-14,
+   "gap_min": -0.36434481665492074,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.74@0.75",
+ "pose_hash": "f2c20d031f8e693d",
+ "bar_moved_mm": 24.5,
+ "view": [
+  -135.0,
+  8.0
+ ],
+ "key": "dumbbell-calf-raise-to-shrug",
+ "name_en": "Dumbbell Calf Raise to Shrug",
+ "template": "calf_raise",
+ "gender": "f",
+ "seconds": 284.6,
+ "pose_seconds": 9.7,
+ "quality": 27,
+ "bytes": 68201,
+ "frames": 48,
+ "unique": 48
+}

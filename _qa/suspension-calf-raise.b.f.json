@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.0569008315563938e-13,
+   "gap_min": -8.447383463382724,
+   "gap_max": 1.0806276202201814
+  },
+  "R": {
+   "slide": 1.0569008315563938e-13,
+   "gap_min": -8.447383463382724,
+   "gap_max": 1.0806276202201814
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 69.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "a7c9fe0cba28523c",
+ "view": [
+  220.0,
+  8.0
+ ],
+ "key": "suspension-calf-raise",
+ "name_en": "Suspension Calf Raise",
+ "template": "calf_raise",
+ "gender": "f",
+ "seconds": 157.2,
+ "pose_seconds": 2.2,
+ "quality": 27,
+ "bytes": 61620,
+ "frames": 48,
+ "unique": 25
+}

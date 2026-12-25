@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.12@0.12",
+ "pose_hash": "f332ea74f79e22f4",
+ "view": [
+  128.0,
+  8.0
+ ],
+ "key": "hurdle-step-over",
+ "name_en": "Hurdle Step Over",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 374.6,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 114917,
+ "frames": 48,
+ "unique": 48
+}

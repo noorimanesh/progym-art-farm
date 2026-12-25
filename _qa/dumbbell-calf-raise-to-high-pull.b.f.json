@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:99mm"
+ ],
+ "grip_mm": 99.4,
+ "feet": {
+  "L": {
+   "slide": 1.0007415106216802e-13,
+   "gap_min": -0.36434481665492074,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.0007415106216802e-13,
+   "gap_min": -0.36434481665492074,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.74@0.75",
+ "pose_hash": "30463820ce983ab6",
+ "bar_moved_mm": 97.2,
+ "view": [
+  115.0,
+  8.0
+ ],
+ "key": "dumbbell-calf-raise-to-high-pull",
+ "name_en": "Dumbbell Calf Raise to High Pull",
+ "template": "calf_raise",
+ "gender": "f",
+ "seconds": 285.8,
+ "pose_seconds": 10.2,
+ "quality": 27,
+ "bytes": 78428,
+ "frames": 48,
+ "unique": 48
+}
