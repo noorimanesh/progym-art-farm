@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:104mm"
+ ],
+ "grip_mm": 104.0,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "d775db29b54880c5",
+ "view": [
+  220.0,
+  22.0
+ ],
+ "key": "ski-ergometer",
+ "name_en": "Ski Ergometer",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 116.8,
+ "pose_seconds": 0.7,
+ "quality": 27,
+ "bytes": 96325,
+ "frames": 48,
+ "unique": 25
+}

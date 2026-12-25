@@ -1,0 +1,38 @@
+{
+ "issues": [
+  "grip:gripR:28mm",
+  "equip_floor:-39mm"
+ ],
+ "grip_mm": 27.6,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.7,
+ "pops": [],
+ "twists": [
+  "wrist.L@0.71:63deg",
+  "wrist.R@0.71:63deg",
+  "lowerarm01.L@0.71:94deg",
+  "lowerarm01.L@0.85:97deg",
+  "lowerarm01.R@0.71:95deg",
+  "lowerarm01.R@0.85:97deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "0.32@0.31",
+ "pose_hash": "32e2aa0dce3fe682",
+ "bar_moved_mm": 27.8,
+ "view": [
+  255.0,
+  22.0
+ ],
+ "key": "devil-press",
+ "name_en": "Devil Press",
+ "template": "x54f",
+ "gender": "m",
+ "seconds": 243.5,
+ "pose_seconds": 4.4,
+ "quality": 27,
+ "bytes": 117859,
+ "frames": 48,
+ "unique": 48
+}

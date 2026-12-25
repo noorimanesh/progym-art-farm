@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "equip_floor:-36mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.85,
+ "thumb": "0.32@0.31",
+ "pose_hash": "4d634dc62b82c59c",
+ "view": [
+  -75.0,
+  8.0
+ ],
+ "key": "man-maker",
+ "name_en": "Man Maker",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 208.9,
+ "pose_seconds": 4.3,
+ "quality": 27,
+ "bytes": 110836,
+ "frames": 48,
+ "unique": 48
+}
