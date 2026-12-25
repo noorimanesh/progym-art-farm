@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "start@0.00",
+ "pose_hash": "3381cf998656f0e3",
+ "view": [
+  -40.0,
+  8.0
+ ],
+ "key": "smith-machine-shoulder-press",
+ "name_en": "Smith Machine Shoulder Press",
+ "template": "overhead_press",
+ "gender": "m",
+ "seconds": 281.0,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 109559,
+ "frames": 48,
+ "unique": 25
+}

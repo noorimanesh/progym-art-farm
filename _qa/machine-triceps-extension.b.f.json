@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.4,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "171bd2b5f487dee3",
+ "view": [
+  155.0,
+  22.0
+ ],
+ "key": "machine-triceps-extension",
+ "name_en": "Machine Triceps Extension",
+ "template": "triceps_pushdown",
+ "gender": "f",
+ "seconds": 304.1,
+ "pose_seconds": 1.3,
+ "quality": 27,
+ "bytes": 51635,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:92mm"
+ ],
+ "grip_mm": 91.9,
+ "feet": {
+  "L": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "5e4a5a7214aaddcf",
+ "bar_moved_mm": 92.0,
+ "view": [
+  -20.0,
+  8.0
+ ],
+ "key": "smith-machine-upright-row",
+ "name_en": "Smith Machine Upright Row",
+ "template": "upright_row",
+ "gender": "m",
+ "seconds": 322.6,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 137709,
+ "frames": 48,
+ "unique": 25
+}

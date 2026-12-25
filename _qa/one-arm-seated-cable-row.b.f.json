@@ -1,0 +1,31 @@
+{
+ "issues": [
+  "pop:lowerarm01.L@0.93:27mm"
+ ],
+ "grip_mm": 4.5,
+ "feet": {},
+ "support_mm": -0.4,
+ "floor_mm": 218.1,
+ "pops": [
+  "lowerarm01.L@0.93:27mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "2f1c4836ac18a38b",
+ "view": [
+  232.0,
+  8.0
+ ],
+ "key": "one-arm-seated-cable-row",
+ "name_en": "One-Arm Seated Cable Row",
+ "template": "cable_row",
+ "gender": "f",
+ "seconds": 307.1,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 115609,
+ "frames": 48,
+ "unique": 25
+}

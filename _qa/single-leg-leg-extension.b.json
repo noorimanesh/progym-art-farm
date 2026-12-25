@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 36.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "7f833ddcce0f52e7",
+ "view": [
+  -8.0,
+  22.0
+ ],
+ "key": "single-leg-leg-extension",
+ "name_en": "Single-Leg Leg Extension",
+ "template": "leg_extension",
+ "gender": "m",
+ "seconds": 226.4,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 71539,
+ "frames": 48,
+ "unique": 25
+}

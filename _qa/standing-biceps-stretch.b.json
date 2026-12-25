@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 7.850462293418876e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 7.850462293418876e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "7bedbdd6fb1aefde",
+ "view": [
+  -10.0,
+  8.0
+ ],
+ "key": "standing-biceps-stretch",
+ "name_en": "Standing Biceps Stretch",
+ "template": "arm_stretch",
+ "gender": "m",
+ "seconds": 148.1,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 51996,
+ "frames": 48,
+ "unique": 25
+}
