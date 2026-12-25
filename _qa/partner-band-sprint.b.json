@@ -1,0 +1,31 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": 4.4,
+ "pops": [],
+ "twists": [
+  "foot.L@0.02:120deg",
+  "foot.R@0.50:120deg",
+  "foot.R@0.52:120deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.76,
+ "thumb": "0.25@0.25",
+ "pose_hash": "8c50128b471690e9",
+ "view": [
+  125.0,
+  8.0
+ ],
+ "key": "partner-band-sprint",
+ "name_en": "Partner Band Sprint",
+ "template": "x54f",
+ "gender": "m",
+ "seconds": 271.6,
+ "pose_seconds": 4.9,
+ "quality": 27,
+ "bytes": 185090,
+ "frames": 48,
+ "unique": 48
+}

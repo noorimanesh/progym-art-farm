@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.4152622167509189e-13,
+   "gap_min": -0.8555723428726181,
+   "gap_max": 1.7836468219757096
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "end@1.00",
+ "pose_hash": "f180958bec7f168e",
+ "view": [
+  238.0,
+  8.0
+ ],
+ "key": "balance-trainer-suspension-front-to-back-lunge",
+ "name_en": "Balance Trainer Suspension Front to Back Lunge",
+ "template": "forward_lunge",
+ "gender": "m",
+ "seconds": 85.5,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 82822,
+ "frames": 48,
+ "unique": 25
+}

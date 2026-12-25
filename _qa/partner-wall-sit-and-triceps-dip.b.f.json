@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.69,
+ "thumb": "end@1.00",
+ "pose_hash": "f4eea63436b03e00",
+ "view": [
+  -40.0,
+  22.0
+ ],
+ "key": "partner-wall-sit-and-triceps-dip",
+ "name_en": "Partner Wall Sit And Triceps Dip",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 156.9,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 84670,
+ "frames": 48,
+ "unique": 25
+}
