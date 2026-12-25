@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 8.326672684688674e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.08354966974173476,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.3310799673199651
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "1196d93b3731a6ab",
+ "view": [
+  -36.0,
+  8.0
+ ],
+ "key": "mid-cable-crossover-fly",
+ "name_en": "Mid Cable Crossover Fly",
+ "template": "cable_crossover",
+ "gender": "m",
+ "seconds": 235.4,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 97675,
+ "frames": 48,
+ "unique": 25
+}

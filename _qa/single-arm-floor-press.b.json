@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.84,
+ "thumb": "start@0.00",
+ "pose_hash": "a8930e98941d57dd",
+ "view": [
+  -152.0,
+  22.0
+ ],
+ "key": "single-arm-floor-press",
+ "name_en": "Single-Arm Floor Press",
+ "template": "db_bench_press",
+ "gender": "m",
+ "seconds": 231.9,
+ "pose_seconds": 4.2,
+ "quality": 27,
+ "bytes": 91893,
+ "frames": 48,
+ "unique": 25
+}

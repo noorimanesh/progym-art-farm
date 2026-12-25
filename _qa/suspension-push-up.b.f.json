@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.26694233873783474,
+   "gap_min": -2.9355711936950857,
+   "gap_max": -2.787930488586443
+  },
+  "R": {
+   "slide": 0.26694233873783474,
+   "gap_min": -2.9355711936950857,
+   "gap_max": -2.787930488586443
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "edca451ee9707757",
+ "view": [
+  -50.0,
+  8.0
+ ],
+ "key": "suspension-push-up",
+ "name_en": "Suspension Push-up",
+ "template": "push_up",
+ "gender": "f",
+ "seconds": 253.8,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 149271,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.46686496739240435,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.415510144084692
+  },
+  "R": {
+   "slide": 0.46686496739240435,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.415510144084692
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.93,
+ "thumb": "end@1.00",
+ "pose_hash": "054a24a071c1b944",
+ "view": [
+  -30.0,
+  8.0
+ ],
+ "key": "medicine-ball-push-up",
+ "name_en": "Medicine Ball Push-up",
+ "template": "push_up",
+ "gender": "m",
+ "seconds": 267.2,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 146839,
+ "frames": 48,
+ "unique": 25
+}
