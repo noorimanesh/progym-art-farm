@@ -588,6 +588,9 @@ class Ctx:
         held = [sd for sd, L in (spec.get("leg") or {}).items() if isinstance(L, dict) and ("ball" in L or "ankle" in L)]
         for sd in held:
             m &= ~self._foot_mask(sd)
+        for sd, A in (spec.get("arm") or {}).items():                         # (nor does an arm whose hand has its own place)
+            if isinstance(A, dict) and "ua" not in A:
+                m[self._arm_mask(sd)] = False
         ix = np.where(m)[0]
         i = ix[int(verts[ix, 2].argmin())]
         h = float(verts[i, 2]) - level

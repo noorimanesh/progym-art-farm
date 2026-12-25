@@ -288,6 +288,24 @@ def press_db(c, press, kind="bench", w0=None, w1=None, thumb_mode="pro", rot_end
     return arms, eq
 
 
+def over_elbows(c, arms, low):
+    """A press lying on the floor stops when the upper arms lie on it: the hands stay above the elbows, no lower than the forearms are
+    long.  low: 1 at the bottom of the press."""
+    dm = c.r.dims["R"]
+    zf = 0.050 * c.S + (c.Lh - dm["L1"]) * 0.985
+
+    def wrap(f):
+        def g(D, Hp, c_):
+            a = dict(f(D, Hp, c_)) if callable(f) else dict(f)
+            if "grip" not in a:
+                return a
+            p = np.asarray(a["grip"], float) - D[c.r.bi("spine01")] @ Z * 0.085 * c.S * low
+            p[2] = 0.5 * (p[2] + zf + math.sqrt((p[2] - zf) ** 2 + 0.03 ** 2))
+            return dict(a, grip=p)
+        return g
+    return {sd: wrap(f) for sd, f in arms.items()}
+
+
 def row_bar(c, pull, gw=None, kind="barbell", grip="pro", touch="belly"):
     """Barbell from hanging (gravity) to touching the torso."""
     gw = c.sw * 1.3 if gw is None else gw

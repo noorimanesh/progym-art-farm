@@ -54,7 +54,7 @@ cable-crunch,Cable Crunch,crunch,cable high pulley + rope ; kneeling ; neutral (
 mountain-climber,Mountain Climber,mountain_climber,plank_hands ; pronated,"{""grip"": ""pro""}",rep,even,,,end,abs,front_delts;quads,missing,high
 treadmill,Treadmill,x54,treadmill ; treadmill ; standing,{},cycle,even,"80,8",,0.25,quads;glutes;calves,,missing,high
 stationary-bike,Stationary Bike,bike,bike ; machine seat ; seated ; pronated on handlebars,"{""grip"": ""pro""}",cycle,even,,,0.25,quads;glutes;calves,,missing,high
-jump-rope,Jump Rope,jump_rope,jump_rope ; standing ; handles by hips,"{""attach"": ""rope""}",cycle,even,,,0.25,quads;glutes;calves,front_delts,missing,high
+jump-rope,Jump Rope,x54,jump_rope ; standing ; handles by hips,"{""fit_margin"": 0.11}",cycle,even,"32,8",,0.31,quads;glutes;calves,front_delts,missing,high
 jumping-jack,Jumping Jack,jumping_jack,standing,{},rep,even,,,end,quads;calves;side_delts,front_delts,missing,high
 high-knees,High Knees,high_knees,standing,{},rep,even,,,end,quads;glutes;calves,abs,missing,high
 burpee,Burpee,burpee,standing ; pronated (hands on floor),"{""grip"": ""pro"", ""slow"": 1.4}",cycle,even,,,0.33,quads;glutes;upper_back,mid_chest;front_delts;abs,missing,high

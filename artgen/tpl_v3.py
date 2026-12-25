@@ -61,6 +61,8 @@ def bench_press(c, t, L, row):
     smith = has(row, "smith")
     arms, eq = press_bar(c, L(0, 1), "bench", gw=gw, grip="sup" if grip == "sup" else "pro",
                          bar="smith_bar" if smith else "barbell")
+    if kind == "floor":
+        arms = fam.over_elbows(c, arms, L(1, 0))
     extra = []
     if smith:
         extra.append(E("smith", (0, -0.05, 0), eid="smith"))
@@ -80,6 +82,8 @@ def db_bench_press(c, t, L, row):
                         w1=c.sw * (0.55 if squeeze else 0.95), thumb_mode="neutral" if neutral else "pro")
     if "kettlebell" in n:
         eq = [H("kettlebell", "L", "kb_up"), H("kettlebell", "R", "kb_up")]
+    if kind == "floor":
+        arms = fam.over_elbows(c, arms, L(1, 0))
     return supine_on_bench(c, kind, ang, arms=arms, hold_eq=eq, legs="decline" if kind == "decline" else "floor")
 
 
@@ -615,7 +619,8 @@ def olympic(c, t, L, row):
                 K.append((1.0, dict(hold=oh, pitch=0, heel=0, neck=0, hk=0.86 if then != "press" else 0.99,
                                     split=0.75 if then == "split_jerk" else 0.0)))
             if then in ("jerk", "split_jerk", "press"):       # the lift overhead gets its own time after the clean
-                K = [(tk * 0.78 if tk < 0.95 else tk, d) for tk, d in K]
+                when = ((0.0, 0.24, 0.42, 0.58, 0.74, 0.82, 0.90, 1.0), (0.0, 0.15, 0.28, 0.38, 0.48, 0.65, 0.73, 1.0))
+                K = [(float(np.interp(tk, *when)), d) for tk, d in K]
     # after the extension the pelvis is driven by knee bend: start that from
     # the pelvis height the bar-height constraint gave at the extension key
     t_ext = next(tk for tk, d in K if d is ext)

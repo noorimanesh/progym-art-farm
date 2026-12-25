@@ -128,3 +128,51 @@ def leg_swings(c, t, L, row):
     sh = a - math.radians(kn)
     leg = dict(thigh=np.array([-0.06, math.sin(a), -math.cos(a)]), knee=kn, kbend=np.array([0, -math.cos(a), -math.sin(a)]), fdir=np.array([0.0, math.cos(sh - 0.10), math.sin(sh - 0.10) + 0.10]))
     return REG["leg_swing"].fn.__globals__["one_leg_stand"](c, t, L, row, leg, hold="hips", pel=(3 - 5 * L(0, 1), 3 + 3 * low, 0))
+
+
+# ================================================================== jump rope
+@x("jump-rope")
+def jump_rope(c, t, L, row):
+    """Small hops on the balls of the feet, elbows beside the ribs, the wrists turn the rope: once over the head, down in front and
+    under the feet while they are off the floor (one hop per turn, cycle)."""
+    u = t % 1.0
+    S = c.S
+    air = (u - 0.06) / 0.50
+    hop = 0.088 * S * math.sin(math.pi * air) if 0.0 < air < 1.0 else 0.0
+    soft = _pch(u, [(0.0, 1.0), (0.06, 0.25), (0.30, 0.0), (0.56, 0.25), (0.72, 1.0), (0.86, 1.0), (1.0, 1.0)])          # the knees give a little on the landing
+    legs = c.feet(w=c.hw * 0.72, toe=6)
+    for sd in legs:
+        legs[sd]["ball"] = legs[sd]["ball"] + np.array([0, 0, hop])
+        legs[sd]["heel"] = 13 + 22 * min(1.0, hop / 0.05)
+    ph = -2 * math.pi * (u - 0.31)                                       # 0: the rope is under the feet; it comes down in front of the body
+    axis = np.array([0.0, 0.15 * S, 1.01 * S])
+
+    def grip(D, Hp, c_, sd):
+        return axis + np.array([SIDES[sd] * 0.345 * S, 0.0, 0.35 * hop]) + 0.022 * np.array([0.0, math.sin(ph), -math.cos(ph)])
+    arms = arm_ik(grip, (1.0, 0.45, -0.10), (0.35, -1.0, -0.25), curl=0.95)
+    fr = c.stand(legs, pz=c.pz * (0.992 - 0.020 * soft) + hop + 0.92 * c.ankle_rise(legs["R"]["heel"]), pel=(3, 0, 0), spine=(2, 0, 0), arms=arms, planted=(), balance=None, reach=False)
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        ends = {}
+        for sd in "LR":
+            A = spec["arm"][sd]
+            ends[sd] = np.asarray(A["grip"], float) + unit(np.asarray(A["thumb"], float)) * 0.105
+        R = axis[2] + 0.004
+        n = 26
+        pts = []
+        for k in range(n + 1):
+            q = k / n
+            p = ends["L"] * (1 - q) + ends["R"] * q
+            r = R * math.sin(math.pi * q) ** 0.62
+            lag = -0.16 * math.sin(math.pi * q)                          # the middle of the rope trails a little
+            p = p + np.array([(q - 0.5) * 0.34 * math.sin(math.pi * q), r * math.sin(ph - lag), -r * math.cos(ph - lag)])
+            p[2] = max(p[2], 0.007)
+            pts.append(p)
+        out = list(eq) + [seg(f"jr{k}", pts[k], pts[k + 1], 0.0055, "strap") for k in range(n)]
+        for sd in "LR":
+            out.append(H("rope_knob", sd, "db", eid=f"jh{sd}", off=(0, 0, 0)))
+        return spec, out, ex
+    fr.build = build
+    return fr
