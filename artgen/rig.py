@@ -579,7 +579,9 @@ class Rig:
             K = Hj + dm["T1"] * th
             sh = rot(np.cross(th, kb), L.get("knee", 0)) @ th
             At = K + dm["T2"] * sh
-            pole = -kb
+            pole = K - 0.5 * (Hj + At)              # the knee stays on its own side, also when the heel is up at the hip
+            if np.linalg.norm(pole) < 1e-3:
+                pole = -kb
             fdir = L.get("fdir")
             if fdir is None:
                 # toes keep pointing forward-ish; fall back to the knee direction only
