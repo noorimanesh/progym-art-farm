@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.6653345369377348e-13,
+   "gap_min": -11.70635116100313,
+   "gap_max": -11.70635116100313
+  },
+  "R": {
+   "slide": 1.6653345369377348e-13,
+   "gap_min": -11.70635116100313,
+   "gap_max": -11.70635116100313
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 136.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "65fa83d8004b68e6",
+ "view": [
+  -40.0,
+  8.0
+ ],
+ "key": "hack-squat",
+ "name_en": "Hack Squat",
+ "template": "hack_squat_machine",
+ "gender": "m",
+ "seconds": 298.2,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 137244,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": 284.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "bc50834e6ebac046",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "back-extension",
+ "name_en": "Back Extension",
+ "template": "back_extension",
+ "gender": "m",
+ "seconds": 287.5,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 81957,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.2,
+ "floor_mm": -2.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "80aaa980688cd1ad",
+ "view": [
+  240.0,
+  22.0
+ ],
+ "key": "flutter-kicks",
+ "name_en": "Flutter Kicks",
+ "template": "flutter_kick",
+ "gender": "f",
+ "seconds": 333.9,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 98304,
+ "frames": 48,
+ "unique": 25
+}
