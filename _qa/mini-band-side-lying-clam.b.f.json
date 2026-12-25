@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "e4d001f6bf6c3cfd",
+ "view": [
+  160.0,
+  22.0
+ ],
+ "key": "mini-band-side-lying-clam",
+ "name_en": "Mini Band Side-Lying Clam",
+ "template": "clam",
+ "gender": "f",
+ "seconds": 158.8,
+ "pose_seconds": 0.8,
+ "quality": 27,
+ "bytes": 82907,
+ "frames": 48,
+ "unique": 25
+}

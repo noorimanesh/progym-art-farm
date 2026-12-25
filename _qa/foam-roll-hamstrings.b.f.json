@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.9,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "91580b8fcbf07296",
+ "view": [
+  260.0,
+  8.0
+ ],
+ "key": "foam-roll-hamstrings",
+ "name_en": "Foam Roll Hamstrings",
+ "template": "foam_roll",
+ "gender": "f",
+ "seconds": 131.2,
+ "pose_seconds": 0.8,
+ "quality": 27,
+ "bytes": 98522,
+ "frames": 48,
+ "unique": 25
+}

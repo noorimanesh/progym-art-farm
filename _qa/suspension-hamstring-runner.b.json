@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "5b2f13e72c0117c1",
+ "view": [
+  -70.0,
+  8.0
+ ],
+ "key": "suspension-hamstring-runner",
+ "name_en": "Suspension Hamstring Runner",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 154.8,
+ "pose_seconds": 0.4,
+ "quality": 27,
+ "bytes": 136960,
+ "frames": 48,
+ "unique": 25
+}

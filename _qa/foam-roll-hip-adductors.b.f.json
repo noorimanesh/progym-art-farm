@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "91e7b3690cc96aa2",
+ "view": [
+  260.0,
+  22.0
+ ],
+ "key": "foam-roll-hip-adductors",
+ "name_en": "Foam Roll Hip Adductors",
+ "template": "foam_roll",
+ "gender": "f",
+ "seconds": 120.7,
+ "pose_seconds": 0.9,
+ "quality": 27,
+ "bytes": 88277,
+ "frames": 48,
+ "unique": 25
+}
