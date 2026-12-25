@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "7e699a42c61b0d82",
+ "view": [
+  250.0,
+  22.0
+ ],
+ "key": "quadruped-plank-with-leg-extensions",
+ "name_en": "Quadruped Plank With Leg Extensions",
+ "template": "bird_dog",
+ "gender": "f",
+ "seconds": 330.5,
+ "pose_seconds": 5.7,
+ "quality": 27,
+ "bytes": 111267,
+ "frames": 48,
+ "unique": 25
+}

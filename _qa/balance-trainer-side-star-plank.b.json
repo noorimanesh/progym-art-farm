@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.75,
+ "thumb": "end@1.00",
+ "pose_hash": "0668b958f7a7e048",
+ "view": [
+  140.0,
+  22.0
+ ],
+ "key": "balance-trainer-side-star-plank",
+ "name_en": "Balance Trainer Side Star Plank",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 274.3,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 65462,
+ "frames": 48,
+ "unique": 25
+}

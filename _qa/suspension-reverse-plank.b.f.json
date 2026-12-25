@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "ea42da2ad7eee6be",
+ "view": [
+  230.0,
+  8.0
+ ],
+ "key": "suspension-reverse-plank",
+ "name_en": "Suspension Reverse Plank",
+ "template": "reverse_plank",
+ "gender": "f",
+ "seconds": 343.9,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 109914,
+ "frames": 48,
+ "unique": 25
+}

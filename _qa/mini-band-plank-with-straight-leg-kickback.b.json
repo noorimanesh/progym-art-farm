@@ -1,0 +1,35 @@
+{
+ "issues": [
+  "floor:-10mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -9.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "a2f3b07733bcca21",
+ "view": [
+  255.0,
+  22.0
+ ],
+ "key": "mini-band-plank-with-straight-leg-kickback",
+ "name_en": "Mini Band Plank with Straight Leg Kickback",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 263.7,
+ "pose_seconds": 0.9,
+ "quality": 27,
+ "bytes": 107854,
+ "frames": 48,
+ "unique": 25
+}

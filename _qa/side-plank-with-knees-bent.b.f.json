@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.2,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "2cfc17e06ace7702",
+ "view": [
+  140.0,
+  22.0
+ ],
+ "key": "side-plank-with-knees-bent",
+ "name_en": "Side Plank With Knees Bent",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 340.5,
+ "pose_seconds": 2.6,
+ "quality": 27,
+ "bytes": 146270,
+ "frames": 48,
+ "unique": 25
+}
