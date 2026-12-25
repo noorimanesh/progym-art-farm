@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.4125879621171343,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.40747981518507
+  },
+  "R": {
+   "slide": 0.4125879621171343,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.40747981518507
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "828434a0122adfad",
+ "view": [
+  80,
+  8
+ ],
+ "key": "fingertip-push-up",
+ "name_en": "Fingertip Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 225.3,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 102821,
+ "frames": 48,
+ "unique": 25
+}
