@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:258mm"
+ ],
+ "grip_mm": 258.0,
+ "feet": {
+  "L": {
+   "slide": 1.5515838457795457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.5515838457795457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.73,
+ "thumb": "end@1.00",
+ "pose_hash": "b552987ef37d365f",
+ "bar_moved_mm": 264.0,
+ "view": [
+  60,
+  9
+ ],
+ "key": "barbell-row",
+ "name_en": "Barbell Row",
+ "template": "barbell_row",
+ "gender": "f",
+ "seconds": 232.8,
+ "pose_seconds": 3.8,
+ "quality": 27,
+ "bytes": 110547,
+ "frames": 48,
+ "unique": 25
+}

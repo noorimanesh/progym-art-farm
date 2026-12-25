@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 2.5,
+ "feet": {
+  "L": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.4,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.78,
+ "thumb": "start@0.00",
+ "pose_hash": "84e6568de84be0ff",
+ "bar_moved_mm": 2.5,
+ "view": [
+  58,
+  26
+ ],
+ "key": "pause-bench-press",
+ "name_en": "Pause Bench Press",
+ "template": "bench_press",
+ "gender": "m",
+ "seconds": 232.2,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 88004,
+ "frames": 48,
+ "unique": 25
+}
