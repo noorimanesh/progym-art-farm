@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.4,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "2d6da7a5e1b9e7f4",
+ "view": [
+  180.0,
+  8.0
+ ],
+ "key": "weighted-torture-twist",
+ "name_en": "Weighted Torture Twist",
+ "template": "russian_twist",
+ "gender": "f",
+ "seconds": 149.5,
+ "pose_seconds": 0.7,
+ "quality": 27,
+ "bytes": 174667,
+ "frames": 48,
+ "unique": 25
+}

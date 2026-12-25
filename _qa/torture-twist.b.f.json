@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": 410.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "d5aeacba899428d8",
+ "view": [
+  -130.0,
+  22.0
+ ],
+ "key": "torture-twist",
+ "name_en": "Torture Twist",
+ "template": "russian_twist",
+ "gender": "f",
+ "seconds": 150.5,
+ "pose_seconds": 1.0,
+ "quality": 27,
+ "bytes": 122652,
+ "frames": 48,
+ "unique": 25
+}
