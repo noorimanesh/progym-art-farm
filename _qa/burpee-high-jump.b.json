@@ -1,0 +1,41 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [
+  "wrist.L@0.12:175mm",
+  "wrist.R@0.12:176mm",
+  "wrist.L@0.48:173mm",
+  "wrist.R@0.48:173mm",
+  "lowerarm01.L@0.54:689mm",
+  "lowerarm01.R@0.54:691mm"
+ ],
+ "twists": [
+  "wrist.L@0.15:70deg",
+  "wrist.L@0.50:66deg",
+  "wrist.R@0.15:70deg",
+  "wrist.R@0.50:66deg",
+  "lowerarm01.L@0.56:69deg",
+  "lowerarm01.R@0.56:69deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.32@0.31",
+ "pose_hash": "86df8eca54b69b8e",
+ "view": [
+  -45.0,
+  8.0
+ ],
+ "key": "burpee-high-jump",
+ "name_en": "Burpee High Jump",
+ "template": "burpee",
+ "gender": "m",
+ "seconds": 195.8,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 107985,
+ "frames": 48,
+ "unique": 48
+}

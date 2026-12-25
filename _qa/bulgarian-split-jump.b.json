@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "4742893492530427",
+ "view": [
+  -62.0,
+  8.0
+ ],
+ "key": "bulgarian-split-jump",
+ "name_en": "Bulgarian Split Jump",
+ "template": "bulgarian_split_squat",
+ "gender": "m",
+ "seconds": 140.2,
+ "pose_seconds": 0.7,
+ "quality": 27,
+ "bytes": 96848,
+ "frames": 48,
+ "unique": 25
+}

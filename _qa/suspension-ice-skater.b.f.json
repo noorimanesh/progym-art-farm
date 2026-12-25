@@ -1,0 +1,32 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [
+  "lowerleg01.L@0.50:461mm",
+  "lowerleg01.R@0.50:453mm",
+  "foot.L@0.50:704mm",
+  "foot.R@0.50:660mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "261a75c330203a2c",
+ "view": [
+  106.0,
+  8.0
+ ],
+ "key": "suspension-ice-skater",
+ "name_en": "Suspension Ice Skater",
+ "template": "skater_jump",
+ "gender": "f",
+ "seconds": 125.5,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 108776,
+ "frames": 48,
+ "unique": 25
+}

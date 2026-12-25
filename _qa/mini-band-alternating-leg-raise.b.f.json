@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": -1.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "9b95991267dc542e",
+ "view": [
+  190.0,
+  22.0
+ ],
+ "key": "mini-band-alternating-leg-raise",
+ "name_en": "Mini Band Alternating Leg Raise",
+ "template": "leg_raise",
+ "gender": "f",
+ "seconds": 126.8,
+ "pose_seconds": 0.6,
+ "quality": 27,
+ "bytes": 97027,
+ "frames": 48,
+ "unique": 25
+}

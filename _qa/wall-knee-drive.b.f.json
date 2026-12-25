@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.3,
+ "feet": {
+  "R": {
+   "slide": 0.0,
+   "gap_min": -0.7534062191843988,
+   "gap_max": -0.7534062191843988
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "119925ea462811ae",
+ "view": [
+  268.0,
+  8.0
+ ],
+ "key": "wall-knee-drive",
+ "name_en": "Wall Knee Drive",
+ "template": "standing_knee_raise",
+ "gender": "f",
+ "seconds": 149.2,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 82390,
+ "frames": 48,
+ "unique": 25
+}
