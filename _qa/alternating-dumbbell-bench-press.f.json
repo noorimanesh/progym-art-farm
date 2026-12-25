@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:73mm"
+ ],
+ "grip_mm": 73.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "start@0.00",
+ "pose_hash": "770f4b3e760163b8",
+ "bar_moved_mm": 136.4,
+ "view": [
+  70,
+  16
+ ],
+ "key": "alternating-dumbbell-bench-press",
+ "name_en": "Alternating Dumbbell Bench Press",
+ "template": "db_bench_press",
+ "gender": "f",
+ "seconds": 144.0,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 73768,
+ "frames": 48,
+ "unique": 25
+}

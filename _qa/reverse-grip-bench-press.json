@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 2.3,
+ "feet": {
+  "L": {
+   "slide": 2.482534153247273e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.482534153247273e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.79,
+ "thumb": "start@0.00",
+ "pose_hash": "c946b30459f695cd",
+ "bar_moved_mm": 2.3,
+ "view": [
+  58,
+  26
+ ],
+ "key": "reverse-grip-bench-press",
+ "name_en": "Reverse Grip Bench Press",
+ "template": "bench_press",
+ "gender": "m",
+ "seconds": 148.9,
+ "pose_seconds": 2.0,
+ "quality": 27,
+ "bytes": 89099,
+ "frames": 48,
+ "unique": 25
+}
