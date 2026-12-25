@@ -1,0 +1,38 @@
+{
+ "issues": [
+  "pop:lowerleg01.L@0.85:24mm,lowerleg01.R@0.85:24mm,foot.L@0.85:24mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 415.6,
+ "pops": [
+  "lowerleg01.L@0.85:24mm",
+  "lowerleg01.R@0.85:24mm",
+  "foot.L@0.85:24mm",
+  "foot.R@0.85:24mm",
+  "head@0.85:22mm",
+  "upperarm01.L@0.85:23mm",
+  "upperarm01.R@0.85:23mm",
+  "root@0.85:24mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "639fdf87e8a3ddc9",
+ "view": [
+  -5.0,
+  8.0
+ ],
+ "key": "chest-dip",
+ "name_en": "Chest Dip",
+ "template": "dip",
+ "gender": "m",
+ "seconds": 142.0,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 92243,
+ "frames": 48,
+ "unique": 25
+}

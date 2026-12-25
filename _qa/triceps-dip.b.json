@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 331.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "a23ba3e08a83066b",
+ "view": [
+  -5.0,
+  8.0
+ ],
+ "key": "triceps-dip",
+ "name_en": "Triceps Dip",
+ "template": "dip",
+ "gender": "m",
+ "seconds": 129.0,
+ "pose_seconds": 2.7,
+ "quality": 27,
+ "bytes": 82820,
+ "frames": 48,
+ "unique": 25
+}

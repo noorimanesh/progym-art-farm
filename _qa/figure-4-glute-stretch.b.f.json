@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.3,
+ "floor_mm": -2.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "e7b8143a10f2731c",
+ "view": [
+  240.0,
+  22.0
+ ],
+ "key": "figure-4-glute-stretch",
+ "name_en": "Figure-4 Glute Stretch",
+ "template": "pigeon_pose",
+ "gender": "f",
+ "seconds": 264.6,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 101301,
+ "frames": 48,
+ "unique": 25
+}
