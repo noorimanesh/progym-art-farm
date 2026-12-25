@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.4,
+ "floor_mm": -2.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "5a9e7347f57b36cd",
+ "view": [
+  240.0,
+  22.0
+ ],
+ "key": "reverse-crunch",
+ "name_en": "Reverse Crunch",
+ "template": "reverse_crunch",
+ "gender": "f",
+ "seconds": 183.0,
+ "pose_seconds": 1.2,
+ "quality": 27,
+ "bytes": 123320,
+ "frames": 48,
+ "unique": 25
+}

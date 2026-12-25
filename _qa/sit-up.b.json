@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "cb22c7d7679728f9",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "sit-up",
+ "name_en": "Sit-up",
+ "template": "sit_up",
+ "gender": "m",
+ "seconds": 180.3,
+ "pose_seconds": 1.2,
+ "quality": 27,
+ "bytes": 150033,
+ "frames": 48,
+ "unique": 25
+}

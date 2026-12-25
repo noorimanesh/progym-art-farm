@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:palmL:75mm",
+  "foot_sinkL:-18mm",
+  "foot_sinkR:-18mm"
+ ],
+ "grip_mm": 74.7,
+ "feet": {
+  "L": {
+   "slide": 1.688305753616065e-13,
+   "gap_min": -17.56369662284851,
+   "gap_max": 1.776758909225462
+  },
+  "R": {
+   "slide": 1.688305753616065e-13,
+   "gap_min": -17.56369662284851,
+   "gap_max": 1.776758909225462
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 68.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "beaad8b0a315cba3",
+ "view": [
+  265.0,
+  22.0
+ ],
+ "key": "donkey-calf-raise",
+ "name_en": "Donkey Calf Raise",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 181.2,
+ "pose_seconds": 0.8,
+ "quality": 27,
+ "bytes": 97355,
+ "frames": 48,
+ "unique": 25
+}

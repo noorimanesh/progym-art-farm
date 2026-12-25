@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "d7c4859f0a04c2bb",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "v-up",
+ "name_en": "V-up",
+ "template": "v_up",
+ "gender": "m",
+ "seconds": 173.3,
+ "pose_seconds": 1.0,
+ "quality": 27,
+ "bytes": 155432,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.4,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "7bbaebcdc3bc1777",
+ "bar_moved_mm": 65.5,
+ "view": [
+  -90.0,
+  22.0
+ ],
+ "key": "tate-press",
+ "name_en": "Tate Press",
+ "template": "skull_crusher",
+ "gender": "m",
+ "seconds": 173.4,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 82878,
+ "frames": 48,
+ "unique": 25
+}

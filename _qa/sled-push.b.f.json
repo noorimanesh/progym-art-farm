@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 1.2,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "67e1919a8e5bd041",
+ "view": [
+  230.0,
+  22.0
+ ],
+ "key": "sled-push",
+ "name_en": "Sled Push",
+ "template": "sled_push",
+ "gender": "f",
+ "seconds": 153.3,
+ "pose_seconds": 0.7,
+ "quality": 27,
+ "bytes": 90475,
+ "frames": 48,
+ "unique": 25
+}
