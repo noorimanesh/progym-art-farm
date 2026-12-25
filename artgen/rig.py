@@ -368,7 +368,7 @@ class Rig:
         last = getattr(self, "_twist", {}).get(sd)
         if last is not None:
             for alt in (ang + 360.0, ang - 360.0):
-                if abs(alt) <= 260 and abs(alt - last) < abs(ang - last):
+                if abs(alt) <= 200 and abs(alt - last) < abs(ang - last):
                     ang = alt
         self.__dict__.setdefault("_twist", {})[sd] = ang
         Dloc[self.bi(f"lowerarm01.{sd}")] = rot(f1, ang * 0.3) @ Rh_hinge

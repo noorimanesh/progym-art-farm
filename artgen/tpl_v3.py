@@ -143,12 +143,12 @@ def cable_row(c, t, L, row):
         lat = X * SIDES[sd] * (gw / 2 if not single else 0.1)
         # arms long in front (within reach of the shoulder), handle pulled to the stomach
         far = fam.within(c, sh, (m + lat + unit(np.array([0, 1, -0.32])) * c.Lh * 0.97) - sh, 0.93)
-        near = c.lmk(D, Hp, "chest") - Z * 0.13 + Y * 0.07 + lat
+        near = c.lmk(D, Hp, "chest") - Z * (0.13 if attach != "bar" else 0.07) + Y * 0.07 + lat
         return far * (1 - L(0, 1)) + near * L(0, 1)
     thumb = (0, 0, 1) if attach in ("v", "d") else None
     sides = "R" if single else "LR"
     arms = arm_ik(tgt, thumb if thumb else (lambda D, Hp, c_, sd: -SIDES[sd] * X),
-                  lambda D, Hp, c_, sd: X * SIDES[sd] * 0.35 - Z * 0.9 - Y * 0.2,
+                  lambda D, Hp, c_, sd: X * SIDES[sd] * (0.35 if attach != "bar" else 1.0) - Z * (0.9 if attach != "bar" else 0.45) - Y * 0.2,
                   curl=0.9, fing=lambda D, Hp, c_, sd: -Z * 0.2 + Y * 0.3 - X * SIDES[sd] * 0.1 if attach in ("v", "d")
                   else -Z, sides=sides)
     if single:
@@ -430,9 +430,9 @@ def box_jump(c, t, L, row):
                     neck=0)),
         (1.00, dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=sq(0.97), py=0.0, pitch=4, ua=(0.12, 0.1, -1), el=15, neck=0)),
     ]
-    for _, d in K:
+    for _, q in K:
         for k in ("hL", "hR", "gL", "gR", "sL", "sR"):
-            d.setdefault(k, {"gL": 1.0, "gR": 1.0}.get(k, 0.0))
+            q.setdefault(k, {"gL": 1.0, "gR": 1.0}.get(k, 0.0))
     kv = _interp(K, t)
     # the stepping foot clears the box edge
     if 0.52 < t % 1 < 0.68:
@@ -574,9 +574,10 @@ def olympic(c, t, L, row):
     if start == "rack":      # push press / push jerk / split jerk from the front rack
         oh_ = "oh_pvc" if imp == "pvc" else "oh_bar"
         jerk = then in ("jerk", "split_jerk")
-        K = [(0.0, dict(hold="front_bar", pitch=2, heel=0, neck=0, hk=0.99)),
-             (0.3, dict(hold="front_bar", pitch=3, heel=0, neck=0, hk=0.9)),
-             (0.5, dict(hold="front_bar", pitch=0, heel=25, neck=-4, hk=1.0)),
+        rk = "back_bar" if "behind the neck" in (row.get("name_en") or "").lower() else "front_bar"
+        K = [(0.0, dict(hold=rk, pitch=2, heel=0, neck=0, hk=0.99)),
+             (0.3, dict(hold=rk, pitch=3, heel=0, neck=0, hk=0.9)),
+             (0.5, dict(hold=rk, pitch=0, heel=25, neck=-4, hk=1.0)),
              (0.78, dict(hold=oh_, pitch=0, heel=0, neck=0, hk=0.86 if jerk else 0.99,
                          split=0.75 if then == "split_jerk" else 0.0)),
              (1.0, dict(hold=oh_, pitch=0, heel=0, neck=0, hk=0.99))]
@@ -693,12 +694,12 @@ def handstand(c, t, L, row):
     R = body_rot(180, 0, 0)
     S = np.array([0, -0.02, sz])
     pel = S - R @ (sh_mid_r - c.r.pc_rest)
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * hw / 2, 0.0, 0.004]), (-1, 0.15, 0), (0.25, 1.0, -0.2),
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * hw / 2, 0.0, 0.004]), (-1, 0.15, 0), (0.55, -1.0, 0.0),
                   curl=0.05, key="palm", fing=(0, 1, 0))
-    legs = legs_fk((0.04, -0.06, 1), knee=4, kbend=(0, 1, 0), fdir=(0, -0.3, 1))   # legs straight up
+    legs = legs_fk((0.04, -0.06 if not wall else 0.15, 1), knee=4, kbend=(0, 1, 0), fdir=(0, -0.3, 1))   # legs straight up, heels against the wall
     eq = [E("mat", (0, -0.2, 0), eid="mat")]
-    if wall:
-        eq.append(E("wall", (0, -0.42, 0), eid="wall"))
+    if wall:       # the back faces the wall, fingers point to it
+        eq.append(E("wall", (0, float(pel[1]) + 0.15 * c.leg + 0.075, 0), R=rz(180), eid="wall"))
     fr = c.stand(legs, pz=pel[2], py=pel[1], pel=(180, 0, 0), neck=(-25, 0, 0), arms=arms, balance=None,
                  reach=False, planted=(), equip=eq)
     fr.cons.append(("reach_arms", -Z, ["L", "R"]))
@@ -1659,8 +1660,8 @@ def arm_stretch_side(c, t, L, row):
             el = sh + ua * c.r.dims["L"]["L1"]
             wr = el + fa * c.r.dims["L"]["L2"]
             spec["arm"] = {"L": dict(ua=ua, elbow=90, bend=fa, thumb=-ua, curl=0.4),
-                           "R": dict(palm=wr - fa * 0.04 + R0 @ X * 0.04, thumb=R0 @ Y, fing=-fa,
-                                     pole=R0 @ np.array([1.0, -0.3, 0.3]), curl=0.2)}
+                           "R": dict(palm=wr - fa * 0.04 + R0 @ X * 0.04, thumb=R0 @ np.array([0.0, 0.2, 1.0]), fing=R0 @ np.array([-0.2, 1.0, 0.0]),
+                                     pole=R0 @ np.array([1.0, 0.3, -0.5]), curl=0.45)}
         return spec, eq, ex
     fr.build = build
     return fr

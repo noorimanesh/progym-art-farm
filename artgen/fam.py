@@ -152,9 +152,11 @@ def press_bar(c, press, kind="bench", gw=None, plates=1, bar="barbell", grip="pr
         Rt = D[c.r.bi("spine01")]
         if kind == "bench":
             bot = c.lmk(D, Hp, "chest")
+            if gw < 1.3 * c.sw:                      # elbows tucked: the bar meets the lower chest
+                bot = bot - Rt @ Z * 0.075 * c.S
             dirv = Rt @ Y
         else:
-            bot = c.lmk(D, Hp, "front_rack") + Rt @ Y * 0.02
+            bot = c.lmk(D, Hp, "front_rack") + Rt @ Y * 0.02 + Rt @ Z * 0.045 * c.S
             dirv = Rt @ Z
         mid = sh_mid(D, Hp, c)
         h = math.sqrt(max(c.Lh ** 2 - max(gw / 2 - c.sw / 2, 0) ** 2, 0.01)) * 0.975
@@ -175,6 +177,8 @@ def press_bar(c, press, kind="bench", gw=None, plates=1, bar="barbell", grip="pr
         Rt = D[c.r.bi("spine01")]
         s = SIDES[sd]
         if kind == "bench":
+            if grip != "pro":                        # palms towards the head: the elbows stay by the ribs
+                return -(Rt @ Y) * 0.8 + Rt @ X * s * 0.15 - Rt @ Z * 0.9
             return -(Rt @ Y) * 0.8 + Rt @ X * s * 0.7 - Rt @ Z * 0.25
         return -(Rt @ Z) * 0.7 + Rt @ Y * 0.5 + Rt @ X * s * 0.45
 
@@ -200,7 +204,7 @@ def press_db(c, press, kind="bench", w0=None, w1=None, thumb_mode="pro", rot_end
             bot = c.lmk(D, Hp, "chest") + Rt @ Y * 0.03 + Rt @ Z * 0.0
             dirv = Rt @ Y
         else:
-            bot = c.lmk(D, Hp, "front_rack") + Rt @ Y * 0.0 + Rt @ Z * 0.04
+            bot = c.lmk(D, Hp, "front_rack") + Rt @ Z * 0.14 * c.S          # beside the ears, elbows under the hands
             dirv = Rt @ Z
         w = w0 * (1 - press) + w1 * press
         h = math.sqrt(max(c.Lh ** 2 - max(w / 2 - c.sw / 2, 0) ** 2, 0.01)) * 0.975

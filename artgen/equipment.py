@@ -205,10 +205,11 @@ def medball(r=0.115, **_):
     return g
 
 
-def plate_held(**_):
+def plate_held(r=0.17, th=0.04, **_):
+    """A single plate, its axis along Y."""
     g = Geo()
-    g.cyl(RUBBER, (0, -0.02, 0), (0, 0.02, 0), 0.17, n=36)
-    g.cyl(STEEL, (0, -0.024, 0), (0, 0.024, 0), 0.03, n=14)
+    g.cyl(RUBBER, (0, -th / 2, 0), (0, th / 2, 0), r, n=40)
+    g.cyl(STEEL, (0, -th / 2 - 0.004, 0), (0, th / 2 + 0.004, 0), 0.03, n=16)
     return g
 
 

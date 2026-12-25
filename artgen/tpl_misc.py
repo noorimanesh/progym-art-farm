@@ -94,7 +94,7 @@ def l_sit(c, t, L, row):
                   curl=0.9, fing=(0, 0, -1))
     fr = c.stand(legs, pz=h - 0.35 * c.S, py=-0.06, pel=(-8, 0, 0), arms=arms, balance=None, reach=False,
                  planted=(), equip=[E("dip_station", (0, 0, 0), eid="dip", height=h, gap=gap)])
-    fr.cons.append(("reach_arms", Z, ["L", "R"]))
+    fr.cons += [("joint", "upperarm01.R", 2, h + c.Lh * 0.965), ("joint", "upperarm01.R", 1, -0.02)]      # on straight arms
     return fr
 
 
@@ -128,8 +128,8 @@ def dip(c, t, L, row):
     fr = c.stand(legs, pz=h - 0.5 * c.S - sh_drop * 0.0, py=-0.03, pel=(pitch, 0, 0), arms=arms, balance=None,
                  reach=False, planted=(), equip=eq)
     # shoulders sit sh_drop above the bars at the top, just above at the bottom
-    bot = 0.13 if "chest" in n else 0.07
-    fr.cons.append(("joint", "upperarm01.R", 2, h + (c.Lh * 0.95 - bot) * (1 - down) + bot * down))
+    bot = (0.25 if "chest" in n else 0.28) * c.S          # down to level upper arms, no further
+    fr.cons.append(("joint", "upperarm01.R", 2, h + c.Lh * 0.965 * (1 - down) + bot * down))
     return fr
 
 
@@ -139,13 +139,14 @@ def bench_dip(c, t, L, row):
     edge = by + 0.58
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2 * c.S, by + 0.5, BENCH_H + 0.03]), (0, 1, 0),
                   (0, -1, 0.1), curl=0.9, fing=(0, 1, -0.5))
-    legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.12, edge + 0.95 * c.S, 0.075]), fdir=np.array([0, 0.3, 1]),
+    legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.12, edge + 0.80 * c.S, 0.075]), fdir=np.array([0, 0.3, 1]),
                      fup=np.array([0, -1, 0.1]), pole=np.array([0, 0.3, 1])) for sd in "LR"}
     if "wall sit" in eqw(row):
         pass
     fr = c.stand(legs, pz=BENCH_H - 0.05 - 0.25 * down, py=edge + 0.12, pel=(-6, 0, 0), arms=arms, balance=None,
                  reach=False, planted=(), equip=[E("bench", (0, by, 0), R=fam.rz(90), eid="bench")])
-    fr.cons.append(("reach_arms", Z, ["L", "R"]))
+    # straight arms at the top; level upper arms at the bottom
+    fr.cons.append(("joint", "upperarm01.R", 2, BENCH_H + 0.03 + c.Lh * 0.96 * (1 - down) + 0.31 * c.S * down))
     return fr
 
 
@@ -240,7 +241,8 @@ def kb_clean(c, t, L, row):
         if snatch:
             hi = m + Z * c.Lh * 0.95
         else:
-            hi = m + Y * 0.13 - Z * 0.07          # rack: fist in front of the shoulder, bell on the forearm
+            up_ = "bottoms" in n
+            hi = m + np.array([-SIDES[sd] * (0.045 if not up_ else 0.0), 0.165 if not up_ else 0.20, 0.0 if not up_ else 0.05]) * c.S          # rack: fist in front of the shoulder, elbow by the ribs, bell on the forearm
         u = L(0, 1)
         out = lambda w, k: Y * k * c.S * math.sin(math.pi * w)      # it travels in front of the body, never through it
         if jerk_ and not snatch:          # clean to the rack, then drive it overhead
@@ -258,7 +260,8 @@ def kb_clean(c, t, L, row):
         a = math.pi * L(0, 1)
         return unit(-Z * math.cos(a) + Y * math.sin(a) * 0.9 + 1e-6 * Y)
     # the thumb points in, never along the fingers (parallel, the hand's frame is flat: hand and bell vanished half-way)
-    arms = arm_ik(tgt, (-1, 0, 0.15), (1, -0.5, -0.3), curl=0.9, sides=sides, fing=fing)
+    ru = 0.0 if snatch or jerk_ else L(0, 1) ** 2
+    arms = arm_ik(tgt, lambda D, Hp, c_, sd: unit(np.array([-SIDES[sd], 0, 0.15]) * (1 - ru) + np.array([-SIDES[sd] * 0.55, -0.85, 0.0]) * ru), lambda D, Hp, c_, sd: np.array([SIDES[sd] * (1.0 - 0.72 * ru), -0.5 + 0.65 * ru, -0.3 - 0.7 * ru]), curl=0.9, sides=sides, fing=fing)
     if single:
         arms.update(arm_fk((0.3, 0.1, -1), elbow=12, sides="L"))
     kind = "kettlebell" if "kettlebell" in n else "dumbbell"
@@ -633,7 +636,7 @@ def side_lying_groin(c, t, L, row):
         spec["leg"] = legs
         kR = _knee_of(hipR, ank, pole, dmR["T1"], dmR["T2"])
         spec["arm"] = {"L": side_arms(c, D, Hp, top=None)["L"],
-                       "R": dict(palm=hipR + L(0.72, 0.42) * (kR - hipR) + up * 0.07, thumb=head, fing=-up,
+                       "R": dict(palm=hipR + L(0.72, 0.42) * (kR - hipR) + up * 0.07, thumb=head, fing=unit(fwd * 0.8 - head * 0.5),
                                  pole=unit(-fwd + up * 0.3), curl=0.6)}
         return spec, eq, ex
     fr.build = build

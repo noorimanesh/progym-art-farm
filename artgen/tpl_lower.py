@@ -1015,7 +1015,7 @@ def lying_leg_curl(c, t, L, row):
         legs = {sd: dict(lg(sd), thigh=np.array([SIDES[sd] * 0.06, -1, -0.1]), fdir=np.array([0, -1.0, -0.3]))
                 for sd in "LR"}
         legs["L"]["knee"] = 5
-        arms = fam.arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.06, 0.74 * c.S, 0.075]), (0, 1, 0),
+        arms = fam.arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.06, 0.74 * c.S, 0.075]), (0, -1, 0),
                           (1, -0.3, 0.25), key="palm", curl=0.2, fing=(-1, 0.3, 0))
         post_y = -1.3 * c.S        # a heavy kettlebell on the floor behind the feet holds the band
 

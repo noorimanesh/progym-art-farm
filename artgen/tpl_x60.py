@@ -229,7 +229,7 @@ def iso_neck_ext(c, t, L, row):
 @x("isometric-lateral-neck-hold")
 def iso_neck_side(c, t, L, row):
     """The right palm against the right side of the head: the head presses sideways into it without moving."""
-    arms = dict(_palms_on_head(c, (0.112, 0.0, 0.0), (0.0, 0.1, 1.0), thumb=lambda sd: Y), **arm_fk((0.1, 0.05, -1), elbow=12, sides="L"))
+    arms = dict(_palms_on_head(c, (0.112, 0.0, 0.0), (0.0, 0.1, 1.0), thumb=lambda sd: -Y), **arm_fk((0.1, 0.05, -1), elbow=12, sides="L"))
     return _stand(c, t, L, arms=arms, neck=(0, L(-2, 3), 0))
 
 

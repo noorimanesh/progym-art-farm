@@ -428,10 +428,10 @@ def face_pull(c, t, L, row):
         b = fam.sh_mid(D, Hp, c) + Y * c.Lh * 0.9 + Z * 0.12 + X * SIDES[sd] * 0.08
         return b * (1 - L(0, 1)) + a * L(0, 1)
     arms = arm_ik(tgt, (0, 0, 1), (1, -0.6, 0.4), curl=0.9)
-    eq = [E("cable_tower", pul * [1, 1, 0] + np.array([0, 0.12, 0]), R=fam.rz(180), eid="tower", pulley_h=pul[2]),
-          seg("ropeL", pul, "gripL", 0.012, "rope"), seg("ropeR", pul, "gripR", 0.012, "rope")]
+    from . import kit
+    eq = [E("cable_tower", pul * [1, 1, 0] + np.array([0, 0.12, 0]), R=fam.rz(180), eid="tower", pulley_h=pul[2])] + kit.cable_kit(pul, "rope", tower=False)
     if "band" in eqw(row):
-        eq = [seg("bandL", pul, "gripL", 0.008, "band"), seg("bandR", pul, "gripR", 0.008, "band")]
+        eq = [E("band_anchor", pul * [1, 1, 0] + np.array([0, 0.04, 0]), eid="post", h=float(pul[2])), seg("bandL", pul, "gripL", 0.008, "band"), seg("bandR", pul, "gripR", 0.008, "band")]
     return c.stand(legs, pel=(-4, 0, 0), arms=arms, equip=eq + peq)
 
 
@@ -451,6 +451,9 @@ def external_rotation(c, t, L, row):
     arms.update(arm_fk((0.15, 0.05, -1), elbow=12, sides="L"))
     pul = np.array([-0.7, 0.3, 1.05 * c.S])
     tw_pos, tw_rot = pul * [1, 1, 0] - np.array([0.12, 0, 0]), fam.rz(-90)
+    if internal:      # the line comes from the side of the working hand
+        pul = np.array([1.15 * c.S, 0.22, 1.05 * c.S])
+        tw_pos, tw_rot = pul * [1, 1, 0] + np.array([0.12, 0, 0]), fam.rz(90)
     if at90:      # the line comes from in front at shoulder height
         pul = np.array([0.42, 1.0, 1.3 * c.S])
         tw_pos, tw_rot = pul * [1, 1, 0] + np.array([0, 0.12, 0]), fam.rz(180)
@@ -604,7 +607,7 @@ def overhead_cable_curl(c, t, L, row):
 @tpl("triceps_pushdown", (55, 8))
 def triceps_pushdown(c, t, L, row):
     n = eqw(row)
-    rope = "rope" in n
+    rope = "rope" in n and "or rope" not in n
     under = "underhand" in n
     single = "one arm" in n or "single" in n
     legs, peq = stand_feet(c, row, w=c.hw * 1.15)
@@ -613,13 +616,14 @@ def triceps_pushdown(c, t, L, row):
     pul = np.array([0, 0.55, 2.05 * c.S])
     eq = [E("cable_tower", pul * [1, 1, 0] + np.array([0, 0.12, 0]), R=fam.rz(180), eid="tower", pulley_h=pul[2])]
     if rope:
-        eq += [seg("ropeL", pul, "gripL", 0.012, "rope"), seg("ropeR", pul, "gripR", 0.012, "rope")]
+        from . import kit
+        eq += kit.cable_kit(pul, "rope", tower=False)
     elif single:
         arms["L"] = arm_fk((0.15, 0.05, -1), elbow=12, sides="L")["L"]
         eq += [seg("cable", pul, "gripR", 0.006, "darksteel")]
     else:
-        eq += [H("ezbar" if under else "barbell", "C", "bar", eid="bar", plates=0) if False else
-               H("pvc", "C", "bar", eid="bar", length=0.5), seg("cable", pul, "gripC", 0.006, "darksteel")]
+        from . import kit
+        eq += kit.cable_kit(pul, "bar", tower=False)
     if "band" in n:
         eq = [seg("bandL", pul, "gripL", 0.008, "band"), seg("bandR", pul, "gripR", 0.008, "band")]
     if "machine" in n:
@@ -638,19 +642,19 @@ def overhead_triceps_extension(c, t, L, row):
         eq = [H("ezbar", "C", "bar", eid="bar")]
         arms = arm_fk((0.18, 0.12, 1.0), elbow=L(140, 10), thumb="pro", bend=(0, -1, 0), curl=0.85)
     if "rope" in n or "cable" in n:
-        pul = np.array([0, -0.65, 0.4])
-        eq = [E("cable_tower", pul * [1, 1, 0] - np.array([0, 0.12, 0]), eid="tower", pulley_h=pul[2]),
-              seg("ropeL", pul, "gripL", 0.012, "rope"), seg("ropeR", pul, "gripR", 0.012, "rope")]
-    if "band" in n:
-        eq = []
+        from . import kit
+        pul = np.array([0, -0.95, 0.4])
+        eq = [E("cable_tower", pul * [1, 1, 0] - np.array([0, 0.12, 0]), eid="tower", pulley_h=pul[2])] + kit.cable_kit(pul, "rope", tower=False)
+    if "band" in n:          # the band runs from under the back foot up behind the body
+        eq = [seg(f"band{sd}", lambda p, D, Hp, cx: Hp[c.r.bi("foot.L")] * np.array([1, 1, 0]) + np.array([0.0, 0.03, 0.012]), f"grip{sd}", 0.008, "band") for sd in "LR"]
     if single:
         arms = arm_fk((0.1, 0.1, 1.0), elbow=L(140, 10), thumb="neutral", bend=(0, -1, 0), curl=0.85, sides="R")
         arms.update(arm_fk((0.2, 0.05, -1), elbow=12, sides="L"))
         eq = [H("dumbbell", "R")]
     if "seated" in n:
         return seat_bench_upright(c, arms=arms, equip=eq, angle=85)
-    legs, peq = stand_feet(c, row)
-    return c.stand(legs, pel=(0, 0, 0), arms=arms, equip=eq + peq)
+    legs, peq = stand_feet(c, row, split=0.32 * c.S if "band" in n or "rope" in n or "cable" in n else 0.0)
+    return c.stand(legs, pel=(8 if "rope" in n or "cable" in n else 0, 0, 0), arms=arms, equip=eq + peq)
 
 
 @tpl("triceps_kickback", "side")
@@ -868,7 +872,7 @@ def lat_pulldown(c, t, L, row):
     n = eqw(row)
     close = "v-bar" in n or "close" in n or "neutral" in n
     rev = "reverse" in n or "underhand" in n
-    single = "single" in n
+    single = "single" in n or "one-arm" in n or "one arm" in n
     wide = "wide" in n
     gw = c.sw * (0.45 if close else (1.0 if rev else (2.1 if wide else 1.8)))
     pul = np.array([0, 0.12, 2.25])
@@ -882,8 +886,8 @@ def lat_pulldown(c, t, L, row):
         return top * (1 - L(0, 1)) + bot * L(0, 1)
     sides = "R" if single else "LR"
     arms = arm_ik(lambda D, Hp, c_, sd: center(D, Hp) + X * SIDES[sd] * (gw / 2 if not single else 0.0),
-                  lambda D, Hp, c_, sd: (Y if close else -SIDES[sd] * X * (1 if not rev else -1)),
-                  (1, -0.4, -1), curl=0.9, fing=(0, 0, 1), sides=sides)
+                  lambda D, Hp, c_, sd: (-Y if close else -SIDES[sd] * X * (1 if not rev else -1)),      # (neutral: palms facing each other)
+                  (1, -0.4, -1) if not (rev or close) else (0.3, 0.45, -1), curl=0.9, fing=(0, 0, 1), sides=sides)
     if single:
         arms.update(arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "lowerleg01.L") + Z * 0.1, (0, 1, 0), (-1, -0.4, 0),
                            key="palm", curl=0.3, sides="L"))
@@ -925,9 +929,20 @@ def cable_crossover(c, t, L, row):
     single = "single" in n
     hz = 0.15 if low else (1.25 if mid else 2.1 * c.S)
     legs, peq = stand_feet(c, row, split=0.3)
-    zf = (L(-0.3, 0.25) if low else (L(0.0, 0.0) if mid else L(0.35, -0.45)))
-    arms = arm_fk((L(1.0, 0.25), L(0.15, 1.0), zf), elbow=18, thumb=(0, 0, 1) if not low else (0, 0, 1),
-                  bend=(-1, 0.3, 0), curl=0.88, sides="R" if single else "LR")
+    # the hands travel on one arc and meet in the middle: low in front of the hips (high pulleys), at chest height, or up in front of the face
+    u, r = L(0.0, 1.0), c.Lh * 0.955
+    el0, el1 = (-42, 24) if low else ((-3, -4) if mid else (26, -50))
+    az, el = math.radians(80 - 80 * u), math.radians(el0 + (el1 - el0) * u)
+
+    def tgt(D, Hp, c_, sd):
+        s = SIDES[sd]
+        sh = fam.shoulder(D, Hp, c, sd)
+        p = sh + np.array([s * math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)]) * r
+        x_end = s * (0.04 if not single else -0.06) * c.S
+        p[0] = p[0] * (1 - u * u) + x_end * u * u
+        return p
+    arms = arm_ik(tgt, lambda D, Hp, c_, sd: np.array([SIDES[sd] * -math.sin(az) * math.sin(el), -math.cos(az) * math.sin(el), math.cos(el)]),
+                  lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.75, -1.0, -0.35]), curl=0.88, sides="R" if single else "LR")
     if single:
         arms.update(arm_fk((0.2, 0.05, -1), elbow=40, sides="L"))
     eq = []
@@ -987,7 +1002,7 @@ def machine_chest_press(c, t, L, row):
         Rt = D[c.r.bi("spine01")]
         m = fam.sh_mid(D, Hp, c)
         if shoulder_press:
-            a = m + Z * 0.08 + Y * 0.08 + X * SIDES[sd] * c.sw * 0.75
+            a = m + Z * 0.17 * c.S + Y * 0.08 + X * SIDES[sd] * c.sw * 0.75
             b = m + Z * c.Lh * 0.95 + Y * 0.08 + X * SIDES[sd] * c.sw * 0.4
         else:
             a = c.lmk(D, Hp, "chest") + Y * 0.06 + X * SIDES[sd] * c.sw * 0.7

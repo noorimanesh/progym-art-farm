@@ -669,7 +669,7 @@ class Ctx:
             for sd in "LR":
                 s = SIDES[sd]
                 p = sh[sd] + fwd * 0.11 + up * 0.03 + lat * s * 0.03     # elbow not folded past ~155 deg
-                arms[sd] = dict(grip=p, thumb=-lat * s * 0.2 + fwd * 1.0, fing=up, pole=-up + fwd * 0.6 + lat * s * 0.2,
+                arms[sd] = dict(grip=p, thumb=-lat * s * 0.35 - fwd * 1.0, fing=up, pole=-up + fwd * 0.6 + lat * s * 0.2,      # palms in
                                 curl=0.85)
                 eq.append(H("dumbbell", sd) if name == "db_shoulder" else H("kettlebell", sd, "kb_up"))
         elif name in ("db_oh", "kb_oh", "db_oh1", "kb_oh1"):
@@ -692,8 +692,8 @@ class Ctx:
         elif name == "band_sh":
             for sd in "LR":
                 s = SIDES[sd]
-                p = sh[sd] + fwd * 0.08 + up * 0.02
-                arms[sd] = dict(grip=p, thumb=-lat * s, fing=up, pole=-up + fwd * 0.5, curl=0.85)
+                p = sh[sd] + (fwd * 0.155 + up * 0.075 + lat * s * 0.035) * self.S      # handles in front of the shoulders, elbows down
+                arms[sd] = dict(grip=p, thumb=-lat * s, fing=up, pole=-up + fwd * 0.25 + lat * s * 0.35, curl=0.85)
                 ex[f"grip{sd}"] = p
         return arms, eq, ex
 

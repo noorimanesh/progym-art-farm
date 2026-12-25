@@ -84,7 +84,7 @@ def ssb_squat(c, t, L, row):
             lat, up, fwd = Rt @ X, Rt @ Z, Rt @ Y
             M = _bar_R(lat)
             g = np.asarray(c.lmk(D, Hp, "back_bar"), float) + M @ np.array([SIDES[sd] * 0.13, 0.4, -0.115])
-            return dict(grip=g, thumb=unit(fwd - up * 0.3), pole=-up + lat * SIDES[sd] * 0.35, curl=0.9)
+            return dict(grip=g, thumb=unit(up * 0.3 - fwd), pole=-up + lat * SIDES[sd] * 0.35, curl=0.9)
         return A
 
     def post(spec, D, Hp, ex, eqs):
@@ -644,7 +644,7 @@ def susp_leg_raise(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, sd)
         return sh + unit(anchor + X * SIDES[sd] * 0.1 - sh) * c.Lh * 0.96
-    arms = arm_ik(tgt, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd], 0.3, 0.2]), curl=0.9)
+    arms = arm_ik(tgt, (0, -1, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], 0.6, 0.0]), curl=0.9)
     return supine_legs(c, legs, arms=arms, pitch=L(-90, -78), spine=(L(0, 8), 0, 0), equip=_straps(anchor))
 
 
@@ -685,7 +685,7 @@ def susp_swimmer(c, t, L, row):
         fwd = Rt @ Y
         p = sh + unit(d + fwd * 0.9 * math.sin(a)) * c.Lh * 0.96
         return p
-    arms = arm_ik(tgt, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.3, 0]), curl=0.9)
+    arms = arm_ik(tgt, (-1, 0, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.3, 0]), curl=0.9)
     return c.stand(legs, hk=0.995, pel=(L(-32, -12), 0, 0), arms=arms, balance=None, reach=True, equip=_straps(anchor))
 
 
@@ -775,7 +775,7 @@ def handstand_walk(c, t, L, row):
     S = np.array([0, -0.02 + yb - step, sz])
     pel = S - R @ (sh_mid_r - c.r.pc_rest)
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * hw / 2, hy(sd) - step, 0.004 + lift[sd]]), (-1, 0.15, 0),
-                  (0.25, 1.0, -0.2), curl=0.05, key="palm", fing=(0, 1, 0))
+                  (0.55, -1.0, 0.0), curl=0.05, key="palm", fing=(0, 1, 0))
     legs = legs_fk((0.04, -0.12, 1), knee=6, kbend=(0, 1, 0), fdir=(0, -0.3, 1))
     fr = c.stand(legs, pz=pel[2], py=pel[1], pel=(172, 0, 0), neck=(-25, 0, 0), arms=arms, balance=None,
                  reach=False, planted=(), equip=[E("mat", (0, -0.2 - yb, 0), eid="mat")])

@@ -992,8 +992,8 @@ def band_calf_raise(c, t, L, row):
     legs = {sd: dict(c.foot(SIDES[sd] * c.hw * 0.45, 0, 6), heel=heel) for sd in "LR"}
 
     def hand(D, Hp, c_, sd):
-        return fam.shoulder(D, Hp, c, sd) + np.array([SIDES[sd] * 0.05, 0.12, -0.02])
-    arms = arm_ik(hand, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.3, -0.2, -1]), curl=0.9)
+        return fam.shoulder(D, Hp, c, sd) + np.array([SIDES[sd] * 0.04, 0.155, 0.075]) * c.S
+    arms = arm_ik(hand, (-1, 0, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.35, 0.25, -1]), curl=0.9, fing=(0, 0, 1))
     fr = c.stand(legs, hk=0.995, pel=(1, 0, 0), arms=arms, balance="com")
 
     def band(spec, eq, ex):
@@ -1717,8 +1717,8 @@ def ski_erg_m(c, t, L, row):
         up = sh + unit(np.array([SIDES[sd] * 0.1, 0.45, 1.0])) * c.Lh * 0.96
         Rb = D[c.r.bi("spine01")]
         low = c.lmk(D, Hp, "hip_front") + Rb @ np.array([SIDES[sd] * 0.2, 0.18, -0.1])
-        return up * (1 - u) + low * u
-    arms = arm_ik(g, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.5, -0.3, -0.8]), curl=0.9)
+        return up * (1 - u) + low * u + Rb @ Y * 0.30 * c.S * math.sin(math.pi * u)      # the handles pass well in front of the face
+    arms = arm_ik(g, (-1, 0, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.7, -0.3, -0.6]), curl=0.9)
     fr = c.stand(legs, hk=0.99 - 0.12 * u, py=-0.55 - 0.05 * u, pel=(4 + 42 * u, 0, 0), arms=arms, balance=None, reach=True,
                  equip=[E("ski_erg", (0, -0.0, 0), eid="erg")])
     return _with_eq(fr, [seg("cordL", np.array([-0.04, 0.0, 1.9]), ("gripL", (0, 0, 0)), 0.006, "darksteel"),
@@ -1952,12 +1952,12 @@ def vsit_jab(c, t, L, row):
     def gR(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, "R")
         Rb = D[c.r.bi("spine01")]
-        guard = c.lmk(D, Hp, "forehead") + Rb @ np.array([0.12, 0.12, -0.12])
+        guard = c.lmk(D, Hp, "forehead") + Rb @ np.array([0.12, 0.13, -0.16]) * c.S
         punch = sh + Rb @ unit(np.array([-0.35, 1.0, 0.05])) * c.Lh * 0.95
         return guard * (1 - k) + punch * k
-    armR = arm_ik(gR, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([-1, 0, 0.3]), (1, -0.3, -0.6), curl=0.9, sides="R")
-    armL = arm_ik(lambda D, Hp, c_, sd: c.lmk(D, Hp, "forehead") + D[c.r.bi("spine01")] @ np.array([-0.12, 0.12, -0.12]),
-                  (0, 0, 1), (-1, -0.3, -0.6), curl=0.9, sides="L")
+    armR = arm_ik(gR, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([-0.35 - 0.65 * k, -1.0 + k, 0.1])), (0.6, -0.2, -1.0), curl=0.9, sides="R")
+    armL = arm_ik(lambda D, Hp, c_, sd: c.lmk(D, Hp, "forehead") + D[c.r.bi("spine01")] @ np.array([-0.12, 0.13, -0.16]) * c.S,
+                  lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([0.35, -1.0, 0.1])), (0.6, -0.2, -1.0), curl=0.9, sides="L")
     return fam.floor_body(c, pitch=-35, legs=legs, arms=dict(armR, **armL), spine=(10, 0, -22 * k), py=0.0, pz=0.12,
                           equip=[MAT(0.1), H("dumbbell", "L"), H("dumbbell", "R")])
 

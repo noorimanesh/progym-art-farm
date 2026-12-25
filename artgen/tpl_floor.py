@@ -83,7 +83,7 @@ def cable_crunch(c, t, L, row):
 
     def tgt(D, Hp, c_, sd):
         return c.lmk(D, Hp, "forehead") + X * SIDES[sd] * 0.09 + Y * 0.02 - Z * 0.05
-    arms = arm_ik(tgt, (0, 1, 0), (1, 0.5, -1), curl=0.9, fing=(0, 0, 1))
+    arms = arm_ik(tgt, lambda D, Hp, c_, sd: unit(pul - c.lmk(D, Hp, "forehead")), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.35, 0.7, -0.9]), curl=0.9)
     eq = [E("cable_tower", pul * [1, 1, 0] + np.array([0, 0.12, 0]), R=fam.rz(180), eid="tower", pulley_h=pul[2]),
           seg("ropeL", pul, "gripL", 0.012, "rope"), seg("ropeR", pul, "gripR", 0.012, "rope")]
     return kneeling(c, t, L, row, arms=arms, equip=eq, pitch=L(15, 30), spine=(L(5, 55), 0, 0))
@@ -227,8 +227,9 @@ def torture_twist(c, t, L, row):
     legs = legs_fk((0.0, 0.0, 1.0), knee=6, kbend=(0, 0, -1))
     for sd in legs:
         legs[sd]["thigh"] = unit(np.array([1.45 * sw + SIDES[sd] * 0.04, 0.05, 1.0]))
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.11, by - 0.6, BENCH_H - 0.01]), (0, 0, 1),
-                  (1, 0.2, 0.4), curl=0.9, fing=(0, -0.3, -1))
+    # the hands hold the edges of the bench beside the head
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.145, c.lmk(D, Hp, "head_top")[1] + 0.02, BENCH_H - 0.035]), (-1, 0, 0),
+                  (1.0, -0.2, 0.9), curl=0.85)
     sup = [("plane", np.array([0, by, BENCH_H]), Z, X, 0.14, Y, 0.6, PAD_SINK)]
     return c.stand(legs, pz=BENCH_H + 0.12, py=0.0, pel=(-90, 0, 0), spine=(0, 0, -16 * sw), arms=arms, balance=None,
                    reach=False, equip=[E("bench", (0, by, 0), eid="bench")], settle=sup, planted=())
@@ -334,14 +335,16 @@ def on_hips(c, ball=False):
         return c.lmk(D, Hp, "hip_front") + D[c.r.bi("root")] @ np.array([0.0, r - 0.024, 0.015])
 
     def palm(D, Hp, c_, sd):
+        if not ball:        # the hands lie on the heads of the dumbbell from above
+            return mid(D, Hp) + X * SIDES[sd] * 0.092 + D[c.r.bi("root")] @ np.array([0.0, r + 0.008, 0.012])
         return mid(D, Hp) + X * SIDES[sd] * (half + 0.006)
 
     def load(D, Hp, c_, ex):
         R0 = D[c.r.bi("root")]
         M = np.stack([X, R0 @ Y, np.cross(X, R0 @ Y)], axis=1)
         return E("medball" if ball else "dumbbell", mid(D, Hp), M, eid="mb" if ball else "db", dyn=True)
-    arms = arm_ik(palm, lambda D, Hp, c_, sd: D[c.r.bi("root")] @ Y, (1, -0.35, 0.25), key="palm", curl=0.3 if ball else 0.45,
-                  fing=lambda D, Hp, c_, sd: -(D[c.r.bi("root")] @ Z))
+    arms = arm_ik(palm, lambda D, Hp, c_, sd: D[c.r.bi("root")] @ (Y if ball else np.array([-SIDES[sd], 0.0, 0.0])), (1, -0.35, 0.25), key="palm", curl=0.3 if ball else 0.38,
+                  fing=lambda D, Hp, c_, sd: D[c.r.bi("root")] @ (-Z if ball else np.array([0.0, -0.12, -1.0])))
     return arms, [load]
 
 
@@ -841,8 +844,8 @@ def reverse_plank(c, t, L, row):
     crab = "crab" in n or "table" in n
     elbows = "elbow" in n
     hip_up = L(0.0, 1.0)
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2 * c.S, -0.42 * c.S, 0.004]), (1, 0, 0),
-                  (0, -1, 0.0), key="palm", curl=0.05, fing=(0, -1, 0))
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2 * c.S, -0.42 * c.S, 0.004]), (-1, 0, 0),
+                  (0.25, -1, 0.0), key="palm", curl=0.05, fing=(0.35, 1, 0))             # fingers towards the feet
     if elbows:
         arms = {sd: (lambda D, Hp, c_, sd=sd: dict(ua=-Z + Y * 0.0, elbow=90, bend=-Y, thumb=-X * SIDES[sd],
                                                    curl=0.3)) for sd in "LR"}
@@ -1121,7 +1124,7 @@ def superman(c, t, L, row):
         # against a band looped round the ankle and anchored low behind the feet
         legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.06, -1, -0.1 + (0.24 * lift if sd == "R" else 0.0)]),
                          knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, -1.0, -0.3])) for sd in "LR"}
-        arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.06, 0.74 * c.S, 0.075]), (0, 1, 0),
+        arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.06, 0.74 * c.S, 0.075]), (0, -1, 0),
                       (1, -0.3, 0.25), key="palm", curl=0.2, fing=(-1, 0.3, 0))
         post_y = -1.3 * c.S        # a heavy kettlebell on the floor behind the feet holds the band
 
@@ -1162,7 +1165,7 @@ def side_arms(c, D, Hp, top="floor"):
     R0 = D[c.r.bi("root")]
     hd = c.bp(D, Hp, "head", np.array([-0.086 * c.S, c.r.joint("head")[1] - 0.01, c.z_head + 0.055 * c.S]))
     sh = c.J(D, Hp, "upperarm01.R")
-    a = {"L": dict(palm=hd, thumb=R0 @ np.array([0.0, 1.0, -0.2]), fing=R0 @ np.array([0.0, -0.45, 1.0]), pole=R0 @ np.array([-0.15, 0.5, 1.0]), curl=0.18)}
+    a = {"L": dict(palm=hd, thumb=R0 @ np.array([0.0, 1.0, 0.2]), fing=R0 @ np.array([0.0, -1.0, 0.15]), pole=R0 @ np.array([-0.15, 0.7, 1.0]), curl=0.18)}
     if top == "floor":
         a["R"] = dict(palm=np.array([sh[0], sh[1], 0.0]) + R0 @ np.array([0.0, 0.31 * c.S, -0.10 * c.S]) + Z * 0.004, thumb=R0 @ Z, fing=R0 @ np.array([0, 1.0, 0.45]),
                       pole=R0 @ np.array([0.55, 1.0, -0.25]), curl=0.06)
