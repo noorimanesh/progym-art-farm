@@ -1347,12 +1347,17 @@ def front_rack_stretch(c, t, L, row):
     wy = 0.3 * c.S
     armR = {"R": lambda D, Hp, c_: dict(ua=unit(np.array([0.15, 0.35, 1.0])), elbow=150, bend=unit(np.array([-0.2, -1, -0.2])), thumb="up", curl=0.3)}
 
-    def on_elbow(D, Hp, c_, sd):
-        return c.J(D, Hp, "lowerarm01.R") + np.array([-0.02, -0.04, -0.04])
-    armL = arm_ik(on_elbow, (0, 0, 1), (-1, -0.3, -0.4), curl=0.4, sides="L")
-    legs = c.feet(w=c.hw * 0.9, toe=8, y=-0.08)
-    return c.stand(legs, hk=0.99, pel=(L(4, 14), 0, 0), spine=(L(0, 6), 0, 0), arms=dict(armR, **armL), balance="com",
-                   equip=[E("wall", (0, wy + 0.12, 0), R=rz(180), eid="wall")])
+    def on_elbow(D, Hp, c_, sd):                 # the arm is not drawn yet: where the elbow will be
+        R0 = D[c.r.bi("spine01")]
+        e = fam.shoulder(D, Hp, c, "R") + R0 @ unit(np.array([0.15, 0.35, 1.0])) * c.r.dims["R"]["L1"]
+        return e + R0 @ (np.array([-0.050, 0.030, -0.035]) * c.S)
+    armL = arm_ik(on_elbow, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.0, 0.3, 1.0]), (0.15, 1.0, -0.45), key="palm", curl=0.45,
+                  fing=lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.75, 0.65, 0.1]), sides="L")
+    legs = c.feet(w=c.hw * 0.9, toe=8, y=-0.17)
+    fr = c.stand(legs, hk=0.985, pel=(L(6, 13), 0, 0), spine=(L(0, 7), 0, 0), arms=dict(armR, **armL), balance=None,
+                 equip=[E("wall", (0, wy - 0.02, 0), R=rz(180), eid="wall")])
+    fr.cons.append(("joint", "lowerarm01.R", 1, wy - 0.02 - 0.062))            # the elbow stays on the wall
+    return fr
 
 
 @x("band-crunch")

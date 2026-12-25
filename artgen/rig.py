@@ -339,7 +339,7 @@ class Rig:
                 for step in range(16):
                     Fh = self.hand_axes(fing if fing is not None else fa_guess, thumb, sd)
                     if fing is not None:
-                        Fh = self._wrist(Fh, fa_guess, key, sd)
+                        Fh = self._wrist(Fh, fa_guess, key, sd, A.get("wrist_to", 60.0))
                     Rh = Fh @ hr["F"].T
                     Wt = target - (Rh @ hr[key] if key != "wrist" else 0)
                     E, Wc, err = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
@@ -352,7 +352,7 @@ class Rig:
                     if step >= 2 and off > 0.9995:
                         break
                 if turn == 0:
-                    new = self._elbow(sd, S, Wt, Fh, pole, dm, torso_R, fing is not None)
+                    new = self._elbow(sd, S, Wt, Fh, pole, dm, torso_R, fing is not None, A.get("swing", 1.0))
                     if new is None:
                         break
                     pole = new
@@ -385,7 +385,7 @@ class Rig:
         Dloc[self.bi(f"wrist.{sd}")] = Rh
         return a1
 
-    def _wrist(self, Fh, fa, key, sd):
+    def _wrist(self, Fh, fa, key, sd, to=60.0):
         """The hand as asked for, within the reach of the wrist.  A fist round a handle may turn about the handle: at most 60
         degrees away from the line of the forearm.  A flat palm may turn on its surface: until the wrist bends no more than it can."""
         y, t, n = Fh[:, 0], Fh[:, 1], Fh[:, 2]
@@ -396,7 +396,7 @@ class Rig:
                 return Fh
             q = q / m
             a = math.degrees(math.atan2(float(np.dot(np.cross(q, y), t)), float(q @ y)))
-            lim = 60.0 + 120.0 * min(1.0, max(0.0, (0.5 - m) / 0.25))          # (a forearm along the handle: any way round)
+            lim = to + (180.0 - to) * min(1.0, max(0.0, (0.5 - m) / 0.25))          # (a forearm along the handle: any way round)
             if abs(a) <= lim:
                 return Fh
             return self.hand_axes(rot(t, math.copysign(lim, a)) @ q, t, sd)
@@ -462,12 +462,12 @@ class Rig:
         ang = math.degrees(math.atan2(np.dot(np.cross(t_hinge, t_goal), f1), np.dot(t_hinge, t_goal)))
         return a1, f1, frame(a1, b1) @ frame(a0, b0).T, R, ang
 
-    def _elbow(self, sd, S, Wt, Fh, pole, dm, torso_R, bent):
+    def _elbow(self, sd, S, Wt, Fh, pole, dm, torso_R, bent, part=1.0):
         """The elbow swings about the line from the shoulder to the wrist, away from where it was asked to be, as far as the
         forearm needs to hold the hand like this without being wrung (or the wrist without being broken).  None = fine."""
         ax = np.asarray(Wt, float) - S
         n = float(np.linalg.norm(ax))
-        if n < 1e-6 or not getattr(self, "swing", True):
+        if n < 1e-6 or part < 1e-3 or not getattr(self, "swing", True):
             return None
         ax = ax / n
         p0 = orth(pole, ax)
@@ -498,7 +498,7 @@ class Rig:
             _, d = min((cost(x), x) for x in (d - st, d, d + st))
             st *= 0.5
         self._swing[sd] = d
-        return rot(ax, d) @ p0
+        return rot(ax, d * part) @ p0
 
     @staticmethod
     def _thumb(spec, sd, fa, ua, bend, torso_R):

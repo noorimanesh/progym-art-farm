@@ -22,7 +22,7 @@ HANDS = {
     "suspension-lunge": "LR", "suspension-pulse-lunge": "LR", "lunge-to-lateral-reach": "R", "cable-knee-drive": "L", "banded-leg-drive": "L", "mini-band-standing-hip-flexion": "L",
     "mini-band-alternating-leg-raise": "LR", "bulgarian-split-jump": "R", "worlds-greatest-stretch": "R",
     "split-squat": "R", "suspension-split-squat": "R", "standing-quad-stretch": "L", "band-leg-curl": "LR", "partner-banded-reverse-leg-raise": "LR", "prone-flutter-kick": "LR",
-    "shin-box-hip-flexor": "R", "lunge-with-ankle-grab": "LR", "lateral-step-up-with-knee-drive": "R", "mini-band-single-leg-romanian-deadlift-with-row": "L",
+    "shin-box-hip-flexor": "R", "lunge-with-ankle-grab": "LR", "lateral-step-up-with-knee-drive": "R",
 }
 LIFT = 0.007            # the palm's distance from the cloth
 

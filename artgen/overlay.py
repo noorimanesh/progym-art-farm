@@ -204,10 +204,12 @@ def apply(ctx, pose, row):
         grips = [_grip(ctx, pose, sd) for sd in "LR"]
         c = np.mean(grips, axis=0)
         one = "one_side" in w or "single" in w or "one-arm" in name or "single-arm" in name
-        pul = np.array([0.0, c[1] + 0.95, z])
-        add.append(dict(kind="cable_tower", M=Mx(np.array([0, pul[1] + 0.12, 0]), rz(180)), id="ov_tower",
+        # a kickback pulls in line with the working arm, past the outside of the leg
+        px = 0.30 * ctx.S if "triceps kickback" in name.replace("-", " ") else 0.0
+        pul = np.array([px, (c[1] + 0.95) if not px else 0.86 * ctx.S, z])
+        add.append(dict(kind="cable_tower", M=Mx(np.array([px, pul[1] + 0.12, 0]), rz(180)), id="ov_tower",
                         shape=dict(pulley_h=z)))
-        add.append(_seg("ov_cable", pul, grips[1] if one else c, 0.0045, "darksteel"))
+        add.append(_seg("ov_cable", pul, grips[1] if one or px else c, 0.0045, "darksteel"))
     # ---- Smith machine
     if ("smith" in w or "smith" in name) and not _has(eq, lambda e: e["kind"] == "smith"):
         bar = [e for e in eq if e["kind"] in ("barbell", "smith_bar")]

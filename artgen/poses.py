@@ -72,6 +72,7 @@ class Ctx:
         self.pz = r.pc_rest[2]
         self.hw = r.hip_w
         self.sw = r.shoulder_w
+        self.rack_gw = r.shoulder_w + 0.195      # hands in a front rack: beside the shoulders (from the measured reach of both athletes)
         fr = r.foot_rest["R"]
         self.ball_y = fr["ball"][1]
         self.heel_y = fr["heel"][1]
@@ -105,6 +106,7 @@ class Ctx:
         self.lm = {
             "back_bar": ("spine01", np.array([0, surf_y(zb, 0, 0.05, False) - 0.02, zb])),
             "front_rack": ("spine01", np.array([0, surf_y(self.z_clav - 0.03, 0.06, 0.14) + 0.03, self.z_clav - 0.025])),
+            "rack_shelf": ("spine01", np.array([0, surf_y(self.z_clav + 0.03, 0.0, 0.03) + 0.021, self.z_clav + 0.019])),      # on the front of the shoulders, at the throat
             "chest": ("spine02", np.array([0, surf_y(self.z_nip - 0.01, 0, 0.05) + 0.017, self.z_nip - 0.01])),
             "chest_hi": ("spine01", np.array([0, surf_y(self.z_clav - 0.07, 0, 0.05) + 0.017, self.z_clav - 0.07])),
             "hip_front": ("root", np.array([0, surf_y(self.z_hip - 0.04, 0, 0.12) + 0.035, self.z_hip - 0.04])),
@@ -588,17 +590,19 @@ class Ctx:
                         eid="bar", dyn=True, plates=k.get("plates", 1)))
             ex["bar"] = c
         elif name == "front_bar":
-            c = self.lmk(D, Hp, "front_rack")
+            # the bar lies on the shoulders, the fingers are hooked under it beside them, the elbows point straight ahead
+            c = self.lmk(D, Hp, "rack_shelf")
+            level = unit(fwd * np.array([1.0, 1.0, 0.0]))
             for sd in "LR":
                 s = SIDES[sd]
-                g = c + lat * s * self.sw * 0.6 - up * 0.01
-                arms[sd] = dict(grip=g, thumb=-s * lat, fing=up * 0.6 - fwd, pole=fwd * 1.0 - up * 0.15 + lat * s * 0.3,
-                                curl=0.45)
+                g = c + lat * s * self.rack_gw / 2
+                arms[sd] = dict(grip=g, thumb=-s * lat, fing=up * 0.94 - fwd * 0.25 - lat * s * 0.28, pole=fwd * 0.5 + level * 0.5 - up * 0.22,
+                                curl=0.50, wrist_to=100.0, swing=0.0)
             eq.append(E("barbell", c, _bar_R(lat), eid="bar", dyn=True, plates=k.get("plates", 1)))
             ex["bar"] = c
         elif name in ("oh_bar", "oh_pvc", "oh_bar_n"):
             mid = 0.5 * (sh["L"] + sh["R"])
-            w = k.get("gw", self.sw * (2.3 if name != "oh_bar_n" else 1.3))
+            w = k.get("gw", self.sw * 2.3 if name != "oh_bar_n" else self.rack_gw)
             h = math.sqrt(max(self.Lh ** 2 - max(w / 2 - self.sw / 2, 0) ** 2, 0.01)) * 0.965
             c = mid + Z * h - fwd * 0.02 + Z * 0.0
             bar_grips(c, lat, w, "pro", pole=lambda sd: -fwd + lat * SIDES[sd] * 0.4 - Z * 0.3)
@@ -792,6 +796,9 @@ class Ctx:
             o["thumb"] = unit(ta * (1 - mix) + tb * mix + 1e-6 * Y)
             o["pole"] = unit(np.asarray(A.get("pole", pa[1])) * (1 - mix) + np.asarray(B.get("pole", pb[1])) * mix)
             o["curl"] = A.get("curl", 0.5) * (1 - mix) + B.get("curl", 0.5) * mix
+            if "wrist_to" in A or "wrist_to" in B:
+                o["wrist_to"] = A.get("wrist_to", 60.0) * (1 - mix) + B.get("wrist_to", 60.0) * mix
+                o["swing"] = A.get("swing", 1.0) * (1 - mix) + B.get("swing", 1.0) * mix
             if "fing" in A or "fing" in B:
                 fa = np.asarray(A.get("fing", pa[2])); fb = np.asarray(B.get("fing", pb[2]))
                 o["fing"] = unit(fa * (1 - mix) + fb * mix)

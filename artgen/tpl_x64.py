@@ -699,7 +699,7 @@ def mb_sl_rdl_row(c, t, L, row):
     def pt(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, "L")
         R0 = D[c.r.bi("spine01")]
-        d = np.array([0.06, 0.07, 0.0]) * c.S
+        d = np.array([0.02 + 0.04 * dn, 0.165 - 0.095 * dn, 0.0]) * c.S         # in front of the thigh while he stands
         lo = sh + d - Z * math.sqrt((c.Lh * 0.985) ** 2 - float(d @ d))
         hi = sh + R0 @ (np.array([-0.045, 0.02, -0.30]) * c.S)
         return lo + (hi - lo) * rw

@@ -562,7 +562,7 @@ def olympic(c, t, L, row):
     then = P(row, "then", "none")
     imp = P(row, "implement", "barbell")
     snatch = lift == "snatch" or (lift in ("pull", "high_pull") and P(row, "snatch_grip"))
-    gw = c.sw * (2.25 if snatch else (0.62 if P(row, "width") == "close" else 1.3))
+    gw = c.sw * 2.25 if snatch else c.sw * 0.62 if P(row, "width") == "close" else c.rack_gw
     sumo = P(row, "sumo")
     w = c.hw * (2.4 if sumo else 1.15)
     hang = "pvc_hang" if imp == "pvc" else "bar_hang"

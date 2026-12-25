@@ -738,7 +738,9 @@ def pigeon_pose(c, t, L, row):
         return ninety_ninety(c, t, L, row)
     if "lying" in eqw(row) or "figure four" in eqw(row) or "seated" in eqw(row):
         return figure_four(c, t, L, row)
-    arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.62, L(0.47, 0.76) * c.S), (-1, 0, 0), (0.2, -1, 0.5),
+    # the right hand walks forward beside the front knee, the left one in front of the shin
+    spot = {"R": (L(0.37, 0.24), L(0.36, 0.78)), "L": (-0.19, L(0.60, 0.78))}
+    arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, spot[sd][0] * c.S, spot[sd][1] * c.S), (-1, 0, 0), (0.6, -1, 0.5),
                   key="palm", curl=0.05, fing=(0, 1, 0))
     return fam.floor_body(c, pitch=L(40, 60), legs=legs, arms=arms, spine=(L(0, 20), 0, 0), equip=[MAT(0.2)])
 

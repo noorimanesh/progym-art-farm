@@ -338,7 +338,7 @@ def front_squat_jerk(c, t, L, row):
     m = float(_cyc(t, (0.0, 0.0), (0.52, 0.0), (0.66, 1.0), (0.84, 1.0), (1.0, 0.0)))
     q = max(0.0, (0.985 - z) / 0.465)
     legs = c.feet(w=c.hw * 1.3 + 0.06, toe=20)
-    return c.stand(legs, hk=z, pel=(2 + 22 * q, 0, 0), neck=(-18 * q, 0, 0), balance="com", load=0.3, **_bar_hold(c, "front_bar", "oh_bar_n", m, c.sw * 1.3))
+    return c.stand(legs, hk=z, pel=(2 + 22 * q, 0, 0), neck=(-18 * q, 0, 0), balance="com", load=0.3, **_bar_hold(c, "front_bar", "oh_bar_n", m, c.rack_gw))
 
 
 @x("kettlebell-jerk")
