@@ -1,0 +1,51 @@
+{
+ "issues": [
+  "grip:gripR:154mm",
+  "pop:wrist.R@0.25:147mm,lowerarm01.R@0.25:234mm,wrist.R@0.75:630mm",
+  "twist:wrist.R@0.27:69deg"
+ ],
+ "grip_mm": 154.4,
+ "feet": {
+  "L": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "wrist.R@0.25:147mm",
+  "lowerarm01.R@0.25:234mm",
+  "wrist.R@0.75:630mm",
+  "lowerarm01.R@0.75:340mm",
+  "upperarm01.R@0.75:15mm"
+ ],
+ "twists": [
+  "wrist.R@0.27:69deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@0.25",
+ "pose_hash": "8b6e0699d0b78fbf",
+ "bar_moved_mm": 132.9,
+ "view": [
+  70.0,
+  10.0
+ ],
+ "key": "kettlebell-figure-8",
+ "name_en": "Kettlebell Figure 8",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 297.4,
+ "pose_seconds": 4.4,
+ "quality": 27,
+ "bytes": 87145,
+ "frames": 48,
+ "unique": 48
+}
