@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 0.0,
+   "gap_min": -2.932924561202526,
+   "gap_max": -2.932924561202526
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "23f716b102abf036",
+ "view": [
+  -90.0,
+  22.0
+ ],
+ "key": "bear-crawl",
+ "name_en": "Bear Crawl",
+ "template": "bear_crawl",
+ "gender": "f",
+ "seconds": 329.6,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 122457,
+ "frames": 48,
+ "unique": 25
+}

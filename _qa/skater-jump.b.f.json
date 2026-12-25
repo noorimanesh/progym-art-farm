@@ -1,0 +1,32 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [
+  "lowerleg01.L@0.50:461mm",
+  "lowerleg01.R@0.50:453mm",
+  "foot.L@0.50:704mm",
+  "foot.R@0.50:660mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "a030d6ba284c9f83",
+ "view": [
+  106.0,
+  8.0
+ ],
+ "key": "skater-jump",
+ "name_en": "Skater Jump",
+ "template": "skater_jump",
+ "gender": "f",
+ "seconds": 204.5,
+ "pose_seconds": 5.5,
+ "quality": 27,
+ "bytes": 100739,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -3.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "e7b5b41b331f326d",
+ "view": [
+  -50.0,
+  8.0
+ ],
+ "key": "knee-push-up",
+ "name_en": "Knee Push-up",
+ "template": "push_up",
+ "gender": "m",
+ "seconds": 349.7,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 167610,
+ "frames": 48,
+ "unique": 25
+}

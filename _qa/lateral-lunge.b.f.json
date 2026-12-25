@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1857187100668867e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "c207dbdf292f0dc1",
+ "view": [
+  -54.0,
+  8.0
+ ],
+ "key": "lateral-lunge",
+ "name_en": "Lateral Lunge",
+ "template": "lateral_lunge",
+ "gender": "f",
+ "seconds": 166.1,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 83119,
+ "frames": 48,
+ "unique": 25
+}
