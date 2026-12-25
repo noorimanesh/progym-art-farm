@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 7.47341745035227e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 7.47341745035227e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "f1d5ed71e8a6bcaf",
+ "bar_moved_mm": 39.0,
+ "view": [
+  55,
+  8
+ ],
+ "key": "barbell-21s",
+ "name_en": "Barbell 21s",
+ "template": "barbell_curl",
+ "gender": "f",
+ "seconds": 260.0,
+ "pose_seconds": 4.4,
+ "quality": 27,
+ "bytes": 91127,
+ "frames": 48,
+ "unique": 25
+}
