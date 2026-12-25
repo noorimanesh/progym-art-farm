@@ -95,6 +95,20 @@ def hand_on_hip(c, sides="L"):
                   key="palm", curl=0.3, fing=lambda D, Hp, c_, sd: fr(D) @ np.array([-SIDES[sd] * 0.2, 0.8, -0.55]), sides=sides)
 
 
+def hip_crease(c, D, Hp, r, sink=0.022):
+    """Where a round thing of radius r (a bar pad, a dumbbell) lies across the hips: on the front of the straight body, and in the
+    fold between the belly and the thighs when the hips are bent.  Returns its middle and the way out of the body."""
+    R0 = D[c.r.bi("root")]
+    th = unit(sum(Hp[c.r.bi(f"lowerleg01.{sd}")] - Hp[c.r.bi(f"upperleg01.{sd}")] for sd in "LR") * np.array([0.0, 1.0, 1.0]))
+    n1, n2 = R0 @ Y, unit(np.cross(X, th))
+    b = unit(n1 + n2) if float(n1 @ n2) > -0.8 else n1
+    ph = math.acos(float(np.clip(n1 @ n2, -1, 1)))
+    h = math.cos(min(1.1, 0.5 * ph))
+    q = math.degrees(ph) - 20.0                     # the belly and the thighs fill the fold (measured on both athletes)
+    fill = (0.0 if q < -8 else (q + 8) ** 2 / 32.0 if q < 8 else q) * (0.0023 if c.g == "f" else 0.0029) * float(np.clip(1.0 - (r - 0.055) / 0.14, 0.4, 1.0))
+    return c.lmk(D, Hp, "hip_front") + b * ((r + 0.030 * c.S * (1 - h) / 0.4) / h - sink + fill) + R0 @ Z * 0.012, b
+
+
 def tf(D, c, vec, bone="spine01", sd="R"):
     """torso-frame vector (right-arm convention) -> world."""
     v = np.array(vec, float)
@@ -286,14 +300,14 @@ def row_bar(c, pull, gw=None, kind="barbell", grip="pro", touch="belly"):
     return arms, [H(kind, "C", "bar", eid="bar")]
 
 
-def row_db(c, pull, sides="LR", spread=0.0, thumb="neutral", elbow_out=0.15):
+def row_db(c, pull, sides="LR", spread=0.0, thumb="neutral", elbow_out=0.15, bell="dumbbell"):
     """Dumbbell(s) from hanging to beside the ribs."""
     def tgt(D, Hp, c_, sd):
         s = SIDES[sd]
         Rt = D[c.r.bi("spine01")]
         sh = shoulder(D, Hp, c, sd)
         hang = sh - Z * c.Lh * 0.98 + X * s * spread
-        top = c.bp(D, Hp, "spine02", np.array([s * 0.14 * c.S, c.r.joint("spine02")[1] + 0.06, c.z_nip - 0.08]))
+        top = c.bp(D, Hp, "spine02", np.array([s * (0.185 if bell == "kettlebell" or thumb != "neutral" else 0.14) * c.S, c.r.joint("spine02")[1] + 0.06, c.z_nip - 0.08]))
         top = top - Z * 0.03
         return hang * (1 - pull) + top * pull
 

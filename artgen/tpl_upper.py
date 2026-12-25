@@ -123,7 +123,7 @@ def skull_crusher(c, t, L, row):
     n = eqw(row)
     db = "dumbbell" in n or "tate" in n
     tate = "tate" in n
-    arms = arm_fk((0.12, 0.85, 0.35), elbow=L(10, 115), bend=(0, 0.2, 1) if not tate else (-1, 0, 0.3),
+    arms = arm_fk((0.12 if not db else 0.20, 0.85, 0.35), elbow=L(10, 115), bend=(0, 0.2, 1) if not tate else (-1, 0, 0.3),
                   thumb=(-1, 0, 0) if not db else (0, 0, 1), curl=0.85)
     eq = [H("ezbar", "C", "bar", eid="bar")] if not db else [H("dumbbell", "L"), H("dumbbell", "R")]
     if "smith" in n:
@@ -514,7 +514,7 @@ def db_curl(c, t, L, row):
     single = "single" in n or "alternating" in n or "concentration" in n
     wide = "wide" in n
     cross = "cross body" in n
-    ua = (0.25 if wide else 0.06, 0.05, -1)
+    ua = (0.25 if wide else 0.06 if "band" not in n else 0.13, 0.05, -1)
     arms = curl_arms(L, th, ua=ua, bend=(-0.6, 0.8, 0) if cross else (0, 1, 0))
     eq = [H("dumbbell", "L"), H("dumbbell", "R")]
     if "kettlebell" in n:
@@ -522,7 +522,7 @@ def db_curl(c, t, L, row):
     if "cable" in n or "band" in n:
         eq = []
     if single:
-        arms["L"] = arm_fk(ua, elbow=10, thumb="neutral", sides="L")["L"]
+        arms["L"] = arm_fk((0.19, 0.03, -1), elbow=10, thumb="neutral", sides="L")["L"]
     if "isometric" in n:     # hold half way up: the curl's own arm path between 45 and 55 %
         def lerp(a, b, u):
             if isinstance(a, (tuple, list)):
@@ -659,7 +659,7 @@ def overhead_triceps_extension(c, t, L, row):
 
 @tpl("triceps_kickback", "side")
 def triceps_kickback(c, t, L, row):
-    arms = arm_fk((0.08, -0.85, 0.15), elbow=L(95, 4), thumb="neutral", bend=(0, 0, -1), curl=0.88, world=True)
+    arms = arm_fk((0.17, -0.85, 0.15), elbow=L(95, 4), thumb="neutral", bend=(0, 0, -1), curl=0.88, world=True)
     legs, peq = stand_feet(c, row, w=c.hw * 1.1, split=0.3)
     eq = [H("dumbbell", "L"), H("dumbbell", "R")]
     if "cable" in eqw(row):
@@ -679,7 +679,7 @@ def wrist_curl(c, t, L, row):
         def f(D, Hp, c_, sd=sd, s=s):
             k = c.J(D, Hp, f"lowerleg01.{sd}")
             el = k + np.array([-s * 0.02, -0.33, 0.1])
-            wr = k + np.array([-s * 0.02, 0.06, 0.07])
+            wr = k + np.array([-s * 0.02, 0.06 if "dumbbell" not in n else 0.10, 0.07])
             ua = unit(el - fam.shoulder(D, Hp, c, sd))
             ang = math.degrees(math.acos(np.clip(np.dot(ua, unit(wr - el)), -1, 1)))
             # palm up: the thumb points outward; palm down: inward.  Both rise from a lowered to a lifted hand
@@ -730,7 +730,7 @@ def db_row(c, t, L, row):
     if "bent over" in n or "elbows out" in n or "kettlebell alternating" in n:
         legs, peq = stand_feet(c, row, w=c.hw * 1.15)
         arms, eq = row_db(c, L(0, 1), elbow_out=0.7 if "elbows" in n else 0.15,
-                          thumb="pro" if "elbows" in n else "neutral")
+                          thumb="pro" if "elbows" in n else "neutral", bell="kettlebell" if "kettlebell" in n else "dumbbell")
         if "kettlebell" in n:
             eq = [H("kettlebell", "L", "kb"), H("kettlebell", "R", "kb")]
         return c.stand(legs, hk=0.86, pel=(66, 0, 0), spine=(4, 0, 0), neck=(-28, 0, 0), arms=arms, equip=eq + peq,
@@ -764,7 +764,7 @@ def tbar_row(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         m = fam.sh_mid(D, Hp, c)
         lo = m - Z * c.Lh * 0.97
-        hi = c.lmk(D, Hp, "chest") - Z * 0.05
+        hi = c.lmk(D, Hp, "chest") - Z * 0.105
         return lo * (1 - L(0, 1)) + hi * L(0, 1) + X * SIDES[sd] * 0.035
     sides = "R" if single else "LR"
     arms = arm_ik(tgt, (0, 1, 0), (0.3, -0.5, 1), curl=0.9, sides=sides)

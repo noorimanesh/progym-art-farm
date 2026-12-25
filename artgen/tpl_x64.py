@@ -380,7 +380,7 @@ def _bell_deadlift(c, t, L, row, w, toe, sides, x0, both=False):
         s = SIDES[sd]
         sh = fam.shoulder(D, Hp, c, sd)
         lo = np.array([s * x0, 0.055 * c.S, 0.285])
-        hi = sh + unit(np.array([s * (x0 - c.sw / 2) / (c.Lh), 0.10 if x0 < 0.2 else 0.03, -1.0])) * c.Lh * 0.985
+        hi = sh + unit(np.array([s * (x0 - c.sw / 2) / (c.Lh), (0.27 if both else 0.22) if x0 < 0.2 else 0.03, -1.0])) * c.Lh * 0.985
         p = lo * d + hi * k
         v = p - sh
         return sh + unit(v) * min(float(np.linalg.norm(v)), c.Lh * 0.985)
@@ -717,7 +717,7 @@ def heel_bend(c, t, L, row):
     fy = 0.30 * c.S
     legs = {"L": c.foot(-c.hw * 0.55, -0.12 * c.S, 8)}
     legs["R"] = dict(ankle=np.array([c.hw * 0.45, fy, 0.088]), fdir=unit(np.array([0.05, 0.75, 0.62])), fup=unit(np.array([0, -0.62, 0.75])), pole=np.array([0.05, 0.8, 0.8]))
-    fr = c.stand(legs, pz=c.pz * (0.955 - 0.175 * k), py=(-0.045 - 0.215 * k) * c.S, pel=(6 + 52 * k, 0, 0), neck=(-16 * k, 0, 0), balance=None, reach=False, planted=("L",))
+    fr = c.stand(legs, pz=c.pz * (0.94 - 0.16 * k), py=(-0.085 - 0.175 * k) * c.S, pel=(20 + 38 * k, 0, 0), neck=(-6 - 10 * k, 0, 0), balance=None, reach=False, planted=("L",))
     b0 = fr.build
 
     def build():
@@ -728,8 +728,8 @@ def heel_bend(c, t, L, row):
         kn = _knee(c, hip, f + np.array([0, -c.ball_y, 0.07]), np.array([-0.05, 1.0, 0.2]), "L")
         th = unit(kn - hip)
         up = unit(np.cross(X, th)) if np.cross(X, th)[1] > 0 or np.cross(X, th)[2] > 0 else -unit(np.cross(X, th))
-        m = hip + (kn - hip) * (0.70 - 0.10 * k) + up * 0.090 * c.S
-        spec["arm"] = {sd: dict(palm=m + X * SIDES[sd] * 0.050 + (th * 0.02 if sd == "R" else 0), thumb=unit(X * -SIDES[sd] + th * -0.2), fing=unit(th * 0.9 + X * -SIDES[sd] * 0.45), pole=np.array([SIDES[sd] * 0.9, -0.6, 0.1]), curl=0.2) for sd in "LR"}
+        m = hip + (kn - hip) * (0.70 - 0.10 * k) + up * 0.105 * c.S
+        spec["arm"] = {sd: dict(palm=m + X * SIDES[sd] * 0.050 + (th * 0.02 if sd == "R" else 0), thumb=unit(X * -SIDES[sd] + th * -0.2), fing=unit(th * 0.9 + X * -SIDES[sd] * 0.45), pole=np.array([SIDES[sd] * 0.9, -0.6 if sd == "L" else 0.25, 0.1]), curl=0.2) for sd in "LR"}
         return spec, eq, ex
     fr.build = build
     return fr

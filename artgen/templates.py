@@ -41,8 +41,9 @@ class Tpl:
         if hold and t > 1e-6:
             fr0 = self.fn(ctx, 0.0, lambda a, b: tuple(a) if isinstance(a, (tuple, list)) else a, row)
             fr = _freeze_side(fr, fr0, hold)
+        from . import overlay, rails6, face6
+        fr = face6.round_the_face(ctx, rails6.on_rails(ctx, self, fr, row, t), row)
         pose = ctx.run(fr, warm=warm)
-        from . import overlay
         pose = overlay.apply(ctx, pose, row)
         # implement named in the exercise wins over the template's default bar
         name = (row or {}).get("name_en", "").lower()

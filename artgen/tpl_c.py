@@ -425,13 +425,13 @@ def russian_twist(c, t, L, row, prev):
     if "cable" not in eqw(row):
         return prev(c, t, L, row)
     tw = L(-22, 40)            # column on the left (away from the camera): turn toward it, then away
-    legs = {sd: dict(ball=np.array([SIDES[sd] * 0.1 * c.S, 0.48 * c.S, SOLE + 0.08]), yaw=0,
+    legs = {sd: dict(ball=np.array([SIDES[sd] * 0.1 * c.S, 0.63 * c.S, SOLE + 0.08]), yaw=0,
                      heel=-20, pole=np.array([0, 0.3, 1])) for sd in "LR"}
-    ext = L(0.10, 0.30)
+    ext = L(0.30, 0.33) * c.S           # long arms, above the knees
 
     def tgt(D, Hp, c_, sd):
         Rt = D[c.r.bi("spine01")]
-        return c.lmk(D, Hp, "goblet") + Rt @ Y * ext - Z * 0.08 + Rt @ X * SIDES[sd] * 0.03
+        return c.lmk(D, Hp, "goblet") + Rt @ Y * ext + Z * 0.015 + Rt @ X * SIDES[sd] * 0.03
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ Z, (1, -0.4, -0.6), curl=0.9)
     pul = np.array([-1.0, 0.25, 0.3])
     eq = column(pul, (1, 0, 0), eid="r") + one_handle(pul, eid="r")

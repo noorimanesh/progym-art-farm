@@ -44,6 +44,8 @@ class Mirror:
         eq = []
         for e in p.equip:
             e = dict(e)
+            if e.get("hand") in ("L", "R"):          # what the right hand held is now in the left one
+                e["hand"] = "L" if e["hand"] == "R" else "R"
             if e["kind"] == "_seg":
                 e["p0"] = np.asarray(e["p0"]) * np.array([-1.0, 1, 1])
                 e["p1"] = np.asarray(e["p1"]) * np.array([-1.0, 1, 1])

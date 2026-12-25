@@ -574,9 +574,13 @@ class Ctx:
         elif name == "head":
             for sd in "LR":
                 s = SIDES[sd]
-                p = self.bp(D, Hp, "head", np.array([s * 0.075 * self.S, self.r.joint("head")[1] - 0.02, self.z_head + 0.07]))
-                arms[sd] = dict(palm=p, thumb=-up * 0.3 - fwd, fing=up * 0.6 - lat * s, pole=lat * s + up * 0.2,
-                                curl=0.15)
+                # behind the ear, the fingers cupped round the back of the head and never in it (fitted to both heads)
+                Rh, m, ph = D[r.bi("head")], np.array([s, 1.0, 1.0]), 1.1
+                n = np.array([-math.sin(ph), math.cos(ph), 0.0])
+                f = unit(np.array([-math.cos(ph), -math.sin(ph), 0.42]))
+                q = np.array([0.0875 * math.sin(ph), -0.050 - 0.0875 * math.cos(ph), self.z_head + 0.033]) + n * 0.0085
+                p = self.bp(D, Hp, "head", q * m)
+                arms[sd] = dict(palm=p, thumb=Rh @ (s * np.cross(f * m, n * m)), fing=Rh @ (f * m), pole=lat * s + fwd * 0.2 + up * 0.05, curl=0.64)
         elif name in ("back_bar", "smith_bar"):
             c = self.lmk(D, Hp, "back_bar")
             bar_grips(c, lat, k.get("gw", self.sw * 1.7), "pro", pole=-up * 0.9 - fwd * 0.4)
@@ -602,7 +606,7 @@ class Ctx:
                         plates=k.get("plates", 1)))
             ex["bar"] = c
         elif name in ("goblet", "kb_goblet"):
-            c = self.lmk(D, Hp, "goblet")
+            c = self.lmk(D, Hp, "goblet") + (fwd * k.get("f", 0.0) + up * k.get("u", 0.0)) * self.S
             for sd in "LR":
                 s = SIDES[sd]
                 arms[sd] = dict(palm=c + lat * s * 0.055 + up * 0.04, thumb=up, fing=fwd * 0.6 - lat * s,
@@ -684,7 +688,7 @@ class Ctx:
         elif name in ("db_shoulder", "kb_rack"):
             for sd in "LR":
                 s = SIDES[sd]
-                p = sh[sd] + (fwd * 0.11 + up * 0.03 + lat * s * 0.03 if name == "db_shoulder" else fwd * 0.155 - up * 0.01 - lat * s * 0.03)     # elbow not folded past ~155 deg
+                p = sh[sd] + (fwd * 0.125 + up * 0.04 + lat * s * 0.055 if name == "db_shoulder" else fwd * 0.155 - up * 0.01 - lat * s * 0.03)     # elbow not folded past ~155 deg
                 arms[sd] = dict(grip=p, thumb=-lat * s * 0.35 - fwd * 1.0, fing=up, pole=-up + fwd * 0.6 + lat * s * 0.2,      # palms in
                                 curl=0.85)
                 eq.append(H("dumbbell", sd) if name == "db_shoulder" else H("kettlebell", sd, "kb_up"))

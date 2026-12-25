@@ -367,9 +367,9 @@ def figure_four(c, t, L, row):
     """On the back, the right ankle across the left thigh just above the knee, both hands behind the left thigh: they pull that
     thigh toward the chest."""
     k = L(0.0, 1.0)
-    a = math.radians(66 + 34 * k)
+    a = math.radians(106 + 14 * k + (7 if c.g == "f" else 0))
     th = np.array([-0.05, math.cos(a), math.sin(a)])
-    fr = supine_legs(c, legs_fk((0.05, math.cos(a), math.sin(a)), knee=92, kbend=(0, 1, -0.4), sides="LR"), spine=(4 * k, 0, 0), neck=(8, 0, 0))
+    fr = supine_legs(c, legs_fk((0.05, math.cos(a), math.sin(a)), knee=92, kbend=(0, 1, -0.4), sides="LR"), spine=(11 + 4 * k, 0, 0), neck=(4, 0, 0))
     b0 = fr.build
 
     def build():
@@ -388,7 +388,7 @@ def figure_four(c, t, L, row):
         spec["leg"]["R"] = dict(ankle=on, fdir=unit(np.array([-0.35, 0.25, 0.8])), fup=unit(np.array([-1.0, 0.0, -0.2])), pole=np.array([1.0, 0.05, 0.25]))
         back = hipL + thL * dm["T1"] * 0.60 - front * 0.085 * c.S
         spec["arm"] = {sd: dict(palm=back + X * SIDES[sd] * 0.028 + thL * 0.01, thumb=thL, fing=unit(np.array([-SIDES[sd] * 1.0, 0.25, 0.1])),
-                                pole=np.array([SIDES[sd] * 1.0, 0.2, -0.5]), curl=0.35) for sd in "LR"}
+                                pole=np.array([SIDES[sd] * 1.0, 0.2, -0.5]) if sd == "L" else np.array([0.55, -0.15, 1.0]), curl=0.35) for sd in "LR"}      # the right arm comes over the right thigh, through the gap
         return spec, eq, ex
     fr.build = build
     return fr
@@ -545,9 +545,9 @@ def jefferson(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         m = fam.sh_mid(D, Hp, c)
         low = np.array([0.0, c.ball_y + 0.02, max(0.10, m[2] - c.Lh * 0.97)])
-        hi = m + np.array([0.0, 0.10 * c.S, -c.Lh * 0.95])
-        return hi * (1 - k) + low * k + X * SIDES[sd] * 0.035
-    arms = arm_ik(tgt, (0, 1, 0), (1, -0.4, 0.1), curl=0.88)
+        hi = m + unit(np.array([0.0, 0.33, -0.945])) * c.Lh * 0.96
+        return hi * (1 - k) + low * k + X * SIDES[sd] * 0.035 + Y * 0.05 * math.sin(math.pi * k)
+    arms = arm_ik(tgt, lambda D, Hp, c_, sd: -X * SIDES[sd], (1, -0.4, 0.1), curl=0.88)
     return c.stand(legs, pz=c.pz * 0.985 + bh, pel=(62 * _ez(0.45, 1.0, k), 0, 0), spine=(74 * _ez(0.12, 0.85, k), 0, 0), neck=(34 * _ez(0.0, 0.35, k), 0, 0), arms=arms,
                    balance="com", equip=[E("plyo_box", (0, 0.05, 0), eid="box", size=(0.55, 0.5, bh)), H("dumbbell", "C", "db", eid="db")])
 
@@ -569,7 +569,7 @@ def windmill(c, t, L, row):
         hip = Hp[c.r.bi("upperleg01.L")]
         ank = legs["L"]["ball"] + np.array([0.0, -0.06, 0.12])
         q = 0.42 + 0.50 * k                                   # how far down the leg
-        p = hip * (1 - q) + ank * q + np.array([-0.03 - 0.075 * (1 - k), 0.105, 0.0]) * c.S
+        p = hip * (1 - q) + ank * q + np.array([-0.03 - 0.115 * (1 - k), 0.115, 0.0]) * c.S
         d = p - sh
         return sh + d * min(1.0, c.Lp * 0.985 / np.linalg.norm(d))
     arms = arm_ik(up, (-0.92, -0.40, 0), (0, 0.2, -1), curl=0.9, sides="R", fing=(0, 0, 1))

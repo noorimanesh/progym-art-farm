@@ -223,7 +223,7 @@ def pistol_squat(c, t, L, row):
     arms = arm_fk((0.1, 1, 0.1), elbow=5, thumb="up")
     h = []
     if has(row, "kettlebell"):
-        return c.stand(legs, hk=L(0.98, 0.42), pel=(L(5, 42), 0, 0), hold="kb_goblet", load=0.2,
+        return c.stand(legs, hk=L(0.98, 0.42), pel=(L(5, 42), 0, 0), hold=("kb_goblet", dict(f=L(0.02, 0.13), u=L(0.0, 0.06))), load=0.2,
                        wsupport=None, neck=(L(0, -15), 0, 0))
     eq = []
     if has(row, "trx"):
@@ -478,7 +478,7 @@ def good_morning(c, t, L, row):
     n = eqw(row)
     hold = "back_bar" if "barbell" in n else ("head" if "pvc" not in n and "kettlebell" not in n else "back_bar")
     if "kettlebell" in n or "dumbbell" in n:
-        hold = "goblet" if "dumbbell" in n else "kb_goblet"
+        hold = ("goblet", dict(u=0.03)) if "dumbbell" in n else ("kb_goblet", dict(u=0.085, f=0.01))
     eq = []
     if "band" in n:
         hold = "band_sh"
@@ -513,7 +513,7 @@ def single_leg_rdl(c, t, L, row):
 
 @tpl("kb_swing", "side")
 def kb_swing(c, t, L, row):
-    legs = c.feet(w=c.hw * 1.6, toe=18)
+    legs = c.feet(w=c.hw * 1.85, toe=20)
     nm = (row.get("name_en") or "").lower().replace("-", " ")
     single = "one arm" in nm or "single arm" in nm or "alternating" in nm      # ("kettlebell single" is the bell, not the hand)
     american = "american" in eqw(row)
@@ -542,7 +542,7 @@ def cable_pull_through(c, t, L, row):
 
     def tgt(D, Hp, c_, sd):
         m = fam.sh_mid(D, Hp, c)
-        return m - Z * c.Lh * 0.92 + Y * L(-0.18, 0.12) + X * SIDES[sd] * 0.03
+        return m - Z * c.Lh * 0.92 + Y * L(-0.18, 0.205) + X * SIDES[sd] * 0.03
     arms = arm_ik(tgt, (0, 1, 0), (1, 0, 0), curl=0.9)
     return c.stand(legs, hk=L(0.86, 0.99), pel=(L(62, 0), 0, 0), neck=(L(-28, 0), 0, 0), arms=arms,
                    equip=[E("cable_tower", pul * [1, 1, 0] + np.array([0, -0.12, 0]), eid="tower", pulley_h=0.12),

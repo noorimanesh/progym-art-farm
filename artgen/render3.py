@@ -605,7 +605,7 @@ def main():
     ctx = Ctx(args.gender)
     if v6:
         from . import look6, rest6, room6
-        from .clear6 import Clear
+        from .clear6 import Clear, Taut
         make_body = lambda r_, second=False: look6.Athlete(r_, args.gender, partner=second)
     else:
         make_body = lambda r_, second=False: scene.BodyObjects(r_, args.gender)
@@ -615,10 +615,10 @@ def main():
     t_all = time.time()
     n_done = 0
     left = {"made": {}}
-    clear = rest = None
+    clear = rest = taut = None
 
     def work(row):
-        nonlocal body2, n_done, clear, rest
+        nonlocal body2, n_done, clear, rest, taut
         key = row["key"]
         webp = os.path.join(args.out, f"{key}{sfx}.webp")
         mp4 = os.path.join(args.out, f"{key}{sfx}.mp4")
@@ -635,13 +635,15 @@ def main():
         tl = motion.timeline(**row["_tempo"], linear=tpl.linear)
         poses = solve_loop(tpl, ctx, tl, row, mirror)
         align_mats(poses)
-        moved = 0.0
+        moved = laid = 0.0
         if v6 and row["template"] not in ("wrist_curl",) and os.environ.get("ARTGEN_CLEAR", "1") == "1":
             clear = clear or Clear(body)        # a bar in both hands lies on the clothes, not in them
             moved = clear.loop(poses, [u for u, _ in tl.frames], front="cross-body" in key or "clean" in key or "snatch" in key)
             if key in rest6.HANDS:              # a hand that rests on the body lies on it
                 rest = rest or rest6.Rest(clear)
                 moved = max(moved, rest.loop(poses, [u for u, _ in tl.frames], rest6.HANDS[key]))
+            taut = taut or Taut(clear)          # bands, straps and cables lie on the body, not in it
+            laid = taut.loop(poses)
         c2, pposes = solve_partner(row, poses, tl, args.gender)
         if pposes and body2 is None:
             body2 = make_body(c2.r, True)
@@ -742,6 +744,8 @@ def main():
         rep["pose_hash"] = pose_hash(poses, cam)
         if moved:
             rep["bar_moved_mm"] = moved
+        if laid:
+            rep["line_moved_mm"] = laid
         rep["view"] = list(view) if not isinstance(view, str) else view
         dt = time.time() - t0
         rep.update(key=key, name_en=row["name_en"], template=row["template"], gender=args.gender,

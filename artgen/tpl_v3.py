@@ -855,7 +855,7 @@ def push_up(c, t, L, row):
         return fr
     if not eq and not fh or "pike" in n or "handstand" in n or "medicine" in n:
         return _old_push(c, t, L, row)
-    hw = c.sw * (1.6 if "wide" in n else (0.45 if "diamond" in n or "close" in n else 1.15))
+    hw = c.sw * (1.6 if "wide" in n else (0.45 if "diamond" in n else 0.80 if "close" in n else 1.15))
     if any(e["kind"] == "bosu" for e in eq):
         hw = 0.5 if "wide" in n else 0.44       # the hands stay on the trainer
     extra = list(eq)
@@ -1591,13 +1591,16 @@ def standing_still(c, t, L, row):  # noqa: C901
         arms.update(arm_fk((0.12, 0.0, -1), elbow=10, thumb="fwd", sides="L"))
         return c.stand(c.feet(w=c.hw * 1.1, toe=8), arms=arms, neck=(L(0, -4), 0, 0))
     if "neck" in name:
-        tilt = L(0, 45)
+        tilt = L(0, 40)                          # to the right; the right hand reaches over the crown and rests on the far side
+
         def hand(D, Hp, c_, sd):
-            return c.lmk(D, Hp, "head_top") + X * 0.0 - Z * 0.02
-        def fing(D, Hp, c_, sd):                 # over the crown towards the other ear
-            return D[c.r.bi("head")] @ np.array([1.0, 0.0, -0.25])
-        arms = arm_ik(hand, (0, 1, 0), (-0.75, 0.1, 0.9), key="palm", curl=0.2, fing=fing, sides="L")
-        arms.update(arm_fk((0.12, 0.0, -1), elbow=10, thumb="fwd", sides="R"))
+            Rh = D[c.r.bi("head")]
+            return c.lmk(D, Hp, "head_top") + Rh @ (np.array([-0.050, -0.015, 0.004]) * c.S)
+
+        def fing(D, Hp, c_, sd):
+            return D[c.r.bi("head")] @ unit(np.array([-0.80, 0.0, -0.60]))
+        arms = arm_ik(hand, lambda D, Hp, c_, sd: D[c.r.bi("head")] @ np.array([0.0, -1.0, 0.0]), (0.75, 0.1, 0.9), key="palm", curl=0.28, fing=fing, sides="R")
+        arms.update(arm_fk((0.12, 0.0, -1), elbow=10, thumb="fwd", sides="L"))
         return c.stand(c.feet(w=c.hw * 1.1, toe=8), arms=arms, neck=(0, tilt, 0))
     return _old_standing_still(c, t, L, row)
 
@@ -1825,7 +1828,7 @@ def combo(c, t, L, row, kind):
         lat = X * s * (0.06 if dbs else (gw / 2 - c.sw / 2))
         hang = sh - Z * c.Lh * 0.93 + lat + Y * 0.04 * (1 - hinge)
         if second == "row":
-            top = c.bp(D, Hp, "spine02", np.array([s * 0.15 * c.S, c.r.joint("spine02")[1] + 0.08, c.z_nip - 0.1]))
+            top = c.bp(D, Hp, "spine02", np.array([s * (0.17 * c.S if dbs else gw / 2), c.r.joint("spine02")[1] + 0.08, c.z_nip - 0.1]))
         elif second == "high_pull":
             top = c.lmk(D, Hp, "chest_hi") + Rt @ Y * 0.06 + X * s * (0.14 if dbs else gw / 2) - Z * 0.04
         else:
@@ -1928,13 +1931,12 @@ def _half_kneel_band(c, t, L, row, mode):
     u = L(0.0, 1.0)
     foot = np.array([c.hw * 0.55, 0.45 * c.S + c.ball_y * 0.3, 0.02])
     if mode == "curl":
-        arms = arm_fk((0.08, 0.05, -1), elbow=L(8, 135), thumb="sup", bend=(0, 1, 0), curl=0.88)
+        arms = arm_fk((L(0.27, 0.12), 0.05, -1), elbow=L(8, 135), thumb="sup", bend=(0, 1, 0), curl=0.88)      # outside the raised thigh
     else:
         def tgt(D, Hp, c_, sd):
             sh = fam.shoulder(D, Hp, c, sd)
-            far = fam.within(c, sh, foot + np.array([SIDES[sd] * 0.08 - (sh[0] - 0), 0, 0.25]) - sh, 0.92)
-            near = c.bp(D, Hp, "spine02", np.array([SIDES[sd] * 0.15 * c.S, c.r.joint("spine02")[1] + 0.08,
-                                                   c.z_nip - 0.1]))
+            far = fam.within(c, sh, foot + np.array([SIDES[sd] * 0.155 * c.S, 0.02, 0.40]) - sh, 0.94)      # beside the front shin
+            near = c.bp(D, Hp, "spine02", np.array([SIDES[sd] * 0.205 * c.S, c.r.joint("spine02")[1] + 0.09, c.z_nip - 0.07]))
             return far * (1 - u) + near * u
         kpol = lambda D, Hp, c_, sd: unit(Z * 0.5 - Y * 1.0 + X * SIDES[sd] * 0.3)
         arms = arm_ik(tgt, lambda D, Hp, c_, sd: fam.easy_thumb(c, D, Hp, sd, tgt(D, Hp, c, sd), kpol(D, Hp, c, sd)), kpol, curl=0.85)
@@ -2147,9 +2149,9 @@ def _suspension_stand(c, t, L, row, kind):
 
     def tgt_l(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, "L")
-        down = unit(np.array([0.35, 0.6, -0.75]))
-        upw = unit(np.array([-0.15, -0.2, 1.0]))
-        w = unit(down * (1 - u) + upw * u + np.array([0, 0.3, 0]) * math.sin(math.pi * u))
+        down = unit(np.array([-0.32, -0.42, -0.85]))     # down and back, the chest turned to that side; then round the outside to the ceiling
+        upw = unit(np.array([-0.15, -0.1, 1.0]))
+        w = unit(down * (1 - u) + upw * u + np.array([-0.95, 0.12, 0]) * math.sin(math.pi * u))
         return sh + w * c.Lh * 0.95
     arms = arm_ik(tgt_r, lambda D, Hp, c_, sd: Z, lambda D, Hp, c_, sd: -Z * 0.3 + X * 0.6 - Y * 0.4, curl=0.9,
                   sides="R")

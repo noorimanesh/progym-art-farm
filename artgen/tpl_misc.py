@@ -196,9 +196,11 @@ def rower(c, t, L, row):
 
     def hand(D, Hp, c_, sd):
         m = fam.sh_mid(D, Hp, c)
-        far = np.array([0, 0.72, 0.55])
+        far = np.array([0, 0.93, 0.645])           # at the catch the arms go over the knees, the handle is above the toes
         near = c.lmk(D, Hp, "chest") - Z * 0.1 + Y * 0.04
-        return far * (1 - L(0, 1)) + near * L(0, 1) + X * SIDES[sd] * 0.1
+        p = far * (1 - L(0, 1)) + near * L(0, 1) + X * SIDES[sd] * 0.15
+        sh = fam.shoulder(D, Hp, c, sd)
+        return sh + unit(p - sh) * min(float(np.linalg.norm(p - sh)), c.Lh * 0.985)
     arms = arm_ik(hand, (0, 0, 1), (0.4, -1, 0.2), curl=0.9)
     legs = {sd: dict(ankle=foot + np.array([SIDES[sd] * 0.11, -0.04, 0.06]), fdir=np.array([0, 0.5, 0.86]),
                      fup=np.array([0, -0.86, 0.5]), pole=np.array([SIDES[sd] * 0.1, 0.2, 1])) for sd in "LR"}
@@ -525,6 +527,10 @@ def standing_forward_bend(c, t, L, row):
                    balance="com")
 
 
+def smooth(x):
+    return x * x * (3.0 - 2.0 * x)
+
+
 def straddle_fold(c, t, L, row, side=None):
     """Seated wide straddle, knees and toes up.  side None (pancake): the
     pelvis tips forward and the chest folds to the centre with a long back,
@@ -535,7 +541,7 @@ def straddle_fold(c, t, L, row, side=None):
     if side is None:
         def tgt(D, Hp, c_, sd):
             sh = fam.shoulder(D, Hp, c, sd)
-            p = np.array([SIDES[sd] * 0.2 * c.S, (0.32 + 0.3 * u) * c.S, 0.006])
+            p = np.array([SIDES[sd] * (0.075 + 0.125 * u) * c.S, (0.36 + 0.26 * u) * c.S, 0.006])      # between the legs
             d = p - sh
             R = c.Lpf * 0.96
             if np.linalg.norm(d) > R:        # the hands stay where the arms reach
@@ -548,10 +554,22 @@ def straddle_fold(c, t, L, row, side=None):
     s = SIDES[side]
 
     def tgt(D, Hp, c_, sd):
+        p = along(D, Hp, c_, sd)
+        if sd == side:
+            return p
+        own = 0.425 * (c.J(D, Hp, f"lowerleg01.{sd}") + c.J(D, Hp, f"upperleg02.{sd}")) + 0.15 * c.J(D, Hp, f"foot.{sd}") + Z * 0.080 + Y * 0.06      # each hand starts on its own thigh
+        v = smooth(min(1.0, u / 0.8))
+        q = own * (1 - v) + p * v + np.array([0.0, 0.24, 0.06]) * c.S * math.sin(math.pi * v)
+        sh = fam.shoulder(D, Hp, c, sd)
+        d = q - sh
+        n = float(np.linalg.norm(d))
+        return q if n <= c.Lpf * 0.95 else sh + d / n * c.Lpf * 0.95
+
+    def along(D, Hp, c_, sd):
         a = c.J(D, Hp, f"foot.{side}")
         k = 0.5 * (c.J(D, Hp, f"lowerleg01.{side}") + c.J(D, Hp, f"upperleg02.{side}"))
         sh = fam.shoulder(D, Hp, c, sd)
-        off = Z * 0.06 + (Y * 0.06 if sd == side else -Y * 0.04)
+        off = Z * 0.075 + Y * 0.06 if sd == side else Z * 0.10 - Y * 0.02
 
         def at(w):
             return k * (1 - w) + a * w + off
@@ -567,7 +585,7 @@ def straddle_fold(c, t, L, row, side=None):
                     hi = mid
             w = lo
         return at(w)
-    arms = arm_ik(tgt, (0, 0, 1), (1, -0.4, 0.5), key="palm", curl=0.4, fing=(0, 1, -0.3))
+    arms = arm_ik(tgt, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.4 if sd == side else -0.4 + 1.0 * smooth(min(1.0, u / 0.5)), 0.5]), key="palm", curl=0.4, fing=(0, 1, -0.3))
     return fam.floor_body(c, pitch=L(-6, 22), yaw=s * L(0, 38), legs=legs, arms=arms,
                           spine=(L(0, 30), s * L(0, 12), s * L(0, 16)), neck=(L(0, 12), 0, 0), equip=[MAT(0.2)])
 
@@ -720,7 +738,7 @@ def pigeon_pose(c, t, L, row):
         return ninety_ninety(c, t, L, row)
     if "lying" in eqw(row) or "figure four" in eqw(row) or "seated" in eqw(row):
         return figure_four(c, t, L, row)
-    arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.5, L(0.3, 0.7) * c.S), (-1, 0, 0), (0.2, -1, 0.5),
+    arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.62, L(0.47, 0.76) * c.S), (-1, 0, 0), (0.2, -1, 0.5),
                   key="palm", curl=0.05, fing=(0, 1, 0))
     return fam.floor_body(c, pitch=L(40, 60), legs=legs, arms=arms, spine=(L(0, 20), 0, 0), equip=[MAT(0.2)])
 

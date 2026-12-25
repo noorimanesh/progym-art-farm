@@ -295,3 +295,158 @@ class Clear:
     def loop(self, poses, seq, front=False):
         """poses: the unique poses of an exercise; seq: their order in the video.  The largest move in millimetres."""
         return max(self.loop_bar(poses, seq), self.loop_bells(poses, seq, front))
+
+
+# ------------------------------------------------------------------------------------------------ bands, straps, ropes and cables
+SOFT = ("band", "strap", "rope", "ropew", "darksteel")
+
+
+class Taut:
+    """A band or a cable that would run through the athlete lies on him instead: the straight line is pulled tight over the
+    shirt, the trousers and the skin.  The ends stay where they are."""
+
+    def __init__(self, clear):
+        self.c = clear
+        a, rg = clear.a, clear.rg
+        self.parts = [k for k in clear.keep]
+        f = np.asarray(rg.faces)
+        f = np.concatenate([f[:, [0, 1, 2]], f[:, [0, 2, 3]]]) if f.shape[1] == 4 else f
+        cols = clear.arm["L"] + clear.arm["R"]
+        wa = np.asarray(rg.W[:, cols].sum(1)).ravel()
+        bu = np.zeros(len(rg.verts), bool)
+        bu[a.bu] = True
+        ok = (wa < 0.2) & bu[:len(wa)]
+        self.sf = f[ok[f].all(1)]
+        self.sv = np.unique(self.sf)
+
+    def surface(self, p):
+        from .look6 import tri_normals
+        c, a, rg = self.c, self.c.a, self.c.rg
+        M = np.zeros((rg.nb, 3, 4))
+        M[:, :, :3] = p.D
+        M[:, :, 3] = p.Hp - np.einsum("bij,bj->bi", p.D, rg.H)
+        Mv = (a.W[a.ti] @ M.reshape(rg.nb, 12)).reshape(-1, 3, 4)
+        suit = np.einsum("vij,vj->vi", Mv[:, :, :3], a.v[a.ti]) + Mv[:, :, 3]
+        P, N = [], []
+        for k in self.parts:
+            gm = a.gar[k]
+            v = gm.pose(suit)
+            n = tri_normals(v[:gm.nv], gm.tris)
+            i = c.keep[k]
+            i = i[i < gm.nv]
+            P.append(v[i])
+            N.append(n[i])
+        v = np.asarray(p.verts)
+        n = tri_normals(v, self.sf)
+        P.append(v[self.sv])
+        N.append(n[self.sv])
+        return np.concatenate(P), np.concatenate(N)
+
+    @staticmethod
+    def _out(tree, V, N, Q, m):
+        """How far each point has to come out of the body, and which way."""
+        d, i = tree.query(Q, k=4)
+        n = N[i].mean(1)
+        n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
+        s = np.einsum("ij,ij->i", Q - V[i].mean(1), n)
+        near = d[:, 0] < 0.16
+        return np.where(near, np.maximum(0.0, m - s), 0.0), n
+
+    def tight(self, e, tree, V, N, start):
+        a, b = np.asarray(e["p0"], float), np.asarray(e["p1"], float)
+        ln = float(np.linalg.norm(b - a))
+        n = int(np.clip(round(ln / 0.018), 8, 90))
+        u = np.linspace(0, 1, n + 2)[:, None]
+        L = a + (b - a) * u
+        free = 0.045 if ln > 0.3 else 0.012             # the fist, the foot or the post at the ends
+        mid = np.where((np.arange(n + 2) > 0) & (np.arange(n + 2) < n + 1) & (np.minimum(u[:, 0], 1 - u[:, 0]) * ln > free))[0]
+        if not len(mid):
+            return None, None
+        m = float(e["r"]) + 0.0025
+        push, _ = self._out(tree, V, N, L[mid], m)
+        if push.max() < 0.007 + m and start is None:
+            return None, None
+        Q = L.copy()
+        if start is not None:
+            Q += np.stack([np.interp(u[:, 0], np.linspace(0, 1, len(start)), start[:, k]) for k in range(3)], 1)
+        elif e.get("side") is not None:
+            Q += np.sin(np.pi * u) * np.asarray(e["side"], float)
+        for it in range(140):
+            Q[1:-1] += 0.5 * (0.5 * (Q[:-2] + Q[2:]) - Q[1:-1]) * 0.98
+            x, w = self._out(tree, V, N, Q[mid], m)
+            Q[mid] += w * np.minimum(x, 0.02)[:, None]
+        # what does not touch the body runs straight: a corner stays only where the straight line would cut into the body
+        x, w = self._out(tree, V, N, Q[mid], m + 0.0015)
+        on = [0] + [int(k) for k, v in zip(mid, x) if v > 0] + [n + 1]
+        for _ in range(6):
+            gone = False
+            j = 1
+            while j < len(on) - 1:
+                i0, i1 = on[j - 1], on[j + 1]
+                t = np.arange(i0 + 1, i1)
+                z = np.linalg.norm(np.diff(Q[i0:i1 + 1], axis=0), axis=1)
+                z = np.concatenate([[0], np.cumsum(z)])
+                c = Q[i0] + (Q[i1] - Q[i0]) * (z[t - i0] / max(z[-1], 1e-9))[:, None]
+                if self._out(tree, V, N, c, m - 0.0012)[0].max() <= 0:
+                    on.pop(j)
+                    gone = True
+                else:
+                    j += 1
+            if not gone:
+                break
+        for i0, i1 in zip(on[:-1], on[1:]):
+            if i1 > i0 + 1:
+                z = np.linalg.norm(np.diff(Q[i0:i1 + 1], axis=0), axis=1)
+                z = np.concatenate([[0], np.cumsum(z)])
+                Q[i0 + 1:i1] = Q[i0] + (Q[i1] - Q[i0]) * (z[1:-1] / max(z[-1], 1e-9))[:, None]
+        off = Q - L
+        if np.abs(off).max() < 0.004:
+            return None, None
+        return Q, off
+
+    @staticmethod
+    def few(Q, tol=0.0012):
+        """The corners that matter of a many-cornered line."""
+        keep = [0, len(Q) - 1]
+        todo = [(0, len(Q) - 1)]
+        while todo:
+            i, j = todo.pop()
+            if j <= i + 1:
+                continue
+            d = Q[j] - Q[i]
+            l = max(float(np.linalg.norm(d)), 1e-9)
+            h = np.linalg.norm(np.cross(Q[i + 1:j] - Q[i], d / l), axis=1)
+            k = int(np.argmax(h))
+            if h[k] > tol:
+                k += i + 1
+                keep.append(k)
+                todo += [(i, k), (k, j)]
+        return Q[sorted(keep)]
+
+    def loop(self, poses):
+        """Returns the largest way a line was moved, in millimetres."""
+        from scipy.spatial import cKDTree
+        want = lambda e: e["kind"] == "_seg" and e.get("mat") in SOFT and float(e["r"]) <= 0.0142 and not e.get("stiff") and \
+            float(np.linalg.norm(np.asarray(e["p1"], float) - np.asarray(e["p0"], float))) > (0.09 if e["id"].startswith("mb") else 0.18)
+        if not any(want(e) for p in poses for e in p.equip):
+            return 0.0
+        last, big = {}, 0.0
+        for p in poses:
+            V, N = self.surface(p)
+            tree = cKDTree(V)
+            out = []
+            for e in p.equip:
+                if not want(e):
+                    out.append(e)
+                    continue
+                Q, off = self.tight(e, tree, V, N, last.get(e["id"]))
+                if Q is None:
+                    last.pop(e["id"], None)
+                    out.append(e)
+                    continue
+                last[e["id"]] = off
+                big = max(big, float(np.linalg.norm(off, axis=1).max()))
+                q = self.few(Q)
+                out += [dict(e, id=f"{e['id']}~{k}", p0=q[k], p1=q[k + 1]) for k in range(len(q) - 1)]
+            p.equip = out
+        return round(big * 1000, 1)

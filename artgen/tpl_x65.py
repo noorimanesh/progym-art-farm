@@ -111,7 +111,7 @@ def kb_clean(c, t, L, row):
         bell = [(0.0, 0.0), (0.66, 0.0), (0.88, RACK), (1.0, RACK)]
         body = [(0.0, (P0, H0, 0)), (0.21, (P0 - 9, H0 + 0.55 * (0.985 - H0), 0)), (0.42, (-3, 1.0, 18)), (0.60, (4, 0.95, 0)), (0.82, (5, 0.90 if not kb else 0.95, 0)), (1.0, (1, 0.985, 0))]
     else:
-        end = (-0.030, 0.165, -0.005) if kb and not up_ else ((0.0, 0.205, 0.035) if up_ else (0.015, 0.125, 0.030))
+        end = (-0.030, 0.165, -0.005) if kb and not up_ else ((0.0, 0.205, 0.035) if up_ else (0.030, 0.150, 0.035))
         rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.42, (xh, 0.10, -0.96 * R_)), (0.62, (xh * 0.5 + 0.01, 0.255, -0.33)), (0.84, (end[0], end[1] + 0.03, end[2] - 0.02)), (1.0, end)]
         hi = (0.9, -0.4, 0.1) if not kb else (0.7, -0.6, -0.4)
         pole = [(0.0, (0.7, -0.7, 0.0)), (0.40, (0.7, -0.7, 0.0)), (0.62, hi), (0.84, (0.30, 0.10, -1.0)), (1.0, (0.22, 0.20, -1.0))]
@@ -397,19 +397,19 @@ def meadows(c, t, L, row):
     """Side-on to a bar that is fixed at its far end: the front foot near the plates, the free forearm on the front thigh, the far
     hand over the thick end; the elbow drives up and back."""
     k = L(0.0, 1.0)
-    piv = np.array([-1.55, 0.30, 0.05]) * np.array([c.S, c.S, 1.0])
-    legs = {"L": c.foot(-0.13 * c.S, 0.36 * c.S, 6), "R": c.foot(0.12 * c.S, -0.36 * c.S, 18, 24)}
+    piv = np.array([-1.55, 0.50, 0.05]) * np.array([c.S, c.S, 1.0])
+    legs = {"L": c.foot(-0.13 * c.S, 0.17 * c.S, 6), "R": c.foot(0.12 * c.S, -0.48 * c.S, 18, 24)}
 
     def pull(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, "R")
-        lo = np.array([sh[0] + 0.02, 0.30 * c.S, 0.0])
+        lo = np.array([sh[0] + 0.02, 0.48 * c.S, 0.0])
         v = lo - sh
         lo[2] = sh[2] - math.sqrt(max((c.Lh * 0.985) ** 2 - v[0] ** 2 - v[1] ** 2, 0.02))
         R0 = D[c.r.bi("spine01")]
         hi = sh + R0 @ (np.array([0.115, 0.06, -0.215]) * c.S)
         return lo + (hi - lo) * k
     arms = arm_ik(pull, (-1, 0, 0.05), lambda D, Hp, c_, sd: np.array([0.75, -0.55, 0.9]), curl=0.9, sides="R")
-    fr = c.stand(legs, pz=c.pz * 0.855, px=0.0, py=-0.05 * c.S, pel=(57, 0, -8 + 8 * k), spine=(4, 0, -6 + 12 * k), neck=(-22, 0, 0), arms=arms, balance=None, reach=False, planted=("L", "R"))
+    fr = c.stand(legs, pz=c.pz * 0.85, px=0.0, py=-0.13 * c.S, pel=(66, 0, -8 + 8 * k), spine=(5, 0, -6 + 12 * k), neck=(-26, 0, 0), arms=arms, balance=None, reach=False, planted=("L", "R"))
     b0 = fr.build
 
     def build():
@@ -631,7 +631,7 @@ def back_machine(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         o = "L" if sd == "R" else "R"
         R0 = D[c.r.bi("spine01")]
-        return fam.shoulder(D, Hp, c, o) + R0 @ (np.array([SIDES[sd] * 0.045, 0.095 + (0.035 if sd == "R" else 0.0), -0.085]) * c.S)
+        return fam.shoulder(D, Hp, c, o) + R0 @ (np.array([SIDES[sd] * 0.045, 0.115 + (0.035 if sd == "R" else 0.0), -0.075]) * c.S)
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.0, 0.2, 1.0]), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.7, 0.8, -1.0]), curl=0.15, key="palm", fing=lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([-SIDES[sd], 0.15, 0.35])))
     legs = {sd: dict(ball=np.array([SIDES[sd] * 0.13 * c.S, 0.56 * c.S, 0.055 + SOLE]), yaw=6, heel=0, surf=0.055, pole=np.array([SIDES[sd] * 0.15, 1.0, 0.6])) for sd in "LR"}
     fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=34 - 40 * k, spine=(22 - 24 * k, 0, 0), neck=(-8 * (1 - k), 0, 0), arms=arms, legs=legs, equip=[E("seat_machine", (0, 0, 0), eid="mach", back=False), E("plyo_box", (0, 0.60 * c.S, 0), eid="fp", size=(0.52, 0.30, 0.055))])
@@ -872,3 +872,57 @@ def get_up(c, t, L, row):
                  equip=[MAT(0.1), H("kettlebell", "R", ("kbr", RACK))], settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)])
     fr.free_feet_ok = True
     return fr
+
+
+# ================================================================== rows from two standing bells
+@x("kettlebell-gorilla-row")
+def gorilla_row(c, t, L, row):
+    """A wide stance over two bells that stand between the feet, back flat: one bell is rowed to the side of the ribs while the other
+    hand presses its bell into the floor."""
+    k = L(0.0, 1.0)
+    legs = c.feet(w=c.hw * 2.55, toe=26)
+    x0, y0, z0 = 0.128, 0.085 * c.S, 0.262
+
+    def tgt(D, Hp, c_, sd):
+        s = SIDES[sd]
+        lo = np.array([s * x0, y0, z0])
+        if sd == "L":
+            return lo
+        top = c.bp(D, Hp, "spine02", np.array([s * 0.175 * c.S, c.r.joint("spine02")[1] + 0.095, c.z_nip - 0.085]))
+        return lo * (1 - k) + top * k + np.array([-0.012, 0.03, 0.0]) * math.sin(math.pi * k)
+    arms = arm_ik(tgt, lambda D, Hp, c_, sd: unit(np.array([0.0, 1.0, 0.0]) + (D[c.r.bi("spine01")] @ Z * 0.25 if sd == "R" else 0) * k),
+                  lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.25, -0.6, 1.0]) if sd == "R" else np.array([SIDES[sd] * 1.0, -0.8, 0.2]), curl=0.88)
+    eq = [H("kettlebell", "R", "kb_hang"), E("kettlebell", (-x0, y0, z0 - 0.017), eid="kbL")]
+    return c.stand(legs, hk=0.70, pel=(60, 0, -4 * k), spine=(5, 0, 7 * k), neck=(-30, 0, 0), arms=arms, equip=eq, balance="com", load=0.12)
+
+
+@x("smith-machine-reverse-lunge")
+def smith_rev_lunge(c, t, L, row):
+    """The bar only goes straight down: both feet stand a little in front of it, one foot steps back and the body sinks between the
+    rails until the back knee is just above the floor."""
+    k = L(0.0, 1.0)
+    fy = 0.15 * c.S
+    s = 0.5 - 0.5 * math.cos(math.pi * min(1.0, k / 0.62))                  # the step is done before the knee is down
+    legs = {"R": c.foot(c.hw * 0.52, fy, 8), "L": c.foot(-c.hw * 0.52, fy, 8, 56 * s, z=0.085 * math.sin(math.pi * min(1.0, k / 0.62)))}
+    legs["L"]["ball"][1] = legs["R"]["ball"][1] * (1 - s) + (-0.485 * c.S) * s
+    fr = c.stand(legs, hk=0.975 + (0.555 - 0.975) * k, pel=(2 + 7 * k, 0, 0), neck=(-6 * k, 0, 0), hold="smith_bar", load=0.5, balance=None, planted=("R",),
+                 equip=[E("smith", (0, 0, 0), eid="smith")])
+    fr.cons.append(("joint", "bar", 1, 0.0))
+    return fr
+
+
+@x("smith-machine-one-arm-upright-row")
+def smith_one_arm_row(c, t, L, row):
+    """Side-on to the machine: the bar runs past the right hip from front to back, one hand holds its middle; the elbow leads up and
+    out and the bar climbs its rails to the height of the chest."""
+    u = L(0.0, 1.0)
+    xb = 0.285 * c.S
+    dx = xb - c.sw / 2
+    z0 = c.z_sh - math.sqrt(max((0.985 * c.Lh) ** 2 - dx ** 2, 0.01))
+    z1 = c.z_clav - 0.235 * c.S
+    g = np.array([xb, 0.015, z0 + (z1 - z0) * u])
+    arms = arm_ik(lambda D, Hp, c_, sd: g, (0, 1, 0), lambda D, Hp, c_, sd: np.array([1.0, -0.25 + 0.15 * u, 0.15 + 0.75 * u]), curl=0.9, fing=(0, 0, -1), sides="R")
+    arms.update(arm_fk((0.16, 0.02, -1), elbow=12, thumb="neutral", curl=0.35, sides="L"))
+    Q = fam.rz(90)
+    return c.stand(c.feet(w=c.hw * 1.2, toe=8), pel=(2, 0, 0), spine=(0, -3 * u, 0), arms=arms, balance=None,
+                   equip=[E("smith", (xb, 0.0, 0), R=Q, eid="smith"), E("smith_bar", g, R=Q, eid="sbar", dyn=True)])

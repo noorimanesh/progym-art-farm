@@ -45,10 +45,11 @@ def machine_thrust(c, t, L, row):
     b0 = fr.build
     bone, p = c.lm["hip_front"]
     q = np.asarray(p, float) + np.array([0.0, 0.028, 0.0])
-    arms = arm_ik(lambda D, Hp, c_, sd: c.bp(D, Hp, bone, q) + X * SIDES[sd] * 0.31, (-1, 0, 0), (1, 0, 0.3), curl=0.9)
+    lie = lambda D, Hp: fam.hip_crease(c, D, Hp, 0.05)[0]
+    arms = arm_ik(lambda D, Hp, c_, sd: lie(D, Hp) + X * SIDES[sd] * 0.31, (-1, 0, 0), (1, 0, 0.3), curl=0.9)
 
     def end(sd, k=1.0):
-        return lambda pts, D, Hp, cx: c.bp(D, Hp, bone, q) + X * SIDES[sd] * 0.37 * k
+        return lambda pts, D, Hp, cx: lie(D, Hp) + X * SIDES[sd] * 0.37 * k
 
     def build():
         spec, eq, ex = b0()

@@ -153,7 +153,7 @@ def triceps_stretch(c, t, L, row):
 
     def back(D, Hp):
         R0 = D[c.r.bi("spine01")]
-        return c.J(D, Hp, "neck01") + R0 @ (np.array([0.045 - 0.02 * k, -0.085, -0.035 - 0.03 * k]) * c.S)
+        return c.J(D, Hp, "neck01") + R0 @ (np.array([0.045 - 0.02 * k, -0.112, -0.035 - 0.03 * k]) * c.S)
 
     def pole(D):
         return D[c.r.bi("spine01")] @ np.array([0.55 - 0.42 * k, 0.12, 1.0])
@@ -223,7 +223,7 @@ def rope_hammer(c, t, L, row):
     """Facing the low pulley with a rope, palms facing each other: the elbows stay by the sides while the rope ends come up."""
     pul = np.array([0.0, 0.95 * c.S, 0.15])
     k = L(0.0, 1.0)
-    a = math.radians(14 + 118 * k)
+    a = math.radians(29 + 103 * k)
 
     def tgt(D, Hp, c_, sd):
         R0 = D[c.r.bi("spine01")]
@@ -253,7 +253,7 @@ def no_money(c, t, L, row):
 def waiter_curl(c, t, L, row):
     """One dumbbell upright, its top plate on both open palms: from in front of the thighs up to the chest."""
     k = L(0.0, 1.0)
-    a = math.radians(24 + 100 * k)
+    a = math.radians(36 + 88 * k)
 
     def mid(D, Hp):
         R0 = D[c.r.bi("spine01")]
@@ -842,7 +842,7 @@ def kb_situp_press(c, t, L, row):
 
     def mid(D, Hp):
         R0 = D[c.r.bi("spine01")]
-        a = c.lmk(D, Hp, "goblet") + R0 @ np.array([0.0, 0.045, 0.03])
+        a = c.lmk(D, Hp, "goblet") + R0 @ np.array([0.0, 0.105, 0.080])
         b = fam.sh_mid(D, Hp, c) + R0 @ unit(np.array([0.0, 0.14, 1.0])) * c.Lh * 0.945
         return a + (b - a) * pr + R0 @ Y * 0.10 * math.sin(math.pi * pr)
     arms = arm_ik(lambda D, Hp, c_, sd: mid(D, Hp) + X * SIDES[sd] * 0.055, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([0.0, -0.6 * pr, 1.0 - 0.6 * pr])), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * (0.9 - 0.2 * pr), 0.35 * pr, -1.0 + 0.4 * pr]), curl=0.9)
@@ -1346,7 +1346,7 @@ def _dome_thrust(c, t, L, row, one=False, bar=False):
         legs["L"] = legs_fk((0.05, 0.62, 0.62), knee=72, kbend=(0, 0, -1), sides="L")["L"]
     eq = [E("bosu", (0, -0.02, 0), eid="bosu")]
     if bar:
-        arms = arm_ik(lambda D, Hp, c_, sd: c.lmk(D, Hp, "hip_front") + X * SIDES[sd] * 0.3, (-1, 0, 0), (1, 0, 0.3), curl=0.9)
+        arms = arm_ik(lambda D, Hp, c_, sd: fam.hip_crease(c, D, Hp, 0.036)[0] + X * SIDES[sd] * 0.3, (-1, 0, 0), (1, 0, 0.3), curl=0.9)
         eq.append(H("barbell", "C", "bar", eid="bar", plates=0))
     else:
         arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.44 * c.S, 0.18 * c.S, 0.006]), (0, 1, 0), (0.6, -0.8, 0.6), key="palm", curl=0.08, fing=(1, 0.25, 0))

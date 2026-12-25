@@ -1033,7 +1033,7 @@ def donkey_calf(c, t, L, row):
 def dislocates(c, t, L, row):
     """A light stick in a very wide overhand grip, arms straight: it travels from the thighs up over the head
     to behind the back and returns (cycle)."""
-    a = math.radians(-10 + 220 * (0.5 - 0.5 * math.cos(2 * math.pi * t)))
+    a = math.radians(13 + 192 * (0.5 - 0.5 * math.cos(2 * math.pi * t)))
 
     def g(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, sd)
@@ -1669,7 +1669,7 @@ def power_skip(c, t, L, row):
     z = c.pz * 0.98 + 0.22 * kk
     legs = {"L": dict(c.foot(-c.hw * 0.3, 0, 6), ball=np.array([-c.hw * 0.3, c.ball_y, SOLE + 0.2 * kk]), heel=40 * kk), "R": leg}
     armL = arm_fk((0.12, 0.2 + 0.8 * kk, -1 + 1.4 * kk), elbow=90, thumb="up", sides="L")
-    armR = arm_fk((0.12, -0.5 * kk, -1), elbow=80, thumb="up", sides="R")
+    armR = arm_fk((0.22, -0.5 * kk, -1), elbow=80, thumb="up", sides="R")
     return c.stand(legs, pz=z, pel=(8, 0, 0), arms=dict(armL, **armR), planted=("L",) if kk < 0.2 else (), balance=None, reach=kk < 0.2)
 
 

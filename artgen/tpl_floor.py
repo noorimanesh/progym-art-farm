@@ -323,9 +323,8 @@ def hip_band(c, y=0.0, half=0.58, z=0.27):
         q = np.asarray(p, float) + np.array([SIDES[sd] * 0.15 * c.S, -0.03, 0.0])
         return lambda pts, D, Hp, ctx: c.bp(D, Hp, bone, q)
     eq = [E("kettlebell", (SIDES[sd] * half, y, z), R=fam.rz(90), eid=f"hb_kb{sd}") for sd in "LR"]
-    eq += [seg("hb_bandL", np.array([-half, y, z + 0.005]), side("L"), 0.008, "band"),
-           seg("hb_bandC", side("L"), side("R"), 0.008, "band"),
-           seg("hb_bandR", side("R"), np.array([half, y, z + 0.005]), 0.008, "band")]
+    # one band from bell to bell; it is pulled tight over the hips afterwards (clear6.Taut)
+    eq += [dict(seg("hb_band", np.array([-half, y, z + 0.005]), np.array([half, y, z + 0.005]), 0.008, "band"), side=(0.0, 0.0, 0.85))]
     return eq
 
 
@@ -335,12 +334,14 @@ def on_hips(c, ball=False):
     half = r if ball else 0.150
 
     def mid(D, Hp):
-        return c.lmk(D, Hp, "hip_front") + D[c.r.bi("root")] @ np.array([0.0, r - 0.024, 0.015])
+        return fam.hip_crease(c, D, Hp, r)[0]
 
     def palm(D, Hp, c_, sd):
         if not ball:        # the hands lie on the heads of the dumbbell from above
-            return mid(D, Hp) + X * SIDES[sd] * 0.092 + D[c.r.bi("root")] @ np.array([0.0, r + 0.008, 0.012])
-        return mid(D, Hp) + X * SIDES[sd] * (half + 0.006)
+            m, b = fam.hip_crease(c, D, Hp, r)
+            return m + X * SIDES[sd] * 0.092 + b * (r + 0.008)
+        m, b = fam.hip_crease(c, D, Hp, r)
+        return m + X * SIDES[sd] * (half + 0.004) + b * 0.03
 
     def load(D, Hp, c_, ex):
         R0 = D[c.r.bi("root")]
@@ -371,7 +372,7 @@ def glute_bridge(c, t, L, row):
     hold = "none"
     arms = palms_floor(c, 0.02, w=0.25)
     if "barbell" in n or "smith" in n:
-        arms = arm_ik(lambda D, Hp, c_, sd: c.lmk(D, Hp, "hip_front") + Z * 0.0 + X * SIDES[sd] * 0.28,
+        arms = arm_ik(lambda D, Hp, c_, sd: fam.hip_crease(c, D, Hp, 0.036)[0] + X * SIDES[sd] * 0.28,
                       (-1, 0, 0), (1, 0, 0.3), curl=0.9)
         eq = [H("barbell", "C", "bar", eid="bar")]
         if "smith" in n:
@@ -440,7 +441,7 @@ def hip_thrust(c, t, L, row):
     arms = arm_fk((0.9, -0.3, -0.2), elbow=60, thumb="up", world=True)
     eq = [E("bench", (0, by, 0), R=fam.rz(0), eid="bench")]
     if "barbell" in n or "smith" in n:
-        arms = arm_ik(lambda D, Hp, c_, sd: c.lmk(D, Hp, "hip_front") + X * SIDES[sd] * 0.3, (-1, 0, 0), (1, 0, 0.3),
+        arms = arm_ik(lambda D, Hp, c_, sd: fam.hip_crease(c, D, Hp, 0.036)[0] + X * SIDES[sd] * 0.3, (-1, 0, 0), (1, 0, 0.3),
                       curl=0.9)
         eq.append(H("barbell", "C", "bar", eid="bar"))
     elif "dumbbell" in n or "medicine" in n or "kettlebell" in n:
@@ -733,7 +734,7 @@ def mountain_climber(c, t, L, row):
         k = abs(t - 0.5) * 2
         a = math.radians(100 * k)
         # knee drives toward the chest, under the body but clear of the floor
-        spec["leg"][side] = dict(thigh=unit(R0 @ np.array([SIDES[side] * (0.3 if cross else 0.06) * k,
+        spec["leg"][side] = dict(thigh=unit(R0 @ np.array([SIDES[side] * (0.3 if cross else 0.06 if not hh else -0.03) * k,
                                                            0.3 * math.sin(a), -math.cos(a)])),
                                  knee=10 + 100 * k, kbend=R0 @ np.array([0, -1, 0]), fdir=R0 @ np.array([0, 0.3, -1]))
         return spec, eq, ex
