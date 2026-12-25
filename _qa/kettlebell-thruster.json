@@ -1,0 +1,46 @@
+{
+ "issues": [
+  "grip:gripL:23mm"
+ ],
+ "grip_mm": 23.2,
+ "feet": {
+  "L": {
+   "slide": 1.4152622167509189e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.4152622167509189e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [
+  "wrist.L@0.57:72deg",
+  "wrist.R@0.57:72deg",
+  "lowerarm01.L@0.57:106deg",
+  "lowerarm01.R@0.57:106deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "bd2e18d73708e332",
+ "bar_moved_mm": 39.5,
+ "view": [
+  55,
+  8
+ ],
+ "key": "kettlebell-thruster",
+ "name_en": "Kettlebell Thruster",
+ "template": "thruster",
+ "gender": "m",
+ "seconds": 98.5,
+ "pose_seconds": 4.6,
+ "quality": 27,
+ "bytes": 93919,
+ "frames": 48,
+ "unique": 25
+}
