@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.71,
+ "thumb": "end@1.00",
+ "pose_hash": "4ed65c3c839704ff",
+ "view": [
+  80,
+  8
+ ],
+ "key": "sled-pull",
+ "name_en": "Sled Pull",
+ "template": "sled_push",
+ "gender": "f",
+ "seconds": 130.3,
+ "pose_seconds": 0.7,
+ "quality": 27,
+ "bytes": 88523,
+ "frames": 48,
+ "unique": 25
+}

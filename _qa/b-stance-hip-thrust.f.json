@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:151mm"
+ ],
+ "grip_mm": 151.1,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.76,
+ "thumb": "end@1.00",
+ "pose_hash": "18ec52c1348186aa",
+ "bar_moved_mm": 151.7,
+ "view": [
+  90,
+  7
+ ],
+ "key": "b-stance-hip-thrust",
+ "name_en": "B-Stance Hip Thrust",
+ "template": "hip_thrust",
+ "gender": "f",
+ "seconds": 142.3,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 91097,
+ "frames": 48,
+ "unique": 25
+}
