@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.3,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "a4b0fe2e2a239ba9",
+ "view": [
+  -20.0,
+  22.0
+ ],
+ "key": "childs-pose",
+ "name_en": "Child's Pose",
+ "template": "child_pose",
+ "gender": "m",
+ "seconds": 187.5,
+ "pose_seconds": 1.2,
+ "quality": 27,
+ "bytes": 182225,
+ "frames": 48,
+ "unique": 25
+}

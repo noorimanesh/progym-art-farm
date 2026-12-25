@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "frame:0.39"
+ ],
+ "grip_mm": 2.3,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.39,
+ "thumb": "start@0.00",
+ "pose_hash": "a139f3b8dd6a4cf0",
+ "bar_moved_mm": 2.3,
+ "view": [
+  178.0,
+  22.0
+ ],
+ "key": "smith-machine-bench-press",
+ "name_en": "Smith Machine Bench Press",
+ "template": "bench_press",
+ "gender": "f",
+ "seconds": 176.6,
+ "pose_seconds": 2.1,
+ "quality": 27,
+ "bytes": 101636,
+ "frames": 48,
+ "unique": 25
+}
