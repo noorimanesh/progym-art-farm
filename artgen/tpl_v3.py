@@ -576,9 +576,9 @@ def olympic(c, t, L, row):
         jerk = then in ("jerk", "split_jerk")
         rk = "back_bar" if "behind the neck" in (row.get("name_en") or "").lower() else "front_bar"
         K = [(0.0, dict(hold=rk, pitch=2, heel=0, neck=0, hk=0.99)),
-             (0.3, dict(hold=rk, pitch=3, heel=0, neck=0, hk=0.9)),
-             (0.5, dict(hold=rk, pitch=0, heel=25, neck=-4, hk=1.0)),
-             (0.78, dict(hold=oh_, pitch=0, heel=0, neck=0, hk=0.86 if jerk else 0.99,
+             (0.26, dict(hold=rk, pitch=3, heel=0, neck=0, hk=0.9)),
+             (0.42, dict(hold=rk, pitch=0, heel=25, neck=-4, hk=1.0)),
+             (0.72 if jerk else 0.86, dict(hold=oh_, pitch=0, heel=0, neck=0, hk=0.86 if jerk else 0.99,
                          split=0.75 if then == "split_jerk" else 0.0)),
              (1.0, dict(hold=oh_, pitch=0, heel=0, neck=0, hk=0.99))]
         ext = K[2][1]
@@ -614,6 +614,8 @@ def olympic(c, t, L, row):
                 K.append((0.9, dict(hold="front_bar", pitch=2, heel=0, neck=0, hk=0.92 if then != "press" else 0.99)))
                 K.append((1.0, dict(hold=oh, pitch=0, heel=0, neck=0, hk=0.86 if then != "press" else 0.99,
                                     split=0.75 if then == "split_jerk" else 0.0)))
+            if then in ("jerk", "split_jerk", "press"):       # the lift overhead gets its own time after the clean
+                K = [(tk * 0.78 if tk < 0.95 else tk, d) for tk, d in K]
     # after the extension the pelvis is driven by knee bend: start that from
     # the pelvis height the bar-height constraint gave at the extension key
     t_ext = next(tk for tk, d in K if d is ext)
@@ -1055,7 +1057,7 @@ def burpee(c, t, L, row):
     else:                                           # the arms swing up past the front, the feet leave the floor, a soft landing
         off = dict(load, fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 1.03, py=0.0, pitch=5, ua=(0.15, 1.0, 0.12 if not high else -0.2), el=10, hL=30, hR=30)
         land = dict(stand, pz=c.pz * 0.86, pitch=20, ua=(0.18, 0.95, -0.25), el=16)
-        K += [(t_in - 0.06, mid), (t_in, in_), (t_in + 0.09, load), (t_in + 0.145, off), (t_in + 0.195, jump), (t_in + 0.25, land), (0.985, stand), (1.0, stand)]
+        K += [(t_in - 0.06, mid), (t_in, in_), (t_in + 0.07, dict(load, ua=(0.15, -0.35, -0.9))), (t_in + 0.16, off), (t_in + 0.205, jump), (t_in + 0.255, land), (0.985, stand), (1.0, stand)]
     for _, d in K:
         for k in ("gL", "gR"):
             d.setdefault(k, 1.0)
@@ -1070,9 +1072,14 @@ def burpee(c, t, L, row):
                 v[0] = -v[0]
             air = sh + unit(D[c.r.bi("spine01")] @ v) * c.Lh * 0.96
             flo = np.array([SIDES[sd] * c.sw * 0.6, hy, 0.004])
-            if hw > 0.98:
-                return dict(palm=flo, thumb=np.array([-SIDES[sd], 0.15, 0]), fing=Y, pole=np.array([SIDES[sd] * 0.25, -1, 0.25]),
-                            curl=0.05)
+            if hw > 0.45:                                    # the palm opens towards the floor and comes down flat
+                q = min(1.0, (hw - 0.45) / 0.53)
+                q = q * q * (3 - 2 * q)
+                p = air * (1 - hw) + (flo + np.array([0, 0, 0.11 * (1 - q)])) * hw if hw < 0.98 else flo
+                v = p - sh
+                if hw < 0.98:
+                    p = sh + v * min(1.0, c.Lpf * 0.985 / max(float(np.linalg.norm(v)), 1e-6))
+                return dict(palm=p, thumb=unit(np.array([-SIDES[sd], 0.15, 0])), fing=unit(Y * (0.35 + 0.65 * q) - Z * 0.9 * (1 - q)), pole=np.array([SIDES[sd] * 0.25, -1, 0.25]), curl=0.05 + 0.2 * (1 - q))
             p = air * (1 - hw) + (flo + np.array([0, 0, 0.1])) * hw
             d = p - sh
             p = sh + unit(d) * min(np.linalg.norm(d), c.Lh * 0.97)     # never beyond reach

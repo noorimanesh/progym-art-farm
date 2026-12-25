@@ -915,7 +915,8 @@ def seated_tuck(c, t, L, row):
     the knees come to the chest."""
     k = L(0.0, 1.0)
     legs = legs_fk((0.05, 0.62 + 0.30 * (1 - k), 0.34 + 0.55 * k - 0.05), knee=24 + 96 * k, kbend=(0, 0, -1), fdir=(0, 0.6, 0.6))
-    arms = palms_floor(c, -0.385 if c.g == "m" else -0.43, w=0.40, fing=(0.35, 1, 0))
+    back = -0.41 if c.g == "m" else -0.43
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.30 * c.S, c.J(D, Hp, "root")[1] + back, 0.004]), (-1, 0.2, 0), (0.35, -1.0, 0.15), key="palm", curl=0.05, fing=(0.25, 1, 0))
     fr = fam.floor_body(c, pitch=-43 + 18 * k, legs=legs, arms=arms, spine=(4 + 12 * k, 0, 0), neck=(8, 0, 0), equip=[MAT(0.1)], pz=0.14)
     return fr
 

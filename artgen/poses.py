@@ -213,7 +213,8 @@ class Ctx:
         if any(floor) and not any(cn[0] in ("com", "joint", "call") and (cn[0] == "call" or 2 in np.atleast_1d(cn[2])) for cn in fr.cons):
             self.adj[2] = 0.0             # the height over the floor is found anew in every phase: nothing adds up over a long clip
         D = Hp = None
-        rest, last, before = {}, None, None
+        rest, tried = {}, []
+        self._settle_w = float(getattr(fr, "settle_w", 1.0))          # (a drawing may fade the contact with the floor in and out)
         lock = getattr(fr, "lock", not any(cn[0] == "reach_arms" for cn in fr.cons))      # (hands on a fixed bar stay where they are)
         for outer in range(10 if fr.settle else 1):
             for it in range(iters):
@@ -245,10 +246,12 @@ class Ctx:
             worst = np.abs(b).max()
             if worst < 6e-4:
                 break
-            if last is not None and worst > 0.93 * last and all(floor):       # this contact does not follow the pelvis: leave the body where it was
-                self.adj = before
-                break
-            last, before = worst, self.adj.copy()
+            if all(floor):
+                tried.append((worst, self.adj.copy()))
+                if len(tried) > 2 and min(v for v, _ in tried[-2:]) > 0.93 * min(v for v, _ in tried[:-2]):
+                    v, a = min(tried, key=lambda q: q[0])                     # it gets no nearer: the best try, or nothing if this contact does not follow the pelvis
+                    self.adj = (a if v < 0.6 * tried[0][0] else tried[0][1]).copy()
+                    break
             self.adj = self.adj + delta
         spec, equip, extra = fr.build()
         spec["lock"] = lock
@@ -589,15 +592,19 @@ class Ctx:
         i = ix[int(verts[ix, 2].argmin())]
         h = float(verts[i, 2]) - level
         if j not in rest:
-            w = 1.0
+            pull = max(0.0, h)
             if held and h > 0:
                 if not hasattr(self, "_knee_v"):
                     cols = [q for q, n in enumerate(self.r.names) if n.startswith(("lowerleg", "upperleg02", "foot", "toe"))]
                     self._knee_v = np.asarray(self.r.W[:, cols].sum(1)).ravel() > 0.5
-                a, b = (0.035, 0.11) if self._knee_v[i] else (0.10, 0.18)
-                q = min(1.0, max(0.0, (h - a) / (b - a)))
-                w = 1.0 - q * q * (3 - 2 * q)
-            rest[j] = max(0.0, h) * (1.0 - w)
+                pull = 0.0
+                for part, a, b in ((ix[self._knee_v[ix]], 0.035, 0.11), (ix[~self._knee_v[ix]], 0.10, 0.18)):
+                    if len(part):
+                        hp = float(verts[part, 2].min()) - level
+                        q = min(1.0, max(0.0, (hp - a) / (b - a)))
+                        pull = max(pull, hp * (1.0 - q * q * (3 - 2 * q)))
+                pull = min(pull, h)
+            rest[j] = h + self._settle_w * (max(0.0, h) - pull - h)
         return Z.copy(), rest[j] - h
 
     def _settle_ng(self, s, verts, extra):

@@ -210,7 +210,7 @@ battle-ropes,Battle Ropes,battle_ropes,battle_rope ; standing ; neutral,"{""atta
 butt-kicks,Butt Kicks,high_knees,standing,{},rep,even,,,end,quads;glutes;calves,hamstrings,ok,medium
 star-jump,Star Jump,jumping_jack,standing,{},rep,even,,,end,quads;calves;side_delts,front_delts;glutes,wrong_motion,high
 one-arm-kettlebell-swing,One-Arm Kettlebell Swing,kb_swing,"kettlebell single ; standing ; pronated, one hand","{""freeze"": ""L"", ""grip"": ""pro""}",rep,con,,,end,quads;glutes;upper_back,hamstrings;abs;front_delts;lower_back,ok,high
-kettlebell-figure-8,Kettlebell Figure 8,x54,kettlebell single ; bent_over_hinge ; one hand at a time,"{""freeze"": ""L""}",cycle,con,"70,10",,0.29,quads;glutes;upper_back,abs;hamstrings;forearms,wrong_exercise,high
+kettlebell-figure-8,Kettlebell Figure 8,x54,kettlebell single ; bent_over_hinge ; one hand at a time,{},cycle,con,"30,10",,0.3,quads;glutes;upper_back,abs;hamstrings;forearms,wrong_exercise,high
 barbell-clean-and-press,Barbell Clean and Press,olympic,"barbell ; standing ; pronated, just outside shoulder","{""catch"": ""power"", ""grip"": ""pro"", ""implement"": ""barbell"", ""lift"": ""clean"", ""start"": ""floor"", ""then"": ""press""}",rep,con,,,0.74,quads;glutes;upper_back,front_delts;triceps,wrong_motion,high
 arm-circles,Arm Circles,arm_circles,standing ; palms down,{},rep,even,,,end,front_delts;rear_delts,,stiff,high
 ankle-circles,Ankle Circles,standing_still,none (support for balance) ; standing ; hand on support,{},rep,even,"90,8",,end,calves,,wrong_motion,high
@@ -239,9 +239,9 @@ machine-lateral-raise,Machine Lateral Raise,x54,lateral_raise_machine ; machine 
 dumbbell-bent-over-row,Dumbbell Bent-Over Row,db_row,dumbbell pair ; bent_over_hinge ; neutral,"{""grip"": ""neutral""}",rep,con,,,end,upper_back;lats,biceps;rear_delts,wrong_implement,high
 dead-hang,Dead Hang,pull_up,"pull-up bar ; hanging ; hanging ; pronated, slightly wider than shoulder","{""grip"": ""pro""}",hold,even,"15,8",,end,forearms,upper_back;front_delts,ok,high
 tibialis-raise,Tibialis Raise,calf_raise,wall ; wall (hips and back leaning) ; standing,{},rep,con,,,end,calves,,wrong_support,high
-skater-jump,Skater Jump,skater_jump,standing,{},rep,even,,,end,quads;glutes;calves,,wrong_motion,medium
-shadow-boxing,Shadow Boxing,chest_press_standing,split_stance ; fists,"{""freeze"": ""L""}",alt,con,,,start,front_delts;abs;obliques,,ok,high
-leg-swings,Leg Swings,leg_swing,none (wall for support) ; standing ; hand on wall,{},rep,even,,,end,hamstrings,glutes,ok,high
+skater-jump,Skater Jump,x54,standing,{},cycle,con,"12,8",,0.02,quads;glutes;calves,,wrong_motion,medium
+shadow-boxing,Shadow Boxing,x54,split_stance ; fists,{},cycle,con,"35,8",,0.59,front_delts;abs;obliques,,ok,high
+leg-swings,Leg Swings,x54,none (wall for support) ; standing ; hand on wall,{},rep,even,"80,6",,end,hamstrings,glutes,ok,high
 cobra-stretch,Cobra Stretch,cobra,mat ; prone ; hands under shoulders,{},hold,even,,,end,upper_back;lower_back,abs,ok,high
 downward-dog,Downward Dog,downward_dog,"mat ; plank_hands ; pronated, hands ahead of shoulders","{""grip"": ""pro""}",hold,even,,,end,hamstrings,calves;front_delts,wrong_position,high
 pigeon-stretch,Pigeon Stretch,pigeon_pose,mat ; prone ; hands or forearms on floor,{},hold,even,,,end,glutes,,ok,high

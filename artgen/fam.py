@@ -267,10 +267,9 @@ def press_db(c, press, kind="bench", w0=None, w1=None, thumb_mode="pro", rot_end
         head = Rt @ Z if kind == "bench" else Rt @ Y
         if thumb_mode == "neutral":
             return head
-        if thumb_mode == "arnold":  # palms toward the face -> pronated
-            a = math.radians(90 * press)
-            return unit(-pro * math.cos(a) * 0 + head * math.cos(a) + pro * math.sin(a) + 1e-6 * Z) if False else \
-                unit((s * (Rt @ X)) * math.cos(a) + pro * math.sin(a) * 1.0 + head * 0.15)
+        if thumb_mode == "arnold":                    # palms toward the face, then each other, then forward: the thumbs go round past the shoulders
+            a = math.pi * press
+            return unit(Rt @ (X * s * math.cos(a) - Y * math.sin(a)))
         return pro
 
     def pole(D, Hp, c_, sd):
@@ -278,6 +277,10 @@ def press_db(c, press, kind="bench", w0=None, w1=None, thumb_mode="pro", rot_end
         s = SIDES[sd]
         if kind == "bench":
             return -(Rt @ Y) * 0.8 + Rt @ X * s * 0.8
+        if thumb_mode == "arnold":                    # the elbows start in front of the ribs and open to the sides
+            q = min(1.0, press * 1.6)
+            q = q * q * (3 - 2 * q)
+            return -(Rt @ Z) * 0.8 + Rt @ X * s * (0.12 + 0.48 * q) + Rt @ Y * (0.95 - 0.80 * q)
         return -(Rt @ Z) * 0.8 + Rt @ X * s * 0.6 + Rt @ Y * 0.15
 
     arms = arm_ik(tgt, thumb, pole, curl=0.85)
