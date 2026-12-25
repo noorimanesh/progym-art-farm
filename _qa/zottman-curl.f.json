@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 5.887846720064156e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.887846720064156e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "57e66530511289a7",
+ "bar_moved_mm": 93.4,
+ "view": [
+  15.0,
+  8.0
+ ],
+ "key": "zottman-curl",
+ "name_en": "Zottman Curl",
+ "template": "db_curl",
+ "gender": "f",
+ "seconds": 606.7,
+ "pose_seconds": 18.1,
+ "quality": 27,
+ "bytes": 74676,
+ "frames": 48,
+ "unique": 25
+}
