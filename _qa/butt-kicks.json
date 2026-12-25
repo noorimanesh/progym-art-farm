@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.4,
+ "floor_mm": -0.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "e85a395468f8669b",
+ "view": [
+  70,
+  8
+ ],
+ "key": "butt-kicks",
+ "name_en": "Butt Kicks",
+ "template": "high_knees",
+ "gender": "m",
+ "seconds": 201.2,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 108527,
+ "frames": 48,
+ "unique": 25
+}
