@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 1.5265566588595902e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "c48d0f55cb2c7ff9",
+ "view": [
+  238.0,
+  8.0
+ ],
+ "key": "medicine-ball-reverse-lunge",
+ "name_en": "Medicine Ball Reverse Lunge",
+ "template": "reverse_lunge",
+ "gender": "m",
+ "seconds": 162.9,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 89171,
+ "frames": 48,
+ "unique": 25
+}

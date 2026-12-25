@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": 1.0000197887420625,
+   "gap_max": 1.0000197887420625
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": -2.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.74,
+ "thumb": "end@1.00",
+ "pose_hash": "1269b17c0fcd56b1",
+ "view": [
+  270.0,
+  8.0
+ ],
+ "key": "balance-trainer-lying-toe-tap",
+ "name_en": "Balance Trainer Lying Toe Tap",
+ "template": "dead_bug",
+ "gender": "f",
+ "seconds": 237.7,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 68453,
+ "frames": 48,
+ "unique": 25
+}

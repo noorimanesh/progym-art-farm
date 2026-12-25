@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "floor:-271mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": -271.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "774448f2b8d2b4c0",
+ "view": [
+  -70.0,
+  22.0
+ ],
+ "key": "balance-trainer-reverse-hyperextension",
+ "name_en": "Balance Trainer Reverse Hyperextension",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 221.0,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 85641,
+ "frames": 48,
+ "unique": 25
+}

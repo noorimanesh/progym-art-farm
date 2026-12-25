@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "a444ffde563c1de8",
+ "view": [
+  240.0,
+  8.0
+ ],
+ "key": "seated-figure-four",
+ "name_en": "Seated Figure Four",
+ "template": "pigeon_pose",
+ "gender": "f",
+ "seconds": 169.6,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 77612,
+ "frames": 48,
+ "unique": 25
+}
