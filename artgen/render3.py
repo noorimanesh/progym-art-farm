@@ -601,6 +601,7 @@ def main():
     ctx = Ctx(args.gender)
     if v6:
         from . import look6, room6
+        from .clear6 import Clear
         make_body = lambda r_, second=False: look6.Athlete(r_, args.gender, partner=second)
     else:
         make_body = lambda r_, second=False: scene.BodyObjects(r_, args.gender)
@@ -609,23 +610,31 @@ def main():
     mirror = Mirror(ctx.r)
     t_all = time.time()
     n_done = 0
-    for row in rows:
+    left = {"made": {}}
+    clear = None
+
+    def work(row):
+        nonlocal body2, n_done, clear
         key = row["key"]
         webp = os.path.join(args.out, f"{key}{sfx}.webp")
         mp4 = os.path.join(args.out, f"{key}{sfx}.mp4")
         thumb = os.path.join(args.out, f"{key}{sfx}.thumb.webp")
         if args.skip_existing and (v6 or os.path.exists(webp)) and os.path.exists(thumb) and (not v5 or os.path.exists(mp4)):
-            continue
+            return
         t0 = time.time()
         row = spec3.expand(row)
         try:
             tpl = templates.get(row["template"])
         except KeyError as e:
             print(f"[{args.gender}] {key} ERROR {e}", flush=True)
-            continue
+            return
         tl = motion.timeline(**row["_tempo"], linear=tpl.linear)
         poses = solve_loop(tpl, ctx, tl, row, mirror)
         align_mats(poses)
+        moved = 0.0
+        if v6 and row["template"] not in ("wrist_curl",) and os.environ.get("ARTGEN_CLEAR", "1") == "1":
+            clear = clear or Clear(body)        # a bar in both hands lies on the clothes, not in them
+            moved = clear.loop(poses, [u for u, _ in tl.frames], front="cross-body" in key or "clean" in key or "snatch" in key)
         c2, pposes = solve_partner(row, poses, tl, args.gender)
         if pposes and body2 is None:
             body2 = make_body(c2.r, True)
@@ -645,7 +654,7 @@ def main():
         scene.set_camera(cam, tgt, lens)
         set_border_np(bpy, _border_points(both, pts), cam, tgt, lens)
         bpy.data.objects["floor"].location = (float(pts[:, 0].mean()), float(pts[:, 1].mean()), 0.0)
-        made = {}
+        made = left["made"] = {}
         imgs = []
         scene_bg = None
         sheet_idx = tl.sheet_indices()
@@ -672,6 +681,8 @@ def main():
                 for o in [ob] + list(ob.children):
                     o.hide_render = hide
             fp = os.path.join(frames_dir, f"{key}{sfx}_{i}.png")
+            if v6:
+                room6.hold_materials()
             if v6 and scene_bg is None:
                 hide = [o for b_ in (body, body2) if b_ is not None for o in b_.objects()]
                 hide += [o for ob in made.values() for o in [ob] + list(ob.children)]
@@ -722,6 +733,8 @@ def main():
             rep["issues"].append(f"frame:{frac:.2f}")
         rep["thumb"] = f"{row.get('thumb') or 'end'}@{tl.unique[thumb_idx][1]:.2f}"
         rep["pose_hash"] = pose_hash(poses, cam)
+        if moved:
+            rep["bar_moved_mm"] = moved
         rep["view"] = list(view) if not isinstance(view, str) else view
         dt = time.time() - t0
         rep.update(key=key, name_en=row["name_en"], template=row["template"], gender=args.gender,
@@ -731,6 +744,20 @@ def main():
         n_done += 1
         print(f"[{args.gender}] {key} {row['template']} {dt:.1f}s q={q} {size // 1024}KB "
               f"{' '.join(rep['issues'])}", flush=True)
+
+    for row in rows:
+        try:
+            work(row)
+        except Exception as e:          # one bad drawing never stops the rest of the slice
+            import traceback
+            traceback.print_exc()
+            print(f"[{args.gender}] {row['key']} ERROR {type(e).__name__}: {e}", flush=True)
+            for ob in left["made"].values():
+                try:
+                    for o in list(ob.children) + [ob]:
+                        bpy.data.objects.remove(o, do_unlink=True)
+                except ReferenceError:      # already removed
+                    pass
     print(f"done {n_done} in {time.time() - t_all:.0f}s", flush=True)
 
 

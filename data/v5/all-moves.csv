@@ -134,8 +134,8 @@ machine-biceps-curl,Machine Biceps Curl,preacher_curl,biceps_curl_machine ; mach
 standing-barbell-calf-raise,Standing Barbell Calf Raise,calf_raise,barbell (back rack) + plate/step ; step ; standing ; pronated on bar,"{""grip"": ""pro""}",rep,con,,,end,calves,abs,ok,high
 smith-machine-calf-raise,Smith Machine Calf Raise,calf_raise,smith + step ; step ; standing ; pronated on bar,"{""grip"": ""pro""}",rep,con,,,end,calves,,ok,high
 standing-dumbbell-calf-raise,Standing Dumbbell Calf Raise,calf_raise,dumbbell pair + step ; step ; standing ; neutral,"{""grip"": ""neutral""}",rep,con,,,end,calves,,ok,high
-dumbbell-wrist-curl,Dumbbell Wrist Curl,wrist_curl,dumbbell single ; flat bench ; seated ; supinated (palm up),"{""freeze"": ""L"", ""grip"": ""sup"", ""focus"": ""hands:0.62""}",rep,con,,,end,forearms,biceps,wrong_motion,high
-dumbbell-reverse-wrist-curl,Dumbbell Reverse Wrist Curl,wrist_curl,dumbbell single ; flat bench ; seated ; pronated (palm down),"{""freeze"": ""L"", ""grip"": ""pro"", ""focus"": ""hands:0.62""}",rep,con,,,end,forearms,,wrong_motion,medium
+dumbbell-wrist-curl,Dumbbell Wrist Curl,wrist_curl,dumbbell single ; flat bench ; seated ; supinated (palm up),"{""freeze"": ""L"", ""grip"": ""sup"", ""focus"": ""hands:0.56""}",rep,con,"42,24",,end,forearms,biceps,wrong_motion,high
+dumbbell-reverse-wrist-curl,Dumbbell Reverse Wrist Curl,wrist_curl,dumbbell single ; flat bench ; seated ; pronated (palm down),"{""freeze"": ""L"", ""grip"": ""pro"", ""focus"": ""hands:0.56""}",rep,con,"42,24",,end,forearms,,wrong_motion,medium
 standing-leg-curl,Standing Leg Curl,standing_leg_curl,"leg_curl_standing (machine) ; machine (thigh pad, ankle pad) ; standing ; hands on handles",{},rep,con,,,end,hamstrings,calves,wrong_implement,high
 reverse-hyperextension,Reverse Hyperextension,back_extension,"reverse_hyper machine (or high bench) ; flat bench (high, hips at edge) ; prone ; hands grip bench/handles",{},rep,con,,,end,glutes,hamstrings;lower_back,ok,medium
 kettlebell-single-leg-deadlift,Kettlebell Single-Leg Deadlift,single_leg_rdl,"kettlebell single ; standing ; pronated, hand opposite standing leg","{""grip"": ""pro""}",rep,ecc,,,end,hamstrings,glutes;lower_back,ok,high
@@ -202,7 +202,7 @@ oblique-crunch,Oblique Crunch,crunch,"chair or bench (feet up) ; supine ; one ha
 heel-touch,Heel Touch,crunch,mat ; supine ; arms straight at sides,{},alt,even,"20,34",,end,obliques;abs,,wrong_motion,high
 jackknife-sit-up,Jackknife Sit-up,v_up,mat ; supine,{},rep,con,,,end,abs,quads,ok,high
 spider-crawl,Spider Crawl,x54,plank_hands ; pronated,"{""grip"": ""pro""}",alt,even,"70,12",,end,abs,front_delts;triceps;mid_chest,wrong_position,medium
-barbell-wrist-curl,Barbell Wrist Curl,wrist_curl,barbell + bench ; flat bench (forearms) ; kneeling ; supinated,"{""grip"": ""sup"", ""focus"": ""hands:0.62""}",rep,con,"118,14",,end,forearms,,wrong_position,medium
+barbell-wrist-curl,Barbell Wrist Curl,wrist_curl,barbell + bench ; flat bench (forearms) ; kneeling ; supinated,"{""grip"": ""sup"", ""focus"": ""hands:0.56""}",rep,con,"42,24",,end,forearms,,wrong_position,medium
 wrist-roller,Wrist Roller,x54,wrist_roller (handle + rope + weight) ; standing ; pronated,"{""attach"": ""rope"", ""freeze"": ""L"", ""grip"": ""pro""}",cycle,con,"40,8",,0.5,forearms,front_delts,wrong_implement,high
 finger-curl,Finger Curl,x54,"barbell ; standing ; supinated, shoulder-width","{""grip"": ""sup"", ""focus"": ""hands:0.5""}",rep,con,"30,8",,end,forearms,,wrong_position,medium
 recumbent-bike,Recumbent Bike,x54,recumbent_bike ; machine seat (reclined with backrest) ; seated ; hands on side handles,{},cycle,even,"80,8",,0.0,quads;glutes;calves,,wrong_implement,high
@@ -377,9 +377,9 @@ suspension-atomic-push-up,Suspension Atomic Push-up,push_up,suspension straps tr
 cable-oblique-crunch,Cable Oblique Crunch,crunch,cable high pulley ; d-handle ; standing ; neutral,"{""attach"": ""d"", ""grip"": ""neutral"", ""pulley"": ""high""}",rep,con,"15,8",,end,obliques,abs,wrong_exercise,medium
 plate-pinch-hold,Plate Pinch Hold,farmer_walk,plates (2) ; standing ; pinch,{},hold,even,"15,8",,end,forearms,,wrong_implement,high
 hand-gripper,Hand Gripper,x54,hand_gripper ; standing or seated,"{""freeze"": ""L"", ""focus"": ""handR:0.36""}",rep,con,"40,8",,end,forearms,,wrong_implement,high
-dumbbell-wrist-rotation,Dumbbell Wrist Rotation,wrist_curl,dumbbell single ; flat bench or thigh ; seated ; neutral to supinated/pronated,"{""freeze"": ""L"", ""grip"": ""sup"", ""focus"": ""hands:0.62""}",rep,con,"15,8",,end,forearms,biceps,ok,medium
-neck-isometric-hold,Neck Isometric Hold,x54,standing,"{""focus"": ""upper""}",hold,even,"40,8",,end,neck,traps,wrong_position,high
-lying-neck-flexion,Lying Neck Flexion,crunch,flat bench ; supine,"{""focus"": ""head:0.85""}",rep,con,,,end,neck,,wrong_support,high
+dumbbell-wrist-rotation,Dumbbell Wrist Rotation,wrist_curl,dumbbell single ; flat bench or thigh ; seated ; neutral to supinated/pronated,"{""freeze"": ""L"", ""grip"": ""sup"", ""focus"": ""hands:0.56""}",rep,con,"30,24",,end,forearms,biceps,ok,medium
+neck-isometric-hold,Neck Isometric Hold,x54,standing,"{""focus"": ""upper""}",hold,even,"-58,6",,end,neck,traps,wrong_position,high
+lying-neck-flexion,Lying Neck Flexion,x54,flat bench ; supine,"{""focus"": ""head:0.95""}",rep,con,"85,8",,end,neck,,wrong_support,high
 lying-neck-extension,Lying Neck Extension,x54,flat bench ; prone,"{""focus"": ""head:0.95""}",rep,con,"85,8",,end,neck,traps;upper_back,wrong_support,high
 pendulum-squat,Pendulum Squat,x54,pendulum_squat machine ; machine seat (back pad + shoulder pads) ; standing (in machine) ; neutral handles,"{""grip"": ""neutral""}",rep,ecc,"80,10",,end,quads,glutes;adductors,wrong_implement,high
 belt-squat,Belt Squat,x54,belt_squat machine ; machine platform ; standing ; hands on rails,{},rep,ecc,"40,10",,end,quads;glutes,adductors;hamstrings,wrong_implement,high
@@ -586,8 +586,8 @@ cobra-triceps-extension,Cobra Triceps Extension,cobra,mat ; prone,{},rep,even,,,
 ring-dip,Ring Dip,dip,gymnastic_rings ; hanging (support) ; support on rings ; neutral turning forward,"{""grip"": ""neutral""}",rep,con,,,end,triceps;lower_chest,front_delts;abs,ok,medium
 assisted-dip,Assisted Dip,dip,assisted_dip machine ; assisted platform ; kneeling on pad ; neutral,"{""grip"": ""neutral""}",rep,con,,,end,triceps;lower_chest,front_delts,wrong_implement,medium
 dowel-triceps-stretch,Dowel Triceps Stretch,x54,pvc dowel ; standing ; neutral,"{""grip"": ""neutral""}",hold,even,"150,10",,end,triceps,lats,wrong_implement,high
-cable-wrist-curl,Cable Wrist Curl,wrist_curl,cable low pulley ; straight bar ; flat bench ; seated ; supinated,"{""attach"": ""bar"", ""grip"": ""sup"", ""pulley"": ""low"", ""focus"": ""hands:0.62""}",rep,con,,,end,forearms,,wrong_implement,high
-palms-down-barbell-wrist-curl,Palms-Down Barbell Wrist Curl,wrist_curl,barbell ; flat bench ; seated ; pronated,"{""grip"": ""pro"", ""focus"": ""hands:0.62""}",rep,con,"118,14",,end,forearms,,ok,medium
+cable-wrist-curl,Cable Wrist Curl,wrist_curl,cable low pulley ; straight bar ; flat bench ; seated ; supinated,"{""attach"": ""bar"", ""grip"": ""sup"", ""pulley"": ""low"", ""focus"": ""hands:0.56""}",rep,con,"48,24",,end,forearms,,wrong_implement,high
+palms-down-barbell-wrist-curl,Palms-Down Barbell Wrist Curl,wrist_curl,barbell ; flat bench ; seated ; pronated,"{""grip"": ""pro"", ""focus"": ""hands:0.56""}",rep,con,"42,24",,end,forearms,,ok,medium
 band-reverse-curl,Band Reverse Curl,db_curl,band under feet ; standing ; pronated ; reverse grip,"{""grip"": ""pro""}",rep,con,,,end,forearms;biceps,,wrong_grip,medium
 plate-flips,Plate Flips,x54,plate ; standing ; pinch,{},cycle,even,"45,8",,0.5,forearms,front_delts,wrong_implement,high
 wrist-extension-stretch,Wrist Extension Stretch,arm_stretch,standing,"{""focus"": ""upper""}",hold,even,"90,8",,end,forearms,,wrong_exercise,high
@@ -1073,16 +1073,16 @@ kettlebell-suitcase-deadlift,Kettlebell Suitcase Deadlift,deadlift,"kettlebell p
 single-kettlebell-suitcase-deadlift,Single Kettlebell Suitcase Deadlift,deadlift,"kettlebell single ; standing ; neutral, same-side hand","{""grip"": ""neutral""}",rep,con,"15,8",,start,glutes;quads,obliques;forearms;hamstrings,ok,high
 dowel-romanian-deadlift,Dowel Romanian Deadlift,romanian_deadlift,"pvc dowel ; standing ; pronated, shoulder-width","{""grip"": ""pro""}",rep,ecc,,,end,hamstrings;glutes,lower_back,ok,high
 behind-the-back-barbell-wrist-curl,Behind-the-Back Barbell Wrist Curl,x54,"barbell ; standing ; behind the hips, palms back","{""grip"": ""pro"", ""focus"": ""hands:0.55""}",rep,con,"205,8",,end,forearms,,new60,high
-band-wrist-curl,Band Wrist Curl,wrist_curl,band under feet ; flat bench ; seated ; supinated,"{""grip"": ""sup"", ""focus"": ""hands:0.62""}",rep,con,,,end,forearms,,new60,high
-band-reverse-wrist-curl,Band Reverse Wrist Curl,wrist_curl,band under feet ; flat bench ; seated ; pronated (palms down),"{""grip"": ""pro"", ""focus"": ""hands:0.62""}",rep,con,,,end,forearms,,new60,high
-cable-reverse-wrist-curl,Cable Reverse Wrist Curl,wrist_curl,cable low pulley ; straight bar ; flat bench ; seated ; pronated (palms down),"{""attach"": ""bar"", ""grip"": ""pro"", ""pulley"": ""low"", ""focus"": ""hands:0.62""}",rep,con,,,end,forearms,,new60,high
+band-wrist-curl,Band Wrist Curl,wrist_curl,band under feet ; flat bench ; seated ; supinated,"{""grip"": ""sup"", ""focus"": ""hands:0.56""}",rep,con,"42,24",,end,forearms,,new60,high
+band-reverse-wrist-curl,Band Reverse Wrist Curl,wrist_curl,band under feet ; flat bench ; seated ; pronated (palms down),"{""grip"": ""pro"", ""focus"": ""hands:0.56""}",rep,con,"42,24",,end,forearms,,new60,high
+cable-reverse-wrist-curl,Cable Reverse Wrist Curl,wrist_curl,cable low pulley ; straight bar ; flat bench ; seated ; pronated (palms down),"{""attach"": ""bar"", ""grip"": ""pro"", ""pulley"": ""low"", ""focus"": ""hands:0.56""}",rep,con,"48,24",,end,forearms,,new60,high
 barbell-reverse-curl,Barbell Reverse Curl,barbell_curl,"barbell ; standing ; pronated, shoulder-width","{""grip"": ""pro""}",rep,con,,,end,forearms,biceps,new60,high
 dumbbell-radial-deviation,Dumbbell Radial Deviation,x54,dumbbell pair ; standing ; neutral,"{""focus"": ""hands:0.55""}",rep,con,"75,8",,end,forearms,,new60,high
 dumbbell-ulnar-deviation,Dumbbell Ulnar Deviation,x54,dumbbell pair ; standing ; neutral,"{""focus"": ""hands:0.55""}",rep,con,"75,8",,end,forearms,triceps,new60,high
 towel-hang,Towel Hang,x54,pull-up bar ; two towels ; hanging,{},hold,even,"25,8",,end,forearms,lats;biceps,new60,high
 barbell-static-hold,Barbell Static Hold,x54,barbell ; standing ; pronated,{},hold,even,"25,8",,end,forearms,upper_back,new60,high
 suitcase-hold,Suitcase Hold,x54,dumbbell single ; standing ; neutral,{},hold,even,"20,8",,end,forearms,obliques;abs,new60,high
-bottoms-up-kettlebell-hold,Bottoms-up Kettlebell Hold,x54,kettlebell single ; standing ; crush grip,"{""focus"": ""upper""}",hold,even,"40,8",,end,forearms,front_delts;rotator_cuff,new60,high
+bottoms-up-kettlebell-hold,Bottoms-up Kettlebell Hold,x54,kettlebell single ; standing ; crush grip,"{""focus"": ""upper""}",hold,even,"-28,8",,end,forearms,front_delts;rotator_cuff,new60,high
 band-finger-extension,Band Finger Extension,x54,rubber band ; standing,"{""focus"": ""handR:0.34""}",rep,con,"35,8",,end,forearms,,new60,high
 fingertip-push-up,Fingertip Push-up,x54,plank_hands ; fingertips,{},rep,ecc,,,end,forearms;mid_chest,triceps;front_delts;abs,new60,high
 towel-wring,Towel Wring,x54,towel ; standing,"{""focus"": ""upper""}",cycle,even,"30,8",,0.25,forearms,biceps,new60,high

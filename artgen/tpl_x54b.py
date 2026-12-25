@@ -838,8 +838,8 @@ def partner_band_sprint(c, t, L, row):
     light resistance (cycle of one stride)."""
     s = math.cos(2 * math.pi * t)
     legs = _run_legs(c, s, 0.75)
-    arms = {"R": arm_fk((0.1, -0.6 * s, -0.75), elbow=95, sides="R")["R"],
-            "L": arm_fk((0.1, 0.6 * s, -0.75), elbow=95, sides="L")["L"]}
+    arms = {"R": arm_fk((0.1, -0.6 * s, -0.75), elbow=95, thumb="up", sides="R")["R"],
+            "L": arm_fk((0.1, 0.6 * s, -0.75), elbow=95, thumb="up", sides="L")["L"]}
     fr = c.stand(legs, pz=c.pz * 0.95 + 0.04 * abs(math.sin(2 * math.pi * t)), pel=(24, 0, 0), arms=arms, balance=None,
                  reach=False, planted=(), settle=[("floor", 0.005)])
     return fr

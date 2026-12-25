@@ -854,8 +854,8 @@ def high_knees(c, t, L, row):
     if has(row, "butt kick"):
         legs = {"R": dict(thigh=np.array([0.05, -0.05, -1]), knee=L(130, 15), kbend=np.array([0, -1, 0])),
                 "L": dict(thigh=np.array([-0.05, -0.05, -1]), knee=L(15, 130), kbend=np.array([0, -1, 0]))}
-    arms = {"R": arm_fk((0.1, L(-0.5, 0.6), -0.8), elbow=90, sides="R")["R"],
-            "L": arm_fk((0.1, L(0.6, -0.5), -0.8), elbow=90, sides="L")["L"]}
+    arms = {"R": arm_fk((0.1, L(-0.5, 0.6), -0.8), elbow=90, thumb="up", sides="R")["R"],
+            "L": arm_fk((0.1, L(0.6, -0.5), -0.8), elbow=90, thumb="up", sides="L")["L"]}
     fr = c.stand(legs, pz=c.pz * 0.985 + jz, pel=(4, 0, 0), arms=arms, planted=(), balance=None,
                  settle=[("floor", SOLE * 0)])
     return fr

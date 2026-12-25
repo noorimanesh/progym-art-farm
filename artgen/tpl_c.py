@@ -650,8 +650,8 @@ def treadmill_run(c, t, L, row, prev):
         if down:
             planted.append(sd)
     sw = math.sin(ph + math.pi / 2)
-    arms = {"R": arm_fk((0.1, 0.45 * sw, -0.85), elbow=85, sides="R")["R"],
-            "L": arm_fk((0.1, -0.45 * sw, -0.85), elbow=85, sides="L")["L"]}
+    arms = {"R": arm_fk((0.1, 0.45 * sw, -0.85), elbow=85, thumb="up", sides="R")["R"],
+            "L": arm_fk((0.1, -0.45 * sw, -0.85), elbow=85, thumb="up", sides="L")["L"]}
     return c.stand(legs, hk=0.985, pel=(4, 0, 0), arms=arms, balance="com", planted=planted)
 
 
@@ -678,8 +678,8 @@ def sled_push(c, t, L, row, prev):
             "L": c.foot(-c.hw * 0.55, L(-step / 2, step / 2), 8, L(55, 10))}
     sled = np.array([0, -1.75, 0])
     sw = L(1, -1)
-    arms = {"R": arm_fk((0.1, -0.5 * sw, -0.8), elbow=85, sides="R")["R"],
-            "L": arm_fk((0.1, 0.5 * sw, -0.8), elbow=85, sides="L")["L"]}
+    arms = {"R": arm_fk((0.1, -0.5 * sw, -0.8), elbow=85, thumb="up", sides="R")["R"],
+            "L": arm_fk((0.1, 0.5 * sw, -0.8), elbow=85, thumb="up", sides="L")["L"]}
 
     def belt(sd):
         def f(pts, D, Hp, c_):
@@ -818,8 +818,8 @@ def broad_jump(c, t, L, row, prev):
             legs[sd] = dict(thigh=unit(np.array([s * 0.06, th[1], th[2]])), knee=kn, kbend=unit(np.array([0, -1, -1])),
                             fdir=np.array([0, 0.5, -1]))
     sw = math.cos(2 * math.pi * q)
-    arms = {"R": arm_fk((0.12, 0.75 * sw, -0.7), elbow=80, sides="R")["R"],
-            "L": arm_fk((0.12, -0.75 * sw, -0.7), elbow=80, sides="L")["L"]}
+    arms = {"R": arm_fk((0.12, 0.75 * sw, -0.7), elbow=80, thumb="up", sides="R")["R"],
+            "L": arm_fk((0.12, -0.75 * sw, -0.7), elbow=80, thumb="up", sides="L")["L"]}
     fr = c.stand(legs, pz=pz, pel=(14, 0, 0), arms=arms, balance=None, reach=bool(planted), planted=planted)
     fr.free_legs = [sd for sd in "LR" if sd not in planted]
     return fr

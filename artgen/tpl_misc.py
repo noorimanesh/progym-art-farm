@@ -163,8 +163,8 @@ def treadmill_run(c, t, L, row):
     s = math.cos(2 * math.pi * t)        # one full stride per loop (periodic)
     legs = {"R": dict(thigh=np.array([0.05, 0.6 * s, -1]), knee=20 + 70 * max(0, -s), kbend=np.array([0, -1, 0])),
             "L": dict(thigh=np.array([-0.05, -0.6 * s, -1]), knee=20 + 70 * max(0, s), kbend=np.array([0, -1, 0]))}
-    arms = {"R": arm_fk((0.1, -0.5 * s, -0.8), elbow=90, sides="R")["R"],
-            "L": arm_fk((0.1, 0.5 * s, -0.8), elbow=90, sides="L")["L"]}
+    arms = {"R": arm_fk((0.1, -0.5 * s, -0.8), elbow=90, thumb="up", sides="R")["R"],      # thumbs up: never along the forearm
+            "L": arm_fk((0.1, 0.5 * s, -0.8), elbow=90, thumb="up", sides="L")["L"]}
     fr = c.stand(legs, pz=c.pz * 0.97 + 0.1, pel=(8, 0, 0), arms=arms, balance=None, reach=False, planted=(),
                  equip=[E("treadmill", (0, 0.0, 0), eid="tm")], settle=[("floor", 0.1 + 0.005)])
     return fr
@@ -242,21 +242,23 @@ def kb_clean(c, t, L, row):
         else:
             hi = m + Y * 0.13 - Z * 0.07          # rack: fist in front of the shoulder, bell on the forearm
         u = L(0, 1)
+        out = lambda w, k: Y * k * c.S * math.sin(math.pi * w)      # it travels in front of the body, never through it
         if jerk_ and not snatch:          # clean to the rack, then drive it overhead
             if u < 0.6:
-                p = lo * (1 - u / 0.6) + hi * (u / 0.6)
+                p = lo * (1 - u / 0.6) + hi * (u / 0.6) + out(u / 0.6, 0.30)
             else:
                 w = (u - 0.6) / 0.4
                 p = hi * (1 - w) + (m + Z * c.Lh * 0.95) * w
         else:
-            p = lo * (1 - u) + hi * u
+            p = lo * (1 - u) + hi * u + out(u, 0.46 if snatch else 0.30)
         d = p - m
         return m + unit(d) * min(np.linalg.norm(d), c.Lh * 0.96)       # always within reach
 
     def fing(D, Hp, c_, sd):     # fingers turn from down to up through forward (no flip)
         a = math.pi * L(0, 1)
         return unit(-Z * math.cos(a) + Y * math.sin(a) * 0.9 + 1e-6 * Y)
-    arms = arm_ik(tgt, (0, 1, 0), (1, -0.5, -0.3), curl=0.9, sides=sides, fing=fing)
+    # the thumb points in, never along the fingers (parallel, the hand's frame is flat: hand and bell vanished half-way)
+    arms = arm_ik(tgt, (-1, 0, 0.15), (1, -0.5, -0.3), curl=0.9, sides=sides, fing=fing)
     if single:
         arms.update(arm_fk((0.3, 0.1, -1), elbow=12, sides="L"))
     kind = "kettlebell" if "kettlebell" in n else "dumbbell"

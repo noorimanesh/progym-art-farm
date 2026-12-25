@@ -167,6 +167,28 @@ def place(loc, target):
     root.location = (t[0], t[1], 0)
 
 
+_HELD = {}
+
+
+def hold_materials(n=48):
+    """Keep every material in use.  Cycles compiles a material that nothing uses as an empty one, which renders pure
+    black, and its count of users can slip by one while many meshes are read in parallel: now and then a shirt, a floor
+    or a wall turned black for some frames.  A tiny mesh that no ray can hit holds every material n times over."""
+    todo = [m for m in bpy.data.materials if m.name not in _HELD and m.users]
+    if not todo:
+        return
+    me = bpy.data.meshes.new("hold")
+    me.from_pydata([(0, 0, -2.0), (0.001, 0, -2.0), (0, 0.001, -2.0)], [], [(0, 1, 2)])
+    me.materials.append(bpy.data.materials.get("hold0") or mat6.plain("hold0", (0.2, 0.2, 0.2)))
+    for m in todo:
+        _HELD[m.name] = True
+        for _ in range(n):
+            me.materials.append(m)
+    ob = _link(bpy.data.objects.new("hold", me))
+    for k in ("camera", "diffuse", "glossy", "transmission", "shadow"):
+        setattr(ob, f"visible_{k}", False)          # only "volume scatter" stays on, so it is part of the scene
+
+
 # the athlete's lamps only graze the room, like flagged studio lamps; the room has its own dim blue light
 ROOM_LIGHT = {"key": 0.20, "fill": 0.5, "rim": 0.10, "rim2": 0.03, "top": 0.3}
 ROOM_AMBIENT = 1.05

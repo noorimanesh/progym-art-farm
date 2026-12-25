@@ -182,8 +182,9 @@ def db_shoulder_press(c, t, L, row):
     kb = "kettlebell" in n
     arms, eq = press_db(c, L(0, 1), "oh", w0=c.sw * 1.6, w1=c.sw * 1.0,
                         thumb_mode="neutral" if "front press" in n or "hammer" in n else "pro")
-    if kb:
-        eq = [H("kettlebell", "L", "kb_up"), H("kettlebell", "R", "kb_up")]
+    if kb:                  # racked: the bell lies on the forearm; "bottoms-up": it stands above the fist
+        side = "kb" if "bottoms" in (row.get("key") or "") or "bottoms" in n else "kb_up"
+        eq = [H("kettlebell", "L", side), H("kettlebell", "R", side)]
     if single:
         arms.pop("L")
         arms.update(arm_fk((0.25, 0.05, -1), elbow=12, sides="L"))
@@ -663,6 +664,7 @@ def triceps_kickback(c, t, L, row):
 def wrist_curl(c, t, L, row):
     n = eqw(row)
     down = "down" in n or "extension" in n
+    turn = "rotation" in (row.get("key") or "")
     arms = {}
     for sd in "LR":
         s = SIDES[sd]
@@ -673,13 +675,15 @@ def wrist_curl(c, t, L, row):
             wr = k + np.array([-s * 0.02, 0.06, 0.07])
             ua = unit(el - fam.shoulder(D, Hp, c, sd))
             ang = math.degrees(math.acos(np.clip(np.dot(ua, unit(wr - el)), -1, 1)))
-            th = -s * X if not down else s * X
-            wf = L(-40, 45) if not down else L(40, -45)
-            fing = rot(np.cross(Y, Z if not down else -Z) * 0 + X * s * (1 if not down else -1), 0) @ Y
+            # palm up: the thumb points outward; palm down: inward.  Both rise from a lowered to a lifted hand
+            th, wf = s * X * (-1 if down else 1), L(-45, 38) if down else L(-40, 45)
+            if turn:                      # forearm rotation: palm up, thumb up, palm down
+                a = math.radians(L(12, 168))
+                th, wf = s * X * math.cos(a) + Z * math.sin(a), 0
             fing = unit(Y * math.cos(math.radians(wf)) + Z * math.sin(math.radians(wf)))
-            return dict(ua=ua, elbow=ang, bend=Y + Z * 0.3, thumb=-s * X if not down else s * X, curl=0.88, fing=fing)
+            return dict(ua=ua, elbow=ang, bend=Y + Z * 0.3, thumb=th, curl=0.88, fing=fing)
         arms[sd] = f
-    eq = [H("barbell", "C", "bar", eid="bar")] if "barbell" in n else [H("dumbbell", "L"), H("dumbbell", "R")]
+    eq = [H("barbell", "C", "bar", eid="bar")] if "barbell" in n else [] if "band" in n else [H("dumbbell", "L"), H("dumbbell", "R")]
     return fam.seated(c, seat_h=BENCH_H, seat_y=0.0, pitch=30, arms=arms, equip=eq + [E("bench", (0, -0.1, 0),
                                                                                      eid="bench", length=0.9)],
                       spine=(20, 0, 0), neck=(-10, 0, 0))

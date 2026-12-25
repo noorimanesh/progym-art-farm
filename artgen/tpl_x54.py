@@ -875,9 +875,9 @@ def neck_iso(c, t, L, row):
     """Standing tall, the right palm on the forehead: the head presses into the hand without moving."""
     def palm(D, Hp, c_, sd):
         Rh = D[c.r.bi("head")]
-        return c.lmk(D, Hp, "forehead") + Rh @ np.array([0.0, 0.035, 0.0])
-    arm = arm_ik(palm, lambda D, Hp, c_, sd: D[c.r.bi("head")] @ Z, lambda D, Hp, c_, sd: np.array([1, 0, -0.6]), key="palm", curl=0.1,
-                 fing=lambda D, Hp, c_, sd: D[c.r.bi("head")] @ np.array([-0.3, 0, 1]), sides="R")
+        return c.lmk(D, Hp, "forehead") + Rh @ np.array([0.012, 0.02, 0.012])
+    arm = arm_ik(palm, lambda D, Hp, c_, sd: D[c.r.bi("head")] @ Z, lambda D, Hp, c_, sd: np.array([1, 0.25, -0.55]), key="palm", curl=0.1,
+                 fing=lambda D, Hp, c_, sd: D[c.r.bi("head")] @ np.array([-1, 0, 0.22]), sides="R")
     arm.update(arm_fk((0.08, 0.05, -1), elbow=12, sides="L"))
     return _stand(c, t, L, arms=arm, neck=(L(-2, 4), 0, 0))
 
@@ -1631,8 +1631,8 @@ def power_skip(c, t, L, row):
     leg = _knee_up("R", kk)
     z = c.pz * 0.98 + 0.22 * kk
     legs = {"L": dict(c.foot(-c.hw * 0.3, 0, 6), ball=np.array([-c.hw * 0.3, c.ball_y, SOLE + 0.2 * kk]), heel=40 * kk), "R": leg}
-    armL = arm_fk((0.12, 0.2 + 0.8 * kk, -1 + 1.4 * kk), elbow=90, sides="L")
-    armR = arm_fk((0.12, -0.5 * kk, -1), elbow=80, sides="R")
+    armL = arm_fk((0.12, 0.2 + 0.8 * kk, -1 + 1.4 * kk), elbow=90, thumb="up", sides="L")
+    armR = arm_fk((0.12, -0.5 * kk, -1), elbow=80, thumb="up", sides="R")
     return c.stand(legs, pz=z, pel=(8, 0, 0), arms=dict(armL, **armR), planted=("L",) if kk < 0.2 else (), balance=None, reach=kk < 0.2)
 
 
@@ -1811,8 +1811,8 @@ def wrist_roller_m(c, t, L, row):
         sh = fam.shoulder(D, Hp, c, sd)
         return sh + np.array([-SIDES[sd] * 0.06, c.Lh * 0.95, -0.04])
     curls = {sd: 0.85 for sd in "LR"}
-    armsik = arm_ik(g, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.4, -0.2, -1]), curl=0.85,
-                    fing=lambda D, Hp, c_, sd: np.array([0, 0.4 * math.cos(a + (0 if sd == "R" else math.pi)), -1]))
+    armsik = arm_ik(g, lambda D, Hp, c_, sd: -SIDES[sd] * X, lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.4, -0.2, -1]), curl=0.88,
+                    fing=lambda D, Hp, c_, sd: np.array([0, 1, 0.1 + 0.6 * math.cos(a + (0 if sd == "R" else math.pi))]))
     fr = _stand(c, t, L, arms=armsik)
     drop = 0.55 - 0.25 * t
 

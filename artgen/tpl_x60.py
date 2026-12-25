@@ -90,7 +90,7 @@ def bottoms_up_hold(c, t, L, row):
         return fam.shoulder(D, Hp, c, sd) + np.array([0.05 + 0.006 * k, 0.27 * c.S, 0.03 * c.S + 0.004 * k])
     arms = dict(arm_ik(g, lambda D, Hp, c_, sd: np.array([-0.35, -1.0, 0]), lambda D, Hp, c_, sd: np.array([0.35, -0.1, -1]), curl=0.95,
                        fing=lambda D, Hp, c_, sd: Z, sides="R"), **arm_fk((0.18, 0.05, -1), elbow=16, sides="L"))
-    return _stand(c, t, L, arms=arms, equip=[H("kettlebell", "R", "kb_up")])
+    return _stand(c, t, L, arms=arms, equip=[H("kettlebell", "R", "kb")])
 
 
 @x("band-finger-extension")
@@ -198,16 +198,19 @@ def band_neck_side(c, t, L, row):
 @x("side-lying-neck-raise")
 def side_neck(c, t, L, row):
     """Lying on the left side, the lower arm out in front: the head lifts sideways from the floor to a little above level."""
-    legs = legs_fk((0.0, 0.35, -1), knee=45, kbend=(0, -1, 0), fdir=(0, 0.5, -1))
-    arms = dict(arm_fk((-0.2, 1.0, 0.0), elbow=20, thumb="up", sides="L"), **arm_fk((0.05, 0.25, -1), elbow=35, sides="R"))
-    fr = side_lying(c, {}, arms=arms, equip=())
+    fr = side_lying(c, {}, arms=None)
     b0 = fr.build
 
     def build():
         spec, eq, ex = b0()
         D, Hp = c.torso(spec)
-        spec["leg"] = {sd: (f(D, Hp, c) if callable(f) else dict(f)) for sd, f in legs.items()} if not spec.get("leg") else spec["leg"]
-        spec["neck"] = (0, L(-24, 14), 0)
+        R0 = D[c.r.bi("root")]
+        spec["leg"] = fam.legs_rel(c, D, {sd: dict(thigh=np.array([SIDES[sd] * 0.03, 0.5 if sd == "R" else 0.35, -1]), knee=58 if sd == "R" else 42,
+                                                   kbend=np.array([0, -1, 0]), fdir=np.array([0, 1, -0.3])) for sd in "LR"})
+        spec["arm"] = {"L": dict(ua=unit(R0 @ np.array([-0.06, 1.0, 0.12])), elbow=24, bend=R0 @ np.array([0.2, 0.1, 1]), thumb=R0 @ X, curl=0.25),
+                       "R": dict(palm=c.J(D, Hp, "upperarm01.R") * np.array([1, 1, 0]) + np.array([0.12, 0.26, 0.004]), thumb=-X, fing=Y,
+                                 pole=np.array([0, -0.3, 1]), curl=0.1)}
+        spec["neck"] = (0, L(-26, 16), 0)
         return spec, eq, ex
     fr.build = build
     return fr
@@ -239,6 +242,18 @@ def tuck_lift(c, t, L, row):
     legs = legs_fk((0.1, 0.62, 0.78), knee=112, kbend=(0, 0.3, -1), fdir=(0, 1, -0.05))
     arms = arm_fk((0.3, 0.02, -1), elbow=8, thumb="up")
     return fam.floor_body(c, pitch=-90, legs=legs, arms=arms, neck=(L(2, 34), 0, 0), equip=[MAT(0)])
+
+
+@x("lying-neck-flexion")
+def lying_neck_flex(c, t, L, row):
+    """On the back on a flat bench with the head past its end, arms crossed on the chest: the head lowers a little and the
+    chin then curls toward the chest; the trunk stays on the bench (side view)."""
+    from .fam import BENCH_H, SOLE, PAD_SINK
+    py = -0.03
+    legs = {sd: dict(ball=np.array([SIDES[sd] * 0.27 * c.S, py + 0.5 * c.S ** 2, SOLE]), yaw=18, heel=0,
+                     pole=np.array([SIDES[sd] * 0.3, 0.6, 1.0])) for sd in "LR"}
+    return c.stand(legs, pz=BENCH_H + 0.11, py=py, pel=(-90, 0, 0), neck=(L(-26, 34), 0, 0), hold="cross", balance=None, reach=False,
+                   equip=[fam.bench_eq("flat", 0.0, 0.0)], settle=[("plane", np.array([0, 0.0, BENCH_H]), Z, X, 0.14, Y, 0.6, PAD_SINK)], planted=("L", "R"))
 
 
 @x("quadruped-neck-extension")

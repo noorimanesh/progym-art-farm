@@ -141,6 +141,11 @@ class Rig:
     def hand_axes(y, t, sd):
         """Hand frame: y fingers, t thumb side, n palm normal (out of palm)."""
         y = unit(y)
+        k = np.linalg.norm(np.asarray(t, float) - y * (np.asarray(t, float) @ y)) / max(np.linalg.norm(t), 1e-9)
+        if not k > 0.02:        # thumb along the fingers: the frame would be flat and the hand would vanish; thumb in instead
+            t = np.array([-1.0 if sd == "R" else 1.0, 0.0, 0.15])
+            if abs(unit(t) @ y) > 0.98:
+                t = np.array([0.0, 0.0, 1.0])
         t = orth(t, y)
         n = np.cross(y, t) * (1 if sd == "L" else -1)
         return np.stack([y, t, n], axis=1)
