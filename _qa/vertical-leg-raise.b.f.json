@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": 426.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.73,
+ "thumb": "end@1.00",
+ "pose_hash": "c84a0ce6d9f7dcdf",
+ "view": [
+  0.0,
+  8.0
+ ],
+ "key": "vertical-leg-raise",
+ "name_en": "Vertical Leg Raise",
+ "template": "hanging_leg_raise",
+ "gender": "f",
+ "seconds": 150.8,
+ "pose_seconds": 2.1,
+ "quality": 27,
+ "bytes": 64248,
+ "frames": 48,
+ "unique": 25
+}

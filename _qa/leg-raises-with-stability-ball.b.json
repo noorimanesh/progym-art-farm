@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.76,
+ "thumb": "end@1.00",
+ "pose_hash": "223037c25d00e0b8",
+ "view": [
+  185.0,
+  22.0
+ ],
+ "key": "leg-raises-with-stability-ball",
+ "name_en": "Leg Raises with Stability Ball",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 209.6,
+ "pose_seconds": 2.0,
+ "quality": 27,
+ "bytes": 79087,
+ "frames": 48,
+ "unique": 25
+}
