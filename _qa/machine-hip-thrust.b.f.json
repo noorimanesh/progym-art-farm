@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 4.449557262054371e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 4.449557262054371e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "d481853791f01f86",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "machine-hip-thrust",
+ "name_en": "Machine Hip Thrust",
+ "template": "hip_thrust",
+ "gender": "f",
+ "seconds": 287.1,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 145967,
+ "frames": 48,
+ "unique": 25
+}

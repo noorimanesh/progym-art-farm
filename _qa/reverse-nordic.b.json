@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "6a88510db2675ea0",
+ "view": [
+  5.0,
+  22.0
+ ],
+ "key": "reverse-nordic",
+ "name_en": "Reverse Nordic",
+ "template": "glute_ham_raise",
+ "gender": "m",
+ "seconds": 177.9,
+ "pose_seconds": 1.1,
+ "quality": 27,
+ "bytes": 104000,
+ "frames": 48,
+ "unique": 25
+}
