@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 8.694409141350493e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 8.694409141350493e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "e3d5f5f23cef4e97",
+ "bar_moved_mm": 85.7,
+ "view": [
+  55,
+  8
+ ],
+ "key": "hammer-curl",
+ "name_en": "Hammer Curl",
+ "template": "db_curl",
+ "gender": "f",
+ "seconds": 79.4,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 81926,
+ "frames": 48,
+ "unique": 25
+}
