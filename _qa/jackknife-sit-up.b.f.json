@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "390952be893b030a",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "jackknife-sit-up",
+ "name_en": "Jackknife Sit-up",
+ "template": "v_up",
+ "gender": "f",
+ "seconds": 166.8,
+ "pose_seconds": 1.0,
+ "quality": 27,
+ "bytes": 152373,
+ "frames": 48,
+ "unique": 25
+}

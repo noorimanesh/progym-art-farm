@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.74,
+ "thumb": "end@1.00",
+ "pose_hash": "b51d2ed339e37a5f",
+ "view": [
+  270.0,
+  8.0
+ ],
+ "key": "stability-ball-hip-bridge",
+ "name_en": "Stability Ball Hip Bridge",
+ "template": "glute_bridge",
+ "gender": "m",
+ "seconds": 140.0,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 88560,
+ "frames": 48,
+ "unique": 25
+}
