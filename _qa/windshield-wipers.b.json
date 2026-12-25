@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": -2.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "006fa41fd01555b3",
+ "view": [
+  -90.0,
+  22.0
+ ],
+ "key": "windshield-wipers",
+ "name_en": "Windshield Wipers",
+ "template": "windshield_wiper",
+ "gender": "m",
+ "seconds": 166.9,
+ "pose_seconds": 1.2,
+ "quality": 27,
+ "bytes": 89339,
+ "frames": 48,
+ "unique": 25
+}

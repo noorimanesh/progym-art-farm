@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "f9f5ee48a940e3ac",
+ "view": [
+  270.0,
+  8.0
+ ],
+ "key": "toe-touch-crunch",
+ "name_en": "Toe Touch Crunch",
+ "template": "crunch",
+ "gender": "f",
+ "seconds": 175.8,
+ "pose_seconds": 0.9,
+ "quality": 27,
+ "bytes": 108362,
+ "frames": 48,
+ "unique": 25
+}

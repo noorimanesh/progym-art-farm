@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": 418.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.75,
+ "thumb": "end@1.00",
+ "pose_hash": "517589502edd4104",
+ "view": [
+  0.0,
+  22.0
+ ],
+ "key": "captains-chair-knee-raise",
+ "name_en": "Captain's Chair Knee Raise",
+ "template": "hanging_leg_raise",
+ "gender": "f",
+ "seconds": 104.1,
+ "pose_seconds": 1.2,
+ "quality": 27,
+ "bytes": 66303,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.0,
+ "thumb": "end@1.00",
+ "pose_hash": "63993867f0a93cdb",
+ "view": [
+  -50.0,
+  8.0
+ ],
+ "key": "dumbbell-wrist-rotation",
+ "name_en": "Dumbbell Wrist Rotation",
+ "template": "wrist_curl",
+ "gender": "f",
+ "seconds": 145.2,
+ "pose_seconds": 1.1,
+ "quality": 27,
+ "bytes": 77397,
+ "frames": 48,
+ "unique": 25
+}
