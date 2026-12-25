@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "f32b3d97b027f58a",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "tuck-crunch",
+ "name_en": "Tuck Crunch",
+ "template": "v_up",
+ "gender": "f",
+ "seconds": 239.9,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 146849,
+ "frames": 48,
+ "unique": 25
+}

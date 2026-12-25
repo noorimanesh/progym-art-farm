@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": -2.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "b2c8bde9679aa783",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "opposite-leg-toe-touch",
+ "name_en": "Opposite Leg Toe Touch",
+ "template": "crunch",
+ "gender": "m",
+ "seconds": 259.1,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 133542,
+ "frames": 48,
+ "unique": 25
+}

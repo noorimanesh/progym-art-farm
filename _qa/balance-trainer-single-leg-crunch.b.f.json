@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "b93f8f9eae2d57a1",
+ "view": [
+  -70.0,
+  22.0
+ ],
+ "key": "balance-trainer-single-leg-crunch",
+ "name_en": "Balance Trainer Single-Leg Crunch",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 265.3,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 99809,
+ "frames": 48,
+ "unique": 25
+}
