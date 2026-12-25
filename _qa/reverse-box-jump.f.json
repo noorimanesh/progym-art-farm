@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.38@0.38",
+ "pose_hash": "9f287ca6543c93db",
+ "view": [
+  82,
+  8
+ ],
+ "key": "reverse-box-jump",
+ "name_en": "Reverse Box Jump",
+ "template": "box_jump",
+ "gender": "f",
+ "seconds": 165.3,
+ "pose_seconds": 1.3,
+ "quality": 27,
+ "bytes": 90030,
+ "frames": 48,
+ "unique": 48
+}
