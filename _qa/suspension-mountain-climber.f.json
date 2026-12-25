@@ -1,0 +1,30 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [
+  "foot.L@0.57:91deg",
+  "foot.R@0.57:82deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "36e483f4628e9f02",
+ "view": [
+  70,
+  12
+ ],
+ "key": "suspension-mountain-climber",
+ "name_en": "Suspension Mountain Climber",
+ "template": "mountain_climber",
+ "gender": "f",
+ "seconds": 338.7,
+ "pose_seconds": 2.2,
+ "quality": 27,
+ "bytes": 152366,
+ "frames": 48,
+ "unique": 25
+}

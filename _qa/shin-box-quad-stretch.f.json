@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmL:143mm"
+ ],
+ "grip_mm": 142.8,
+ "feet": {},
+ "support_mm": 0.3,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "7f05add1e327ab1e",
+ "view": [
+  20.0,
+  18.0
+ ],
+ "key": "shin-box-quad-stretch",
+ "name_en": "Shin Box Quad Stretch",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 312.2,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 85759,
+ "frames": 48,
+ "unique": 25
+}
