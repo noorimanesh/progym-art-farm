@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.11,
+ "thumb": "end@1.00",
+ "pose_hash": "a4618b5f62f9bc00",
+ "view": [
+  -52.0,
+  8.0
+ ],
+ "key": "cable-wrist-curl",
+ "name_en": "Cable Wrist Curl",
+ "template": "wrist_curl",
+ "gender": "m",
+ "seconds": 186.5,
+ "pose_seconds": 0.9,
+ "quality": 27,
+ "bytes": 95645,
+ "frames": 48,
+ "unique": 25
+}

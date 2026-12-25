@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 9.126689985681992e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 9.126689985681992e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "3a5f219fd62974ad",
+ "bar_moved_mm": 111.2,
+ "view": [
+  -45.0,
+  8.0
+ ],
+ "key": "dumbbell-wide-curl",
+ "name_en": "Dumbbell Wide Curl",
+ "template": "db_curl",
+ "gender": "f",
+ "seconds": 107.9,
+ "pose_seconds": 3.6,
+ "quality": 27,
+ "bytes": 80671,
+ "frames": 48,
+ "unique": 25
+}

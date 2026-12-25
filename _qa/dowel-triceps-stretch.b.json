@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 9.71445146547012e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 9.71445146547012e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "720ade4652657df5",
+ "view": [
+  300.0,
+  8.0
+ ],
+ "key": "dowel-triceps-stretch",
+ "name_en": "Dowel Triceps Stretch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 82.3,
+ "pose_seconds": 1.1,
+ "quality": 27,
+ "bytes": 54124,
+ "frames": 48,
+ "unique": 25
+}

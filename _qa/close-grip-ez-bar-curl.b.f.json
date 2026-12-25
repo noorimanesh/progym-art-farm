@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 9.126689985681992e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 9.126689985681992e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "202f56efc5cefa72",
+ "bar_moved_mm": 39.2,
+ "view": [
+  -25.0,
+  8.0
+ ],
+ "key": "close-grip-ez-bar-curl",
+ "name_en": "Close-Grip EZ-Bar Curl",
+ "template": "barbell_curl",
+ "gender": "f",
+ "seconds": 131.1,
+ "pose_seconds": 2.6,
+ "quality": 27,
+ "bytes": 89158,
+ "frames": 48,
+ "unique": 25
+}
