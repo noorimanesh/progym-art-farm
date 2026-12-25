@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:9mm"
+ ],
+ "grip_mm": 9.4,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.3,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "start@0.00",
+ "pose_hash": "5d4feda10279755f",
+ "bar_moved_mm": 9.7,
+ "view": [
+  -40.0,
+  8.0
+ ],
+ "key": "dumbbell-shoulder-press",
+ "name_en": "Dumbbell Shoulder Press",
+ "template": "db_shoulder_press",
+ "gender": "f",
+ "seconds": 111.2,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 81008,
+ "frames": 48,
+ "unique": 25
+}
