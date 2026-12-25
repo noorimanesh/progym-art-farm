@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "5fb65a73ebff3db1",
+ "view": [
+  -20.0,
+  22.0
+ ],
+ "key": "alternating-superman",
+ "name_en": "Alternating Superman",
+ "template": "superman",
+ "gender": "m",
+ "seconds": 237.6,
+ "pose_seconds": 0.7,
+ "quality": 27,
+ "bytes": 114113,
+ "frames": 48,
+ "unique": 25
+}

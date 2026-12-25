@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.1,
+ "floor_mm": -2.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "e9b8e0d2b0e84330",
+ "view": [
+  -20.0,
+  22.0
+ ],
+ "key": "australian-crawl",
+ "name_en": "Australian Crawl",
+ "template": "superman",
+ "gender": "m",
+ "seconds": 244.4,
+ "pose_seconds": 1.1,
+ "quality": 27,
+ "bytes": 96464,
+ "frames": 48,
+ "unique": 25
+}
