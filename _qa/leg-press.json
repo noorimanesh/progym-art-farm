@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": 440.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.74,
+ "thumb": "end@1.00",
+ "pose_hash": "ad1f904f9c8b54c1",
+ "view": [
+  96.0,
+  12.0
+ ],
+ "key": "leg-press",
+ "name_en": "Leg Press",
+ "template": "leg_press",
+ "gender": "m",
+ "seconds": 264.8,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 142495,
+ "frames": 48,
+ "unique": 25
+}
