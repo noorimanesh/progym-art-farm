@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "818146f8ea3defd3",
+ "view": [
+  138.0,
+  8.0
+ ],
+ "key": "forward-line-hop",
+ "name_en": "Forward Line Hop",
+ "template": "lateral_hop",
+ "gender": "m",
+ "seconds": 151.1,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 85297,
+ "frames": 48,
+ "unique": 25
+}

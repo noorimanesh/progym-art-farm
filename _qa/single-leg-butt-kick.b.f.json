@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": -0.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "80e2b396e8d92d59",
+ "view": [
+  130.0,
+  8.0
+ ],
+ "key": "single-leg-butt-kick",
+ "name_en": "Single-Leg Butt Kick",
+ "template": "high_knees",
+ "gender": "f",
+ "seconds": 140.7,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 94841,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.4,
+ "floor_mm": -0.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "a96b43dd7ca454e2",
+ "view": [
+  250.0,
+  8.0
+ ],
+ "key": "b-skip",
+ "name_en": "B-Skip",
+ "template": "high_knees",
+ "gender": "f",
+ "seconds": 128.3,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 99932,
+ "frames": 48,
+ "unique": 25
+}
