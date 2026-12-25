@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "747b9a6454306bfe",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "band-kickback",
+ "name_en": "Band Kickback",
+ "template": "donkey_kick",
+ "gender": "m",
+ "seconds": 269.2,
+ "pose_seconds": 1.1,
+ "quality": 27,
+ "bytes": 98429,
+ "frames": 48,
+ "unique": 25
+}

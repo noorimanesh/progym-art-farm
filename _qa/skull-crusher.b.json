@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.4,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.84,
+ "thumb": "end@1.00",
+ "pose_hash": "80e54cb854ef69fe",
+ "view": [
+  -90.0,
+  22.0
+ ],
+ "key": "skull-crusher",
+ "name_en": "Skull Crusher",
+ "template": "skull_crusher",
+ "gender": "m",
+ "seconds": 275.9,
+ "pose_seconds": 2.7,
+ "quality": 27,
+ "bytes": 91773,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.93,
+ "thumb": "end@1.00",
+ "pose_hash": "90ef44eca226f78e",
+ "view": [
+  240.0,
+  22.0
+ ],
+ "key": "lying-leg-raise",
+ "name_en": "Lying Leg Raise",
+ "template": "leg_raise",
+ "gender": "f",
+ "seconds": 274.0,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 122157,
+ "frames": 48,
+ "unique": 25
+}

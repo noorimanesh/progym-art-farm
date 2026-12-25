@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:165mm"
+ ],
+ "grip_mm": 164.9,
+ "feet": {
+  "L": {
+   "slide": 4.4754520913118095e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 4.4754520913118095e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 1.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.66,
+ "thumb": "end@1.00",
+ "pose_hash": "875f826087de360a",
+ "bar_moved_mm": 165.7,
+ "view": [
+  240.0,
+  8.0
+ ],
+ "key": "hip-thrust",
+ "name_en": "Hip Thrust",
+ "template": "hip_thrust",
+ "gender": "m",
+ "seconds": 243.0,
+ "pose_seconds": 3.6,
+ "quality": 27,
+ "bytes": 120318,
+ "frames": 48,
+ "unique": 25
+}
