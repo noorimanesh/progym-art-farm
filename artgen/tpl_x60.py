@@ -204,7 +204,10 @@ def side_neck(c, t, L, row):
         R0 = D[c.r.bi("root")]
         spec["leg"] = fam.legs_rel(c, D, {sd: dict(thigh=np.array([SIDES[sd] * 0.03, 0.5 if sd == "R" else 0.35, -1]), knee=58 if sd == "R" else 42,
                                                    kbend=np.array([0, -1, 0]), fdir=np.array([0, 1, -0.3])) for sd in "LR"})
-        spec["arm"] = {"L": dict(ua=unit(R0 @ np.array([-0.06, 1.0, 0.12])), elbow=24, bend=R0 @ np.array([0.2, 0.1, 1]), thumb=R0 @ X, curl=0.25),
+        low = c.J(D, Hp, "upperarm01.L")
+        ahead = unit((R0 @ Y) * np.array([1.0, 1.0, 0.0]))
+        up_ = unit((R0 @ Z) * np.array([1.0, 1.0, 0.0]))                       # towards the head, along the floor
+        spec["arm"] = {"L": dict(palm=low * np.array([1, 1, 0]) + ahead * 0.50 * c.S + up_ * 0.14 * c.S + Z * 0.048, thumb=up_, fing=unit(ahead + up_ * 0.35), pole=unit(-ahead * 0.2 - up_ + Z * 0.4), curl=0.25),
                        "R": dict(palm=c.J(D, Hp, "upperarm01.R") * np.array([1, 1, 0]) + np.array([0.10, 0.37 * c.S, 0.004]), thumb=-X, fing=Y,
                                  pole=np.array([0.1, 1.0, 0.5]), curl=0.1)}
         spec["neck"] = (0, L(-26, 16), 0)

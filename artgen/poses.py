@@ -209,7 +209,11 @@ class Ctx:
         self.adj = np.zeros(3) if warm is None else np.asarray(warm, float) * self._steered(fr)
         if warm is not None:
             iters = max(iters, 10)
+        floor = [s_[0] in ("floor", "floor_part") for s_ in fr.settle]
+        if any(floor) and not any(cn[0] in ("com", "joint", "call") and (cn[0] == "call" or 2 in np.atleast_1d(cn[2])) for cn in fr.cons):
+            self.adj[2] = 0.0             # the height over the floor is found anew in every phase: nothing adds up over a long clip
         D = Hp = None
+        rest, last, before = {}, None, None
         lock = getattr(fr, "lock", not any(cn[0] == "reach_arms" for cn in fr.cons))      # (hands on a fixed bar stay where they are)
         for outer in range(10 if fr.settle else 1):
             for it in range(iters):
@@ -228,8 +232,8 @@ class Ctx:
             # all supports at once: smallest pelvis move that makes every
             # contact gap exact (least squares over the support normals)
             rows_n, rows_g = [], []
-            for s_ in fr.settle:
-                ng = self._settle_ng(s_, verts, extra)
+            for j, s_ in enumerate(fr.settle):
+                ng = self._floor_gap(s_, verts, spec, rest, j) if floor[j] else self._settle_ng(s_, verts, extra)
                 if ng is not None:
                     rows_n.append(ng[0])
                     rows_g.append(ng[1])
@@ -238,8 +242,13 @@ class Ctx:
             A = np.array(rows_n)
             b = np.array(rows_g)
             delta = A.T @ np.linalg.solve(A @ A.T + 1e-6 * np.eye(len(b)), b)
-            if np.abs(b).max() < 6e-4:
+            worst = np.abs(b).max()
+            if worst < 6e-4:
                 break
+            if last is not None and worst > 0.93 * last and all(floor):       # this contact does not follow the pelvis: leave the body where it was
+                self.adj = before
+                break
+            last, before = worst, self.adj.copy()
             self.adj = self.adj + delta
         spec, equip, extra = fr.build()
         spec["lock"] = lock
@@ -566,6 +575,30 @@ class Ctx:
             d[axis] = val - p[axis]
             return d * 0.95
         return np.zeros(3)
+
+    def _floor_gap(self, s, verts, spec, rest, j):
+        """(up, signed distance to go) for a body that lies, sits or kneels on the floor.  Feet that a target holds in place do not
+        count: they do not go up and down with the pelvis.  What the drawing itself lifts off the floor (a knee on the way up, the
+        hips of a bridge) stays up; `rest` keeps that height for the whole solve of this phase."""
+        level = (s[1] if len(s) > 1 else SKIN_FLOOR) if s[0] == "floor" else s[2]
+        m = np.ones(len(verts), bool) if s[0] == "floor" else np.asarray(s[1]).copy()
+        held = [sd for sd, L in (spec.get("leg") or {}).items() if isinstance(L, dict) and ("ball" in L or "ankle" in L)]
+        for sd in held:
+            m &= ~self._foot_mask(sd)
+        ix = np.where(m)[0]
+        i = ix[int(verts[ix, 2].argmin())]
+        h = float(verts[i, 2]) - level
+        if j not in rest:
+            w = 1.0
+            if held and h > 0:
+                if not hasattr(self, "_knee_v"):
+                    cols = [q for q, n in enumerate(self.r.names) if n.startswith(("lowerleg", "upperleg02", "foot", "toe"))]
+                    self._knee_v = np.asarray(self.r.W[:, cols].sum(1)).ravel() > 0.5
+                a, b = (0.035, 0.11) if self._knee_v[i] else (0.10, 0.18)
+                q = min(1.0, max(0.0, (h - a) / (b - a)))
+                w = 1.0 - q * q * (3 - 2 * q)
+            rest[j] = max(0.0, h) * (1.0 - w)
+        return Z.copy(), rest[j] - h
 
     def _settle_ng(self, s, verts, extra):
         """(normal, signed distance to move along it) for one support."""

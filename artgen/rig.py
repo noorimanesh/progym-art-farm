@@ -412,7 +412,8 @@ class Rig:
             a = math.degrees(math.atan2(float(np.dot(np.cross(y, q), n)), float(y @ q)))
             c = math.cos(math.radians(WRIST + 6)) / m                      # the turn at which the bend is just allowed
             lim = math.degrees(math.acos(max(-1.0, min(1.0, c))))
-            turn = max(0.0, abs(a) - lim)
+            w = min(1.0, max(0.0, (m - 0.12) / 0.22))                      # (hardly any turn while the forearm stands upright on the hand, all of it when it leans)
+            turn = max(0.0, abs(a) - lim) * w * w * (3 - 2 * w)
             R = rot(n, math.copysign(turn, a))
             return np.stack([R @ y, R @ t, n], axis=1)
         return Fh
@@ -428,8 +429,10 @@ class Rig:
             E, Wc, _ = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
             _, f1, _, _, tw = self._hinge(sd, S, E, Wc, pole, F)
             be = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(f1, F[:, 0]))))))
-            return F, Wt, (max(0.0, abs(tw) - TWIST) / 14.0) ** 2 + (max(0.0, be - WRIST) / 10.0) ** 2, abs(tw)
+            return F, Wt, (max(0.0, abs(tw) - TWIST - 8) / 14.0) ** 2 + (max(0.0, be - max(WRIST, be0)) / 10.0) ** 2, abs(tw)
+        be0 = 0.0
         F0, W0, c0, tw0 = at(0.0)
+        be0 = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(unit(self._ik(S, W0, dm["L1"], dm["L2"], pole)[1] - self._ik(S, W0, dm["L1"], dm["L2"], pole)[0]), F0[:, 0]))))))
         mem = self.__dict__.setdefault("_laid", {})
         if tw0 <= TWIST + 8:
             mem[sd] = 0.0

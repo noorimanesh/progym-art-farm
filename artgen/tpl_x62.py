@@ -513,8 +513,13 @@ def _full_twist(c, t):
     b = np.array([r * math.sin(a), 0.03 + r * math.cos(a), 1.13 * c.S])
     own = t < 0.5
     side = np.array([math.cos(a), -math.sin(a), 0.0])
-    arms = arm_ik(lambda D, Hp, c_, sd: b + side * SIDES[sd] * 0.118, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.8, -0.3, -0.9]), key="palm", curl=0.25,
-                  fing=tuple(unit(np.array([math.sin(a), math.cos(a), 0.25]))))
+    out = np.array([math.sin(a), math.cos(a), 0.0])
+
+    def hand(sd):                                     # the near arm is bent, its forearm comes from below: that hand is turned up along the side of the ball
+        q = math.radians(14 + 50 * min(1.0, max(0.0, SIDES[sd] * tw * 1.15)))
+        return out * math.cos(q) + Z * math.sin(q), Z * math.cos(q) - out * math.sin(q)
+    arms = arm_ik(lambda D, Hp, c_, sd: b + side * SIDES[sd] * 0.118, lambda D, Hp, c_, sd: hand(sd)[1], lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.8, -0.3, -0.9]),
+                  key="palm", curl=0.25, fing=lambda D, Hp, c_, sd: hand(sd)[0])
     return c.stand(c.feet(w=c.hw * 1.5, toe=10), hk=0.965, pel=(3, 0, 30 * tw), spine=(2, 0, 44 * tw), neck=(0, 0, 14 * tw), arms=arms, balance=None,
                    equip=[H("medball", "C", "ball", eid="mb")] if own else [])
 

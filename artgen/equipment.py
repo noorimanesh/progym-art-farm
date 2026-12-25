@@ -445,14 +445,20 @@ def lat_station(**_):
 
 
 def smith(height=2.2, **_):
+    """Smith machine with its uprights behind the rails: nothing stands between the athlete and somebody who looks from the front
+    or from the side.  Origin: the rails (x = +-0.62, y = 0), the athlete looks along +Y."""
     g = Geo()
-    for x in (-0.62, 0.62):
-        g.cyl(STEEL, (x, 0, 0.06), (x, 0, height - 0.05), 0.022)
-        for y in (-0.35, 0.35):
-            upright(g, x * 1.08, y, height)
-        g.box(FRAME, (x * 1.08, 0, 0.03), (0.08, 0.8, 0.06))
-        g.box(FRAME, (x * 1.08, 0, height - 0.035), (0.08, 0.8, 0.07))
-    g.box(FRAME, (0, -0.35, height - 0.035), (1.42, 0.07, 0.07))
+    yb, yf, w = -0.46, 0.40, 0.08
+    for s in (-1, 1):
+        x, xu = s * 0.62, s * 0.67
+        g.cyl(STEEL, (x, 0, 0.05), (x, 0, height - 0.06), 0.022)                         # the rail
+        upright(g, xu, yb, height, w)
+        g.box(FRAME, (xu, (yb + yf) / 2, 0.03), (w, yf - yb + w, 0.06))                  # the foot
+        g.box(FRAME, (xu, (yb + 0.05) / 2, height - 0.035), (w, 0.05 - yb + w, 0.07))    # the arm that holds the rail at the top
+        g.box(DARKSTEEL, (x, 0, 0.075), (0.07, 0.09, 0.03))
+        g.box(DARKSTEEL, (x, 0, height - 0.085), (0.07, 0.09, 0.03))
+    g.box(FRAME, (0, yb, height - 0.035), (1.42, 0.07, 0.07))
+    g.box(FRAME, (0, yb, 0.03), (1.42, 0.07, 0.06))
     return g
 
 
@@ -785,13 +791,18 @@ def hack_frame(angle=45, **_):
     return g
 
 
-def hack_sled(**_):
-    """Back pad + shoulder pads, local origin at the shoulder line; pad face
-    normal +Y (toward the user's back), up along +Z."""
+def hack_sled(top=0.05, hx=0.22, hy=0.2, hz=0.1, **_):
+    """Back pad, two rollers that lie on the shoulders (their top at `top`) and the grips beside them.  Local origin at the shoulder
+    line; pad face normal +Y (toward the user's back), up along +Z."""
     g = Geo()
     g.box(PAD, (0, -0.04, -0.35), (0.4, 0.07, 0.8))
+    g.cyl(DARKSTEEL, (-0.2, -0.085, hz), (0.2, -0.085, hz), 0.02)
     for s in (-1, 1):
-        g.box(PAD, (s * 0.13, 0.06, 0.04), (0.11, 0.2, 0.08))
+        g.cyl(PAD, (s * 0.115, -0.03, top + 0.03), (s * 0.115, 0.17, top + 0.03), 0.045, n=24)
+        g.cyl(DARKSTEEL, (s * 0.115, -0.085, top + 0.03), (s * 0.115, -0.03, top + 0.03), 0.018)
+        g.cyl(DARKSTEEL, (s * 0.115, -0.085, hz), (s * hx, -0.085, hz), 0.016)
+        g.cyl(STEEL, (s * hx, -0.1, hz), (s * hx, hy - 0.06, hz), 0.014)
+        g.cyl(RUBBER, (s * hx, hy - 0.06, hz), (s * hx, hy + 0.065, hz), 0.0165)
         g.cyl(DARKSTEEL, (s * 0.3, -0.06, 0.0), (s * 0.3, -0.06, -0.5), 0.03)
         g.cyl(STEEL, (s * 0.3, -0.06, -0.3), (s * 0.48, -0.06, -0.3), 0.025)
         g.cyl(RUBBER, (s * 0.4, -0.06, -0.3), (s * 0.45, -0.06, -0.3), PLATE_R, n=40)
@@ -866,6 +877,26 @@ def pec_frame(seat_h=0.46, **_):
     upright(g, 0, -0.42, 2.0, 0.1)
     g.box(FRAME, (0, -0.25, 1.98), (0.12, 0.42, 0.08))
     g.box(DARKSTEEL, (0, -0.56, 0.7), (0.26, 0.12, 1.0))
+    return g
+
+
+def rear_fly_frame(seat_h=0.46, pad_y=0.16, pad_z=0.92, piv_y=0.0, piv_z=1.40, piv_x=0.17, tilt=0.0, **_):
+    """The fly machine used the other way round (rear delts): the athlete sits astride the seat, the chest on the pad, the column with
+    the weights in front; two arms from its top hold the pivots above the shoulders.  pad_y: where the face of the pad is."""
+    g = Geo()
+    yc = pad_y + 0.36
+    g.box(PAD, (0, -0.02, seat_h - 0.04), (0.32, 0.36, 0.08))
+    g.cyl(FRAME, (0, -0.02, seat_h - 0.08), (0, -0.02, 0.06), 0.045)
+    g.box(PAD, (0, pad_y + 0.04, pad_z), (0.24, 0.08, 0.40), rx(tilt))
+    g.box(FRAME, (0, (pad_y + 0.08 + yc) / 2, pad_z), (0.06, yc - pad_y - 0.08, 0.06))
+    upright(g, 0, yc, piv_z + 0.09, 0.1)
+    for s in (-1, 1):
+        g.cyl(FRAME, (s * 0.02, yc, piv_z + 0.05), (s * piv_x, piv_y, piv_z + 0.05), 0.026)
+        g.cyl(DARKSTEEL, (s * piv_x, piv_y, piv_z - 0.03), (s * piv_x, piv_y, piv_z + 0.085), 0.034)
+    g.box(DARKSTEEL, (0, yc + 0.15, 0.68), (0.28, 0.13, 1.0))
+    g.box(FRAME, (0, yc / 2, 0.03), (0.1, yc + 0.5, 0.06))
+    g.box(FRAME, (0, yc + 0.12, 0.03), (0.62, 0.10, 0.06))
+    g.box(FRAME, (0, -0.24, 0.03), (0.44, 0.08, 0.06))
     return g
 
 

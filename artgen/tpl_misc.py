@@ -457,13 +457,12 @@ def battle_ropes(c, t, L, row):
 def medball_slam(c, t, L, row):
     legs = c.feet(w=c.hw * 1.4, toe=12)
 
+    a = math.radians(L(97, -62))                     # the ball goes round in front of the body on long arms, from behind the head down to the floor
+    way, across = np.array([0.0, math.cos(a), math.sin(a)]), np.array([0.0, -math.sin(a), math.cos(a)])
+
     def tgt(D, Hp, c_, sd):
-        hi = fam.sh_mid(D, Hp, c) + Z * c.Lp * 0.9 + Y * 0.05
-        lo = fam.within(c, fam.sh_mid(D, Hp, c), np.array([0, 0.3, -0.52]), 0.82)
-        return hi * (1 - L(0, 1)) + lo * L(0, 1) + X * SIDES[sd] * 0.12
-    u = L(0, 1)
-    fz = 1 - 2 * u           # fingers swing from up (overhead) to down (at the floor) with the arms
-    arms = arm_ik(tgt, (0, fz, -0.3), (1, -0.5, -0.5), key="palm", curl=0.2, fing=(0, 0.3, fz))
+        return fam.sh_mid(D, Hp, c) + way * c.Lp * L(0.86, 0.92) + X * SIDES[sd] * 0.118
+    arms = arm_ik(tgt, lambda D, Hp, c_, sd: across, lambda D, Hp, c_, sd: X * SIDES[sd] * 0.9 - across * 0.55, key="palm", curl=0.2, fing=lambda D, Hp, c_, sd: way)
     eq = [H("medball", "C", "ball", eid="mb")]
     if "chest pass" in eqw(row) or "toss" in eqw(row) or "throw" in eqw(row):
         def tgt2(D, Hp, c_, sd):
@@ -472,7 +471,7 @@ def medball_slam(c, t, L, row):
             return a * (1 - L(0, 1)) + b * L(0, 1) + X * SIDES[sd] * 0.12
         arms = arm_ik(tgt2, (0, 0, 1), (1, -0.5, -0.5), key="palm", curl=0.2, fing=(0, 0.3, 1))
         return c.stand(c.feet(w=c.hw * 1.3, split=0.3), hk=0.95, pel=(8, 0, 0), arms=arms, equip=eq)
-    return c.stand(legs, hk=L(0.99, 0.72), pel=(L(-5, 45), 0, 0), spine=(L(-5, 15), 0, 0), arms=arms, equip=eq,
+    return c.stand(legs, hk=L(0.99, 0.70), pel=(L(-4, 58), 0, 0), spine=(L(-6, 16), 0, 0), neck=(L(6, -14), 0, 0), arms=arms, equip=eq,
                    balance="com")
 
 

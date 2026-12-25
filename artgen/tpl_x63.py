@@ -690,7 +690,7 @@ def opp_toe_touch(c, t, L, row):
         return sh + d * c.Lp * 0.96
     armL = arm_ik(left, (0, 0, 1), (-1, 0.0, 0.2), key="palm", curl=0.15, fing=lambda D, Hp, c_, sd: unit(left(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, "L")), sides="L")
     armR = arm_ik(lambda D, Hp, c_, sd: fam.shoulder(D, Hp, c, "R") + unit(np.array([0.45 + 0.35 * k, -1.0 + 0.7 * k, 0.0])) * c.Lp * 0.95 - Z * (fam.shoulder(D, Hp, c, "R")[2] - 0.02),
-                  (0, 0, 1), (1, 0.0, 0.4), key="palm", curl=0.1, fing=(0.4, -1, 0), sides="R")
+                  (1, 0.4, 0), (1, 0.0, 0.4), key="palm", curl=0.1, fing=(0.4, -1, 0), sides="R")
     return supine_legs(c, legs, arms=dict(armR, **armL), spine=(36 * k, 0, 26 * k), neck=(10 * k, 0, 0))
 
 
@@ -915,8 +915,8 @@ def seated_tuck(c, t, L, row):
     the knees come to the chest."""
     k = L(0.0, 1.0)
     legs = legs_fk((0.05, 0.62 + 0.30 * (1 - k), 0.34 + 0.55 * k - 0.05), knee=24 + 96 * k, kbend=(0, 0, -1), fdir=(0, 0.6, 0.6))
-    arms = palms_floor(c, -0.46, w=0.40, fing=(0.25, 1, 0))
-    fr = fam.floor_body(c, pitch=-46 + 22 * k, legs=legs, arms=arms, spine=(4 + 12 * k, 0, 0), neck=(8, 0, 0), equip=[MAT(0.1)], pz=0.14)
+    arms = palms_floor(c, -0.385 if c.g == "m" else -0.43, w=0.40, fing=(0.35, 1, 0))
+    fr = fam.floor_body(c, pitch=-43 + 18 * k, legs=legs, arms=arms, spine=(4 + 12 * k, 0, 0), neck=(8, 0, 0), equip=[MAT(0.1)], pz=0.14)
     return fr
 
 

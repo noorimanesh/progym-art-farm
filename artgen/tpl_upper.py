@@ -719,6 +719,8 @@ def barbell_row(c, t, L, row):
                        equip=[H("trapbar", "C", "bar", eid="trap")] + peq, balance="com", load=0.25)
     if "band" in n:
         eq = band_to_feet(c, legs)
+    if "smith" in n:         # the bar goes straight up: straighter legs keep the knees out of its way
+        return c.stand(legs, hk=0.94, pel=(66, 0, 0), spine=(4, 0, 0), neck=(-28, 0, 0), arms=arms, equip=eq + peq, balance="com", load=0.25)
     return c.stand(legs, hk=0.84 if not pendlay else 0.86, pel=(68 if not pendlay else 82, 0, 0), spine=(4, 0, 0),
                    neck=(-28, 0, 0), arms=arms, equip=eq + peq, balance="com", load=0.25)
 

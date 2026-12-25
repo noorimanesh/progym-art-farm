@@ -118,7 +118,7 @@ def quad_stretch_standing(c, t, L, row):
         return dict(grip=a + Rf @ np.array([0, 0.0, 0.03]), thumb=Y, fing=-Z, pole=-Y + Z * 0.2 - X * 0.3,
                     curl=0.8)
     arms = {"L": holdL, "R": arm_fk((0.75, 0.3, -0.35), elbow=12, thumb="fwd", sides="R")["R"]}
-    if has(row, "wall"):
+    if has(row, "wall") and not has(row, "optional"):
         arms["R"] = lambda D, Hp, c_: dict(palm=np.array([0.55, 0.05, 1.25 * c.S]), thumb=Y, fing=Z, pole=-Y,
                                            curl=0.0)
     return c.stand(legs, hk=0.99, pel=(L(4, 0), 0, 0), arms=arms, planted=("R",), balance="com",
@@ -923,12 +923,18 @@ def hack_squat_machine(c, t, L, row):
     legs = {sd: dict(ball=np.array([SIDES[sd] * 0.15, 0.3, 0.17 + SOLE]), yaw=10, heel=-14, surf=0.17,
                      pole=np.array([SIDES[sd] * 0.3, 1, 0.3])) for sd in "LR"}
 
+    v, sh = c.v, c.r.joint("upperarm01.R")
+    o = np.array([0, c.r.joint("spine01")[1] - 0.13, c.z_sh])                     # the sled's origin on the trunk
+    m = (np.abs(np.abs(v[:, 0]) - 0.115) < 0.025) & (np.abs(v[:, 1] - sh[1]) < 0.06)
+    top = float(v[m, 2].max() - o[2])                                             # the top of the shoulders, where the rollers lie
+    hx, hy, hz = float(sh[0] + 0.05), float(sh[1] - o[1] + (0.195 if c.g == "m" else 0.18)), 0.10           # the grips: beside the rollers, they point forward
+
     def tgt(D, Hp, c_, sd):
-        Rt = D[c.r.bi("spine01")]
-        return fam.shoulder(D, Hp, c, sd) + Rt @ Z * 0.05 + Rt @ Y * 0.115 + Rt @ X * SIDES[sd] * 0.05      # the handles in front of the pads
-    arms = arm_ik(tgt, (0, 0.25, 1), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.35, 0.25, -1.0]), curl=0.9)
-    sled = dict(kind="hack_sled", M=np.eye(4), id="sled", shape={}, bone="spine01",
-                bone_pt=np.array([0, c.r.joint("spine01")[1] - 0.13, c.z_sh]))
+        return c.bp(D, Hp, "spine01", o + np.array([SIDES[sd] * hx, hy, hz]))
+    arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.0, -1.0, 0.0]),
+                  lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.35, 0.3, -1.0]), curl=0.9)
+    sled = dict(kind="hack_sled", M=np.eye(4), id="sled", shape=dict(top=round(top, 3), hx=round(hx, 3), hy=round(hy, 3), hz=hz), bone="spine01",
+                bone_pt=o)
     eq = [E("hack_frame", (0, 0.3, 0), eid="hf"), sled]
     return c.stand(legs, pz=pel[2], py=pel[1], pel=(pitch, 0, 0), neck=(8, 0, 0), arms=arms, balance=None,
                    reach=True, planted=("L", "R"), equip=eq)
@@ -1043,8 +1049,13 @@ def burpee(c, t, L, row):
     if broad:
         in_ = dict(in_, fL=(-w, 0, 0), fR=(w, 0, 0), py=hy - 0.24 * S - tor * math.sin(math.radians(72)), pitch=72)
         mid = dict(mid, py=mid["py"] - 0.1 * S)
-    K += [(t_in - 0.06, mid), (t_in, in_), (t_in + 0.10, load), (min(0.93, t_in + 0.22), jump),
-          (0.975, dict(stand, pz=c.pz * 0.84, pitch=22, ua=(0.15, 0.4, -0.8)) if broad or high else stand), (1.0, stand)]
+    if broad:
+        K += [(t_in - 0.06, mid), (t_in, in_), (t_in + 0.10, load), (min(0.93, t_in + 0.22), jump),
+              (0.975, dict(stand, pz=c.pz * 0.84, pitch=22, ua=(0.15, 0.4, -0.8))), (1.0, stand)]
+    else:                                           # the arms swing up past the front, the feet leave the floor, a soft landing
+        off = dict(load, fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 1.03, py=0.0, pitch=5, ua=(0.15, 1.0, 0.12 if not high else -0.2), el=10, hL=30, hR=30)
+        land = dict(stand, pz=c.pz * 0.86, pitch=20, ua=(0.18, 0.95, -0.25), el=16)
+        K += [(t_in - 0.06, mid), (t_in, in_), (t_in + 0.09, load), (t_in + 0.145, off), (t_in + 0.195, jump), (t_in + 0.25, land), (0.985, stand), (1.0, stand)]
     for _, d in K:
         for k in ("gL", "gR"):
             d.setdefault(k, 1.0)
@@ -1076,6 +1087,39 @@ def burpee(c, t, L, row):
 
 
 # ================================================================== pec deck / reverse fly machine
+def _rear_fly(c, L, seat_h):
+    """The rear-delt setting: sitting astride with the chest on the pad, the hands start in front at shoulder height and open to the
+    sides with long arms."""
+    a = math.radians(L(80, 2))
+
+    def way(sd):
+        return np.array([SIDES[sd] * math.cos(a), math.sin(a), 0.0])
+
+    def tgt(D, Hp, c_, sd):
+        return fam.shoulder(D, Hp, c, sd) + way(sd) * c.Lh * 0.90 + X * SIDES[sd] * 0.05 * math.sin(a) - Z * 0.03
+    arms = arm_ik(tgt, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd] * math.sin(a), -math.cos(a), -0.35]), curl=0.9, fing=lambda D, Hp, c_, sd: way(sd))
+    fr = fam.seated(c, seat_h=seat_h, seat_y=-0.02, pitch=7, spine=(3, 0, 0), neck=(-6, 0, 0), arms=arms, equip=[], feet_y=0.33 * c.S, feet_w=0.66 * c.S, toe=26)
+
+    def post(spec, eq, ex):
+        D, Hp = c.torso(spec)
+        ch, sh = c.lmk(D, Hp, "chest"), 0.5 * (Hp[c.r.bi("upperarm01.L")] + Hp[c.r.bi("upperarm01.R")])
+        out = list(eq) + [E("rear_fly_frame", (0, 0, 0), eid="pf", seat_h=round(seat_h, 3), pad_y=round(float(ch[1]) - 0.012, 3), pad_z=round(float(ch[2]) + 0.01, 3),
+                            piv_y=round(float(sh[1]), 3), piv_z=round(float(sh[2]) + 0.42, 3), tilt=-8.0)]
+        for sd in "LR":
+            def piv(pts, D, Hp, c_, s=SIDES[sd], y=round(float(sh[1]), 3), z=round(float(sh[2]) + 0.40, 3)):
+                return np.array([s * 0.17, y, z])
+
+            def top(pts, D, Hp, c_, sd=sd):
+                return pts[f"grip{sd}"] + np.array([0, 0, 0.09])
+
+            def bot(pts, D, Hp, c_, sd=sd):
+                return pts[f"grip{sd}"] - np.array([0, 0, 0.08])
+            out.append(seg(f"pa{sd}", piv, top, 0.02, "frame"))
+            out.append(seg(f"ph{sd}", top, bot, 0.017, "rubber"))
+        return out
+    return _wrap_build(fr, post)
+
+
 @tpl("pec_deck", (25, 16))
 def pec_deck(c, t, L, row):
     """Seated, back on the pad; hands on vertical handles at the ends of two
@@ -1084,7 +1128,9 @@ def pec_deck(c, t, L, row):
     n = words(row)
     rev = P(row, "reverse") or "reverse" in n or "rear" in n
     seat_h = 0.46 * c.S
-    a = math.radians(L(8, 86) if not rev else L(86, 2))
+    if rev:
+        return _rear_fly(c, L, seat_h)
+    a = math.radians(L(8, 86))
 
     def tgt(D, Hp, c_, sd):
         s = SIDES[sd]
