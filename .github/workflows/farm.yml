@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: 'comma-separated keys to render (empty = whole library)'
+        description: 'comma-separated keys to render, key.m or key.f for one of the two (empty = whole library)'
         required: false
         default: ''
       style:
@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 17        # the account has 20 runners: three stay free for the app builds
       matrix:
         slice: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
     steps:
@@ -61,14 +61,16 @@ jobs:
           ANGLE="${{ github.event.inputs.angle }}"; ANGLE=${ANGLE:-1}
           GS="${{ github.event.inputs.genders }}"; GS=${GS:-m f}
           ARGS="--moves data/v5/all-moves.csv --out out --style $STYLE --angle $ANGLE --threads $(nproc) --skip-existing"
-          if [ -n "$ONLY" ]; then
-            # a key list: spread over the slices, a few keys each
-            K=$(python3 -c "import sys; k=[x for x in sys.argv[1].split(',') if x]; print(','.join(k[$I::40]))" "$ONLY")
-            [ -n "$K" ] || exit 0
-            ARGS="$ARGS --keys --only $K"
-          else ARGS="$ARGS --start $S --end $E"; fi
+          [ -n "$ONLY" ] || ARGS="$ARGS --start $S --end $E"
           for G in $GS; do
-            python -m artgen.render3 $ARGS --gender $G 2>&1 | grep --line-buffered -E '^\[|^done|Error|Traceback' || true
+            PICK=""
+            if [ -n "$ONLY" ]; then
+              # a key list: this person's keys (no ending, or .m / .f) spread over the slices, a few each
+              K=$(python3 -c "import sys; g=sys.argv[2]; k=[x[:-2] if x[-2:] in ('.m','.f') else x for x in sys.argv[1].split(',') if x and (x[-2:] not in ('.m','.f') or x[-1]==g)]; print(','.join(k[$I::40]))" "$ONLY" "$G")
+              [ -n "$K" ] || continue
+              PICK="--keys --only $K"
+            fi
+            python -m artgen.render3 $ARGS $PICK --gender $G 2>&1 | grep --line-buffered -E '^\[|^done|Error|Traceback' || true
           done
           ls out | wc -l || true
       - name: Publish to out/slice-N
