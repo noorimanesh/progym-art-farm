@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:128mm"
+ ],
+ "grip_mm": 127.6,
+ "feet": {
+  "L": {
+   "slide": 1.4833660915169987e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.4833660915169987e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "1e3f3faaf5904730",
+ "bar_moved_mm": 210.7,
+ "view": [
+  240.0,
+  22.0
+ ],
+ "key": "alternating-single-arm-kettlebell-swing",
+ "name_en": "Alternating Single-Arm Kettlebell Swing",
+ "template": "kb_swing",
+ "gender": "f",
+ "seconds": 252.5,
+ "pose_seconds": 4.6,
+ "quality": 27,
+ "bytes": 124658,
+ "frames": 48,
+ "unique": 25
+}

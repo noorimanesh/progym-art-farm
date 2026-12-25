@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.4152622167509189e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.4152622167509189e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "efc6a74f153bf56b",
+ "view": [
+  242.0,
+  8.0
+ ],
+ "key": "dowel-good-morning",
+ "name_en": "Dowel Good Morning",
+ "template": "good_morning",
+ "gender": "m",
+ "seconds": 181.4,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 86274,
+ "frames": 48,
+ "unique": 25
+}
