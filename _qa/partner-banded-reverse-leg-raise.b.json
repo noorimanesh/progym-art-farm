@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": -2.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "e926a0b78903db5c",
+ "view": [
+  0.0,
+  22.0
+ ],
+ "key": "partner-banded-reverse-leg-raise",
+ "name_en": "Partner Banded Reverse Leg Raise",
+ "template": "superman",
+ "gender": "m",
+ "seconds": 229.2,
+ "pose_seconds": 1.3,
+ "quality": 27,
+ "bytes": 68509,
+ "frames": 48,
+ "unique": 25
+}
