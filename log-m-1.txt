@@ -1,0 +1,57 @@
+[m] suspension-bridge 12.1s  {"pop": [0, 0.691, "toe1-1.L", 0], "amp": 0.245, "rot": [0, 0.017, "upperarm01.L", 1], "lost": [], "ej": 0}
+<m> suspension-bridge {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-hamstring-runner 17.9s  {"pop": 0, "amp": 0.489, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-hamstring-runner {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] airplane 3.6s  {"pop": [1, 0.067, "root", 1], "amp": 0.399, "rot": [0, 0.067, "upperleg01.R", 0], "lost": [], "ej": 0}
+<m> airplane {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] reverse-bear-crawl 16.1s  {"pop": [1, 0.083, "lowerarm01.L", 3], "amp": 0.192, "rot": [2, 0.604, "upperarm01.R", 3], "lost": [], "ej": 0}
+<m> reverse-bear-crawl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] single-leg-cycles 24.6s  {"pop": [18, 0.396, "foot.R", 191], "amp": 1.046, "rot": [2, 0.438, "upperarm01.L", 4], "lost": [], "ej": 0}
+<m> single-leg-cycles {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] walking-front-kick 2.1s  {"pop": [0, 0.067, "foot.R", 0], "amp": 1.302, "rot": [4, 0.017, "foot.R", 4], "lost": [], "ej": 0}
+<m> walking-front-kick {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] foam-roll-hamstrings 16.7s  {"pop": 0, "amp": 0.24, "rot": [6, 0.435, "upperarm01.L", 7], "lost": [], "ej": 0}
+<m> foam-roll-hamstrings {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] partner-hamstring-stretch 14.3s  {"pop": [0, 0.103, "wrist.L", 0], "amp": 0.425, "rot": 0, "lost": [], "ej": 0}
+<m> partner-hamstring-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kneeling-hamstring-stretch 22.4s  {"pop": 0, "amp": 0.43, "rot": 0, "lost": [], "ej": 0}
+<m> kneeling-hamstring-stretch {"arm": {"R": [0.035, 13, 1.0, "finger2-3.R", "foot.R"]}, "line": [], "bar": [], "solid": []}
+[m] seated-forward-bend 18.4s  {"pop": 0, "amp": 0.784, "rot": 0, "lost": [], "ej": 0}
+<m> seated-forward-bend {"arm": {"L": [0.223, 28, 0.93, "finger2-2.L", "foot.L"], "R": [0.223, 28, 0.93, "finger2-2.R", "foot.R"]}, "line": [], "bar": [], "solid": []}
+[m] crossover-standing-forward-bend 6.5s  {"pop": [0, 0.146, "lowerleg01.L", 7], "amp": 1.036, "rot": [0, 0.629, "upperleg01.R", 1], "lost": [], "ej": 0}
+<m> crossover-standing-forward-bend {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] single-leg-straight-forward-bend 18.7s  {"pop": [0, 0.196, "lowerleg01.R", 12], "amp": 0.421, "rot": [0, 0.691, "upperarm01.R", 8], "lost": [], "ej": 0}
+<m> single-leg-straight-forward-bend {"arm": {"R": [0.132, 69, 0.25, "lowerarm01.R", "spine04"], "L": [0.011, 10, 0.69, "wrist.L", "upperleg02.L"]}, "line": [], "bar": [], "solid": []}
+[m] standing-splits 34.4s  {"pop": [0, 0.196, "lowerleg01.R", 0], "amp": 1.846, "rot": [0, 0.629, "upperarm01.L", 0], "lost": [], "ej": 0}
+<m> standing-splits {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] pancake 5.5s  {"pop": [0, 0.75, "lowerleg01.L", 0], "amp": 0.65, "rot": 0, "lost": [], "ej": 0}
+<m> pancake {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lunge-to-hamstring-stretch 17.5s  {"pop": [0, 0.244, "wrist.L", 0], "amp": 0.316, "rot": 0, "lost": [], "ej": 0}
+<m> lunge-to-hamstring-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lunge-to-lateral-reach 42.9s  {"pop": [1, 0.427, "lowerleg01.R", 1], "amp": 1.209, "rot": [0, 0.427, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> lunge-to-lateral-reach {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mini-band-single-leg-romanian-deadlift-with-row 28.9s  {"pop": [0, 0.052, "foot.R", 0], "amp": 1.016, "rot": [5, 0.39, "lowerarm02.L", 11], "lost": [], "ej": 0}
+<m> mini-band-single-leg-romanian-deadlift-with-row {"arm": {}, "line": [[40, 12, 0.38, "band"]], "bar": [], "solid": []}
+[m] standing-hip-adduction 20.8s  {"pop": [3, 0.565, "wrist.R", 4], "amp": 0.419, "rot": [1, 0.565, "wrist.R", 2], "lost": [], "ej": 0}
+<m> standing-hip-adduction {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-standing-hip-adduction 20.1s  {"pop": [3, 0.565, "wrist.R", 4], "amp": 0.464, "rot": [1, 0.565, "wrist.R", 2], "lost": [], "ej": 0}
+<m> band-standing-hip-adduction {"arm": {}, "line": [[40, 24, 0.0, "band"]], "bar": [], "solid": [[24, 22, 0.5, "ankle_cuff", "lowerleg02.L"], [18, 5, 1.0, "ankle_cuff", "lowerleg02.R"]]}
+[m] cable-hip-adduction 20.7s  {"pop": [0, 0.996, "finger3-3.R", 1], "amp": 0.464, "rot": [0, 0.146, "lowerarm02.L", 1], "lost": [], "ej": 0}
+<m> cable-hip-adduction {"arm": {}, "line": [[40, 24, 0.1, "darksteel"]], "bar": [], "solid": [[24, 22, 0.5, "ankle_cuff", "lowerleg02.L"], [19, 5, 1.0, "ankle_cuff", "lowerleg02.R"]]}
+[m] lateral-lunge-stretch 4.3s  {"pop": [0, 0.629, "foot.L", 0], "amp": 0.549, "rot": 0, "lost": [], "ej": 0}
+<m> lateral-lunge-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] fan-stretch 10.8s  {"pop": [0, 0.983, "wrist.R", 2], "amp": 1.025, "rot": 0, "lost": [], "ej": 0}
+<m> fan-stretch {"arm": {"L": [0.048, 21, 1.0, "finger3-3.L", "foot.R"], "R": [0.048, 21, 1.0, "finger3-3.R", "foot.L"]}, "line": [], "bar": [], "solid": []}
+[m] foam-roll-hip-flexors 4.2s  {"pop": 0, "amp": 0.1, "rot": 0, "lost": [], "ej": 0}
+<m> foam-roll-hip-flexors {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] foam-roll-hip-adductors 4.6s  {"pop": 0, "amp": 0.18, "rot": 0, "lost": [], "ej": 0}
+<m> foam-roll-hip-adductors {"arm": {}, "line": [], "bar": [], "solid": [[31, 13, 0.93, "foam_roller", "upperarm02.R"], [10, 2, 0.85, "foam_roller", "lowerarm01.R"]]}
+[m] foam-roll-hip-abductors 14.3s  {"pop": [0, 0.996, "foot.L", 0], "amp": 0.1, "rot": [0, 0.017, "upperleg01.R", 0], "lost": [], "ej": 0}
+<m> foam-roll-hip-abductors {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] side-leg-raise 16.2s  {"pop": 0, "amp": 0.632, "rot": 0, "lost": [], "ej": 0}
+<m> side-leg-raise {"arm": {"L": [0.124, 36, 0.0, "metacarpal2.L", "head"], "R": [0.011, 30, 0.0, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] mini-band-side-lying-hip-abduction 17.2s  {"pop": 0, "amp": 0.632, "rot": 0, "lost": [], "ej": 0}
+<m> mini-band-side-lying-hip-abduction {"arm": {"L": [0.124, 36, 0.0, "metacarpal2.L", "head"], "R": [0.011, 30, 0.0, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] mini-band-side-lying-clam 16.0s  {"pop": [0, 0.565, "foot.R", 0], "amp": 0.203, "rot": 0, "lost": [], "ej": [72, 0.996, "_seg:band", "mb1_12", 77]}
+<m> mini-band-side-lying-clam {"arm": {"L": [0.124, 36, 0.0, "metacarpal2.L", "head"], "R": [0.013, 34, 0.0, "lowerarm01.R", "spine02"]}, "line": [[56, 38, 0.0, "band"]], "bar": [], "solid": []}
+done 28 in 452s

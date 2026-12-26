@@ -1,0 +1,57 @@
+[f] suspension-bridge 11.7s  {"pop": 0, "amp": 0.216, "rot": 0, "lost": [], "ej": 0}
+<f> suspension-bridge {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-hamstring-runner 16.7s  {"pop": [1, 0.25, "wrist.L", 1], "amp": 0.456, "rot": 0, "lost": [], "ej": [17, 0.067, "_seg:strap", "cr10_13", 43]}
+<f> suspension-hamstring-runner {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] airplane 3.7s  {"pop": [1, 0.196, "lowerleg01.R", 1], "amp": 0.324, "rot": [0, 0.196, "upperleg01.R", 0], "lost": [], "ej": 0}
+<f> airplane {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] reverse-bear-crawl 15.2s  {"pop": [1, 0.062, "lowerarm01.L", 2], "amp": 0.179, "rot": [1, 0.583, "upperarm01.R", 3], "lost": [], "ej": 0}
+<f> reverse-bear-crawl {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] single-leg-cycles 32.6s  {"pop": [10, 0.396, "foot.R", 164], "amp": 0.939, "rot": [0, 0.646, "upperarm01.L", 0], "lost": [], "ej": 0}
+<f> single-leg-cycles {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] walking-front-kick 2.2s  {"pop": [0, 0.629, "lowerleg01.L", 0], "amp": 1.178, "rot": [5, 0.017, "foot.R", 5], "lost": [], "ej": 0}
+<f> walking-front-kick {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] foam-roll-hamstrings 17.1s  {"pop": 0, "amp": 0.24, "rot": 0, "lost": [], "ej": 0}
+<f> foam-roll-hamstrings {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-hamstring-stretch 15.4s  {"pop": 0, "amp": 0.386, "rot": 0, "lost": [], "ej": 0}
+<f> partner-hamstring-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] kneeling-hamstring-stretch 19.4s  {"pop": 0, "amp": 0.409, "rot": 0, "lost": [], "ej": 0}
+<f> kneeling-hamstring-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] seated-forward-bend 18.9s  {"pop": [0, 0.371, "lowerleg01.L", 0], "amp": 0.76, "rot": 0, "lost": [], "ej": 0}
+<f> seated-forward-bend {"arm": {"L": [0.106, 11, 0.96, "finger3-3.L", "foot.L"], "R": [0.106, 11, 0.96, "finger3-3.R", "foot.R"]}, "line": [], "bar": [], "solid": []}
+[f] crossover-standing-forward-bend 5.2s  {"pop": [0, 0.038, "lowerleg01.R", 5], "amp": 1.0, "rot": [0, 0.691, "upperleg01.R", 1], "lost": [], "ej": 0}
+<f> crossover-standing-forward-bend {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] single-leg-straight-forward-bend 15.0s  {"pop": [0, 0.103, "foot.L", 0], "amp": 0.391, "rot": [0, 0.146, "upperarm01.R", 5], "lost": [], "ej": 0}
+<f> single-leg-straight-forward-bend {"arm": {"R": [0.076, 68, 0.0, "lowerarm01.R", "spine03"], "L": [0.004, 4, 0.93, "wrist.L", "upperleg02.L"]}, "line": [], "bar": [], "solid": []}
+[f] standing-splits 35.0s  {"pop": [2, 0.565, "finger3-3.L", 3], "amp": 1.679, "rot": [1, 0.565, "wrist.L", 1], "lost": [], "ej": 0}
+<f> standing-splits {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] pancake 8.0s  {"pop": [0, 0.691, "toe1-1.L", 0], "amp": 0.629, "rot": 0, "lost": [], "ej": 0}
+<f> pancake {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] lunge-to-hamstring-stretch 17.1s  {"pop": [1, 0.598, "toe1-1.L", 11], "amp": 0.303, "rot": 0, "lost": [], "ej": 0}
+<f> lunge-to-hamstring-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] lunge-to-lateral-reach 44.3s  {"pop": [1, 0.451, "lowerleg01.R", 1], "amp": 1.016, "rot": [0, 0.451, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> lunge-to-lateral-reach {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] mini-band-single-leg-romanian-deadlift-with-row 26.5s  {"pop": [0, 0.208, "foot.R", 0], "amp": 0.952, "rot": [5, 0.39, "lowerarm02.L", 12], "lost": [], "ej": 0}
+<f> mini-band-single-leg-romanian-deadlift-with-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] standing-hip-adduction 19.0s  {"pop": [0, 0.983, "root", 1], "amp": 0.384, "rot": [0, 0.067, "upperleg01.R", 0], "lost": [], "ej": 0}
+<f> standing-hip-adduction {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] band-standing-hip-adduction 20.7s  {"pop": [0, 0.983, "root", 1], "amp": 0.421, "rot": [0, 0.067, "upperleg01.R", 0], "lost": [], "ej": 0}
+<f> band-standing-hip-adduction {"arm": {}, "line": [[40, 26, 0.0, "band"]], "bar": [], "solid": [[27, 5, 1.0, "ankle_cuff", "lowerleg02.R"], [26, 20, 0.0, "ankle_cuff", "lowerleg02.L"]]}
+[f] cable-hip-adduction 18.9s  {"pop": [0, 0.038, "root", 1], "amp": 0.421, "rot": [0, 0.309, "upperleg01.R", 0], "lost": [], "ej": 0}
+<f> cable-hip-adduction {"arm": {}, "line": [[40, 26, 0.1, "darksteel"]], "bar": [], "solid": [[26, 20, 0.0, "ankle_cuff", "lowerleg02.L"], [26, 5, 0.98, "ankle_cuff", "lowerleg02.R"]]}
+[f] lateral-lunge-stretch 4.7s  {"pop": 0, "amp": 0.489, "rot": 0, "lost": [], "ej": 0}
+<f> lateral-lunge-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] fan-stretch 10.4s  {"pop": 0, "amp": 0.864, "rot": 0, "lost": [], "ej": 0}
+<f> fan-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] foam-roll-hip-flexors 4.2s  {"pop": 0, "amp": 0.1, "rot": 0, "lost": [], "ej": 0}
+<f> foam-roll-hip-flexors {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] foam-roll-hip-adductors 4.3s  {"pop": 0, "amp": 0.18, "rot": 0, "lost": [], "ej": 0}
+<f> foam-roll-hip-adductors {"arm": {}, "line": [], "bar": [], "solid": [[21, 8, 1.0, "foam_roller", "lowerarm01.R"], [20, 10, 1.0, "foam_roller", "upperarm02.R"]]}
+[f] foam-roll-hip-abductors 13.4s  {"pop": 0, "amp": 0.1, "rot": 0, "lost": [], "ej": 0}
+<f> foam-roll-hip-abductors {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] side-leg-raise 16.4s  {"pop": 0, "amp": 0.575, "rot": 0, "lost": [], "ej": 0}
+<f> side-leg-raise {"arm": {"L": [0.182, 35, 0.2, "metacarpal2.L", "head"]}, "line": [], "bar": [], "solid": []}
+[f] mini-band-side-lying-hip-abduction 16.1s  {"pop": 0, "amp": 0.575, "rot": 0, "lost": [], "ej": 0}
+<f> mini-band-side-lying-hip-abduction {"arm": {"L": [0.182, 35, 0.2, "metacarpal2.L", "head"]}, "line": [], "bar": [], "solid": []}
+[f] mini-band-side-lying-clam 14.6s  {"pop": 0, "amp": 0.186, "rot": 0, "lost": [], "ej": [98, 0.854, "_seg:band", "mb0_11", 98]}
+<f> mini-band-side-lying-clam {"arm": {"L": [0.182, 35, 0.2, "metacarpal2.L", "head"]}, "line": [[60, 34, 0.0, "band"]], "bar": [], "solid": []}
+done 28 in 447s
