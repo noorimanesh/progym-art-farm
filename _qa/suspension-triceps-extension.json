@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:52mm"
+ ],
+ "grip_mm": 52.2,
+ "feet": {
+  "L": {
+   "slide": 1.942890293094024e-13,
+   "gap_min": -0.2581074535846712,
+   "gap_max": -0.2581074535846712
+  },
+  "R": {
+   "slide": 1.942890293094024e-13,
+   "gap_min": -0.2581074535846712,
+   "gap_max": -0.2581074535846712
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.58,
+ "thumb": "end@1.00",
+ "pose_hash": "1c1eaa5f168cb9c6",
+ "view": [
+  78.0,
+  8.0
+ ],
+ "key": "suspension-triceps-extension",
+ "name_en": "Suspension Triceps Extension",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 142.9,
+ "pose_seconds": 2.1,
+ "quality": 27,
+ "bytes": 87711,
+ "frames": 48,
+ "unique": 25
+}
