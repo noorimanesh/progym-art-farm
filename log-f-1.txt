@@ -1,0 +1,57 @@
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[f] reverse-grip-triceps-pushdown 9.0s  {"pop": [4, 0.5, "lowerarm01.L", 9], "amp": 0.405, "rot": [1, 0.5, "upperarm01.L", 3], "lost": [], "ej": 0}
+<f> reverse-grip-triceps-pushdown {"arm": {"L": [0.035, 15, 1.0], "R": [0.035, 15, 1.0]}, "line": [], "bar": [], "solid": []}
+[f] tate-press 4.6s  {"pop": 0, "amp": 0.34, "rot": 0, "lost": [], "ej": 0}
+<f> tate-press {"arm": {}, "line": [], "bar": [], "solid": [[9, 1, 0.0, "bench", "foot.L"], [9, 1, 0.98, "dumbbell", "spine02"], [8, 2, 0.0, "bench", "pelvis.L"], [8, 2, 1.0, "dumbbell", "breast.L"], [7, 3, 0.0, "bench", "pelvis.R"]]}
+[f] close-grip-incline-push-up 6.6s  {"pop": [4, 0.983, "lowerarm01.L", 11], "amp": 0.39, "rot": [1, 0.983, "lowerarm02.L", 3], "lost": [], "ej": 0}
+<f> close-grip-incline-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-split-squat 5.1s  {"pop": [4, 0.196, "lowerleg01.R", 16], "amp": 0.23, "rot": [0, 0.196, "upperleg01.R", 3], "lost": [], "ej": 0}
+<f> dumbbell-split-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-reverse-lunge 5.8s  {"pop": 0, "amp": 0.885, "rot": 0, "lost": [], "ej": 0}
+<f> dumbbell-reverse-lunge {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] jump-squat 3.7s  {"pop": [0, 0.435, "foot.L", 0], "amp": 0.718, "rot": 0, "lost": [], "ej": 0}
+<f> jump-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] pistol-squat 2.5s  {"pop": 0, "amp": 0.894, "rot": 0, "lost": [], "ej": 0}
+<f> pistol-squat {"arm": {"L": [0.011, 8, 1.0]}, "line": [], "bar": [], "solid": []}
+[f] sissy-squat 6.6s  {"pop": [6, 0.933, "wrist.L", 17], "amp": 0.493, "rot": [4, 0.933, "wrist.L", 11], "lost": [], "ej": 0}
+<f> sissy-squat {"arm": {}, "line": [], "bar": [], "solid": [[11, 3, 1.0, "rail", "lowerarm01.L"]]}
+[f] sled-push 3.3s  {"pop": 0, "amp": 0.582, "rot": 0, "lost": [], "ej": 0}
+<f> sled-push {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] leg-press-calf-raise 3.0s  {"pop": [1, 0.371, "root", 1], "amp": 0.114, "rot": [0, 0.435, "upperarm01.L", 0], "lost": [], "ej": 0}
+<f> leg-press-calf-raise {"arm": {}, "line": [], "bar": [], "solid": [[21, 39, 0.98, "leg_press_sled", "toe2-3.L"], [20, 41, 0.98, "leg_press_sled", "toe2-3.R"], [20, 39, 0.98, "leg_press_sled", "toe3-3.R"], [20, 44, 1.0, "leg_press_sled", "toe1-2.L"], [20, 44, 1.0, "leg_press_sled", "toe1-2.R"], [19, 36, 1.0, "leg_press_sled", "toe3-3.L"], [12, 1, 1.0, "leg_press_sled", "foot.L"], [12, 27, 1.0, "leg_press_sled", "toe4-3.L"], [12, 23, 0.96, "leg_press_sled", "toe4-3.R"], [12, 3, 0.98, "leg_press_sled", "toe3-2.R"]]}
+[f] donkey-calf-raise 4.7s  {"pop": 0, "amp": 0.138, "rot": 0, "lost": [], "ej": 0}
+<f> donkey-calf-raise {"arm": {}, "line": [], "bar": [], "solid": [[6, 2, 0.0, "plyo_box", "foot.L"]]}
+[f] step-up-with-knee-raise 3.5s  {"pop": [23, 0.146, "toe1-1.L", 55], "amp": 1.127, "rot": [5, 0.146, "foot.L", 11], "lost": [], "ej": 0}
+<f> step-up-with-knee-raise {"arm": {"R": [0.089, 30, 0.25], "L": [0.163, 28, 0.9]}, "line": [], "bar": [], "solid": [[31, 49, 0.5, "plyo_box", "toe1-2.L"], [26, 40, 0.5, "plyo_box", "toe2-3.L"], [22, 36, 0.5, "plyo_box", "toe3-3.L"], [19, 5, 0.5, "plyo_box", "toe2-2.L"], [18, 37, 0.5, "plyo_box", "toe4-3.L"], [16, 7, 0.5, "plyo_box", "toe1-1.L"], [16, 17, 0.5, "plyo_box", "toe2-1.L"], [16, 10, 0.5, "plyo_box", "toe3-2.L"], [13, 14, 0.5, "plyo_box", "toe4-2.L"], [12, 8, 0.5, "plyo_box", "foot.L"]]}
+[f] cable-pull-through 7.0s  {"pop": 0, "amp": 0.563, "rot": 0, "lost": [], "ej": 0}
+<f> cable-pull-through {"arm": {"L": [0.03, 25, 0.0], "R": [0.03, 25, 0.0]}, "line": [], "bar": [], "solid": []}
+[f] cable-glute-kickback 6.9s  {"pop": [0, 0.933, "lowerleg01.L", 0], "amp": 0.263, "rot": [0, 0.067, "wrist.L", 3], "lost": [], "ej": 0}
+<f> cable-glute-kickback {"arm": {}, "line": [[60, 26, 0.0, "darksteel"]], "bar": [], "solid": [[26, 16, 0.0, "ankle_cuff", "lowerleg02.R"]]}
+[f] donkey-kick 13.7s  {"pop": 0, "amp": 0.931, "rot": 0, "lost": [], "ej": 0}
+<f> donkey-kick {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] reverse-crunch 2.8s  {"pop": 0, "amp": 0.242, "rot": 0, "lost": [], "ej": 0}
+<f> reverse-crunch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] sit-up 15.1s  {"pop": [0, 0.017, "foot.L", 0], "amp": 0.783, "rot": 0, "lost": [], "ej": 0}
+<f> sit-up {"arm": {"L": [0.043, 59, 1.0], "R": [0.043, 59, 1.0]}, "line": [], "bar": [], "solid": []}
+[f] decline-crunch 10.5s  {"pop": [1, 0.371, "lowerleg01.L", 1], "amp": 0.366, "rot": 0, "lost": [], "ej": 0}
+<f> decline-crunch {"arm": {}, "line": [], "bar": [], "solid": [[41, 8, 0.0, "bench", "lowerleg01.L"], [40, 7, 0.0, "bench", "lowerleg01.R"], [16, 1, 0.0, "bench", "lowerleg02.L"], [15, 1, 0.0, "bench", "lowerleg02.R"], [13, 2, 0.57, "bench", "pelvis.L"], [8, 2, 0.0, "bench", "pelvis.R"]]}
+[f] pallof-press 3.4s  {"pop": [0, 0.146, "toe1-1.L", 0], "amp": 0.265, "rot": [1, 0.933, "wrist.R", 2], "lost": [], "ej": 0}
+<f> pallof-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] v-up 2.0s  {"pop": 0, "amp": 1.539, "rot": [1, 0.804, "foot.L", 6], "lost": [], "ej": 0}
+<f> v-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] hanging-pike 3.6s  {"pop": [0, 0.038, "wrist.L", 0], "amp": 1.886, "rot": 0, "lost": [], "ej": 0}
+<f> hanging-pike {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] landmine-rotation 2.2s  {"pop": [0, 0.854, "toe1-1.L", 0], "amp": 0.806, "rot": 0, "lost": [], "ej": 0}
+<f> landmine-rotation {"arm": {}, "line": [], "bar": [], "solid": [[21, 10, 0.31, "landmine_bar", "lowerarm02.L"], [19, 12, 0.63, "landmine_bar", "lowerarm02.R"]]}
+[f] medicine-ball-slam 2.7s  {"pop": [0, 0.435, "toe1-1.L", 0], "amp": 1.731, "rot": 0, "lost": [], "ej": 0}
+<f> medicine-ball-slam {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] kettlebell-thruster 6.9s  {"pop": [0, 0.371, "foot.L", 0], "amp": 1.143, "rot": 0, "lost": [], "ej": 0}
+<f> kettlebell-thruster {"arm": {}, "line": [], "bar": [], "solid": [[39, 20, 0.63, "kettlebell", "lowerarm01.L"], [39, 19, 0.63, "kettlebell", "lowerarm01.R"], [30, 14, 0.2, "kettlebell", "upperarm01.R"], [30, 14, 0.2, "kettlebell", "upperarm01.L"], [23, 12, 0.75, "kettlebell", "lowerarm02.L"], [23, 13, 0.75, "kettlebell", "lowerarm02.R"], [11, 1, 0.0, "kettlebell", "upperarm02.L"], [8, 4, 0.07, "kettlebell", "upperarm02.R"]]}
+[f] turkish-get-up 21.6s  {"pop": [1, 0.098, "lowerarm01.L", 11], "amp": 1.8, "rot": [25, 0.331, "upperarm01.L", 35], "lost": [], "ej": 0}
+<f> turkish-get-up {"arm": {}, "line": [], "bar": [], "solid": [[20, 11, 0.0, "kettlebell", "lowerarm01.R"], [19, 11, 0.0, "kettlebell", "lowerarm02.R"]]}
+[f] power-clean 10.5s  {"pop": [3, 0.669, "finger3-3.L", 119], "amp": 1.157, "rot": [4, 0.481, "wrist.R", 20], "lost": [], "ej": 0}
+<f> power-clean {"arm": {}, "line": [], "bar": [], "solid": [[7, 11, 0.63, "barbell", "breast.R"]]}
+[f] cat-cow-stretch 36.5s  {"pop": [0, 0.371, "foot.L", 0], "amp": 0.13, "rot": 0, "lost": [], "ej": 0}
+<f> cat-cow-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 204s
