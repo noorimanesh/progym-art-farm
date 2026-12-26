@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.4637612725888057e-13,
+   "gap_min": -1.881570339202881,
+   "gap_max": 0.55796255543828
+  },
+  "R": {
+   "slide": 1.4637612725888057e-13,
+   "gap_min": -1.881570339202881,
+   "gap_max": 0.55796255543828
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "81c59f239897318f",
+ "view": [
+  2.0,
+  22.0
+ ],
+ "key": "sissy-squat",
+ "name_en": "Sissy Squat",
+ "template": "squat",
+ "gender": "f",
+ "seconds": 118.9,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 89777,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -6.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": ".5@0.50",
+ "pose_hash": "a5d10addcad1e27f",
+ "view": [
+  -50.0,
+  8.0
+ ],
+ "key": "star-jump",
+ "name_en": "Star Jump",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 164.4,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 106528,
+ "frames": 48,
+ "unique": 48
+}
