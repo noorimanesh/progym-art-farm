@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:121mm"
+ ],
+ "grip_mm": 121.2,
+ "feet": {
+  "L": {
+   "slide": 4.163336342344337e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 4.163336342344337e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "ab1d38f1175de3bd",
+ "bar_moved_mm": 121.5,
+ "view": [
+  -45.0,
+  8.0
+ ],
+ "key": "reverse-cable-curl",
+ "name_en": "Reverse Cable Curl",
+ "template": "barbell_curl",
+ "gender": "f",
+ "seconds": 136.0,
+ "pose_seconds": 4.8,
+ "quality": 27,
+ "bytes": 78182,
+ "frames": 48,
+ "unique": 25
+}

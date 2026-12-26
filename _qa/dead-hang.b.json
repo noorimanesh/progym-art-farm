@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 380.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.69,
+ "thumb": "end@1.00",
+ "pose_hash": "fbad2232f2ca8636",
+ "view": [
+  -135.0,
+  22.0
+ ],
+ "key": "dead-hang",
+ "name_en": "Dead Hang",
+ "template": "pull_up",
+ "gender": "m",
+ "seconds": 115.8,
+ "pose_seconds": 1.1,
+ "quality": 27,
+ "bytes": 46586,
+ "frames": 48,
+ "unique": 25
+}
