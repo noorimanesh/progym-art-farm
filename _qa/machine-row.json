@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "end@1.00",
+ "pose_hash": "6e67f23bfd55b71c",
+ "view": [
+  90,
+  7
+ ],
+ "key": "machine-row",
+ "name_en": "Machine Row",
+ "template": "machine_row",
+ "gender": "m",
+ "seconds": 219.2,
+ "pose_seconds": 1.3,
+ "quality": 27,
+ "bytes": 77706,
+ "frames": 48,
+ "unique": 25
+}

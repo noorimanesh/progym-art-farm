@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "support:-45mm",
+  "floor:-47mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -45.2,
+ "floor_mm": -47.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "86ecb96fce4d512b",
+ "view": [
+  30.0,
+  24.0
+ ],
+ "key": "pancake",
+ "name_en": "Pancake",
+ "template": "seated_forward_bend",
+ "gender": "f",
+ "seconds": 289.1,
+ "pose_seconds": 22.0,
+ "quality": 27,
+ "bytes": 118628,
+ "frames": 48,
+ "unique": 25
+}
