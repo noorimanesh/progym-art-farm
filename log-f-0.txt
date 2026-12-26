@@ -1,0 +1,55 @@
+[f] suspension-push-up-plus 14.0s  {"pop": [2, 0.435, "wrist.L", 3], "amp": 0.422, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> suspension-push-up-plus {"arm": {"L": [0.28, 22, 1.0, "finger2-3.L", "upperleg01.L"], "R": [0.28, 22, 1.0, "finger2-3.R", "upperleg01.R"]}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-push-up 10.2s  {"pop": [0, 0.629, "foot.L", 0], "amp": 0.257, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> balance-trainer-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-wide-push-up 10.6s  {"pop": [0, 0.017, "finger3-3.L", 3], "amp": 0.255, "rot": [0, 0.017, "wrist.L", 2], "lost": [], "ej": 0, "far": {}}
+<f> balance-trainer-wide-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-narrow-push-up 9.3s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.254, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> balance-trainer-narrow-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-dome-push-up 11.7s  {"pop": [0, 0.854, "foot.L", 0], "amp": 0.278, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> balance-trainer-dome-push-up {"arm": {}, "line": [], "bar": [], "solid": [[16, 34, 1.0, "bosu", "breast.R"]]}
+[f] balance-trainer-incline-push-up 10.0s  {"pop": [0, 0.067, "finger3-3.L", 0], "amp": 0.255, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> balance-trainer-incline-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-spiderman-push-up 5.5s  {"pop": [0, 0.629, "foot.L", 0], "amp": 1.003, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> balance-trainer-spiderman-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-stability-ball-push-up 24.1s  {"pop": [0, 0.25, "finger3-3.L", 0], "amp": 0.293, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> balance-trainer-stability-ball-push-up {"arm": {}, "line": [], "bar": [], "solid": [[25, 10, 1.0, "stability_ball", "upperleg02.L"], [25, 10, 1.0, "stability_ball", "upperleg02.R"], [19, 13, 0.37, "stability_ball", "lowerleg01.L"], [19, 13, 0.37, "stability_ball", "lowerleg01.R"], [12, 3, 0.0, "stability_ball", "lowerleg02.L"], [12, 3, 0.0, "stability_ball", "lowerleg02.R"]]}
+[f] around-the-worlds 5.5s  {"pop": 0, "amp": 1.044, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> around-the-worlds {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] leg-raise-with-dumbbell-pull-over 11.5s  {"pop": 0, "amp": 0.969, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> leg-raise-with-dumbbell-pull-over {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] hug-a-ball 4.0s  {"pop": [1, 0.196, "root", 1], "amp": 0.056, "rot": [0, 0.196, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> hug-a-ball {"arm": {}, "line": [], "bar": [], "solid": [[12, 9, 0.93, "stability_ball", "lowerarm01.L"], [12, 8, 0.93, "stability_ball", "lowerarm01.R"]]}
+[f] crab-pose 3.2s  {"pop": [0, 0.103, "foot.L", 0], "amp": 0.283, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> crab-pose {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] foam-roll-chest 3.5s  {"pop": 0, "amp": 0.173, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> foam-roll-chest {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-medicine-ball-chest-pass 19.4s  {"pop": [1, 0.033, "head", 3], "amp": 0.258, "rot": 0, "lost": [["medball", "mb", 0.5], ["medball", "p_mb", 0.5]], "ej": 0, "far": {}}
+<f> partner-medicine-ball-chest-pass {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-standing-chest-press 26.6s  {"pop": [0, 0.309, "foot.R", 0], "amp": 0.363, "rot": [0, 0.962, "upperleg01.R", 0], "lost": [], "ej": 0, "far": {}}
+<f> partner-standing-chest-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-rolling-ball-push-up 43.7s  {"pop": [9, 0.021, "lowerarm01.R", 61], "amp": 0.319, "rot": [2, 0.021, "lowerarm02.R", 16], "lost": [], "ej": 0, "far": {}}
+<f> partner-rolling-ball-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-push-up-reach 90.2s  {"pop": [0, 0.768, "lowerarm01.L", 41], "amp": 0.572, "rot": [9, 0.915, "wrist.L", 11], "lost": [], "ej": 0, "far": {}}
+<f> partner-push-up-reach {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-wheelbarrow-push-up 12.1s  {"pop": [0, 0.196, "wrist.L", 0], "amp": 0.333, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> partner-wheelbarrow-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] step-up 8.7s  {"pop": [0, 0.017, "lowerarm01.L", 2], "amp": 0.862, "rot": [0, 0.25, "upperleg01.L", 5], "lost": [], "ej": 0, "far": {}}
+<f> step-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] kneeling-squat 8.3s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.292, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> kneeling-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-rear-glute-raise 15.4s  {"pop": 0, "amp": 0.407, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> balance-trainer-rear-glute-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-banded-reverse-leg-raise 14.8s  {"pop": [0, 0.103, "root", 1], "amp": 0.22, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> partner-banded-reverse-leg-raise {"arm": {"R": [0.002, 1, 0.43, "finger1-3.R", "levator06.R"]}, "line": [], "bar": [], "solid": []}
+[f] box-drop 18.2s  {"pop": [0, 0.692, "foot.L", 0], "amp": 1.261, "rot": [0, 0.985, "upperarm01.L", 1], "lost": [], "ej": 0, "far": {"footL": [57, 0.785]}}
+<f> box-drop {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] mini-band-standing-hip-extension 16.7s  {"pop": [0, 0.897, "lowerleg01.R", 0], "amp": 0.321, "rot": [0, 0.897, "upperleg01.R", 0], "lost": [], "ej": 0, "far": {}}
+<f> mini-band-standing-hip-extension {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] straight-leg-kickback 20.3s  {"pop": 0, "amp": 0.377, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> straight-leg-kickback {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-glute-bridge 6.4s  {"pop": [0, 0.103, "foot.L", 0], "amp": 0.345, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> suspension-glute-bridge {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] smith-machine-glute-bridge 5.7s  {"pop": [0, 0.103, "toe1-1.L", 0], "amp": 0.298, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> smith-machine-glute-bridge {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 429s
