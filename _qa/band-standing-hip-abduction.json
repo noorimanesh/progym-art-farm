@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 3.925231146709438e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "5e4b939c1e6fc283",
+ "view": [
+  6.0,
+  8.0
+ ],
+ "key": "band-standing-hip-abduction",
+ "name_en": "Band Standing Hip Abduction",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 213.5,
+ "pose_seconds": 9.6,
+ "quality": 27,
+ "bytes": 82166,
+ "frames": 48,
+ "unique": 25
+}
