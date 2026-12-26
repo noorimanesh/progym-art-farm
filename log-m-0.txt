@@ -1,0 +1,55 @@
+[m] kettlebell-halo 13.0s  {"pop": [1, 0.584, "root", 1], "amp": 0.644, "rot": [0, 0.584, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> kettlebell-halo {"arm": {"L": [0.011, 13, 0.01, "lowerarm01.L", "spine02"], "R": [0.011, 14, 0.99, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-overhead-press 4.3s  {"pop": [1, 0.933, "root", 1], "amp": 0.735, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> kettlebell-overhead-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] handstand-push-up 2.9s  {"pop": 0, "amp": 0.251, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> handstand-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lean-away-lateral-raise 3.5s  {"pop": 0, "amp": 0.952, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> lean-away-lateral-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-face-pull 12.0s  {"pop": [0, 0.854, "head", 1], "amp": 0.479, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> band-face-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-y-raise 8.2s  {"pop": [0, 0.017, "foot.L", 0], "amp": 1.183, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> cable-y-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] trap-bar-shrug 6.5s  {"pop": [5, 0.017, "lowerarm01.L", 9], "amp": 0.08, "rot": [1, 0.017, "lowerarm02.L", 2], "lost": [], "ej": 0, "far": {"handL": [59, 1.0], "handR": [59, 1.0]}}
+<m> trap-bar-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] overhead-carry 7.3s  {"pop": 0, "amp": 0.38, "rot": [0, 0.479, "upperleg01.R", 1], "lost": [], "ej": 0, "far": {}}
+<m> overhead-carry {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] windmill 9.1s  {"pop": [0, 0.983, "foot.L", 0], "amp": 0.673, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> windmill {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-windmill 9.9s  {"pop": [0, 0.983, "foot.L", 0], "amp": 0.673, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> kettlebell-windmill {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dowel-windmill 8.4s  {"pop": [0, 0.983, "foot.L", 0], "amp": 0.673, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> dowel-windmill {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-hip-drop 9.2s  {"pop": 0, "amp": 0.162, "rot": 0, "lost": [], "ej": [20, 0.75, "_seg:strap", "cr11_8", 24], "far": {}}
+<m> suspension-hip-drop {"arm": {}, "line": [[60, 30, 0.02, "strap"]], "bar": [], "solid": []}
+[m] suspension-leg-raise 4.9s  {"pop": 0, "amp": 1.236, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> suspension-leg-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] leg-raises-with-stability-ball 27.1s  {"pop": 0, "amp": 1.123, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> leg-raises-with-stability-ball {"arm": {}, "line": [], "bar": [], "solid": [[20, 5, 1.0, "stability_ball", "lowerleg01.R"], [19, 6, 1.0, "stability_ball", "lowerleg01.L"]]}
+[m] mini-band-leg-raise 14.6s  {"pop": 0, "amp": 1.196, "rot": 0, "lost": [], "ej": [1, 0.038, "_seg:band", "mb1_19", 27], "far": {}}
+<m> mini-band-leg-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] vertical-leg-raise 3.0s  {"pop": [1, 0.983, "root", 1], "amp": 1.309, "rot": [1, 0.854, "foot.L", 10], "lost": [], "ej": 0, "far": {}}
+<m> vertical-leg-raise {"arm": {}, "line": [], "bar": [], "solid": [[19, 11, 0.63, "captain_station", "lowerarm01.L"], [19, 11, 0.63, "captain_station", "lowerarm01.R"]]}
+[m] hanging-oblique-knee-raise 3.4s  {"pop": [0, 0.75, "finger3-3.L", 0], "amp": 1.239, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> hanging-oblique-knee-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] hip-lift-march 3.8s  {"pop": [0, 0.067, "toe1-1.L", 0], "amp": 0.777, "rot": [2, 0.565, "upperleg01.L", 9], "lost": [], "ej": 0, "far": {}}
+<m> hip-lift-march {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] hanging-windshield-wiper 15.1s  {"pop": [0, 0.716, "finger3-3.R", 1], "amp": 0.588, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> hanging-windshield-wiper {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-pike 10.0s  {"pop": 0, "amp": 0.484, "rot": [2, 0.5, "wrist.L", 2], "lost": [], "ej": 0, "far": {}}
+<m> suspension-pike {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] stability-ball-pike 7.2s  {"pop": [0, 0.038, "finger3-3.L", 0], "amp": 0.416, "rot": [2, 0.565, "wrist.L", 2], "lost": [], "ej": 0, "far": {}}
+<m> stability-ball-pike {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-bird-dog 5.4s  {"pop": [0, 0.435, "finger3-3.L", 0], "amp": 0.838, "rot": [6, 0.933, "upperleg01.L", 11], "lost": [], "ej": 0, "far": {}}
+<m> balance-trainer-bird-dog {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] high-plank-arm-reach 10.1s  {"pop": 0, "amp": 0.924, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> high-plank-arm-reach {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-up-and-down-plank 5.3s  {"pop": [0, 0.804, "foot.L", 0], "amp": 0.307, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> balance-trainer-up-and-down-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-walk-out-plank 31.0s  {"pop": [4, 0.052, "head", 6], "amp": 0.546, "rot": [1, 0.052, "root", 1], "lost": [], "ej": 0, "far": {"footR": [36, 0.909], "footL": [34, 1.0]}}
+<m> balance-trainer-walk-out-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-star-plank-knee-to-elbow 2.8s  {"pop": 0, "amp": 0.889, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> balance-trainer-star-plank-knee-to-elbow {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-traveling-dome-plank 36.9s  {"pop": [5, 0.542, "lowerarm01.L", 125], "amp": 0.288, "rot": [5, 0.042, "upperarm01.L", 10], "lost": [], "ej": 0, "far": {"handL": [112, 0.875], "handR": [110, 0.625]}}
+<m> balance-trainer-traveling-dome-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 275s
