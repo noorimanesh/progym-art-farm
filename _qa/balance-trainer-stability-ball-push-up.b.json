@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 219.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "1ffc46590a569f8f",
+ "view": [
+  258.0,
+  8.0
+ ],
+ "key": "balance-trainer-stability-ball-push-up",
+ "name_en": "Balance Trainer Stability Ball Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 188.2,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 119435,
+ "frames": 48,
+ "unique": 25
+}

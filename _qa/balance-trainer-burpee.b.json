@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:79mm"
+ ],
+ "grip_mm": 78.7,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "0.32@0.32",
+ "pose_hash": "69b1365ee4c6fcdb",
+ "view": [
+  -25.0,
+  8.0
+ ],
+ "key": "balance-trainer-burpee",
+ "name_en": "Balance Trainer Burpee",
+ "template": "x54f",
+ "gender": "m",
+ "seconds": 365.0,
+ "pose_seconds": 7.4,
+ "quality": 27,
+ "bytes": 160717,
+ "frames": 77,
+ "unique": 77
+}

@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:115mm"
+ ],
+ "grip_mm": 114.8,
+ "feet": {
+  "L": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.74@0.74",
+ "pose_hash": "1efa453cbbe436d8",
+ "bar_moved_mm": 114.9,
+ "view": [
+  142.0,
+  8.0
+ ],
+ "key": "romanian-deadlift-to-shrug",
+ "name_en": "Romanian Deadlift to Shrug",
+ "template": "romanian_deadlift",
+ "gender": "m",
+ "seconds": 575.7,
+ "pose_seconds": 11.4,
+ "quality": 27,
+ "bytes": 165284,
+ "frames": 82,
+ "unique": 82
+}
