@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:111mm"
+ ],
+ "grip_mm": 111.2,
+ "feet": {
+  "L": {
+   "slide": 1.249000902703301e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.249000902703301e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.72,
+ "thumb": "start@0.00",
+ "pose_hash": "734dbb00db07e0b6",
+ "bar_moved_mm": 111.4,
+ "view": [
+  135.0,
+  22.0
+ ],
+ "key": "snatch-grip-deadlift",
+ "name_en": "Snatch-Grip Deadlift",
+ "template": "deadlift",
+ "gender": "f",
+ "seconds": 156.2,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 101272,
+ "frames": 48,
+ "unique": 25
+}

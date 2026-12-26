@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:53mm"
+ ],
+ "grip_mm": 53.4,
+ "feet": {
+  "L": {
+   "slide": 7.850462293418876e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.03050768193197736,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.2145268097519872
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "16e78bb53cf3553c",
+ "bar_moved_mm": 22.9,
+ "view": [
+  -128.0,
+  8.0
+ ],
+ "key": "windmill",
+ "name_en": "Windmill",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 86.0,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 77481,
+ "frames": 48,
+ "unique": 25
+}

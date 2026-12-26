@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -7.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.56@0.57",
+ "pose_hash": "3f6729a28e2e2cc2",
+ "view": [
+  -10.0,
+  8.0
+ ],
+ "key": "kneel-to-stand",
+ "name_en": "Kneel to Stand",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 237.8,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 122985,
+ "frames": 67,
+ "unique": 67
+}
