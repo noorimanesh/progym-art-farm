@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 173.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "end@1.00",
+ "pose_hash": "a21b9cd6156111bb",
+ "view": [
+  80.0,
+  10.0
+ ],
+ "key": "machine-squat",
+ "name_en": "Machine Squat",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 236.3,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 121486,
+ "frames": 48,
+ "unique": 25
+}

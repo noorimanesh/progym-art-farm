@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "grip:gripL:126mm"
+ ],
+ "grip_mm": 125.6,
+ "feet": {
+  "L": {
+   "slide": 1.986996825864056e-13,
+   "gap_min": -0.4464776888489725,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.986996825864056e-13,
+   "gap_min": -0.4464776888489725,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.6,
+ "pops": [
+  "lowerleg01.L@0.37:45mm",
+  "lowerleg01.R@0.37:45mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.72,
+ "thumb": "0.74@0.74",
+ "pose_hash": "1781260eb8cc505e",
+ "bar_moved_mm": 130.0,
+ "view": [
+  62,
+  8
+ ],
+ "key": "power-snatch",
+ "name_en": "Power Snatch",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 251.8,
+ "pose_seconds": 9.2,
+ "quality": 27,
+ "bytes": 134734,
+ "frames": 82,
+ "unique": 42
+}

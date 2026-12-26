@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 4.3,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -3.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.25@0.25",
+ "pose_hash": "15e2272db9be7423",
+ "view": [
+  74.0,
+  7.0
+ ],
+ "key": "dumbbell-walking-lunge",
+ "name_en": "Dumbbell Walking Lunge",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 429.1,
+ "pose_seconds": 13.5,
+ "quality": 27,
+ "bytes": 150314,
+ "frames": 77,
+ "unique": 77
+}
