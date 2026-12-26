@@ -445,7 +445,7 @@ def lunge_rot(c, t, L, row):
     k = float(_cyc(t, (0.0, 0.0), (0.30, 1.0), (0.70, 1.0), (1.0, 0.0)))
     tw = float(_cyc(t, (0.0, 0.0), (0.28, 0.0), (0.44, 1.0), (0.54, 1.0), (0.70, 0.0), (1.0, 0.0)))
     kb = "kettlebell" in row["key"]
-    fr = REG["forward_lunge"].fn(c, k, _at(k), dict(row, name_en="Goblet Lunge" if kb else "Bodyweight Lunge", equipment="standing"))
+    fr = REG["forward_lunge"].fn(c, k, _at(k), dict(row, name_en="Bodyweight Lunge", equipment="standing"))
     b0 = fr.build
 
     def build():

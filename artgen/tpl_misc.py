@@ -120,8 +120,8 @@ def dip(c, t, L, row):
     legs = legs_fk((0.05, -0.3, -1), knee=85, kbend=(0, -1, 0), fdir=(0, 0.2, -1))
     eq = [E("dip_station", (0, 0, 0), eid="dip", height=h, gap=gap)]
     if "ring" in n:
-        eq = [seg("ringL", np.array([-gap / 2, 0, 2.6]), np.array([-gap / 2, 0, h + 0.08]), 0.012, "strap"),
-              seg("ringR", np.array([gap / 2, 0, 2.6]), np.array([gap / 2, 0, h + 0.08]), 0.012, "strap")]
+        eq = [E("gym_rings", (s * gap / 2, 0, h + 0.09), eid=f"grip_ring{sd}") for sd, s in SIDES.items()]
+        eq += [seg(f"ring{sd}", np.array([s * gap / 2, 0, 2.6]), np.array([s * gap / 2, 0, h + 0.18]), 0.012, "strap") for sd, s in SIDES.items()]
     if "assisted" in n:     # knees rest on the assistance pad that rises and falls with them
         eq.append(dict(kind="knee_pad", M=np.eye(4), id="kpad", shape={}, bone="lowerleg01.R",
                        bone_pt=c.r.joint("lowerleg01.R") * np.array([0, 1, 1]) + np.array([0, 0.0, -0.06])))

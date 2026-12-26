@@ -263,7 +263,7 @@ def alt_swing(c, t, L, row):
 
 
 # ================================================================== jumps from place to place
-def _jumps(c, t, st, low=0.80, apex=0.10, t0=0.36, t1=0.80, lean=(24, 6), ua=((0.15, -0.45, -0.85), (0.15, 0.60, 0.25)), el=(20, 30), clear=0.09, equip=(), arms=None):
+def _jumps(c, t, st, low=0.80, apex=0.10, t0=0.36, t1=0.80, lean=(24, 6), ua=((0.15, -0.45, -0.85), (0.15, 0.60, 0.25)), el=(20, 30), clear=0.09, equip=(), arms=None, glide=0.5):
     """Jumps from station to station and round again (cycle).  A station is the lowest point of a crouch: fL, fR (feet), p (pelvis x, y),
     hL, hR (heels up), z (pelvis height).  The legs stretch, both feet leave the floor at t0 and land at t1 on the toes; what flies
     keeps its speed over the ground and follows a throw in height."""
@@ -278,7 +278,7 @@ def _jumps(c, t, st, low=0.80, apex=0.10, t0=0.36, t1=0.80, lean=(24, 6), ua=((0
     pa, pb = np.asarray(A["p"], float), np.asarray(B["p"], float)
     pxy = _pch(h, [(0.0, pa), (t0, pa + 0.16 * (pb - pa)), (t1, pb - 0.08 * (pb - pa)), (1.0, pb)])
     f = min(1.0, max(0.0, (h - t0) / (t1 - t0)))
-    fs = 0.5 * f + 0.5 * f * f * (3 - 2 * f)
+    fs = glide * f + (1 - glide) * f * f * (3 - 2 * f)
     kv = dict(pz=_pch(h, zt), px=float(pxy[0]), py=float(pxy[1]), pitch=_pch(h, [(0.0, lean[0]), (t0, lean[1]), (t1, lean[1] + 5.0), (1.0, lean[0])]))
     for sd in "LR":
         a, b = np.asarray(A["f" + sd], float), np.asarray(B["f" + sd], float)
@@ -323,14 +323,14 @@ def bt_front_back(c, t, L, row):
 @x("balance-trainer-toe-tap")
 def bt_toe_tap(c, t, L, row):
     """Facing the dome, the toes of one foot tap its top; a quick skip changes the feet (cycle)."""
-    w, y, z = c.hw * 0.55, 0.36 * c.S, c.pz
-    A = dict(fL=(-w, 0, 0), fR=(w * 0.7, y, DOME), hR=26, p=(-0.3 * w, 0.03), z=z * 0.95)
-    B = dict(fL=(-w * 0.7, y, DOME), fR=(w, 0, 0), hL=26, p=(0.3 * w, 0.03), z=z * 0.95)
+    w, y, z = c.hw * 0.55, 0.43 * c.S, c.pz
+    A = dict(fL=(-w, 0, 0), fR=(w * 0.7, y, DOME + 0.032), hR=26, p=(-0.3 * w, 0.03), z=z * 0.95)
+    B = dict(fL=(-w * 0.7, y, DOME + 0.032), fR=(w, 0, 0), hL=26, p=(0.3 * w, 0.03), z=z * 0.95)
     n = 4
     a = (t % 1.0) * n % 2.0
     k = 0.5 - 0.5 * math.cos(math.pi * a)                                # 0: right foot on the dome, 1: left foot
     arms = {sd: arm_fk(tuple(_turn((0.15, 0.40, -0.85), (0.15, -0.45, -0.85), k if sd == "L" else 1 - k)), elbow=85, sides=sd)[sd] for sd in "LR"}
-    return _jumps(c, t, [A, B, A, B], apex=0.02, t0=0.24, t1=0.82, lean=(6, 5), clear=0.05, arms=arms, equip=[E("bosu", (0, y + 0.05, 0), eid="bosu")])
+    return _jumps(c, t, [A, B, A, B], apex=0.02, t0=0.24, t1=0.82, lean=(6, 5), clear=0.115, arms=arms, equip=[E("bosu", (0, y + 0.05, 0), eid="bosu")])
 
 
 @x("balance-trainer-alternating-lunge-jump")

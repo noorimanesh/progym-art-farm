@@ -396,7 +396,7 @@ def shrug(c, t, L, row):
     e = L(0, 22)
     clav = {"L": (e, -3), "R": (e, -3)}
     behind = "behind" in n
-    if "dumbbell" in n or "kettlebell" in n or "cable" in n or "machine" in n or "trap" in n:
+    if "smith" not in n and ("dumbbell" in n or "kettlebell" in n or "cable" in n or "machine" in n or "trap" in n):
         arms = arm_fk((0.17, 0.0, -1), elbow=6, thumb="fwd", curl=0.9)
         eq = [H("kettlebell" if "kettlebell" in n else "dumbbell", sd, "kb" if "kettlebell" in n else "db")
               for sd in "LR"] if "trap" not in n else [H("trapbar", "C", "bar", eid="trap")]
@@ -404,7 +404,7 @@ def shrug(c, t, L, row):
         arms = arm_fk((0.12, -0.12 if behind else 0.1, -1), elbow=6, thumb="pro", curl=0.9)
         eq = [H("barbell", "C", "bar", eid="bar")]
     if "smith" in n:
-        eq.append(E("smith", (0, 0.1, 0), eid="smith"))
+        eq.append(E("smith", (0, -0.12 if behind else 0.1, 0), eid="smith"))
     if "cable" in n:      # D-handles on low cables from both sides
         eq = [H("d_handle", sd, "db") for sd in "LR"]
         for sd in "LR":

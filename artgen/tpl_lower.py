@@ -564,7 +564,7 @@ def calf_raise(c, t, L, row):
     if single:
         legs["L"] = dict(thigh=np.array([-0.05, -0.15, -1]), knee=70, kbend=np.array([0, -1, 0]))
     hold = "none"
-    eq = [E("calf_block", (0, c.ball_y - 0.05, 0), eid="block")] if block else []
+    eq = [E("calf_block", (0, c.ball_y + 0.075, 0), eid="block")] if block else []          # the balls of the feet on its edge, the heels free
     if "dumbbell" in n:
         hold = "db_side"
     elif "kettlebell" in n:

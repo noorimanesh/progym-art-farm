@@ -578,9 +578,13 @@ def hip_machine(**_):
     """Seated abductor/adductor: user sits facing +Y on seat at origin."""
     g = Geo()
     g.box(PAD, (0, 0, 0.5), (0.45, 0.42, 0.08))
-    g.box(PAD, (0, -0.25, 0.85), (0.45, 0.08, 0.6), rx(-20))
+    g.box(PAD, (0, -0.323, 0.865), (0.45, 0.08, 0.6), rx(19.3))
     g.box(FRAME, (0, 0.1, 0.03), (0.9, 1.1, 0.06))
     g.cyl(FRAME, (0, 0, 0.46), (0, 0, 0.06), 0.045)
+    for s in (-1, 1):                                               # the grips beside the seat
+        g.cyl(FRAME, (s * 0.20, -0.115, 0.485), (s * 0.27, -0.125, 0.52), 0.013)
+        g.cyl(FRAME, (s * 0.20, 0.035, 0.485), (s * 0.27, 0.030, 0.52), 0.013)
+        g.cyl(RUBBER, (s * 0.27, -0.13, 0.52), (s * 0.27, 0.035, 0.52), 0.016)
     return g
 
 
@@ -972,6 +976,13 @@ def cone(h=0.23, **_):
     g = Geo()
     g.box(CONE, (0, 0, 0.006), (0.2, 0.2, 0.012))
     g.cyl(CONE, (0, 0, 0.012), (0, 0, h), 0.075, n=20, r1=0.012)
+    return g
+
+
+def floor_line(length=1.3, **_):
+    """A strip of dark tape on the floor, along X."""
+    g = Geo()
+    g.box(RUBBER, (0, 0, 0.0015), (length, 0.055, 0.003))
     return g
 
 

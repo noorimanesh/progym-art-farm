@@ -838,13 +838,13 @@ def good_morning(c, t, L, row, prev):
         return prev(c, t, L, row)
     dome = 0.21
     T1 = c.r.dims["R"]["T1"]
-    knee = dict(thigh=np.array([0.06, -0.02, -1]), knee=62, kbend=np.array([0, -1, 0.0]),
+    knee = dict(thigh=np.array([0.06, -0.02, -1]), knee=86, kbend=np.array([0, -1, 0.0]),
                 fdir=np.array([0, -1, -0.6]), fup=np.array([0, 0.3, 1]))
     front = c.foot(-c.hw * 0.5, 0.5 * c.S, 4, -30, 0.083)
     front["surf"] = 0.0          # toes up: the heel is on the floor
     legs = {"R": knee, "L": front}
     eq = [E("bosu", (c.hw * 0.5, -0.03, 0), eid="bosu", dyn=True), E("mat", (0, 0.0, 0), eid="mat")]
-    return c.stand(legs, pz=dome + T1 - 0.04, py=0.0, pel=(L(4, 50), 0, 0), spine=(L(0, 4), 0, 0),
+    return c.stand(legs, pz=dome + T1 + 0.012, py=0.0, pel=(L(4, 50), 0, 0), spine=(L(0, 4), 0, 0),
                    neck=(L(0, -18), 0, 0), hold="head", balance=None, reach=True, planted=["L"], equip=eq)
 
 

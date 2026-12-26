@@ -249,7 +249,7 @@ def _bt_burpee(c, t, L, row, push):
     """Balance trainer burpee: the trainer held by its edges overhead (dome down), set on the floor in a squat,
     feet jumped back to a plank with the hands on its edges (a push-up), feet jumped in, stand and lift it."""
     S, w, H0 = c.S, c.hw * 0.6, 0.222
-    hy = 0.36 * S
+    hy = 0.44 * S
     fb = hy - 1.38 * S
     edge = {sd: (SIDES[sd] * 0.29, hy, H0 + 0.004) for sd in "LR"}
     up = dict(uL=(0.25, 0.05, 1.0), uR=(0.25, 0.05, 1.0), mL=0.0, mR=0.0, el=8)
@@ -263,11 +263,12 @@ def _bt_burpee(c, t, L, row, push):
                **dict(_over(c, hy, 72, H0 + c.straight(k=0.97))))
     mid["pz"] += 0.12
     lift = dict(stand, pz=c.pz * 0.8, pitch=30, uL=(0.2, 0.8, 0.0), uR=(0.2, 0.8, 0.0), el=10)
-    K = [(0.0, stand), (0.12, lift), (0.22, dict(squat, palm=0.0)), (0.27, dict(squat, palm=1.0)), (0.33, mid), (0.40, plank)]
+    reach = dict(stand, pz=c.pz * 0.69, py=-0.10 * S, pitch=54, neck=-26, hL=6, hR=6, uL=(0.2, 1.0, -0.40), uR=(0.2, 1.0, -0.40), el=6)       # the trainer passes in front of the knees
+    K = [(0.0, stand), (0.09, lift), (0.150, reach), (0.225, dict(squat, palm=0.0)), (0.27, dict(squat, palm=1.0)), (0.33, mid), (0.40, plank)]
     if push:
         K += [(0.50, bottom), (0.60, plank)]
     t_in = K[-1][0] + 0.1
-    K += [(t_in - 0.05, mid), (t_in, dict(squat, palm=1.0)), (t_in + 0.06, dict(squat, palm=0.0)),
+    K += [(t_in - 0.05, mid), (t_in, dict(squat, palm=1.0)), (t_in + 0.045, dict(squat, palm=0.0)), (t_in + 0.125, reach),
           (min(0.9, t_in + 0.2), lift), (1.0, stand)]
     K = _mirror_u(_seq_defaults(K, c))
     kv = _interp(K, t)

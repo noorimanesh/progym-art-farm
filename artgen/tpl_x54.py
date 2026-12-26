@@ -917,7 +917,7 @@ def donkey_calf(c, t, L, row):
         return np.array([SIDES[sd] * 0.2, 0.95 * c.S, 0.47])
     arms = arm_ik(hand, (-1, 0.2, 0), (0.2, -1, 0.2), key="palm", curl=0.1, fing=(0, 1, 0))
     return c.stand(legs, hk=0.97, pel=(78, 0, 0), neck=(-20, 0, 0), arms=arms, balance=None, reach=True,
-                   equip=[E("step", (0, 0.04, 0), eid="step", height=sh), E("bench", (0, 1.05 * c.S, 0), R=rz(90), eid="bench")])
+                   equip=[E("plyo_box", (0, 2 * c.ball_y + 0.06 + 0.080, 0), eid="step", size=(0.55, 0.30, sh)), E("bench", (0, 1.05 * c.S, 0), R=rz(90), eid="bench")])
 
 
 @x("shoulder-dislocates")
@@ -1209,22 +1209,17 @@ def reach_open(c, t, L, row):
 
 @x("front-rack-stretch")
 def front_rack_stretch(c, t, L, row):
-    """Facing a wall, the right elbow high on the wall with that palm behind the shoulder, the left hand on the
-    elbow: the chest leans gently toward the wall."""
+    """Facing a wall, the right elbow high on the wall with that palm behind the shoulder, the left palm on
+    the wall: the chest leans gently toward the wall."""
     k = L(0.0, 1.0)
     wy = 0.3 * c.S
     armR = {"R": lambda D, Hp, c_: dict(ua=unit(np.array([0.15, 0.35, 1.0])), elbow=150, bend=unit(np.array([-0.2, -1, -0.2])), thumb="up", curl=0.3)}
 
-    def on_elbow(D, Hp, c_, sd):                 # the arm is not drawn yet: where the elbow will be
-        R0 = D[c.r.bi("spine01")]
-        e = fam.shoulder(D, Hp, c, "R") + R0 @ unit(np.array([0.15, 0.35, 1.0])) * c.r.dims["R"]["L1"]
-        return e + R0 @ (np.array([-0.050, 0.030, -0.035]) * c.S)
-    armL = arm_ik(on_elbow, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.0, 0.3, 1.0]), (0.15, 1.0, -0.45), key="palm", curl=0.45,
-                  fing=lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.75, 0.65, 0.1]), sides="L")
+    armL = arm_ik(lambda D, Hp, c_, sd: np.array([-0.24 * c.S, wy - 0.02 - 0.012, fam.shoulder(D, Hp, c, "L")[2] - 0.03]), (-1.0, 0.0, 0.1), (0.75, -0.35, -0.9), key="palm", curl=0.08, fing=(0.1, 0.12, 1.0), sides="L")
     legs = c.feet(w=c.hw * 0.9, toe=8, y=-0.17)
-    fr = c.stand(legs, hk=0.985, pel=(L(6, 13), 0, 0), spine=(L(0, 7), 0, 0), arms=dict(armR, **armL), balance=None,
+    fr = c.stand(legs, hk=0.985, pel=(L(5, 9), 0, 0), spine=(L(0, 4), 0, 0), neck=(L(-6, -17), 0, 0), arms=dict(armR, **armL), balance=None,
                  equip=[E("wall", (0, wy - 0.02, 0), R=rz(180), eid="wall")])
-    fr.cons.append(("joint", "lowerarm01.R", 1, wy - 0.02 - 0.062))            # the elbow stays on the wall
+    fr.cons.append(("joint", "lowerarm01.R", 1, wy - 0.02 - 0.075))            # the elbow stays on the wall
     return fr
 
 
@@ -1233,7 +1228,7 @@ def band_crunch(c, t, L, row):
     """Kneeling facing a band anchored high on a door, handles held beside the head: the torso curls down with
     the abs until the elbows near the thighs."""
     k = L(0.0, 1.0)
-    anchor = np.array([0.0, 0.55 * c.S, 2.0])
+    anchor = np.array([0.0, 0.78 * c.S, 2.0])
 
     def g(D, Hp, c_, sd):
         return c.lmk(D, Hp, "forehead") + D[c.r.bi("head")] @ np.array([SIDES[sd] * 0.11, 0.0, -0.06])
@@ -1433,7 +1428,7 @@ def deficit_calf(c, t, L, row):
     armR = arm_ik(lambda D, Hp, c_, sd: np.array([0.45, 0.15, 1.0]), (0, 0, 1), (1, -0.3, -0.5), curl=0.9, sides="R")
     armL = arm_fk((0.12, 0.05, -1), elbow=12, sides="L")
     return c.stand(legs, hk=0.99, px=0.03, pel=(2, 0, 0), arms=dict(armR, **armL), balance=None, reach=True,
-                   equip=[E("step", (0, 0.06, 0), eid="step", height=sh), E("rail", (0.45, 0.25, 0), eid="rail", h=1.0)])
+                   equip=[E("plyo_box", (0, c.ball_y + 0.05 - 0.035 + 0.15, 0), eid="step", size=(0.60, 0.30, sh)), E("rail", (0.47, 0.30, 0), eid="rail", h=1.0)])
 
 
 # ================================================================== cardio machines
@@ -1826,10 +1821,10 @@ def bt_rev_hyper(c, t, L, row):
     """Face down over the dome with the hips on top and the forearms on the floor: the straight legs lift to body level
     and lower."""
     k = L(0.0, 1.0)
-    legs = legs_fk((0.0, -0.95, -0.3 + 0.42 * k), knee=4, kbend=(0, 0, 1), fdir=(0, 0, -1))
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2, 0.62, 0.004]), (-1, 0.2, 0), (0.3, -1, 0.3), key="palm", curl=0.1, fing=(0, 1, 0))
-    return fam.floor_body(c, pitch=72, legs=legs, arms=arms, py=0.0, pz=DOME + 0.12, equip=[MAT(0.0), E("bosu", (0, 0.0, 0), eid="bosu")],
-                          settle=[("plane", np.array([0, 0.0, DOME]), Z, X, 0.15, Y, 0.15, 0.01, "pelvis")])
+    legs = legs_fk((0.0, -0.95, -0.36 + 0.54 * k), knee=4, kbend=(0, 0, 1), fdir=(0, -0.3 - 0.4 * k, -1))
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2, 0.66, 0.004]), (-1, 0.2, 0), (0.3, -1, 0.3), key="palm", curl=0.1, fing=(0, 1, 0))
+    return fam.floor_body(c, pitch=72, legs=legs, arms=arms, py=0.0, pz=DOME + 0.12, equip=[MAT(0.0), E("bosu", (0, 0.17, 0), eid="bosu")],
+                          settle=[("plane", np.array([0, 0.17, DOME]), Z, X, 0.12, Y, 0.11, 0.012)])
 
 
 @x("suspension-sprinter-start")
