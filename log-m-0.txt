@@ -1,0 +1,29 @@
+[m] ez-bar-reverse-grip-curl 6.1s  {"pop": [1, 0.983, "root", 1], "amp": 0.616, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] ez-bar-reverse-close-grip-curl 6.8s  {"pop": [1, 0.983, "root", 1], "amp": 0.616, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] reverse-dumbbell-curl 7.3s  {"pop": [1, 0.983, "root", 1], "amp": 0.674, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] band-hammer-curl 5.1s  {"pop": [1, 0.983, "root", 1], "amp": 0.669, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] mini-band-kneeling-biceps-curl 6.3s  {"pop": 0, "amp": 0.676, "rot": 0, "lost": [], "ej": 0}
+[m] single-arm-cable-biceps-curl 5.7s  {"pop": [1, 0.897, "root", 1], "amp": 0.664, "rot": [0, 0.897, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] zottman-preacher-curl 19.0s  {"pop": 0, "amp": 0.489, "rot": [0, 0.612, "upperarm01.L", 0], "lost": [], "ej": 0}
+[m] biceps-curl-to-shoulder-press 13.2s  {"pop": [1, 0.629, "head", 8], "amp": 1.227, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-hammer-curl-to-front-press 8.4s  {"pop": [0, 0.067, "head", 1], "amp": 1.333, "rot": [4, 0.854, "wrist.L", 13], "lost": [], "ej": 0}
+[m] dumbbell-no-money-curl 7.1s  {"pop": [1, 0.962, "root", 1], "amp": 0.404, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] isometric-biceps-hold 6.9s  {"pop": [1, 0.103, "root", 1], "amp": 0.084, "rot": [0, 0.103, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] wide-grip-pull-up 4.1s  {"pop": [0, 0.146, "finger3-3.L", 0], "amp": 0.571, "rot": 0, "lost": [], "ej": 0}
+[m] v-bar-pull-up 5.9s  {"pop": [1, 0.017, "wrist.L", 3], "amp": 0.588, "rot": 0, "lost": [], "ej": 0}
+[m] mixed-grip-pull-up 4.4s  {"pop": [0, 0.038, "finger3-3.L", 0], "amp": 0.591, "rot": 0, "lost": [], "ej": 0}
+[m] archer-pull-up 3.3s  {"pop": [3, 0.017, "finger3-3.R", 5], "amp": 0.468, "rot": 0, "lost": [], "ej": 0}
+[m] butterfly-pull-up 8.3s  {"pop": [0, 0.062, "finger3-3.L", 0], "amp": 0.527, "rot": 0, "lost": [], "ej": 0}
+[m] band-wide-grip-pull-up 9.9s  {"pop": [0, 0.146, "finger3-3.L", 0], "amp": 0.501, "rot": 0, "lost": [], "ej": [2, 0.103, "_seg:band", "ov_bandA", 34]}
+[m] band-negative-pull-up 10.2s  {"pop": [0, 0.996, "finger3-3.L", 0], "amp": 0.502, "rot": 0, "lost": [], "ej": 0}
+[m] assisted-wide-grip-pull-up 15.5s  {"pop": [0, 0.854, "wrist.L", 0], "amp": 0.51, "rot": 0, "lost": [], "ej": 0}
+[m] assisted-neutral-grip-pull-up 15.7s  {"pop": [0, 0.854, "wrist.L", 0], "amp": 0.51, "rot": 0, "lost": [], "ej": 0}
+[m] assisted-chin-up 16.4s  {"pop": [0, 0.854, "wrist.L", 0], "amp": 0.51, "rot": 0, "lost": [], "ej": 0}
+[m] band-chin-up 17.1s  {"pop": [3, 0.629, "lowerarm01.L", 13], "amp": 0.535, "rot": [1, 0.629, "lowerarm02.L", 3], "lost": [], "ej": 0}
+[m] band-negative-chin-up 9.6s  {"pop": 0, "amp": 0.518, "rot": 0, "lost": [], "ej": 0}
+[m] australian-chin-up 4.0s  {"pop": 0, "amp": 0.392, "rot": 0, "lost": [], "ej": 0}
+[m] rope-climb 4.5s  {"pop": 0, "amp": 0.249, "rot": 0, "lost": [], "ej": 0}
+[m] ez-bar-pjr-pull-over 9.5s  {"pop": [1, 0.209, "root", 1], "amp": 0.75, "rot": [0, 0.821, "wrist.R", 16], "lost": [], "ej": 0}
+[m] ez-bar-pull-over 3.4s  {"pop": [0, 0.067, "foot.L", 0], "amp": 0.916, "rot": 0, "lost": [], "ej": 0}
+[m] band-straight-arm-pulldown 2.8s  {"pop": [0, 0.309, "foot.L", 0], "amp": 1.094, "rot": 0, "lost": [], "ej": 0}
+done 28 in 237s
