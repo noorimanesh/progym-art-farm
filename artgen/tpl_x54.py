@@ -561,6 +561,7 @@ def bt_leg_crossover(c, t, L, row):
         return dict(thigh=R0 @ unit(np.array([-0.45 * q, 0.32 * q, -1.0])), knee=4 + 18 * q, kbend=R0 @ np.array([0, -1, 0]), fdir=R0 @ _toes(q))
     fr = fam.plank(c, down=0.0, hand_w=0.5, hands_h=hh, feet_w=0.24 * c.S, hands_on=True, hip_raise=0.03 * k,
                    equip=[E("mat", (0, -0.4, 0), eid="mat"), E("bosu", (0, 0.0, hh), R=rx(180), eid="bosu")])
+    fr.cons.append(("reach_arms", -Z, ["L", "R"]))
     return fam.leaving(c, fr, k, cross)
 
 
@@ -1182,9 +1183,8 @@ def band_leg_press(c, t, L, row):
     """On the back, a band under both feet with the ends held at the chest: from knees to the chest the legs
     press out and up against it."""
     u = L(0.0, 1.0)
-    a = math.radians(55 - 15 * u)
-    legs = legs_fk((0.06, -0.2 * (1 - u) + math.cos(a) * u, 0.98 * (1 - u) + math.sin(a) * u), knee=120 * (1 - u) + 10,
-                   kbend=(0, 1, -0.3) if u < 0.5 else (0, 0, -1), fdir=(0, 0.2, 1))
+    a = math.radians(102 - 62 * u)                                       # the thigh from over the belly to 40 degrees over the floor
+    legs = legs_fk((0.06, math.cos(a), math.sin(a)), knee=130 - 120 * u, kbend=(0, math.sin(a), -math.cos(a)), fdir=(0, 0.2, 1))
     arms = arm_ik(lambda D, Hp, c_, sd: c.lmk(D, Hp, "chest") + Z * 0.08 + X * SIDES[sd] * 0.12, (0, 1, 0), (1, 0, 0.3), curl=0.9)
     fr = supine_legs(c, legs, arms=arms)
 

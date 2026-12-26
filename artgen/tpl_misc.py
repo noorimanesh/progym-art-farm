@@ -578,39 +578,41 @@ def straddle_fold(c, t, L, row, side=None):
                               equip=[MAT(0.2)])
     s = SIDES[side]
 
-    def tgt(D, Hp, c_, sd):
-        p = along(D, Hp, c_, sd)
-        if sd == side:
-            return p
-        own = 0.425 * (c.J(D, Hp, f"lowerleg01.{sd}") + c.J(D, Hp, f"upperleg02.{sd}")) + 0.15 * c.J(D, Hp, f"foot.{sd}") + Z * 0.092 + Y * 0.06      # each hand starts on its own thigh
-        v = smooth(min(1.0, u / 0.8))
-        q = own * (1 - v) + p * v + np.array([0.0, 0.24, 0.06]) * c.S * math.sin(math.pi * v)
+    def on_leg(D, Hp, sd, leg, w):
+        """The palm of hand sd on that leg, w of the way from the knee to the foot, or as far as the arm reaches."""
+        a = c.J(D, Hp, f"foot.{leg}")
+        k = 0.5 * (c.J(D, Hp, f"lowerleg01.{leg}") + c.J(D, Hp, f"upperleg02.{leg}"))
         sh = fam.shoulder(D, Hp, c, sd)
-        d = q - sh
-        n = float(np.linalg.norm(d))
-        return q if n <= c.Lpf * 0.95 else sh + d / n * c.Lpf * 0.95
-
-    def along(D, Hp, c_, sd):
-        a = c.J(D, Hp, f"foot.{side}")
-        k = 0.5 * (c.J(D, Hp, f"lowerleg01.{side}") + c.J(D, Hp, f"upperleg02.{side}"))
-        sh = fam.shoulder(D, Hp, c, sd)
-        off = Z * 0.092 + Y * 0.06 if sd == side else Z * 0.10 - Y * 0.02
-
-        def at(w):
-            return k * (1 - w) + a * w + off
-        w = 0.15 + 0.85 * u
+        off = X * SIDES[sd] * 0.030 + Y * (0.05 if sd == leg else -0.04)
+        at = lambda q: k * (1 - q) + a * q + off + Z * (0.076 * (1 - q) + 0.052 * q)
         R = c.Lpf * 0.95
-        if np.linalg.norm(at(w) - sh) > R:        # continuous: farthest reachable point along the leg
-            lo, hi = 0.0, w
+        if np.linalg.norm(at(w) - sh) > R:
+            lo, hi = -0.6, w
             for _ in range(20):
                 mid = 0.5 * (lo + hi)
-                if np.linalg.norm(at(mid) - sh) <= R:
-                    lo = mid
-                else:
-                    hi = mid
+                lo, hi = (mid, hi) if np.linalg.norm(at(mid) - sh) <= R else (lo, mid)
             w = lo
         return at(w)
-    arms = arm_ik(tgt, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.4 if sd == side else -0.4 + 1.0 * smooth(min(1.0, u / 0.5)), 0.5]), key="palm", curl=0.4, fing=(0, 1, -0.3))
+
+    def tgt(D, Hp, c_, sd):
+        p = on_leg(D, Hp, sd, side, 0.15 + 0.85 * u)
+        if sd == side:
+            return p
+        own = on_leg(D, Hp, sd, sd, 0.15)                                # each hand starts on its own leg; this one goes over to the other
+        v = smooth(min(1.0, u / 0.8))
+        q = own * (1 - v) + p * v + np.array([0.0, 0.24, 0.06]) * c.S * math.sin(math.pi * v)
+        d = q - fam.shoulder(D, Hp, c, sd)
+        n = float(np.linalg.norm(d))
+        return q if n <= c.Lpf * 0.95 else fam.shoulder(D, Hp, c, sd) + d / n * c.Lpf * 0.95
+
+    def lies(sd):                                                        # palms down on the leg, the fingers along it
+        def f(D, Hp, c_):
+            way = lambda q: unit((c.J(D, Hp, f"foot.{q}") - c.J(D, Hp, f"upperleg01.{q}")) * np.array([1.0, 1.0, 0.0]))
+            v = 1.0 if sd == side else smooth(min(1.0, u / 0.8))
+            tb, fg = fam.lay(Z + X * SIDES[sd] * 0.35, way(sd) * (1 - v) + way(side) * v - Z * 0.10, sd)
+            return dict(palm=tgt(D, Hp, c_, sd), thumb=tb, fing=fg, pole=np.array([SIDES[sd], -0.4 if sd == side else -0.4 + 1.0 * smooth(min(1.0, u / 0.5)), 0.5]), curl=0.25)
+        return f
+    arms = {sd: lies(sd) for sd in "LR"}
     return fam.floor_body(c, pitch=L(-6, 22), yaw=s * L(0, 38), legs=legs, arms=arms,
                           spine=(L(0, 30), s * L(0, 12), s * L(0, 16)), neck=(L(0, 12), 0, 0), equip=[MAT(0.2)])
 
@@ -632,14 +634,16 @@ def seated_forward_bend(c, t, L, row):
         k = 0.5 * (c.J(D, Hp, f"lowerleg01.{sd}") + c.J(D, Hp, f"upperleg02.{sd}"))     # from mid-thigh
         sh = fam.shoulder(D, Hp, c, sd)
         u = L(0, 1)
-        # slide down the shin only as far as the arms reach (shorter athletes stop higher)
-        for _ in range(12):
-            p = k * (1 - u) + a * u + Z * 0.05
-            if np.linalg.norm(p - sh) <= c.Lpf * 0.95 or u <= 0:
-                break
-            u -= 0.08
-        return k * (1 - max(u, 0)) + a * max(u, 0) + Z * 0.05
-    arms = arm_ik(tgt, (0, 0, 1), (1, -0.4, 0.5), key="palm", curl=0.4, fing=(0, 1, -0.3))
+        def at(w):                                                       # palms down on the legs, the fingers along them
+            return fam.on_limb(k * (1 - w) + a * w, a - k, Z, (0.080 * (1 - w) + 0.052 * w) * c.S, sd, a - k, lean=22, pole=np.array([SIDES[sd], -0.4, 0.5]), curl=0.24)
+        if np.linalg.norm(at(u)["palm"] - sh) > c.Lpf * 0.97:            # down the shin only as far as the arms reach (shorter athletes stop higher)
+            lo, hi = -0.35, u
+            for _ in range(16):
+                m = 0.5 * (lo + hi)
+                lo, hi = (m, hi) if np.linalg.norm(at(m)["palm"] - sh) <= c.Lpf * 0.97 else (lo, m)
+            u = lo
+        return at(u)
+    arms = {sd: (lambda q: lambda D, Hp, c_: tgt(D, Hp, c_, q))(sd) for sd in "LR"}
     return fam.floor_body(c, pitch=L(-5, 45), legs=legs, arms=arms, spine=(L(5, 35), 0, 0), neck=(L(0, 20), 0, 0),
                           equip=[MAT(0.2)])
 

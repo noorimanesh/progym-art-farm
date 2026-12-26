@@ -194,6 +194,20 @@ def floor_palm(c, D, Hp, sd, x, y, z=0.004, k=0.97):
     return np.array([sh[0] + v[0], sh[1] + v[1], z])
 
 
+def on_limb(p, axis, out, r, sd, fingers, lean=0.0, **kw):
+    """A flat hand on a round limb: p on its middle line, `out` the side the hand lies on (turned round the limb by `lean` degrees
+    towards the hand's own side), r the thickness there."""
+    ax = unit(np.asarray(axis, float))
+    o = np.asarray(out, float)
+    o = unit(o - ax * float(o @ ax))
+    if lean:
+        x = np.cross(ax, o)
+        x = x if x[0] * SIDES[sd] > 0 else -x
+        o = o * math.cos(math.radians(lean)) + x * math.sin(math.radians(lean))
+    tb, fg = lay(o, np.asarray(fingers, float), sd)
+    return dict(palm=np.asarray(p, float) + o * r, thumb=tb, fing=fg, **kw)
+
+
 def dome_palm(x, y, sd, cy=0.0, f=(0.0, 1.0, 0.0)):
     """A flat hand on the dome of a balance trainer whose middle is at (0, cy): where the palm lies, thumb and fingers."""
     q = np.array([x, y - cy]) / 0.32
@@ -247,6 +261,30 @@ def lean_on_hands(c, z0=0.105, back=0.10, spine=0.0):
     top = math.sqrt((c.Lpf * 0.985 + 0.012) ** 2 - back ** 2) + 0.004
     a = math.degrees(math.acos(max(-1.0, min(1.0, (top - z0) / d)))) - 0.45 * spine
     return a, -d * math.sin(math.radians(a + 0.45 * spine))
+
+
+def trailing(L, point=60.0):
+    """An FK leg whose foot simply follows its shin, the toes pointed by `point` degrees: it never turns about the ankle."""
+    u = unit(np.asarray(L["thigh"], float))
+    b = np.asarray(L["kbend"], float)
+    b = unit(b - u * float(b @ u))
+    a, p = math.radians(L.get("knee", 0.0)), math.radians(point)
+    q, f = u * math.cos(a) + b * math.sin(a), u * math.sin(a) - b * math.cos(a)      # the shin, and the way its front looks
+    return dict(L, fdir=f * math.cos(p) + q * math.sin(p), fup=f * math.sin(p) - q * math.cos(p))
+
+
+def loop_spline(K, t):
+    """A smooth closed way through the points K = [(t, xyz), ...] with 0 <= t < 1."""
+    n, t = len(K), t % 1.0
+    T = [k[0] for k in K]
+    P = [np.asarray(k[1], float) for k in K]
+    i = max(j for j in range(n) if T[j] <= t)
+    at = lambda j: (T[j % n] + j // n, P[j % n])
+    (ta, a), (t0, p0), (t1, p1), (tb, b) = at(i - 1), at(i), at(i + 1), at(i + 2)
+    h = t1 - t0
+    m0, m1 = (p1 - a) / (t1 - ta) * h, (b - p0) / (tb - t0) * h
+    u = (t - t0) / h
+    return (2 * u ** 3 - 3 * u ** 2 + 1) * p0 + (u ** 3 - 2 * u ** 2 + u) * m0 + (-2 * u ** 3 + 3 * u ** 2) * p1 + (u ** 3 - u ** 2) * m1
 
 
 def reach_by(c, body, target, lo, hi, sides="LR", k=0.985):

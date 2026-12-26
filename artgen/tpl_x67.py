@@ -426,7 +426,7 @@ def leg_swings(c, t, L, row):
     kn = 10 + 27 * low
     sh = a - math.radians(kn)
     leg = dict(thigh=np.array([-0.06, math.sin(a), -math.cos(a)]), knee=kn, kbend=np.array([0, -math.cos(a), -math.sin(a)]), fdir=np.array([0.0, math.cos(sh - 0.10), math.sin(sh - 0.10) + 0.10]))
-    return _hold_rail(c, _one_leg(c, t, L, row, leg, hold="hips", pel=(3 - 5 * L(0, 1), 3 + 3 * low, 0)))
+    return _hold_rail(c, _one_leg(c, t, L, row, leg, hold="hips", pel=(3 - 5 * L(0, 1), 3 + 3 * low, 0)), x_=0.43 if c.g == "f" else 0.45)
 
 
 def _round_trip(t, keys):
@@ -455,7 +455,7 @@ def hip_cars(c, t, L, row):
     leg = dict(thigh=th, knee=float(_round_trip(t, N)[0]), kbend=unit(_round_trip(t, B)))
     side = max(0.0, -float(th[0]))
     fr = _one_leg(c, t, L, row, leg, hold="hips", pel=(1.0, 4.0 * side, 0), spine=(0, -3.0 * side, 0))
-    return _hold_rail(c, fr)
+    return _hold_rail(c, fr, x_=0.41 if c.g == "f" else 0.45)
 
 
 _BESIDE = {"bodyweight-calf-raise": ("calf_raise", "R", 1.15), "single-leg-standing-calf-raise": ("calf_raise", "R", 1.15), "standing-quad-stretch": ("quad_stretch_standing", "R", 1.06),
@@ -469,7 +469,8 @@ def beside_rail(c, t, L, row):
     name, sd, h = _BESIDE[row["key"]]
     if name == "quad_stretch_standing":                                  # (the last few degrees would turn the wrist over)
         L = lambda a, b, L0=L: L0(a, a + 0.94 * (b - a))
-    return _hold_rail(c, REG[name].fn(c, t, L, row), sd, h=h)
+    near = {"hip_abduction_standing": 0.375, "hip_adduction_standing": 0.39, "standing_knee_raise": 0.41}.get(name, 0.45) if c.g == "f" else 0.45      # (the body leans a little away from it)
+    return _hold_rail(c, REG[name].fn(c, t, L, row), sd, x_=near, h=h)
 
 
 _ham_curl = X54["standing-band-hamstring-curl"]

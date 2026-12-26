@@ -729,14 +729,13 @@ def heel_bend(c, t, L, row):
         th = unit(kn - hip)
         up = unit(np.cross(X, th)) if np.cross(X, th)[1] > 0 or np.cross(X, th)[2] > 0 else -unit(np.cross(X, th))
         def at(w, sd):
-            return hip + (kn - hip) * w + up * 0.100 * c.S + X * SIDES[sd] * 0.050 + (th * 0.02 if sd == "R" else 0)
+            return fam.on_limb(hip + (kn - hip) * w + th * (0.012 if sd == "R" else -0.012), th, up, (0.088 - 0.016 * w) * c.S, sd, th * 0.9 - X * SIDES[sd] * 0.30, lean=26)
         lo, hi = 0.25, 0.66                                              # the hands slide towards the knee as far as the arms reach
         for _ in range(12):
             w = 0.5 * (lo + hi)
-            far = max(float(np.linalg.norm(at(w, sd) - fam.shoulder(D, Hp, c, sd))) for sd in "LR") > c.Lpf * 0.985
+            far = max(float(np.linalg.norm(at(w, sd)["palm"] - fam.shoulder(D, Hp, c, sd))) for sd in "LR") > c.Lpf * 0.985
             lo, hi = (lo, w) if far else (w, hi)
-        spec["arm"] = {sd: dict(palm=at(lo, sd), thumb=unit(X * -SIDES[sd] + th * -0.2), fing=unit(th * 0.9 + X * -SIDES[sd] * 0.45),
-                                pole=np.array([SIDES[sd] * 0.9, -0.6 if sd == "L" else 0.25, 0.1]), curl=0.2) for sd in "LR"}
+        spec["arm"] = {sd: dict(at(lo, sd), pole=np.array([SIDES[sd] * 0.9, -0.6 if sd == "L" else 0.25, 0.1]), curl=0.22) for sd in "LR"}
         return spec, eq, ex
     fr.build = build
     return fr

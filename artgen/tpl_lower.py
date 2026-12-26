@@ -746,8 +746,11 @@ def leg_extension(c, t, L, row):
         eq = []
         # seat height leaves the feet just clear of the floor at the start
         legs = {"R": lg("R", L(66, 5)), "L": lg("L", 66 if single else L(66, 5))}
-        arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.092, -0.475, fam.BENCH_H + 0.004]), (0, 1, 0), (0.35, -1, 0.1), key="palm", curl=0.45, fing=(1, 0.05, -0.05))
-        fr = fam.seated(c, seat_h=fam.BENCH_H, seat_y=-0.2, legs=legs, arms=arms,
+        # the hands hold the side edges of the seat just behind the hips, arms straight, the back tall
+        edge = lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.150, -0.36, fam.BENCH_H - 0.022])
+        arms = arm_ik(edge, (0, 1, 0), (0.5, -1, 0.1), curl=0.62, fing=(0, 0, -1))
+        lean = -fam.reach_by(c, lambda a: dict(pelvis=np.array([0.0, -0.22, fam.BENCH_H + 0.100 * c.S]), pel=(-a, 0, 0)), lambda D, Hp, sd: edge(D, Hp, c, sd), 5.0, 16.0, k=c.Lh / c.Lpf * 0.985)
+        fr = fam.seated(c, seat_h=fam.BENCH_H, seat_y=-0.2, pitch=lean, neck=(-0.5 * lean, 0, 0), legs=legs, arms=arms,
                         equip=[E("bench", (0, -0.25, 0), eid="bench", length=0.8)], planted=())
         return fr
     return fam.seated(c, seat_h=0.51, seat_y=seat_y, legs=legs, arms=arms, equip=eq, planted=(),

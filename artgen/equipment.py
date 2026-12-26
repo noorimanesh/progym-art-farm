@@ -190,10 +190,11 @@ def dumbbell(head=0.062, **_):
     return g
 
 
-def kettlebell(**_):
-    """Handle along X at the origin (grip), bell hangs toward -Z."""
+def kettlebell(k=1.0, **_):
+    """Handle along X at the origin (grip), bell hangs toward -Z.  k: a smaller bell under the same handle."""
     g = Geo()
-    g.sphere(RUBBER, (0, 0, -0.165), 0.105, scale=(1, 1, 0.95), zmin=-0.8)
+    r = 0.105 * k
+    g.sphere(RUBBER, (0, 0, -0.06 - r), r, scale=(1, 1, 0.95), zmin=-0.8)
     g.tube(RUBBER, [np.array(p) for p in [(-0.065, 0, -0.1), (-0.07, 0, -0.035), (-0.045, 0, 0.0),
                                            (0.045, 0, 0.0), (0.07, 0, -0.035), (0.065, 0, -0.1)]], 0.0165, n=12)
     return g

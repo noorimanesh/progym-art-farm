@@ -88,16 +88,16 @@ def figure8(c, t, L, row):
     leg to the front and back between the legs, the left hand takes it behind and carries it round the left leg the same way (cycle)."""
     t = t % 1.0
     S = c.S
-    A, B = 0.43 * S, 0.185 * S
     legs = c.feet(w=c.hw * 2.75, toe=22)
-    y0 = c.ball_y * 0.35 + 0.035 * S
+    kb = 0.85
+    lx, ly, R0 = (0.218, 0.0, 0.158) if c.g == "f" else (0.259, 0.0, 0.170)      # a shin at the height of the bell; as near as the bell may come to its middle
+    half = [(0.0, (0.075 * S, ly - R0 + 0.004, 0.400 * S)), (0.070, (lx + 0.01, ly - R0 - 0.004, 0.405 * S)), (0.178, (lx + R0 * 0.99, ly - 0.01, 0.425 * S)),
+            (0.300, (lx + 0.01, ly + R0 + 0.035, 0.450 * S)), (0.425, (0.012, ly + 0.02, 0.430 * S))]
+    way = half + [(q + 0.5, np.array(p_) * [-1.0, 1.0, 1.0]) for q, p_ in half]
 
     def bell(q):                                      # q 0..1 from one hand-over (behind the legs) to the same hand-over again
-        a = math.radians(156.0 - 360.0 * q)
-        back = 0.5 - 0.5 * math.sin(2 * a)            # 1 behind the legs
-        return np.array([A * math.sin(a), y0 + B * math.sin(2 * a) + 0.03 * S * (1 - back), (0.455 - 0.035 * back) * S])
+        return fam.loop_spline(way, q)
     hold = "R" if t < 0.5 else "L"
-    sway = math.sin(math.radians(156.0 - 360.0 * t))
 
     def hand(sd):
         q = t if sd == "R" else (t + 0.5) % 1.0       # the left hand does the same half a turn later, on its own side
@@ -108,7 +108,7 @@ def figure8(c, t, L, row):
             if q <= 0.5:
                 return p
             rel, tak = bell(0.5), bell(0.0)
-            return _pch(q, [(0.5, rel), (0.60, (rel[0] + 0.16 * S, y0 + 0.23 * S, 0.53 * S)), (0.72, (0.36 * S, y0 + 0.27 * S, 0.56 * S)), (0.85, (0.47 * S, y0 + 0.02 * S, 0.50 * S)), (0.94, (0.36 * S, y0 - 0.17 * S, 0.45 * S)),
+            return _pch(q, [(0.5, rel), (0.60, (0.02, ly + 0.03, 0.49 * S)), (0.72, (lx - 0.03, ly + 0.25 * S, 0.57 * S)), (0.85, (lx + 0.21 * S, ly + 0.02, 0.53 * S)), (0.94, (lx + 0.08 * S, ly - 0.19 * S, 0.46 * S)),
                             (1.0, tak)])
         p = place(q) * np.array([s, 1.0, 1.0])
         ot = _pch(q, [(0.0, (1.0, -0.9, 0.35)), (0.12, (1.0, -0.5, 0.2)), (0.25, (0.9, -0.5, 0.2)), (0.5, (0.8, 0.1, 0.5)), (0.62, (0.9, -0.2, 0.4)), (0.80, (1.0, -0.6, 0.3)), (1.0, (1.0, -0.9, 0.35))])
@@ -122,10 +122,9 @@ def figure8(c, t, L, row):
             return dict(grip=g, thumb=unit(np.array([thumb[0] * s, thumb[1], thumb[2]])), pole=np.array([ot[0] * s, ot[1], ot[2]]), curl=float(cl))
         return f
     q = t if hold == "R" else t - 0.5                 # both hands take the handle the same way round when it goes from one to the other
-    w = max(0.0, 1.0 - min(q, 0.5 - q) / 0.13)
-    spin = math.degrees(math.atan2(0.35, 0.9)) * w * w * (3 - 2 * w)
+    w = max(0.0, 1.0 - min(q, 0.5 - q) / 0.15)
     return c.stand(legs, hk=0.70, pel=(56, 0, 0), spine=(12, 0, 0), neck=(-26, 0, 0), arms={"L": hand("L"), "R": hand("R")}, balance="com", load=0.0,
-                   equip=[dict(H("kettlebell", hold, "kb_hang", eid="kb"), spin=spin if hold == "R" else 180.0 - spin)])
+                   equip=[dict(H("kettlebell", hold, "kb_hang", eid="kb", k=kb), keep=True, turn_to=(1.0 if hold == "R" else -1.0, 180.0, w * w * (3 - 2 * w)))])
 
 
 # ================================================================== leg swings

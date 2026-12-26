@@ -548,9 +548,11 @@ class Ctx:
                 elif loc == "kb_hang":  # the bell hangs straight down, whatever the slant of the hands
                     xa = t if h in "LR" else unit(pts["gripR"] - pts["gripL"])
                     xa = unit(xa - Z * float(xa @ Z))
-                    if e.get("spin"):        # (turned in the grip, degrees: when one hand hands it over to the other)
-                        a = math.radians(float(e["spin"]))
-                        xa = xa * math.cos(a) + np.cross(Z, xa) * math.sin(a)
+                    if e.get("turn_to"):     # (half, angle, w): the bell turns in the grip towards a direction of the room, when one hand hands it over to the other
+                        half, to, w = e["turn_to"]
+                        xa = xa * half
+                        a = (math.radians(to) - math.atan2(float(xa[1]), float(xa[0])) + math.pi) % (2 * math.pi) - math.pi
+                        xa = xa * math.cos(a * w) + np.cross(Z, xa) * math.sin(a * w)
                     R = np.stack([xa, np.cross(Z, xa), Z], axis=1)
                 elif loc == "ball":
                     R = np.eye(3)

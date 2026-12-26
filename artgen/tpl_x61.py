@@ -283,7 +283,14 @@ def susp_atomic(c, t, L, row):
         fr.build = build
         if k > 0.02:
             fr.planted = []
-            fr.cons = [cn for cn in fr.cons if cn[0] != "reach_legs"]
+            fr.cons = [cn for cn in fr.cons if cn[0] != "reach_legs"] + [("reach_arms", -Z, ["L", "R"])]      # the hands stay on the floor
+    b1 = fr.build
+
+    def flat():                                                       # the wrists bend as far as they must: the hands never turn aside on the floor
+        spec, eq, ex = b1()
+        spec["arm"] = {sd: dict(A, wrist_max=115.0) if "palm" in A else A for sd, A in spec["arm"].items()}
+        return spec, eq, ex
+    fr.build = flat
     a = np.array([0.0, -1.05 * c.S, 2.45])
 
     def ank(sd):

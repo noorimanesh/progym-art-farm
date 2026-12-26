@@ -1003,7 +1003,7 @@ def fire_hydrant(c, t, L, row):
         th = np.array([0.06 + 0.5 * (0.5 - 0.5 * math.cos(a)), -0.35 * math.sin(a), -1 + 0.6 * (0.5 - 0.5 * math.cos(a))])
     else:
         th = np.array([L(0.07, 1.0), 0.0, L(-1, -0.15)])
-    leg = {"R": dict(thigh=th, knee=92, kbend=np.array([0, -1, 0.0]), fdir=np.array([0, -1, -0.2]))}
+    leg = {"R": fam.trailing(dict(thigh=th, knee=92, kbend=np.array([0, -1, 0.0])))}
     return quadruped(c, t, L, row, legs_over=leg)
 
 

@@ -760,7 +760,7 @@ def db_hydrant(c, t, L, row):
     a = 2 * math.pi * t
     th = np.array([0.62 + 0.20 * math.cos(a), 0.22 * math.sin(a), -0.72 + 0.20 * math.cos(a)])
     from .tpl_floor import quadruped
-    fr = quadruped(c, t, L, row, legs_over={"R": dict(thigh=th, knee=112, kbend=np.array([0, -1, 0.0]), fdir=np.array([0, -1, -0.2]))})
+    fr = quadruped(c, t, L, row, legs_over={"R": fam.trailing(dict(thigh=th, knee=112, kbend=np.array([0, -1, 0.0])))})
 
     def bell(spec, eq, ex):
         D, Hp = c.torso(spec)

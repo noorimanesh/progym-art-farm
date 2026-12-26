@@ -870,7 +870,7 @@ def push_up(c, t, L, row):
     if "archer" in nm and not eq and not fh:
         # hands very wide; the chest lowers toward the right hand (that elbow
         # bends) while the left arm slides out straight to the side
-        fr = fam.plank(c, down=L(0, 0.72), hand_w=c.sw * 2.3, equip=[E("mat", (0, -0.4, 0), eid="mat")],
+        fr = fam.plank(c, down=L(0, 0.72), hand_w=c.sw * (2.3 if c.g == "f" else 2.15), equip=[E("mat", (0, -0.4, 0), eid="mat")],
                        neck=(-10, 0, 0), hands_on=True, feet_w=0.42 * c.S)
         b0 = fr.build
         shift = L(0.0, 0.22) * c.S
@@ -1833,21 +1833,20 @@ def seated_forward_bend(c, t, L, row):
         sh = fam.shoulder(D, Hp, c, sd)
         v = 0.2 + 0.7 * u
 
-        def at(w):
-            return k * (1 - w) + a * w + Z * 0.06 + X * SIDES[sd] * 0.05
-        R = c.Lpf * 0.93
-        if np.linalg.norm(at(v) - sh) > R:      # continuous: largest reachable point down the leg
+        def at(w):                              # palms down on the leg, one on each side of its ridge, the fingers along it
+            return fam.on_limb(k * (1 - w) + a * w, a - k, Z, (0.080 * (1 - w) + 0.050 * w) * c.S, sd, a - k, lean=36, pole=np.array([SIDES[sd], -0.4, 0.5]), curl=0.24)
+        R = c.Lpf * 0.97
+        if np.linalg.norm(at(v)["palm"] - sh) > R:      # continuous: largest reachable point down the leg
             lo, hi = 0.0, v
             for _ in range(20):
                 mid = 0.5 * (lo + hi)
-                if np.linalg.norm(at(mid) - sh) <= R:
+                if np.linalg.norm(at(mid)["palm"] - sh) <= R:
                     lo = mid
                 else:
                     hi = mid
             v = lo
-        p = at(v)
-        return p
-    arms = arm_ik(palm, (0, 0, 1), (1, -0.4, 0.5), key="palm", curl=0.4, fing=(0, 1, -0.3))
+        return at(v)
+    arms = {sd: (lambda q: lambda D, Hp, c_: palm(D, Hp, c_, q))(sd) for sd in "LR"}
     return c.stand(legs, pz=T1 + 0.08 - 0.06 * u, py=-0.12 * u, pel=(32 + 28 * u, 0, 0), spine=(8 + 18 * u, 0, 0),
                    neck=(10, 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.0)],
                    settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)], planted=())

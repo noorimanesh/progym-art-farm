@@ -246,7 +246,7 @@ class Clear:
 
     def bell(self, p, sd):
         for e in p.equip:
-            if e.get("kind") in BELLS and e.get("hand") == sd and e.get("M") is not None and "pivot" not in e:
+            if e.get("kind") in BELLS and e.get("hand") == sd and e.get("M") is not None and "pivot" not in e and not e.get("keep"):      # (keep: its way is drawn round the legs)
                 return e
         return None
 
