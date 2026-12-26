@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "41415c779a7e5944",
+ "view": [
+  20.0,
+  10.0
+ ],
+ "key": "suspension-hip-drop",
+ "name_en": "Suspension Hip Drop",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 329.1,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 124404,
+ "frames": 48,
+ "unique": 25
+}
