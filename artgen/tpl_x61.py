@@ -66,7 +66,8 @@ def susp_cossack(c, t, L, row):
 @x("suspension-lateral-lunge")
 def susp_lateral(c, t, L, row):
     """Facing the anchor on the handles: a big step to the side, the hips sit back over the bent leg."""
-    return on_straps(c, REG["lateral_lunge"].fn(c, t, L, _bare(row, "Lateral Lunge")), reach=0.86)
+    from .tpl_x64 import side_lunge
+    return on_straps(c, side_lunge(c, t, L, dict(_bare(row, "Lateral Lunge"), key="lateral-lunge")), reach=0.97)
 
 
 @x("suspension-calf-raise")

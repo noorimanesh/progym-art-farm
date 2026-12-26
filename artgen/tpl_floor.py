@@ -400,7 +400,7 @@ def glute_bridge(c, t, L, row):
         return trx_bridge(c, t, L, row)
     if "elevated" in n or "box" in n or foam:
         fz = 0.15 if foam else 0.4         # soles on a foam roller / on a bench
-        legs = {sd: dict(ball=np.array([SIDES[sd] * 0.1 * c.S, 0.58 * c.S, fz + SOLE]), yaw=4, heel=0 if not foam else 10,
+        legs = {sd: dict(ball=np.array([SIDES[sd] * 0.1 * c.S, (0.58 if foam else 0.70) * c.S, fz + SOLE]), yaw=4, heel=0 if not foam else 10,
                          pole=np.array([0, 0.2, 1])) for sd in "LR"}
         if foam:
             eq.append(E("foam_roller", (0, 0.6 * c.S, 0), eid="fr"))

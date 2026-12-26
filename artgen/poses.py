@@ -804,7 +804,7 @@ class Ctx:
             ex["load"] = c
         elif name == "mb_oh":            # a medicine ball held overhead in straight arms, palms on its sides
             mid = 0.5 * (sh["L"] + sh["R"])
-            c = mid + Z * math.sqrt((self.Lp * 0.985) ** 2 - (0.5 * self.sw - 0.112) ** 2) + fwd * 0.03
+            c = mid + Z * (math.sqrt((self.Lp * 0.985) ** 2 - (0.5 * self.sw - 0.112) ** 2) + self.girdle((0.0, 0.05, 1.0))) + fwd * 0.03      # (the shoulders go up with the arms)
             for sd in "LR":
                 s = SIDES[sd]
                 arms[sd] = dict(palm=c + lat * s * 0.112, thumb=-fwd, fing=Z, pole=lat * s * 0.6 + fwd * 0.8, curl=0.25)

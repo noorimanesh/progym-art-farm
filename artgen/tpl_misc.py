@@ -752,9 +752,18 @@ def butterfly_stretch(c, t, L, row):
 def hip_flexor_stretch(c, t, L, row):
     n = eqw(row)
     if "standing" in n:
-        legs = c.feet(w=c.hw * 1.1, split=0.85 * c.S)
-        legs["L"]["heel"] = 60
-        return c.stand(legs, hk=L(0.9, 0.8), pel=(L(2, -6), 0, 0), hold="hips", balance="com")
+        # a long step: the back leg stays straight on its toes while the hips tuck under and go forward and down over the bent front knee
+        k = L(0.0, 1.0)
+        legs = c.feet(w=c.hw * 1.1, split=0.98 * c.S)
+        legs["L"]["heel"] = 52 + 6 * k
+        pel = (4 - 12 * k, 0, 0)
+        dm = c.r.dims["L"]
+        an = fam.planted_ankle(c, legs["L"], "L")[0]
+        off = body_rot(*[float(v) for v in pel]) @ (c.r.joint("upperleg01.L") - c.r.pc_rest)
+        py = (-0.03 + 0.11 * k) * c.S
+        dy, dx = py + float(off[1]) - float(an[1]), float(off[0]) - float(an[0])
+        z = float(an[2]) + math.sqrt((0.988 * (dm["T1"] + dm["T2"])) ** 2 - dy ** 2 - dx ** 2) - float(off[2])
+        return c.stand(legs, pz=z, py=py, pel=pel, spine=(-3 * k, 0, 0), hold="hips", balance=None, reach=False)
     if "couch" in n or "shin box" in n:
         pass
     return kneeling(c, t, L, row, half=True, pitch=L(2, -8), hold="hips", hk=None)

@@ -99,7 +99,7 @@ def on_rails(ctx, tpl, fr, row, t=0.0):
                     a = D[ctx.r.bi("spine01")] @ np.array([0.0, 0.0, 1.0])
                     g[2] += t * (y - g[1]) / max(a[1], 0.3) * a[2]
                 g[1] = y
-                R2 = (ctx.Lh * 0.985) ** 2 - (g[0] - sh[0]) ** 2 - (y - sh[1]) ** 2
+                R2 = (ctx.Lh * 0.991) ** 2 - (g[0] - sh[0]) ** 2 - (y - sh[1]) ** 2
                 far = math.sqrt(max(R2, 0.0004))
                 if key == "smith-machine-bent-over-row":      # and it hangs on straight arms at the bottom
                     q = 1.0 - min(1.0, max(0.0, t))

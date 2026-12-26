@@ -343,12 +343,18 @@ def reverse_lunge(c, t, L, row):
 
 @tpl("lateral_lunge", "front")
 def lateral_lunge(c, t, L, row):
-    w = c.hw * 3.2 + 0.2
-    legs = {"L": c.foot(-w / 2, 0, 20), "R": c.foot(w / 2, 0, 20)}
+    """A wide stance, toes forward: the hips go back and down over the right foot while the left leg stays straight with its sole on the floor."""
+    k = L(0.0, 1.0)
+    dm, h0 = c.r.dims["L"], c.r.joint("upperleg01.L")
+    leg, hx, an = 0.988 * (dm["T1"] + dm["T2"]), float(abs(h0[0])), float(c.r.foot_rest["L"]["ankle"][2])
+    low, up = 0.60 * c.pz, float((h0 - c.r.pc_rest)[2])
+    side = math.sqrt(max(0.05, leg ** 2 - (low + up - an) ** 2 - (0.10 * c.S) ** 2)) + hx - 0.02      # from the left foot to the middle of the hips at the bottom
+    w = side / 0.76
+    top = an + math.sqrt(leg ** 2 - (0.5 * w - hx) ** 2) - up
+    legs = {"L": c.foot(-w / 2, 0, 8), "R": c.foot(w / 2, 0, 8 + 8 * k)}
     h, load = squat_hold(c, row, default="clasp")
-    eq = trx_straps(c) if has(row, "trx") else []
-    return c.stand(legs, hk=L(0.86, 0.55), px=L(0, w * 0.3), pel=(L(4, 30), L(0, -4), 0), hold=h, load=load,
-                   wsupport=(L(1, 0.2), L(1, 1)), neck=(L(0, -12), 0, 0), equip=eq)
+    return c.stand(legs, pz=top + (low - top) * k, px=(side - 0.5 * w) * k, py=-0.10 * c.S * k, pel=(4 + 27 * k, -3 * k, 0), hold=h, load=load, neck=(-13 * k, 0, 0),
+                   balance=None, reach=False)
 
 
 @tpl("curtsy_lunge", (40, 8))

@@ -2052,7 +2052,7 @@ def _half_kneel_band(c, t, L, row, mode):
     else:                                                                # the hand opposite the front foot rows, the other one rests on the hip
         def tgt(D, Hp, c_, sd):
             sh = fam.shoulder(D, Hp, c, sd)
-            far = fam.within(c, sh, foot + np.array([SIDES[sd] * 0.155 * c.S, 0.02, 0.40]) - sh, 0.94)      # beside the front shin
+            far = sh + unit(foot + np.array([SIDES[sd] * 0.155 * c.S, 0.10, 0.36]) - sh) * c.Lh * 1.015        # a straight arm (the shoulder goes with it), the hand beside the front shin
             near = c.bp(D, Hp, "spine02", np.array([SIDES[sd] * 0.205 * c.S, c.r.joint("spine02")[1] + 0.09, c.z_nip - 0.07]))
             return far * (1 - u) + near * u
         kpol = lambda D, Hp, c_, sd: unit(Z * 0.5 - Y * 1.0 + X * SIDES[sd] * 0.3)

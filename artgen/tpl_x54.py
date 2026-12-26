@@ -627,7 +627,7 @@ def _strap_lean(c, t, L, down, hands_h=0.95):
             if "palm" in a:
                 D, Hp = c.torso(spec)
                 p = np.asarray(a["palm"], float)
-                spec["arm"][sd] = dict(grip=p + unit(p - fam.shoulder(D, Hp, c, sd)) * (c.Lh - c.Lpf - 0.012), thumb=np.array([-SIDES[sd], 0.0, 0.0]), pole=a["pole"], curl=0.9)
+                spec["arm"][sd] = dict(grip=p + unit(p - fam.shoulder(D, Hp, c, sd)) * (c.Lh - c.Lpf - 0.002), thumb=np.array([-SIDES[sd], 0.0, 0.0]), pole=a["pole"], curl=0.9)
         return spec, eq, ex
     fr.build = build
     return _with_eq(fr, [dict(E("trx_anchor", anchor * np.array([1, 1, 0]), eid="trx", h=2.45), fit=True),
