@@ -356,30 +356,47 @@ def kb_windmill(c, t, L, row):
 
 @tpl("kb_halo", "front3q")
 def kb_halo(c, t, L, row):
-    """The bell upside down by its horns goes once round the head: in front with the bell up, behind the neck with the bell down;
-    the elbows point where the bell is not."""
+    """The bell upside down by its horns goes once round the head: in front of the face with the bell up and the elbows down, past one ear,
+    behind the neck with the bell hanging down and the elbows up, and past the other ear back to the front."""
     a = 2 * math.pi * t
     legs = c.feet(w=c.hw * 1.3)
     sa, ca = math.sin(a), math.cos(a)
     back = 0.5 - 0.5 * ca                              # 0 in front of the face, 1 behind the neck
     q = math.radians(-58 * sa)                          # the handle turns with the bell: the near hand goes behind, the far one in front
     ax = np.array([math.cos(q), math.sin(q), 0.0])
-    d = unit(Z * ca + np.array([sa, 0.25 * ca, 0.0]) * (0.35 + 0.65 * abs(sa)))       # where the bell points
-    d = unit(d - ax * float(d @ ax))
     plate, db = "plate" in eqw(row), "dumbbell" in eqw(row)
+    w = min(1.0, max(0.0, (back - 0.22) / 0.78))
+    tilt = math.radians(26 + 168 * w * w * (3 - 2 * w))                                 # the bell goes with the forearms: up, over the back, down
+    d = unit(np.array([0.30 * sa, -math.sin(tilt), math.cos(tilt)]))                    # where the bell points
+    d = unit(d - ax * float(d @ ax))
 
     def mid(D, Hp):
         hd = c.lmk(D, Hp, "head_top")
-        return hd + np.array([(0.205 if not plate else 0.24) * sa, 0.215 * ca * (1.0 if ca > 0 else 0.80), -0.105 - 0.075 * back]) * c.S
+        return hd + np.array([(0.205 if not plate else 0.24) * sa, 0.255 * ca if ca > 0 else 0.215 * ca, -0.125 - 0.065 * back]) * c.S
 
     def tgt(D, Hp, c_, sd):
         return mid(D, Hp) + ax * SIDES[sd] * (0.042 if not plate else 0.15)
 
     def pole(D, Hp, c_, sd):
         s = SIDES[sd]
-        same = max(0.0, s * sa)                         # the bell is on the side of this arm
-        return unit(np.array([s * (0.75 + 0.2 * same - 0.35 * max(0.0, -s * sa)), 0.55 * back + 0.45 * max(0.0, -s * sa) - 0.1 * same, -0.75 + 1.75 * back]))
-    arms = arm_ik(tgt, lambda D, Hp, c_, sd: d, pole, curl=0.9)
+        near, far = max(0.0, s * sa), max(0.0, -s * sa)                                 # the bell is on the side of this arm, or on the other one
+        return unit((1 - back) ** 2 * np.array([0.60 * s, 0.20, -1.0]) + near * np.array([1.0 * s, -0.05, -0.55]) + far * np.array([0.15 * s, 1.0, 0.10])
+                    + back ** 2 * np.array([0.40 * s, 0.50, 1.0]))
+
+    def thumb(D, Hp, c_, sd):                                                           # round the horn, as far as the wrist lets the fist lean
+        g, sh, p = tgt(D, Hp, c_, sd), fam.shoulder(D, Hp, c, sd), pole(D, Hp, c_, sd)
+        L1, L2 = c.r.dims[sd]["L1"], c.r.dims[sd]["L2"] + 0.09 * c.S
+        v = g - sh
+        n = float(np.linalg.norm(v))
+        u = v / n
+        m = min(n, 0.999 * (L1 + L2))
+        e = (L1 * L1 - L2 * L2 + m * m) / (2 * m)
+        el = sh + u * e + unit(p - u * float(p @ u)) * math.sqrt(max(L1 * L1 - e * e, 0.0))
+        f = unit(g - el)
+        k = float(d @ f)
+        return d if abs(k) < 0.45 else unit(unit(d - f * k) * math.sqrt(1 - 0.45 ** 2) + f * math.copysign(0.45, k))
+    arms = arm_ik(tgt, thumb, pole, curl=0.9)
+    arms = {sd: (lambda D, Hp, c_, f=f: dict(f(D, Hp, c_), swing=0.0)) for sd, f in arms.items()}
     M = np.stack([ax, np.cross(-d, ax), -d], axis=1)
     if plate:
         eq = [lambda D, Hp, c_, ex: E("plate_held", mid(D, Hp), np.stack([ax, np.cross(d, ax), d], axis=1), eid="pl", dyn=True)]

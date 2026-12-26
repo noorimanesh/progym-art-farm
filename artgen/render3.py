@@ -588,6 +588,7 @@ def _rotm(q):
 
 CALM = 40.0        # a hand or a foot that turns further than this from one picture to the next ...
 CALM_STEP = 26.0   # ... turns over several pictures, about this far in each
+IN_GRIP = ("kettlebell-halo", "dumbbell-halo-to-oblique-crunch")      # here the fists turn on what they hold
 
 
 def _spread(X, st, held, cyc, near):
@@ -703,7 +704,7 @@ def _calm_turns(tpl, ctx, tl, row, mirror, order, poses, memo):
                 held = []
                 for i in ks:
                     on = float(poses[i].verts[mask, 2].min()) < 0.010
-                    if not on and tree(i) is not None:
+                    if not on and row["key"] not in IN_GRIP and tree(i) is not None:
                         for nm in ("grip", "palm"):
                             p = at(i, f"wrist.{sd}") + np.asarray(poses[i].D[w], float) @ r.hand_rest[sd][nm]
                             hit = tree(i).find_nearest(Vector(p))

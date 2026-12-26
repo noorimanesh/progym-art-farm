@@ -533,7 +533,7 @@ def _p_full(c, t, L, row):
     return _full_twist(c, t + 0.5), 180.0, np.array([0.0, -BACK * c.S, 0.0])
 
 
-SIDE = 1.16
+SIDE = 0.845
 
 
 def _rt(c, tw, ball=None, mat=True, reach=0.34):

@@ -849,7 +849,7 @@ def get_up(c, t, L, row):
     po = _pch(u, [(0.0, (-0.25, 0.1, 1.0)), (T[3], (-0.3, 0.2, 1.0)), (0.48, (-0.6, 0.6, 0.35)), (0.54, (-0.6, 0.8, 0.0)), (T[4], (-0.25, 1.0, -0.25)), (T[5], (0.0, 1.0, -0.2)), (T[6], (0.0, 1.0, 0.1))])
     up_ = unit(np.cross(X, fd)) if abs(fd[0]) < 0.9 else Z
     legs = {"R": c.foot(0.165 * S, 0.615 * S - c.ball_y, 8), "L": dict(ankle=an, fdir=fd, fup=up_ if u > 0.55 else unit(np.array([0.0, -fd[2], fd[1]]) + 1e-6), pole=po)}
-    legs["R"]["pole"] = np.array([0.15, 0.5, 1.0]) if u < 0.7 else np.array([0.15, 1.0, 0.3])
+    legs["R"]["pole"] = _turn((0.15, 0.5, 1.0), (0.15, 1.0, 0.3), _ez(0.56, 0.84, u))
     free = _ez(0.60, 0.74, u)
 
     def left(D, Hp, c_):

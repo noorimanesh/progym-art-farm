@@ -531,9 +531,11 @@ def db_halo_oblique(c, t, L, row):
     k = 0.5 - 0.5 * math.cos(math.pi * min(1.0, v / 0.45, (1.0 - v) / 0.45))
 
     def tgt(D, Hp, c_, sd):         # the halo ends in front of the face; it stays there while the body bends
-        return D[c.r.bi("spine01")] @ (np.array([SIDES[sd] * 0.042, 0.215 * c.S, -0.105 * c.S])) + c.lmk(D, Hp, "head_top")
-    up_ = lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([0.0, 0.25, 1.0]))
-    arms = arm_ik(tgt, up_, lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.75, 0.0, -0.75]), curl=0.9)
+        return D[c.r.bi("spine01")] @ (np.array([SIDES[sd] * 0.042, 0.255 * c.S, -0.125 * c.S])) + c.lmk(D, Hp, "head_top")
+    up_ = lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.0, -math.sin(math.radians(26)), math.cos(math.radians(26))])
+    th_ = lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([0.0, -0.80, 0.60]))
+    arms = arm_ik(tgt, th_, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([SIDES[sd] * 0.60, 0.20, -1.0])), curl=0.9)
+    arms = {sd: (lambda D, Hp, c_, f=f: dict(f(D, Hp, c_), swing=0.0)) for sd, f in arms.items()}
 
     def bell(D, Hp, c_, ex):
         m = 0.5 * (tgt(D, Hp, c, "L") + tgt(D, Hp, c, "R"))

@@ -1781,3 +1781,96 @@ def zottman(c, t, L, row):
         return spec, eq, ex
     fr.build = build
     return fr
+
+
+# ================================================================== a ball from the hands to the feet
+@x("stability-ball-v-pass")
+def ball_v_pass(c, t, L, row):
+    """On the back, the ball in both hands on the floor behind the head: arms and legs rise together into a V, the ball goes between the
+    ankles, and the legs lower with it while the arms go back overhead (the next rep brings it back the same way)."""
+    t = min(max(t, 0.0), 1.0)
+    S, r = c.S, 0.27
+    k = math.sin(math.pi * t) ** 1.15
+    own = t < 0.5                                                        # the ball is in the hands
+    sp = _ez(0.10, 0.42, t)                                              # the legs open for the ball and hold it from then on
+    leg_ = c.r.dims["R"]["T1"] + c.r.dims["R"]["T2"]
+    a = math.radians((3.0 + 14.5 * _ez(0.5, 1.0, t)) * (1 - k) + 63.0 * k)
+    hipx = 0.5 * c.r.hip_w
+    side = (0.055 * (1 - sp) + (r * 0.985 + 0.046 - hipx) / leg_ * sp)
+    th = unit(np.array([side, math.cos(a), math.sin(a)]))
+    legs = legs_fk(tuple(th), knee=3, kbend=(0, 0, -1), fdir=(0, 0.35 - 1.0 * math.sin(a), 0.35 + 1.0 * math.cos(a)))
+
+    def feet(D, Hp):                                                     # middle of the ball between the ankles
+        hip = 0.5 * (c.J(D, Hp, "upperleg01.L") + c.J(D, Hp, "upperleg01.R"))
+        return hip + np.array([0.0, th[1], th[2]]) * (leg_ - 0.035)
+
+    def way(D, Hp):                                                      # middle of the ball on its way in the hands
+        sh = fam.sh_mid(D, Hp, c)
+        P = feet(D, Hp)
+        r1 = math.sqrt(max((c.Lpf * 0.965) ** 2 - (r - 0.5 * c.sw) ** 2, 0.01))
+        lo = math.asin(max(-1.0, min(1.0, (r - sh[2]) / r1)))            # on the floor behind the head
+        d = P - sh
+        a0, a1 = math.pi - lo, math.atan2(d[2], d[1])
+        q = k if own else k
+        an = a0 + (a1 - a0) * q
+        R1 = r1 + (float(np.linalg.norm(d[1:])) - r1) * _ez(0.55, 1.0, q)
+        return sh + np.array([0.0, math.cos(an), math.sin(an)]) * R1, sh
+
+    def hand(D, Hp, sd):
+        m, sh = way(D, Hp)
+        back = unit(sh - m)
+        w = 0.62 * _ez(0.45, 0.95, k)                                    # at the ankles the hands are on the near side of the ball
+        h = unit(np.array([math.cos(w), 0.0, 0.0]) + back * math.sin(w))
+        wide = r if own else r * (0.60 + 0.40 * _ez(0.62, 1.0, k))
+        p = m + h * (wide + 0.004)
+        y = unit(m - sh)
+        y = unit(y - h * float(y @ h))
+        tt = np.cross(y, -h)
+        if sd == "L":
+            p, y, tt = (q * np.array([-1.0, 1, 1]) for q in (p, y, tt))
+        return p, y, tt
+    arms = arm_ik(lambda D, Hp, c_, sd: hand(D, Hp, sd)[0], lambda D, Hp, c_, sd: hand(D, Hp, sd)[2], lambda D, Hp, c_, sd: np.array([SIDES[sd] * 1.0, 0.0, -0.35]),
+                  key="palm", curl=0.12, fing=lambda D, Hp, c_, sd: hand(D, Hp, sd)[1])
+    ball = lambda D, Hp, c_, ex: E("stability_ball", (way(D, Hp)[0] if own else feet(D, Hp)) - np.array([0, 0, r * 0.95]), eid="sb", dyn=True, r=r)
+    return supine_legs(c, legs, arms=arms, pitch=-90 + 44 * k, spine=(34 * k, 0, 0), neck=(4 + 6 * k, 0, 0), equip=[ball])
+
+
+# ================================================================== reverse lunges on the straps with the knee up
+@x("suspension-balance-lunge", "suspension-reverse-lunge-to-knee-drive", "suspension-reverse-lunge-to-jump")
+def strap_lunge(c, t, L, row):
+    """Facing the anchor with the handles: up out of the reverse lunge over the front foot, the back knee rises to hip height, a moment of
+    balance (or a jump off the front foot), and the same foot goes back into the lunge (cycle)."""
+    from .tpl_x54 import _strap_arms, _handles
+    S, w = c.S, c.hw * 0.5
+    jump = "jump" in row["key"]
+    calm = "balance" in row["key"]
+    t = t % 1.0
+    t0, t1, t2, t3 = (0.08, 0.46, 0.62, 0.94) if not jump else (0.08, 0.42, 0.62, 0.94)
+    if calm:
+        t0, t1, t2, t3 = 0.08, 0.42, 0.66, 0.95
+    up = _ez(t0, t1, t) - _ez(t2, t3, t)                                 # the body: 0 in the lunge, 1 tall over the front foot
+    v = 0.5 * _pch(t, [(0.0, 0.0), (t0, 0.0), (t1, 1.0), (t2, 1.0), (t3, 2.0), (1.0, 2.0)])      # the way of the back foot: off the floor, up, and down again
+    f = min(1.0, max(0.0, (t - (t1 - 0.06)) / (t2 - t1 + 0.10))) if jump else 0.0
+    fly = 0.16 * S * 4 * f * (1 - f)
+    heel = 42.0 * (_ez(t1 - 0.14, t1 - 0.04, t) - _ez(t2 + 0.04, t2 + 0.12, t)) if jump else 0.0
+    back = -0.72 * S
+    pz = c.pz * (0.706 + 0.274 * up) + fly + c.ankle_rise(heel) * 0.8 * (1.0 if jump else 0.0)
+    legs = {"L": c.foot(-w, 0.0, 6, heel, fly), "R": c.foot(w, back, 4, 68.0)}
+    way = [(0.0, (-14.0, 78.0)), (0.22, (22.0, 98.0)), (0.5, (88.0, 94.0)), (0.80, (14.0, 72.0)), (1.0, (-14.0, 78.0))]
+
+    def fk(q):
+        a, kn = (float(z) for z in _pch(q, way))
+        a = math.radians(a)
+        th, kb = np.array([0.05, math.sin(a), -math.cos(a)]), np.array([0.0, -math.cos(a), -math.sin(a)])
+        return dict(thigh=unit(th), knee=kn, kbend=kb, **fam.foot_of(th, kb, kn, point=14.0))
+    fr = c.stand(legs, pz=pz, py=0.32 * back * (1 - up) + 0.01, px=-0.5 * w * up, pel=(8 - 5 * up, 0, 0), arms=_strap_arms(c, np.array([0.0, 1.35, 2.45])), balance=None, reach=False,
+                 planted=("L",) if not (0.0 < f < 1.0) else (), equip=_handles(c, np.array([0.0, 1.35, 2.45])))
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        spec["leg"]["R"] = fam.swing(c, D, Hp, legs["R"], legs["R"], "R", fk, v, 0.20, 0.20)
+        return spec, eq, ex
+    fr.build = build
+    return fr
