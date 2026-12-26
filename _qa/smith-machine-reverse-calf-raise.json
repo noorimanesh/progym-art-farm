@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 48.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.94,
+ "thumb": "end@1.00",
+ "pose_hash": "896dc26db024b613",
+ "view": [
+  20.0,
+  8.0
+ ],
+ "key": "smith-machine-reverse-calf-raise",
+ "name_en": "Smith Machine Reverse Calf Raise",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 218.6,
+ "pose_seconds": 7.6,
+ "quality": 27,
+ "bytes": 60911,
+ "frames": 48,
+ "unique": 25
+}
