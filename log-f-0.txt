@@ -1,0 +1,10 @@
+[f] barbell-bench-press 6.1s  {"pop": [2, 0.962, "lowerarm01.L", 12], "amp": 0.425, "rot": [1, 0.962, "upperarm01.L", 3], "lost": [], "ej": 0}
+[f] dumbbell-bench-press 7.7s  {"pop": 0, "amp": 0.448, "rot": [0, 0.962, "upperarm01.L", 3], "lost": [], "ej": 0}
+[f] incline-dumbbell-press 7.6s  {"pop": 0, "amp": 0.448, "rot": [0, 0.962, "upperarm01.L", 3], "lost": [], "ej": 0}
+[f] push-up 9.4s  {"pop": [0, 0.5, "foot.L", 0], "amp": 0.348, "rot": 0, "lost": [], "ej": 0}
+[f] decline-push-up 8.9s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.351, "rot": 0, "lost": [], "ej": 0}
+[f] pull-up 4.8s  {"pop": [0, 0.75, "finger3-3.L", 0], "amp": 0.491, "rot": 0, "lost": [], "ej": 0}
+[f] lat-pulldown 5.9s  {"pop": [0, 0.309, "lowerleg01.L", 0], "amp": 0.553, "rot": 0, "lost": [], "ej": 0}
+[f] barbell-row 7.3s  {"pop": [7, 0.103, "lowerarm01.L", 14], "amp": 0.24, "rot": [2, 0.103, "upperarm01.L", 3], "lost": [], "ej": 0}
+[f] face-pull 20.9s  {"pop": [0, 0.5, "foot.L", 0], "amp": 0.406, "rot": 0, "lost": [], "ej": 0}
+done 9 in 79s

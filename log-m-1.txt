@@ -1,0 +1,6 @@
+[m] overhead-dumbbell-extension 8.3s  {"pop": [0, 0.146, "head", 2], "amp": 0.665, "rot": 0, "lost": [], "ej": 0}
+[m] diamond-push-up 19.1s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.409, "rot": 0, "lost": [], "ej": 0}
+[m] goblet-squat 5.4s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.612, "rot": 0, "lost": [], "ej": 0}
+[m] plank 3.1s  {"pop": [0, 0.75, "foot.L", 0], "amp": 0.022, "rot": [0, 0.75, "upperarm01.L", 0], "lost": [], "ej": 0}
+[m] mountain-climber 64.5s  {"pop": [24, 0.565, "lowerleg01.L", 39], "amp": 0.76, "rot": [4, 0.565, "upperleg01.R", 7], "lost": [], "ej": 0}
+done 5 in 100s
