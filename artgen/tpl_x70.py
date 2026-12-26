@@ -6,7 +6,7 @@ from .poses import SOLE, SKIN_FLOOR
 from . import fam
 from .fam import arm_ik, arm_fk, legs_fk
 from .tpl_floor import MAT, palms_floor, supine_legs
-from .tpl_x61 import _ez, _cyc
+from .tpl_x61 import _ez, _cyc, lean_body
 from .tpl_x63 import x
 
 RB = 0.33                # the big ball
@@ -512,3 +512,216 @@ def kneeling_lat(c, t, L, row):
         return f
     return c.stand(legs, pz=float(pel[2]), py=float(pel[1]), pel=(P, 0, 0), neck=(4 - 14 * u, 0, 0), arms={sd: arm(sd) for sd in "LR"}, balance=None, reach=False, planted=(),
                    equip=[MAT(float(ky)), E("bench", (0, 0.105, 0), R=fam.rz(90), eid="bench", height=bh)])
+
+
+def _on_handles(c, lean, bend, blades):
+    """The body in one line on its toes, leaning on two strap handles in front of the chest.  bend: 0 straight arms … 1 the chest between the
+    handles; blades: 1 the shoulder blades spread (the handles pushed away, the upper back round), -1 drawn together (the chest sinks)."""
+    v = c.r.joint("upperarm01.R") - c.r.joint("clavicle.R")
+    p = 15.0 * blades
+    dy = abs(float(v[0])) * math.sin(math.radians(p))                    # so far the shoulders come forward with the blades
+
+    def tgt(D, Hp, c_, sd):
+        Rt = D[c.r.bi("spine01")]
+        return (fam.shoulder(D, Hp, c, sd) + Rt @ (np.array([SIDES[sd] * (0.02 + 0.10 * bend), 0.0, -0.05 - 0.10 * bend]) * c.S)
+                + (Rt @ Y) * (c.Lh * (0.965 - 0.66 * bend) + dy))
+    arms = arm_ik(tgt, lambda D, Hp, c_, sd: -SIDES[sd] * X, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.9, -0.7, -0.35]), curl=0.88)
+    return lean_body(c, lean, arms, np.array([0.0, -0.95 * c.S, 2.45]), neck=(-10 - 4 * blades, 0, 0), spine=(5.0 * blades, 0, 0), clav={sd: (0, p) for sd in "LR"})
+
+
+@x("suspension-push-up-plus")
+def susp_plus(c, t, L, row):
+    """A push-up on the handles, the body leaning forward: the chest goes down between the handles and comes up again, and at the top the arms push on
+    until the shoulder blades spread and the upper back rounds."""
+    k = L(0.0, 1.0)
+    b, on = _ez(0.10, 1.0, k), 1.0 - _ez(0.0, 0.18, k)
+    return _on_handles(c, 42 - 2 * on + 13 * b, b, on)
+
+
+@x("suspension-scapular-push-up")
+def susp_scapular(c, t, L, row):
+    """Leaning on the handles with straight arms: only the shoulder blades move; the chest sinks a little between them, then the handles are pushed away."""
+    k = L(0.0, 1.0)
+    return _on_handles(c, 41 + 4.0 * k, 0.0, 1.0 - 2.0 * k)
+
+
+# ================================================================== what the text says touches, touches
+@x("toe-touch-crunch", "mini-band-toe-touch")
+def toe_touch(c, t, L, row):
+    """Straight legs to the ceiling: the shoulders curl off the floor until the finger tips touch the toes."""
+    from .tpl_x63 import _legs_up
+    k = L(0.0, 1.0)
+    band = "band" in row["key"]
+    legs = _legs_up(c, 86 + (15 if c.g == "f" else 13) * k, spread=0.17 if band else 0.05)
+
+    def tgt(D, Hp, c_, sd):
+        sh = fam.shoulder(D, Hp, c, sd)
+        toe = c.J(D, Hp, f"toe3-1.{sd}") + np.array([0.0, -0.035, 0.010]) * c.S
+        v = toe - sh
+        n = float(np.linalg.norm(v))
+        rest = unit(np.array([SIDES[sd] * 0.05, 0.28, 1.0]))
+        d = unit(rest * (1 - k) + v / n * k)
+        return sh + d * (c.Lp * 0.96 * (1 - k) + min(n - 0.088 * c.S, c.Lp * 0.985) * k)
+    arms = arm_ik(tgt, (0, -0.6, 1), (1, -0.4, 0.0), key="palm", curl=0.10, fing=(0, 0.45 - 0.05 * k, 1))
+    return supine_legs(c, legs, arms=arms, pitch=-90 + 6 * k, spine=(52 * k, 0, 0), neck=(12 * k, 0, 0))
+
+
+@x("standing-oblique-crunch")
+def st_oblique(c, t, L, row):
+    """Hands behind the head: the knee lifts out to the side and the trunk bends towards it until elbow and knee meet, then the other side."""
+    from .tpl_x64 import _two_feet
+    sd = row.get("_side", "R")
+    s = SIDES[sd]
+    k = L(0.0, 1.0)
+    fr = _two_feet(c, k, sd, pz=c.pz * 0.985, pel=(3, s * 8 * k, 0), spine=(4 + 4 * k, s * 40 * k, 0), neck=(0, s * 4 * k, 0), hold="head")
+    b1 = fr.build
+
+    def build():                                                         # that elbow points down to the knee
+        spec, eq, ex = b1()
+        D, Hp = c.torso(spec)
+        Rt = D[c.r.bi("spine01")]
+        A = spec["arm"][sd]
+        spec["arm"][sd] = dict(A, pole=unit(unit(np.asarray(A["pole"], float)) * (1 - k) + Rt @ unit(np.array([s * 0.75, 0.35, -0.75])) * k))
+        return spec, eq, ex
+    fr.build = build
+
+    def knee_out(R0, q):
+        a = math.radians(3 + (112 if c.g == "f" else 110) * q)
+        return dict(thigh=unit(np.array([s * (0.05 + 1.0 * math.sin(a)), 0.34 * math.sin(a), -math.cos(a)])), knee=8 + 104 * q, kbend=unit(np.array([0, -1.0 + 0.5 * q, -1.05 * q])),
+                    fdir=np.array([s * 0.55 * q, 0.9, -0.35 * q]))
+    return fam.leaving(c, fr, k, knee_out, sd)
+
+
+@x("balance-trainer-star-plank-knee-to-elbow")
+def bt_star_knee(c, t, L, row):
+    """Side plank with the lower hand on the flat side of the trainer: from a star (top arm up, top leg lifted) the top knee and the top elbow come
+    together above the hips, then open again."""
+    from .equipment import rx
+    from .tpl_x54 import side_plank_x
+    hh, k = 0.25, L(0.0, 1.0)
+
+    def arm(D, Hp, c_):
+        Rb = D[c.r.bi("spine01")]
+        up = Rb @ unit(np.array([-0.05, 0.0, 1.0]))
+        dn = Rb @ unit(np.array([-0.42, 0.50, -0.76]))
+        md = Rb @ unit(np.array([-0.80, 0.60, 0.10]))                    # past the front of the shoulder
+        ua = unit(up * (1 - k) ** 2 + md * 2 * k * (1 - k) + dn * k ** 2)
+        return dict(ua=ua, elbow=5 + 118 * k, bend=unit(Rb @ (np.array([0.0, 1.0, 0.0]) * (1 - k) + np.array([0.25, 0.55, 0.80]) * k)), thumb="fwd", curl=0.3 + 0.35 * k)
+
+    def leg(sd, D, lift):
+        if sd != "L":
+            return None
+        R0 = D[c.r.bi("root")]
+        a, b, m = np.array([-0.55, 0.0, -1.0]), np.array([-0.55, 0.47, 0.42]), np.array([-0.75, 0.55, -0.35])
+        th = unit(a / np.linalg.norm(a) * (1 - k) ** 2 + unit(m) * 2 * k * (1 - k) + unit(b) * k ** 2)
+        return dict(thigh=R0 @ th, knee=4 + 118 * k, kbend=R0 @ unit(np.array([0.10 * k, -1.0 + 0.45 * k, -1.0 * k])), fdir=R0 @ unit(Y * 0.6 - Z * 0.8))
+    return side_plank_x(c, t, L, hand="hand", hand_h=hh, top_arm=arm, leg_fn=leg, equip=[E("bosu", (0, 0.02, hh), R=rx(180), eid="bosu")])
+
+
+
+def _lead(c, fr, sd, k, to=(0.45, 1.0, -0.35)):
+    """Hands behind the head: the elbow of side sd leads, it points forward and down to the knee the more the trunk has turned (k)."""
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        Rt = D[c.r.bi("spine01")]
+        A = spec["arm"][sd]
+        spec["arm"][sd] = dict(A, pole=unit(unit(np.asarray(A["pole"], float)) * (1 - k) + Rt @ unit(np.array([SIDES[sd] * to[0], to[1], to[2]])) * k))
+        return spec, eq, ex
+    fr.build = build
+    return fr
+
+
+@x("standing-elbow-to-knee-crunch")
+def st_elbow_knee(c, t, L, row):
+    """Hands behind the head: the knee lifts while the trunk bends and turns so that the opposite elbow comes to it, then the other side."""
+    from .tpl_x64 import _two_feet
+    sd = row.get("_side", "R")
+    s = SIDES[sd]
+    k = L(0.0, 1.0)
+    fr = _lead(c, _two_feet(c, k, sd, pz=c.pz * 0.985, pel=(3 + 9 * k, 0, 0), spine=(36 * k, 0, s * 46 * k), neck=(6 * k, 0, 0), hold="head"), "L" if sd == "R" else "R", k)
+
+    def knee_up(R0, q):
+        a = math.radians(3 + 107 * q)
+        return dict(thigh=np.array([-s * 0.26 * q + s * 0.03, math.sin(a), -math.cos(a)]), knee=8 + 100 * q, fdir=np.array([0, 1.0, -0.3]))
+    return fam.leaving(c, fr, k, knee_up, sd)
+
+
+@x("stability-ball-bicycle-crunch")
+def ball_bicycle(c, t, L, row):
+    """Lower back on the ball, hands beside the head: the shoulders curl up and turn one elbow to the other knee as that leg lifts."""
+    from .tpl_x63 import _run
+    k = L(0.0, 1.0)
+    s = 1.0 if row.get("_side", "R") == "R" else -1.0
+    sd = "R" if s > 0 else "L"
+    fr = _run("crunch", c, t, L, row, name_en="Stability Ball Crunch", equipment="stability ball ; supine")
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        f0, Rf = fam.planted_ankle(c, spec["leg"][sd], sd)
+        spec["spine"] = (-6 + 46 * k, 0, s * 42 * k)
+        D, Hp = c.torso(spec)
+        hip = c.J(D, Hp, f"upperleg01.{sd}")
+        d_ = c.r.dims[sd]
+        a = math.radians(100.0)                                             # the thigh a little past upright, across to the other side; the shin level
+        th = unit(np.array([-s * 0.16, math.cos(a), math.sin(a)]))
+        up = hip + th * d_["T1"] + unit(np.array([s * 0.05, 1.0, 0.04])) * d_["T2"]
+        mid = 0.5 * (f0 + up) + np.array([0.0, 0.10, 0.02]) * c.S
+        tw = lambda v0, v1: unit(v0 * (1 - k) + v1 * k)
+        spec["leg"][sd] = dict(ankle=f0 * (1 - k) ** 2 + mid * 2 * k * (1 - k) + up * k ** 2, fdir=tw(Rf @ Y, unit(np.array([0, 0.45, 0.9]))), fup=tw(Rf @ Z, unit(np.array([0, -0.9, 0.45]))),
+                               pole=tw(np.asarray(spec["leg"][sd].get("pole", Rf @ Y), float), np.array([-s * 0.1, -0.25, 1.0])))
+        spec["arm"], _, _ = c.hold("head", D, Hp)
+        return spec, eq, ex
+    fr.build = build
+    fr.planted = ["L" if sd == "R" else "R"]
+    return _lead(c, fr, "L" if sd == "R" else "R", k)
+
+
+@x("elbow-to-knee-crunch")
+def elbow_knee(c, t, L, row):
+    """The right ankle rests across the left knee, the left hand behind the head, the right arm on the floor: the left elbow turns to the right knee."""
+    from .tpl_floor import supine_knees
+    from .tpl_x63 import _knee
+    k = L(0.0, 1.0)
+    fr = supine_knees(c, t, L, row, hold="head", spine=(46 * k, 0, 42 * k), neck=(8 * k, 0, 0), feet_d=0.56)
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        hipL = c.J(D, Hp, "upperleg01.L")
+        ankL = spec["leg"]["L"]["ball"] + np.array([0, -c.ball_y + 0.0, 0.07])
+        kn = _knee(c, hipL, ankL, np.array([0.0, 0.2, 1.0]), "L")
+        th = unit(kn - hipL)
+        spec["leg"]["R"] = dict(ankle=kn - th * 0.06 * c.S + unit(np.cross(X, th)) * 0.085 * c.S + X * 0.02, fdir=unit(np.array([-1.0, 0.1, 0.35])), fup=unit(np.array([-0.1, -0.7, 0.8])), pole=np.array([1.0, -0.25, 0.75]))
+        spec["arm"]["R"] = dict(palm=np.array([0.50 * c.S, fam.shoulder(D, Hp, c, "R")[1] + 0.14, 0.012]), thumb=Y, fing=X + Y * 0.15, pole=np.array([0.2, -0.3, 1.0]), curl=0.1)
+        return spec, eq, ex
+    fr.build = build
+    fr.planted = ["L"]
+    return _lead(c, fr, "L", k)
+
+
+@x("opposite-leg-toe-touch")
+def opp_toe_touch(c, t, L, row):
+    """Flat on the back, legs straight, arms overhead: the straight right leg rises, the shoulders lift and the left hand comes to the right toes."""
+    k = L(0.0, 1.0)
+    a = math.radians(2 + (92 if c.g == "f" else 89) * k)
+    legs = dict(legs_fk((0.06, 1.0, 0.03), knee=3, kbend=(0, 0, -1), sides="L"), **legs_fk((0.03 - 0.09 * k, math.cos(a), math.sin(a)), knee=4, kbend=(0, 0.2, -1), sides="R"))
+
+    def left(D, Hp, c_, sd):
+        sh = fam.shoulder(D, Hp, c, "L")
+        toe = c.J(D, Hp, "toe3-1.R") + np.array([-0.012, -0.030, 0.010]) * c.S
+        v = toe - sh
+        n = float(np.linalg.norm(v))
+        b = math.pi * (0.5 - 0.5 * math.cos(math.pi * k))
+        over = np.array([-0.06, -math.cos(b * 0.5), math.sin(b * 0.5) + 0.06])
+        d = unit(over * (1 - k * k) + v / n * k * k)
+        return sh + d * (c.Lp * 0.975 * (1 - k * k) + min(n - 0.088 * c.S, c.Lp * 0.985) * k * k)
+    turn = lambda D, Hp, c_, sd: unit(np.cross(X, unit(left(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, "L"))) + X * 0.35)
+    armL = arm_ik(left, turn, (1, 0.0, 0.2), key="palm", curl=0.12, fing=lambda D, Hp, c_, sd: unit(left(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, "L")), sides="L")
+    armR = arm_ik(lambda D, Hp, c_, sd: fam.shoulder(D, Hp, c, "R") + unit(np.array([0.45 + 0.35 * k, -1.0 + 0.7 * k, 0.0])) * c.Lp * 0.95 - Z * (fam.shoulder(D, Hp, c, "R")[2] - 0.02),
+                  (1, 0.4, 0), (1, 0.0, 0.4), key="palm", curl=0.1, fing=(0.4, -1, 0), sides="R")
+    return supine_legs(c, legs, arms=dict(armR, **armL), spine=(46 * k, 0, 30 * k), neck=(10 * k, 0, 0))

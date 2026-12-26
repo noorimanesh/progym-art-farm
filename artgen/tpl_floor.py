@@ -57,8 +57,28 @@ def crunch(c, t, L, row):
         for sd in "LR":
             near = (sd == "R") == (sgn > 0)
             arms.update(arm_fk((0.12 + (0.1 * k if near else 0.0), 0.12, -1.0), elbow=4, thumb="fwd", sides=sd))
-        return supine_knees(c, t, L, row, hold="none", arms=arms, spine=(24, sgn * 24 * k, 0), neck=(18, 0, 0),
-                            feet_d=0.5, feet_w=0.34)
+        fr = supine_knees(c, t, L, row, hold="none", arms=arms, spine=(24, sgn * (24 if c.g == "m" else 31) * k, 0), neck=(18, 0, 0),
+                          feet_d=0.5 if c.g == "m" else 0.45, feet_w=0.34)
+        b0 = fr.build
+        ns = "R" if sgn > 0 else "L"
+
+        def build():                                   # the near hand slides from beside the hip to the outside of its heel
+            spec, eq_, ex = b0()
+            if k > 1e-3:
+                D, Hp, _ = c.r.solve(spec)
+                c0 = float(spec["arm"][ns].get("curl", 0.0))
+                hr, wr = c.r.hand_rest[ns], c.r.bi(f"wrist.{ns}")
+                p0, F0 = Hp[wr] + D[wr] @ hr["palm"], D[wr] @ hr["F"]     # where the resting hand is, and how it lies
+                sh = fam.shoulder(D, Hp, c, ns)
+                heel = c.J(D, Hp, f"foot.{ns}") + np.array([sgn * 0.052, -0.050, -0.030]) * c.S
+                w = heel - sh
+                far = float(np.linalg.norm(w))
+                p1 = sh + w / far * min(far - 0.085 * c.S, c.Lpf * 0.985)
+                spec["arm"][ns] = dict(palm=p0 * (1 - k) + p1 * k, thumb=unit(F0[:, 1] * (1 - k) + np.array([0.0, 0.0, 1.0]) * k), fing=unit(F0[:, 0] * (1 - k) + w / far * k),
+                                       pole=unit(c.J(D, Hp, f"lowerarm01.{ns}") - 0.5 * (sh + p0) + np.array([sgn * 0.02, 0.0, 0.03]) * (0.2 + k)), curl=c0 * (1 - k) + 0.18 * k)
+            return spec, eq_, ex
+        fr.build = build
+        return fr
     if "balance trainer" in nm and "cable" not in nm:
         return dome_crunch(c, t, L, row)
     if "ball" in n and "medicine" not in n:
@@ -190,23 +210,69 @@ def flutter_kick(c, t, L, row):
 
 @tpl("bicycle_crunch", "side_hi")
 def bicycle_crunch(c, t, L, row):
-    legs = {"L": legs_fk((0.05, L(0.35, 0.95), L(0.85, 0.3)), knee=L(105, 10), kbend=(0, 0, -1), sides="L")["L"],
-            "R": legs_fk((0.05, L(0.95, 0.35), L(0.3, 0.85)), knee=L(10, 105), kbend=(0, 0, -1), sides="R")["R"]}
-    return supine_legs(c, legs, hold="head", spine=(30, 0, L(-30, 30)), neck=(10, 0, 0))
+    """One knee comes to the chest while the other leg goes long; the shoulders curl up and turn until the opposite elbow is close to that knee."""
+    def leg(q, sd):                                    # q: 1 the knee at the chest, 0 the leg long
+        a = math.radians(20 + 94 * q)
+        return legs_fk((0.05 - 0.10 * q, math.cos(a), math.sin(a)), knee=8 + 112 * q, kbend=(0, 0.2, -1), sides=sd)[sd]
+    k = L(0.0, 1.0)
+    legs = {"L": leg(1 - k, "L"), "R": leg(k, "R")}
+    w = 2 * k - 1                                      # -1 turned to the left, 1 turned to the right
+    fr = supine_legs(c, legs, hold="head", spine=(44, 0, 40 * w), neck=(12, 0, 4 * w))
+    b0 = fr.build
+
+    def build():                                       # the leading elbow points forward to the knee, the other one stays open
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        Rt = D[c.r.bi("spine01")]
+        for sd in "LR":
+            q = max(0.0, w if sd == "L" else -w)
+            spec["arm"][sd] = dict(spec["arm"][sd], pole=unit(np.asarray(spec["arm"][sd]["pole"], float) * (1 - q) + Rt @ unit(np.array([SIDES[sd] * 0.45, 1.0, -0.35])) * q))
+        return spec, eq, ex
+    fr.build = build
+    return fr
 
 
 @tpl("v_up", "side_hi")
 def v_up(c, t, L, row):
     n = eqw(row)
     tuck = "tuck" in n or "cocoon" in n
-    a = L(10, 50)
+    vup = "v-up" in (row.get("name_en") or "").lower()
+    a = L(10, 64 if vup else 50)
     legs = legs_fk((0.05, math.cos(math.radians(a)), math.sin(math.radians(a))), knee=L(5, 100 if tuck else 5),
                    kbend=(0, 0, -1))
     arms = arm_fk((0.1, L(-0.1, 0.9), L(1.0, 0.3)), elbow=6, thumb="up")
     eq = []
     if "medicine" in n or "pass" in n or "ball" in n:
         eq = [H("medball", "C", "ball", eid="mb")]
-    return supine_legs(c, legs, arms=arms, pitch=L(-90, -45), spine=(L(0, 25), 0, 0), equip=eq)
+    fr = supine_legs(c, legs, arms=arms, pitch=L(-90, -42 if vup else -45), spine=(L(0, 30 if vup else 25), 0, 0), equip=eq)
+    if not tuck and not eq:
+        b0, k = fr.build, L(0.0, 1.0)
+        toes = vup
+
+        def build():                                   # the arms go over from beside the ears until the hands are at the shins (V-up: at the toes)
+            spec, eq_, ex = b0()
+            D, Hp = c.torso(spec)
+            for sd in "LR":
+                sg = SIDES[sd]
+                sh, kn, an = fam.shoulder(D, Hp, c, sd), c.J(D, Hp, f"lowerleg01.{sd}"), c.J(D, Hp, f"foot.{sd}")
+                ln = unit(an - kn)
+                front = unit(np.array([0.0, -ln[2], ln[1]]))                 # the front side of the shin
+                goal = (c.J(D, Hp, f"toe3-1.{sd}") + front * 0.02 * c.S - ln * 0.02) if toes else kn + (an - kn) * 0.74 + front * 0.062 * c.S
+                w1 = goal - sh
+                n1 = float(np.linalg.norm(w1))
+                a1 = math.atan2(float(w1[2]), float(w1[1]))
+                a0 = math.radians(176.0)                                      # beside the ears, just off the floor
+                a_ = a0 + (a1 - a0) * k
+                n1 = min(n1 - (0.085 * c.S if toes else 0.0), c.Lpf * 0.985)
+                R_ = c.Lpf * 0.975 * (1 - k) + n1 * k
+                d = np.array([0.0, math.cos(a_), math.sin(a_)])
+                x_ = float(sh[0]) * (1 - k) + (float(goal[0]) + sg * 0.012) * k
+                pt = np.array([x_, sh[1], sh[2]]) + d * R_
+                fg = unit(d + np.array([0.0, 0.0, 0.0]))
+                spec["arm"][sd] = dict(palm=pt, thumb=unit(np.array([-sg * 1.0, 0.0, 0.0]) * k + np.array([-sg * 0.35, -d[2], d[1]]) * (1 - k)), fing=fg, pole=np.array([sg * 0.9, -0.25, 0.2]), curl=0.10)
+            return spec, eq_, ex
+        fr.build = build
+    return fr
 
 
 @tpl("dead_bug", "side_hi")

@@ -129,7 +129,7 @@ def susp_chest_stretch(c, t, L, row):
     return _with_eq(fr, _handles(c, np.array([0.0, -1.15 * c.S, 2.45])))
 
 
-def lean_body(c, lean, arms, anchor, knees=False, heel=48.0, foot_y=0.0, neck=(0, 0, 0), equip=(), fit=True, side="LR"):
+def lean_body(c, lean, arms, anchor, knees=False, heel=48.0, foot_y=0.0, neck=(0, 0, 0), equip=(), fit=True, side="LR", spine=(0, 0, 0), clav=None):
     """The body as one straight line from the toes (or the knees) leaning forward by `lean` degrees, hands on handles whose
     straps come from an anchor behind."""
     a = math.radians(lean)
@@ -150,7 +150,7 @@ def lean_body(c, lean, arms, anchor, knees=False, heel=48.0, foot_y=0.0, neck=(0
         base = np.array([0.0, foot_y - 0.02, 0.0])
         rise = c.ankle_rise(heel)
         pel = base + np.array([0, 0, rise * 0.8]) + ax * c.pz * 0.985
-        fr = c.stand(legs, pz=float(pel[2]), py=float(pel[1]), pel=(lean, 0, 0), neck=neck, arms=arms, balance=None, reach=False, equip=list(equip))
+        fr = c.stand(legs, pz=float(pel[2]), py=float(pel[1]), pel=(lean, 0, 0), spine=spine, clav=clav, neck=neck, arms=arms, balance=None, reach=False, equip=list(equip))
         fr.cons.append(("reach_legs", -ax, ["L", "R"]))
     return _with_eq(fr, [dict(E("trx_anchor", anchor * np.array([1, 1, 0]), eid="trx", h=float(anchor[2])), fit=fit)] +
                     [seg(f"strap{sd}", anchor, (f"grip{sd}", (0, 0, 0)), 0.012, "strap") for sd in side])

@@ -1159,11 +1159,11 @@ def lateral_hop(c, t, L, row, prev):
     dome = 0.21
     u = L(0.0, 1.0)
     stand = c.foot(c.hw * 0.3, 0.0, 6, 0, dome)
-    x0, x1 = -c.hw * 0.3, -0.5 * c.S
+    x0, x1 = -c.hw * 0.3, -0.46 * c.S
     tap = c.foot(x0 + (x1 - x0) * u, 0.02, 6 + 10 * u, 25 * u, (dome) * (1 - u) + 0.06 * math.sin(math.pi * u))
     tap["surf"] = dome * (1 - u)
     legs = {"R": stand, "L": tap}
     eq = [E("bosu", (0, -0.05, 0), eid="bosu", dyn=True)]
     arms = arm_fk((0.25, 0.55, -0.6), elbow=L(20, 40), thumb="up", curl=0.6)
-    return c.stand(legs, hk=None, pz=c.pz * L(0.985, 0.8) + dome, px=L(0.0, 0.06), pel=(L(2, 22), 0, 0),
+    return c.stand(legs, hk=None, pz=c.pz * L(0.985, 0.715 if c.g == "m" else 0.70) + dome, px=L(0.0, 0.06), pel=(L(2, 28), 0, 0),
                    arms=arms, equip=eq, planted=["R"] if u > 1e-3 else ["L", "R"], balance="com")

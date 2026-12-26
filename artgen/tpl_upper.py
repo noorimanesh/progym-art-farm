@@ -950,7 +950,7 @@ def lat_pulldown(c, t, L, row):
         bot = c.lmk(D, Hp, "chest_hi") + Y * 0.06 + Z * 0.06
         return top * (1 - L(0, 1)) + bot * L(0, 1)
     sides = "R" if single else "LR"
-    arms = arm_ik(lambda D, Hp, c_, sd: center(D, Hp) + X * SIDES[sd] * (gw / 2 if not single else 0.0),
+    arms = arm_ik(lambda D, Hp, c_, sd: center(D, Hp) + X * SIDES[sd] * (gw / 2 if not single else (0.035 + 0.095 * L(0, 1)) * c.S),
                   lambda D, Hp, c_, sd: (-Y if close else -SIDES[sd] * X * (1 if not rev else -1)),      # (neutral: palms facing each other)
                   (1, -0.4, -1) if not (rev or close) else (0.3, 0.45, -1), curl=0.9, fing=(0, 0, 1), sides=sides)
     if single:

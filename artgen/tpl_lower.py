@@ -2,6 +2,7 @@
 standing hip work, jumps and leg machines."""
 from .templates import tpl, E, H, seg, PLATE_R, X, Y, Z, np, math, SIDES
 from .poses import SOLE, PAD_SINK, _bar_R
+from .rig import unit
 from . import fam
 from .fam import arm_fk, arm_ik, legs_fk
 
@@ -136,8 +137,16 @@ def goblet_squat(c, t, L, row):
 def bodyweight_squat(c, t, L, row):
     legs = c.feet(w=c.hw * 1.3 + 0.06, toe=20)
     legs, peq = platform(c, row, legs)
-    return c.stand(legs, hk=L(0.985, 0.56), pel=(L(3, 38), 0, 0), spine=(L(0, 6), 0, 0), neck=(L(0, -22), 0, 0),
-                   hold="none", hold2="fwd", mix=L(0, 1), equip=peq)
+    k = L(0.0, 1.0)
+
+    def out(sd):                                       # the arms rise forward to the height of the shoulders and stay level while the trunk leans
+        def f(D, Hp, c_):
+            a = math.radians(6 + 82 * k)
+            ua = unit(np.array([SIDES[sd] * (0.16 - 0.10 * k), math.sin(a), -math.cos(a)]))
+            return dict(ua=ua, elbow=8, bend=unit(np.array([0.0, math.cos(a), math.sin(a)])), thumb=unit(np.array([-SIDES[sd] * 0.35, math.cos(a) * 1.0, math.sin(a)])), curl=0.12)
+        return f
+    return c.stand(legs, hk=L(0.985, 0.56), pel=(L(3, 27), 0, 0), spine=(L(0, 5), 0, 0), neck=(L(0, -16), 0, 0),
+                   arms={sd: out(sd) for sd in "LR"}, equip=peq)
 
 
 @tpl("sumo_squat", "front3q")

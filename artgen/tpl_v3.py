@@ -940,7 +940,8 @@ def push_up(c, t, L, row):
         arms_over = {sd: on_dome(sd) for sd in "LR"}
         hh = float(fam.dome_palm(x, 0.0, "R")[0][2]) - 0.004
     fr = fam.plank(c, down=L(0, bot), hand_w=hw, hands_h=hh, feet_h=fh, equip=[E("mat", (0, -0.4, 0), eid="mat")] + extra,
-                   neck=(-10, 0, 0), hands_on=True, legs_over=legs_over, arms_over=arms_over)
+                   neck=(-10, 0, 0), hands_on=True, legs_over=legs_over, arms_over=arms_over,
+                   behind=0.125 * c.S if hh > 0.35 and not fh else 0.0)          # on a bench: its edge meets the lower chest, not the belly
     if legs_over:
         fr.planted = ["L"]
     return fr
@@ -2156,6 +2157,7 @@ def hanging_leg_raise(c, t, L, row):
     spine = 0.0
     side = 0.0
     yaw = 0.0
+    swing = kip = 0.0
     hk = 0.985
     if "windshield" in name or "oblique" in name:
         hk = 0.97              # a little slack: the turned hips load one arm more
@@ -2166,15 +2168,13 @@ def hanging_leg_raise(c, t, L, row):
         lean, spine, yaw = -38, 18, -0.25 * w
         py = 0.12 * c.S
     elif "pike" in name or "toes" in name:
-        knee = 22 if "toes" in name else 4
-        a = 4 + 158 * u
-        kip = 0.0
+        swing, kip = u, 0.0
         if "kipping" in name:
             kip = math.sin(math.pi * min(1.0, u / 0.4))        # kip swing early in the rep
-            a = 4 + 158 * max(0.0, (u - 0.2) / 0.8) - 25 * kip
-        legs = legs_fk(_leg_dir(a), knee=knee + 25 * kip, kbend=(0, -1, 0), fdir=(0, 0.4, -1))
+            swing = max(0.0, (u - 0.2) / 0.8)
+        legs = legs_fk(_leg_dir(4), knee=4, kbend=(0, -1, 0), fdir=(0, 0.4, -1))       # (_toes_on_bar gives the legs their way)
         k = max(0.0, (u - 0.25) / 0.75)
-        lean = -62 * k + 14 * kip                              # chest through on the kip, then tip back
+        lean = ((-61 if c.g == "f" else -65) if "toes" in name else (-58 if c.g == "f" else -62)) * k + 14 * kip                          # chest through on the kip, then tip back
         spine = 22 * k - 8 * kip
         py = -0.03 + 0.2 * c.S * k - 0.08 * kip
     elif "knee" in name:
@@ -2187,9 +2187,42 @@ def hanging_leg_raise(c, t, L, row):
         legs = legs_fk(_leg_dir(5 + 95 * u), knee=6, kbend=(0, -1, 0))
         lean, spine = -18 * u, 16 * u
         py = -0.03 + 0.08 * u
-    return fam.hang(c, pull=0.0, gw=gw, legs=legs, py=py, pel=(lean, 0, yaw), spine=(spine, 0, 0.4 * yaw),
-                    neck=(-0.4 * spine, 0, 0), hang_k=hk,
-                    fit="windshield" not in name)     # legs held high: frame the athlete, not the whole station
+    fr = fam.hang(c, pull=0.0, gw=gw, legs=legs, py=py, pel=(lean, 0, yaw), spine=(spine, 0, 0.4 * yaw),
+                  neck=(-0.4 * spine, 0, 0), hang_k=hk,
+                  fit="windshield" not in name)       # legs held high: frame the athlete, not the whole station
+    return _toes_on_bar(c, fr, swing, kip, 0.985 if "toes" in name else 0.9985) if "windshield" not in name and ("pike" in name or "toes" in name) else fr
+
+
+def _toes_on_bar(c, fr, k, kip, soft):
+    """The legs go from hanging (k 0) in an arc round the hips until the tips of the shoes touch the bar between the hands (k 1).
+    kip: how much of the kip swing is in the picture; soft: how straight the knees are while they hang."""
+    b0 = fr.build
+    d_ = c.r.dims["R"]
+    foot = float(np.linalg.norm((c.r.joint("toe1-1.R") - c.r.joint("foot.R"))[[1, 2]])) + 0.040 * c.S        # from the ankle to the tip of the shoe
+    f1 = unit(np.array([0.0, -0.93, 0.36]))                                                             # the feet pointed, over the bar from below
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        full = (d_["T1"] + d_["T2"]) * soft
+        for sd in "LR":
+            s = SIDES[sd]
+            hip = c.J(D, Hp, f"upperleg01.{sd}")
+            a1 = np.array([s * 0.062 * c.S, 0.020, fr.bar_h - 0.014]) - f1 * foot                               # the ankle when the toes are on the bar
+            v = a1 - hip
+            ang1 = math.atan2(float(v[1]), -float(v[2])) % (2 * math.pi)                                 # 0 hanging, 90 in front, 180 straight up
+            ang = math.radians(4) + (ang1 - math.radians(4)) * k - math.radians(25) * kip
+            rad = min(full + (float(np.linalg.norm(v[1:])) - full) * k ** 2 - 0.05 * c.S * kip, (d_["T1"] + d_["T2"]) * 0.9985)
+            dr, front = np.array([0.0, math.sin(ang), -math.cos(ang)]), np.array([0.0, math.cos(ang), math.sin(ang)])
+            ank = hip + dr * rad
+            ank[0] = s * (0.075 * c.S * (1 - k) + 0.062 * c.S * k)
+            be1 = math.acos(max(-1.0, min(1.0, float(unit(v * np.array([0, 1, 1])) @ f1))))
+            be = math.radians(24) * (1 - k) + be1 * k
+            fd = dr * math.cos(be) + front * math.sin(be)
+            spec["leg"][sd] = dict(ankle=ank, fdir=fd, fup=unit(-dr - fd * float(-dr @ fd)), pole=front)
+        return spec, eq, ex
+    fr.build = build
+    return fr
 
 
 # ================================================================== suspension straps, standing lean-back

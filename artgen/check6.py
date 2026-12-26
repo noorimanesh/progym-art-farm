@@ -79,6 +79,43 @@ def steps(X, cyc, k=1.8):
     return best
 
 
+_PART = {}
+
+
+def ground_of(poses, tl, rig):
+    """Soles that hang over what they are meant to stand on, palms that hang over the floor they are meant to lie on (mm, when), and the
+    deepest part of the body below the floor."""
+    k = (rig.gender,)
+    if k not in _PART:
+        W = np.asarray(rig.W.todense()) if hasattr(rig.W, "todense") else np.asarray(rig.W)
+        g = {}
+        for sd in "LR":
+            g["foot" + sd] = np.where(W[:, [i for i, n in enumerate(rig.names) if n.startswith(("foot", "toe")) and n.endswith("." + sd)]].sum(1) > 0.6)[0]
+            g["hand" + sd] = np.where(W[:, [i for i, n in enumerate(rig.names) if n.startswith(("metacarpal", "finger")) and n.endswith("." + sd)]].sum(1) > 0.6)[0]
+        _PART[k] = (g, np.asarray(W.argmax(1)).ravel())
+    g, top = _PART[k]
+    air, under = {}, None
+    for i, p in enumerate(poses):
+        V, sp, t = np.asarray(p.verts, float), p.info.get("spec") or {}, round(float(tl.unique[i][1]), 3)
+        j = int(np.argmin(V[:, 2]))
+        if V[j, 2] < -0.012 and (under is None or V[j, 2] * 1000 < under[0]):
+            under = [round(1000 * float(V[j, 2])), t, rig.names[top[j]] if j < len(top) else "?"]
+        for sd in "LR":
+            L = (sp.get("leg") or {}).get(sd) or {}
+            if "ball" in L:
+                su = float(L.get("surf") or 0.0)
+                if abs(float(np.asarray(L["ball"], float)[2]) - su) < 0.045:                       # the ball of the foot is meant to be down
+                    e = float(V[g["foot" + sd], 2].min()) - su
+                    if e > 0.016 and 1000 * e > air.get("foot" + sd, (0,))[0]:
+                        air["foot" + sd] = [round(1000 * e), t]
+            A = (sp.get("arm") or {}).get(sd) or {}
+            if "palm" in A and -0.02 < float(np.asarray(A["palm"], float)[2]) < 0.022:
+                e = float(V[g["hand" + sd], 2].min())
+                if e > 0.016 and 1000 * e > air.get("hand" + sd, (0,))[0]:
+                    air["hand" + sd] = [round(1000 * e), t]
+    return air, under or 0
+
+
 def motion_of(both, tl, bi, names):
     """Jumps, turns and lost things of a solved loop in the order in which the clip is played."""
     from .render import equip_mesh
@@ -237,6 +274,7 @@ def main():
                         if float(e) >= 0.012 and float(e) * 1000 > far.get(what + sd, (0,))[0]:
                             far[what + sd] = [round(1000 * float(e)), round(float(tl.unique[i][1]), 3)]
             rec["mo"]["far"] = far
+            rec["mo"]["air"], rec["mo"]["under"] = ground_of(poses, tl, ctx.r)
         except Exception as e:                      # one bad drawing never stops the rest
             import traceback
             traceback.print_exc()

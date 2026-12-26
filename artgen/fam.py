@@ -719,20 +719,20 @@ def supine_on_bench(c, kind="flat", angle=0.0, arms=None, hold_eq=(), legs="floo
 # -------------------------------------------------------------------- plank
 def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=None, knees=False,
           elbows=False, legs_over=None, arms_over=None, equip=(), hands_on=None, spine=(0, 0, 0),
-          hip_raise=0.0, foot_heel=72.0, top_down=0.0, neck=(0, 0, 0), fingers="fwd", _up=None, lock=True):
+          hip_raise=0.0, foot_heel=72.0, top_down=0.0, neck=(0, 0, 0), fingers="fwd", _up=None, lock=True, behind=0.0):
     """Prone plank / push-up: hands (palms) at hand_y on a surface of height
     hands_h, toes on a surface of height feet_h; the body stays a straight
     line pivoting about the toes (or knees).  down: 0 = arms straight,
-    1 = chest just above the hands.  lock: the knees locked; 0 = as straight as in standing, less = a little soft (for legs that set off from here)."""
+    1 = chest just above the hands.  behind: at the top the shoulders are so far behind the hands (m).  lock: the knees locked; 0 = as straight as in standing, less = a little soft (for legs that set off from here)."""
     hand_w = c.sw * 1.15 if hand_w is None else hand_w
     feet_w = 0.2 * c.S if feet_w is None else feet_w
     if elbows:
         _up = 0.0
     if _up is None:                     # the shoulders are as high as straight arms (and the bend of the trunk) want it
         q = lambda v: tuple(round(float(x), 3) for x in v)
-        _up = tune(c, ("plank",) + q((hand_w, hand_y, hands_h, feet_h, feet_w, foot_heel, hip_raise)) + (knees, bool(hands_on), fingers) + q(spine),
+        _up = tune(c, ("plank",) + q((hand_w, hand_y, hands_h, feet_h, feet_w, foot_heel, hip_raise, behind)) + (knees, bool(hands_on), fingers) + q(spine),
                    lambda x: plank(c, down=0.0, hand_w=hand_w, hand_y=hand_y, hands_h=hands_h, feet_h=feet_h, feet_w=feet_w, knees=knees, hands_on=hands_on, spine=spine,
-                                   hip_raise=hip_raise, foot_heel=foot_heel, top_down=top_down, neck=neck, fingers=fingers, _up=x), -0.03, 0.16)
+                                   hip_raise=hip_raise, foot_heel=foot_heel, top_down=top_down, neck=neck, fingers=fingers, _up=x, behind=behind), -0.03, 0.16)
     r = c.r
     sh_r = r.joint("upperarm01.R")
     an_r = r.joint("foot.R")
@@ -742,7 +742,7 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
     def shoulder_h(dn):
         if elbows:
             return hands_h + c.r.dims["R"]["L1"] + 0.09
-        top = hands_h + c.straight() * math.sqrt(max(1 - ((hand_w - c.sw) / 2 / c.Lpf) ** 2, 0.5)) + _up
+        top = hands_h + c.straight() * math.sqrt(max(1 - ((hand_w - c.sw) / 2 / c.Lpf) ** 2 - (behind / c.Lpf) ** 2, 0.5)) + _up
         bottom = hands_h + 0.235 * c.S
         return top * (1 - dn) + bottom * dn
 
@@ -757,7 +757,7 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
         piv_z = float(ank0[2])
     # pivot fixed from the top pose
     s_top = shoulder_h(top_down)
-    sy = hand_y + (0.02 if not elbows else 0.0)
+    sy = hand_y + (0.02 if not elbows else 0.0) - behind
     py_piv = sy - math.sqrt(max(blen ** 2 - (s_top - piv_z) ** 2, 0.01))
 
     def solve_body(dn):
