@@ -1,0 +1,28 @@
+[f] band-standing-hip-abduction 13.8s  {"pop": [1, 0.962, "root", 1], "amp": 0.398, "rot": 0, "lost": [], "ej": [14, 0.435, "_seg:band", "mb0_6", 29]}
+[f] mini-band-lateral-walk 13.6s  {"pop": 0, "amp": 0.243, "rot": 0, "lost": [], "ej": [30, 0.633, "_seg:band", "mb1_11", 61]}
+[f] fire-hydrant-circle 9.4s  {"pop": [0, 0.933, "finger3-3.L", 0], "amp": 0.379, "rot": [2, 0.5, "foot.R", 22], "lost": [], "ej": 0}
+[f] dumbbell-fire-hydrant-circle 13.8s  {"pop": [0, 0.21, "finger3-3.L", 0], "amp": 0.214, "rot": 0, "lost": [], "ej": 0}
+[f] mini-band-fire-hydrant-circle 22.1s  {"pop": [0, 0.933, "finger3-3.L", 0], "amp": 0.379, "rot": [2, 0.5, "foot.R", 22], "lost": [], "ej": [89, 0.017, "_seg:band", "mb0_11", 90]}
+[f] prone-hip-circle 3.8s  {"pop": 0, "amp": 0.271, "rot": 0, "lost": [], "ej": 0}
+[f] hurdle-step-over 5.9s  {"pop": [0, 0.731, "foot.R", 0], "amp": 0.821, "rot": 0, "lost": [], "ej": 0}
+[f] standing-hip-flexor-stretch 3.7s  {"pop": [0, 0.75, "foot.R", 0], "amp": 0.114, "rot": 0, "lost": [], "ej": 0}
+[f] shin-box-hip-flexor 7.5s  {"pop": [0, 0.435, "lowerarm01.L", 41], "amp": 0.366, "rot": [1, 0.435, "upperarm01.L", 8], "lost": [], "ej": 0}
+[f] seated-point-and-flex 5.9s  {"pop": 0, "amp": 0.177, "rot": 0, "lost": [], "ej": 0}
+[f] single-leg-standing-calf-raise 4.5s  {"pop": [0, 0.854, "wrist.R", 0], "amp": 0.101, "rot": [0, 0.854, "wrist.R", 0], "lost": [], "ej": 0}
+[f] suspension-calf-raise 5.1s  {"pop": 0, "amp": 0.062, "rot": 0, "lost": [], "ej": 0}
+[f] barbell-seated-calf-raise 6.3s  {"pop": [1, 0.067, "root", 1], "amp": 0.079, "rot": 0, "lost": [], "ej": 0}
+[f] smith-machine-reverse-calf-raise 4.0s  {"pop": [1, 0.996, "root", 1], "amp": 0.093, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] dumbbell-calf-raise-to-shrug 19.0s  {"pop": [1, 0.389, "root", 1], "amp": 0.095, "rot": [0, 0.597, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] calf-raise-to-shrug 17.5s  {"pop": [1, 0.556, "root", 1], "amp": 0.095, "rot": [0, 0.958, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] dumbbell-calf-raise-to-high-pull 7.2s  {"pop": 0, "amp": 0.463, "rot": 0, "lost": [], "ej": 0}
+[f] dumbbell-toe-walk 11.7s  {"pop": 0, "amp": 0.243, "rot": 0, "lost": [], "ej": 0}
+[f] deficit-calf-stretch 5.5s  {"pop": [5, 0.017, "lowerleg01.R", 10], "amp": 0.181, "rot": [1, 0.017, "upperleg01.R", 2], "lost": [], "ej": 0}
+[f] prone-calf-stretch 12.8s  {"pop": 0, "amp": 0.092, "rot": [0, 0.017, "upperarm01.L", 0], "lost": [], "ej": 0}
+[f] stability-ball-back-extension 2.6s  {"pop": [0, 0.854, "foot.L", 0], "amp": 0.571, "rot": 0, "lost": [], "ej": 0}
+[f] weighted-ball-hyperextension 2.7s  {"pop": [0, 0.854, "foot.L", 0], "amp": 0.52, "rot": 0, "lost": [], "ej": 0}
+[f] seated-back-extension 10.1s  {"pop": [0, 0.196, "lowerleg01.L", 0], "amp": 0.623, "rot": [0, 0.196, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] band-superman-press 9.6s  {"pop": [2, 0.933, "finger3-3.L", 45], "amp": 0.542, "rot": [1, 0.933, "wrist.L", 7], "lost": [], "ej": [3, 0.933, "_seg:band", "bandL", 45]}
+[f] superman-with-scaption 3.6s  {"pop": 0, "amp": 0.216, "rot": 0, "lost": [], "ej": 0}
+[f] medicine-ball-superman 3.7s  {"pop": 0, "amp": 0.218, "rot": 0, "lost": [], "ej": 0}
+[f] dumbbell-superman 7.9s  {"pop": 0, "amp": 0.218, "rot": 0, "lost": [], "ej": 0}
+done 27 in 233s

@@ -1,0 +1,28 @@
+[m] alternating-superman 2.4s  {"pop": 0, "amp": 0.228, "rot": 0, "lost": [], "ej": 0}
+[m] australian-crawl 7.9s  {"pop": 0, "amp": 0.115, "rot": 0, "lost": [], "ej": 0}
+[m] reverse-leg-crossover 2.7s  {"pop": 0, "amp": 1.16, "rot": [0, 0.933, "upperarm01.R", 0], "lost": [], "ej": 0}
+[m] foam-roll-lower-back 3.4s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.24, "rot": 0, "lost": [], "ej": 0}
+[m] stiff-leg-barbell-good-morning 23.7s  {"pop": [0, 0.196, "foot.L", 0], "amp": 0.662, "rot": 0, "lost": [], "ej": 0}
+[m] bridge-side-to-side 4.0s  {"pop": [0, 0.933, "toe1-1.R", 0], "amp": 0.09, "rot": 0, "lost": [], "ej": 0}
+[m] bridge-walk 22.1s  {"pop": [0, 0.902, "toe1-1.R", 0], "amp": 0.24, "rot": 0, "lost": [], "ej": 0}
+[m] reverse-lunge 12.2s  {"pop": [0, 0.25, "foot.R", 0], "amp": 0.945, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-walking-lunge 19.3s  {"pop": [1, 0.351, "foot.R", 26], "amp": 0.626, "rot": [4, 0.844, "foot.L", 7], "lost": [], "ej": 0}
+[m] pause-barbell-lunge 62.9s  {"pop": [1, 0.471, "lowerleg01.R", 1], "amp": 0.95, "rot": [0, 0.471, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] medicine-ball-lunge 5.5s  {"pop": 0, "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+[m] medicine-ball-overhead-lunge 5.8s  {"pop": 0, "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+[m] medicine-ball-side-lunge 3.1s  {"pop": [0, 0.897, "foot.R", 0], "amp": 0.792, "rot": 0, "lost": [], "ej": 0}
+[m] overhead-dumbbell-lunge 9.3s  {"pop": 0, "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+[m] single-arm-overhead-dumbbell-lunge 8.2s  {"pop": 0, "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+[m] kettlebell-single-arm-overhead-lunge 7.7s  {"pop": 0, "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+[m] overhead-barbell-lunge 8.6s  {"pop": 0, "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+[m] kettlebell-racked-reverse-lunge 10.3s  {"pop": [0, 0.25, "foot.R", 0], "amp": 0.945, "rot": 0, "lost": [], "ej": 0}
+[m] kettlebell-lunge-with-rotation 14.5s  {"pop": [1, 0.5, "lowerleg01.R", 1], "amp": 0.95, "rot": [0, 0.5, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] lunge-twist 7.5s  {"pop": [1, 0.484, "lowerleg01.R", 1], "amp": 0.95, "rot": [0, 0.484, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] lunge-with-ankle-grab 16.1s  {"pop": [0, 0.435, "toe1-1.L", 0], "amp": 0.382, "rot": 0, "lost": [], "ej": 0}
+[m] mini-band-lunge 13.1s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.95, "rot": 0, "lost": [], "ej": [15, 0.996, "_seg:band", "mb0_10", 30]}
+[m] mini-band-lunge-kickback 9.9s  {"pop": [11, 0.45, "toe1-1.R", 23], "amp": 0.711, "rot": [5, 0.45, "foot.R", 7], "lost": [], "ej": [20, 0.55, "_seg:band", "mb1_12", 70]}
+[m] banded-curtsy-lunge 5.3s  {"pop": [0, 0.962, "foot.R", 0], "amp": 0.387, "rot": [0, 0.017, "upperleg01.L", 0], "lost": [], "ej": [81, 0.565, "_seg:band", "mb1_13", 104]}
+[m] dumbbell-curtsy-lunge 4.6s  {"pop": [0, 0.067, "foot.R", 0], "amp": 0.363, "rot": 0, "lost": [], "ej": 0}
+[m] barbell-curtsy-lunge 9.9s  {"pop": [0, 0.691, "foot.L", 0], "amp": 0.371, "rot": 0, "lost": [], "ej": 0}
+[m] pulse-lunge 16.7s  {"pop": [15, 0.1, "lowerleg01.R", 73], "amp": 0.282, "rot": 0, "lost": [], "ej": 0}
+done 27 in 317s
