@@ -1,0 +1,55 @@
+[m] cable-crossover-lat-pulldown 7.6s  {"pop": 0, "amp": 0.575, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> cable-crossover-lat-pulldown {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] reverse-grip-barbell-bent-over-row 21.0s  {"pop": [3, 0.103, "lowerarm01.L", 9], "amp": 0.293, "rot": [1, 0.103, "upperarm01.L", 2], "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> reverse-grip-barbell-bent-over-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] trap-bar-bent-over-row 5.3s  {"pop": [1, 0.933, "root", 1], "amp": 0.399, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> trap-bar-bent-over-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-alternating-row 7.8s  {"pop": 0, "amp": 0.489, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> kettlebell-alternating-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] bird-dog-row 10.9s  {"pop": [6, 0.067, "lowerarm01.R", 18], "amp": 0.594, "rot": [2, 0.067, "lowerarm02.R", 3], "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> bird-dog-row {"arm": {}, "line": [], "bar": [], "solid": [[19, 2, 1.0, "dumbbell", "spine02"], [13, 1, 1.0, "dumbbell", "breast.R"], [13, 1, 0.98, "dumbbell", "upperarm01.R"]]}
+[m] single-arm-landmine-row 11.6s  {"pop": [1, 0.75, "lowerleg01.L", 1], "amp": 0.475, "rot": [0, 0.75, "upperleg01.R", 0], "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> single-arm-landmine-row {"arm": {}, "line": [], "bar": [], "solid": [[8, 3, 1.0, "landmine_bar", "upperarm01.R"]]}
+[m] shotgun-row 9.2s  {"pop": [0, 0.196, "toe1-1.L", 0], "amp": 0.782, "rot": [0, 0.25, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> shotgun-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] half-kneeling-shotgun-row 7.2s  {"pop": [0, 0.196, "toe1-1.L", 0], "amp": 0.745, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> half-kneeling-shotgun-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-bent-over-row 8.1s  {"pop": [3, 0.103, "lowerarm01.L", 20], "amp": 0.377, "rot": [2, 0.103, "lowerarm02.L", 3], "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> band-bent-over-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] single-arm-band-row 6.4s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.856, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> single-arm-band-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mini-band-kneeling-row 14.1s  {"pop": [0, 0.25, "finger3-3.R", 0], "amp": 0.524, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> mini-band-kneeling-row {"arm": {"L": [0.009, 7, 1.0, "finger1-3.L", "spine02"]}, "line": [[20, 12, 0.04, "band"]], "bar": [], "solid": []}
+[m] band-rear-delt-fly 6.3s  {"pop": [1, 0.103, "root", 1], "amp": 0.952, "rot": [0, 0.103, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> band-rear-delt-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-y-raise 7.0s  {"pop": [0, 0.309, "foot.L", 0], "amp": 1.201, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> band-y-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-overhead-pull-apart 5.6s  {"pop": [1, 0.996, "root", 1], "amp": 0.882, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> band-overhead-pull-apart {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] prone-is 4.1s  {"pop": 0, "amp": 0.116, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> prone-is {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] foam-roll-lats 11.1s  {"pop": [0, 0.933, "finger3-3.L", 0], "amp": 0.022, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> foam-roll-lats {"arm": {}, "line": [], "bar": [], "solid": [[10, 2, 0.37, "foam_roller", "spine02"]]}
+[m] suspension-clock-pull 21.1s  {"pop": [13, 0.792, "finger3-3.L", 27], "amp": 0.8, "rot": [23, 0.917, "wrist.L", 162], "lost": [], "ej": [48, 0.792, "_seg:strap", "hwL1", 73], "far": {}, "air": {}, "under": 0}
+<m> suspension-clock-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-swimmer-pull 5.5s  {"pop": [0, 0.75, "lowerleg01.L", 0], "amp": 1.339, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> suspension-swimmer-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-power-pull 10.4s  {"pop": [0, 0.804, "foot.R", 0], "amp": 1.741, "rot": [0, 0.5, "upperleg01.L", 1], "lost": [], "ej": 0, "far": {"footL": [14, 0.004]}, "air": {}, "under": 0}
+<m> suspension-power-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-squat 4.7s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.97, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> balance-trainer-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-knee-up-squat 2.6s  {"pop": 0, "amp": 0.721, "rot": [8, 0.5, "foot.R", 14], "lost": [], "ej": 0, "far": {}, "air": {"footL": [350, 1.0]}, "under": 0}
+<m> balance-trainer-knee-up-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-bar-assisted-dome-squat 4.1s  {"pop": [0, 0.038, "toe1-1.L", 0], "amp": 0.549, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> balance-trainer-bar-assisted-dome-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-goblet-squat 7.8s  {"pop": [0, 0.017, "foot.L", 0], "amp": 0.591, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> balance-trainer-goblet-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-stability-ball-overhead-squat 5.8s  {"pop": 0, "amp": 0.342, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> balance-trainer-stability-ball-overhead-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-lateral-dome-squat 8.0s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.429, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> balance-trainer-lateral-dome-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-single-leg-glute-drop 4.2s  {"pop": 0, "amp": 0.327, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> balance-trainer-single-leg-glute-drop {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-suspension-pistol-squat 7.5s  {"pop": [0, 0.146, "foot.R", 0], "amp": 0.737, "rot": 0, "lost": [], "ej": 0, "far": {}, "air": {}, "under": 0}
+<m> balance-trainer-suspension-pistol-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 225s
