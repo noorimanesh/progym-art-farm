@@ -1,0 +1,28 @@
+[f] suspension-squat 4.8s  {"pop": [0, 0.103, "toe1-1.L", 0], "amp": 0.542, "rot": 0, "lost": [], "ej": 0}
+[f] suspension-squat-and-row 7.7s  {"pop": [0, 0.677, "foot.L", 0], "amp": 0.625, "rot": [1, 0.403, "wrist.L", 3], "lost": [], "ej": 0}
+[f] suspension-figure-four-squat 5.2s  {"pop": [0, 0.854, "foot.L", 0], "amp": 0.612, "rot": 0, "lost": [], "ej": 0}
+[f] suspension-cossack-squat 3.5s  {"pop": 0, "amp": 0.619, "rot": 0, "lost": [], "ej": 0}
+[f] medicine-ball-squat 3.2s  {"pop": [0, 0.629, "toe1-1.L", 0], "amp": 0.582, "rot": 0, "lost": [], "ej": 0}
+[f] squat-with-rotation 7.1s  {"pop": [0, 0.431, "foot.L", 0], "amp": 0.632, "rot": 0, "lost": [], "ej": 0}
+[f] squat-side-kick 4.7s  {"pop": [13, 0.0, "toe1-1.R", 13], "amp": 0.809, "rot": [6, 0.0, "foot.R", 6], "lost": [], "ej": 0}
+[f] machine-squat 2.3s  {"pop": [2, 0.017, "foot.L", 5], "amp": 0.39, "rot": 0, "lost": [], "ej": 0}
+[f] dumbbell-squat 6.5s  {"pop": [0, 0.435, "toe1-1.L", 0], "amp": 0.538, "rot": 0, "lost": [], "ej": 0}
+[f] landmine-squat 3.0s  {"pop": [0, 0.103, "toe1-1.L", 0], "amp": 0.539, "rot": 0, "lost": [], "ej": 0}
+[f] landmine-squat-to-press 5.2s  {"pop": [0, 0.804, "root", 2], "amp": 1.031, "rot": [0, 0.804, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] landmine-sumo-squat 3.5s  {"pop": 0, "amp": 0.386, "rot": 0, "lost": [], "ej": 0}
+[f] sumo-squat 3.1s  {"pop": 0, "amp": 0.474, "rot": 0, "lost": [], "ej": 0}
+[f] mini-band-squat 6.8s  {"pop": 0, "amp": 0.687, "rot": 0, "lost": [], "ej": [100, 0.933, "_seg:band", "mb0_11", 109]}
+[f] dowel-overhead-squat 5.2s  {"pop": 0, "amp": 0.418, "rot": [1, 0.435, "wrist.L", 2], "lost": [], "ej": 0}
+[f] single-arm-overhead-kettlebell-squat 4.9s  {"pop": [0, 0.996, "foot.L", 0], "amp": 0.605, "rot": 0, "lost": [], "ej": 0}
+[f] band-squat-to-press 8.0s  {"pop": [0, 0.75, "foot.L", 0], "amp": 0.993, "rot": 0, "lost": [], "ej": 0}
+[f] barbell-back-squat-with-deep-partial-squat 10.3s  {"pop": [0, 0.234, "foot.L", 0], "amp": 0.538, "rot": 0, "lost": [], "ej": 0}
+[f] pulse-back-squat 10.4s  {"pop": [0, 0.389, "foot.L", 0], "amp": 0.489, "rot": 0, "lost": [], "ej": 0}
+[f] kettlebell-front-squat 5.3s  {"pop": 0, "amp": 0.494, "rot": 0, "lost": [], "ej": 0}
+[f] pause-front-squat 8.3s  {"pop": [1, 0.457, "lowerleg01.L", 1], "amp": 0.5, "rot": [0, 0.457, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] box-front-squat 3.5s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+[f] smith-machine-pistol-squat 1.9s  {"pop": 0, "amp": 0.903, "rot": 0, "lost": [], "ej": 0}
+[f] kettlebell-pistol-squat 3.3s  {"pop": [0, 0.897, "foot.R", 0], "amp": 0.772, "rot": 0, "lost": [], "ej": 0}
+[f] weighted-wall-sit 3.1s  {"pop": [0, 0.25, "foot.L", 0], "amp": 0.201, "rot": 0, "lost": [], "ej": 0}
+[f] band-leg-press 12.4s  {"pop": 0, "amp": 0.478, "rot": [0, 0.067, "lowerarm02.L", 0], "lost": [], "ej": 0}
+[f] band-leg-extension 6.3s  {"pop": [0, 0.75, "wrist.L", 0], "amp": 0.445, "rot": 0, "lost": [], "ej": 0}
+done 27 in 150s

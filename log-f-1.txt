@@ -1,0 +1,29 @@
+[f] band-deadlift 4.0s  {"pop": [0, 0.565, "foot.L", 0], "amp": 0.542, "rot": 0, "lost": [], "ej": 0}
+[f] band-sumo-deadlift 4.0s  {"pop": 0, "amp": 0.54, "rot": 0, "lost": [], "ej": 0}
+[f] kettlebell-suitcase-deadlift 6.4s  {"pop": [0, 0.996, "foot.L", 0], "amp": 0.678, "rot": [1, 0.435, "wrist.R", 2], "lost": [], "ej": 0}
+[f] single-kettlebell-suitcase-deadlift 5.0s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.456, "rot": 0, "lost": [], "ej": 0}
+[f] dowel-romanian-deadlift 5.1s  {"pop": [0, 0.371, "foot.L", 0], "amp": 0.628, "rot": 0, "lost": [], "ej": 0}
+[f] behind-the-back-barbell-wrist-curl 3.9s  {"pop": [1, 0.146, "root", 1], "amp": 0.082, "rot": [0, 0.146, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] band-wrist-curl 2.0s  {"pop": 0, "amp": 0.113, "rot": 0, "lost": [], "ej": 0}
+[f] band-reverse-wrist-curl 2.0s  {"pop": 0, "amp": 0.111, "rot": 0, "lost": [], "ej": 0}
+[f] cable-reverse-wrist-curl 9.6s  {"pop": [1, 0.933, "lowerarm01.L", 1], "amp": 0.11, "rot": [0, 0.933, "lowerarm02.L", 1], "lost": [], "ej": 0}
+[f] barbell-reverse-curl 5.6s  {"pop": [1, 0.962, "root", 1], "amp": 0.494, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] dumbbell-radial-deviation 5.4s  {"pop": [1, 0.371, "root", 1], "amp": 0.066, "rot": [0, 0.371, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] dumbbell-ulnar-deviation 5.2s  {"pop": [1, 0.146, "root", 1], "amp": 0.07, "rot": [0, 0.146, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] towel-hang 2.1s  {"pop": [1, 0.017, "lowerarm01.L", 2], "amp": 0.015, "rot": [0, 0.017, "lowerarm02.L", 0], "lost": [], "ej": 0}
+[f] barbell-static-hold 4.3s  {"pop": [1, 0.897, "root", 1], "amp": 0.014, "rot": [0, 0.897, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] suitcase-hold 4.0s  {"pop": [1, 0.897, "root", 1], "amp": 0.018, "rot": [0, 0.897, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] bottoms-up-kettlebell-hold 4.3s  {"pop": [1, 0.371, "root", 1], "amp": 0.012, "rot": [0, 0.371, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] band-finger-extension 1.9s  {"pop": [1, 0.371, "root", 1], "amp": 0.036, "rot": [0, 0.371, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] fingertip-push-up 5.4s  {"pop": [0, 0.962, "foot.L", 0], "amp": 0.306, "rot": 0, "lost": [], "ej": 0}
+[f] towel-wring 3.5s  {"pop": [1, 0.438, "root", 1], "amp": 0.059, "rot": [0, 0.438, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] standing-band-neck-flexion 3.8s  {"pop": [1, 0.691, "root", 1], "amp": 0.04, "rot": [0, 0.691, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] standing-band-neck-extension 3.7s  {"pop": [1, 0.996, "root", 1], "amp": 0.04, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] band-lateral-neck-flexion 3.6s  {"pop": [1, 0.146, "root", 1], "amp": 0.04, "rot": [0, 0.146, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] side-lying-neck-raise 4.0s  {"pop": 0, "amp": 0.044, "rot": 0, "lost": [], "ej": 0}
+[f] isometric-neck-extension 2.3s  {"pop": [1, 0.983, "root", 1], "amp": 0.023, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] isometric-lateral-neck-hold 2.1s  {"pop": [1, 0.962, "root", 1], "amp": 0.024, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] supine-chin-tuck-head-lift 2.6s  {"pop": 0, "amp": 0.036, "rot": 0, "lost": [], "ej": 0}
+[f] quadruped-neck-extension 11.7s  {"pop": 0, "amp": 0.073, "rot": 0, "lost": [], "ej": 0}
+[f] neck-rotation 5.7s  {"pop": [1, 0.542, "root", 1], "amp": 0.025, "rot": [0, 0.889, "upperleg01.L", 0], "lost": [], "ej": 0}
+done 28 in 123s
