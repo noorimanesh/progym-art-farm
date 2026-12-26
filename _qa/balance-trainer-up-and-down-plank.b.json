@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.72,
+ "thumb": "end@1.00",
+ "pose_hash": "e4a4de650a51f9f2",
+ "view": [
+  -35.0,
+  8.0
+ ],
+ "key": "balance-trainer-up-and-down-plank",
+ "name_en": "Balance Trainer Up and Down Plank",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 262.0,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 113116,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -4.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.06,
+ "thumb": "end@1.00",
+ "pose_hash": "7740ff7dface967e",
+ "view": [
+  -35.0,
+  22.0
+ ],
+ "key": "lying-neck-extension",
+ "name_en": "Lying Neck Extension",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 294.1,
+ "pose_seconds": 8.4,
+ "quality": 27,
+ "bytes": 87812,
+ "frames": 48,
+ "unique": 25
+}
