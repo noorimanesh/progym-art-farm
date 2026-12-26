@@ -1,0 +1,28 @@
+[m] kettlebell-snatch 9.5s  {"pop": [0, 0.983, "foot.L", 0], "amp": 1.598, "rot": [10, 0.5, "lowerarm02.R", 31], "lost": [], "ej": 0}
+[m] hang-power-clean 12.0s  {"pop": [87, 0.72, "wrist.L", 200], "amp": 0.847, "rot": [114, 0.72, "wrist.L", 160], "lost": [], "ej": 0}
+[m] clean-and-jerk 19.2s  {"pop": [128, 0.518, "wrist.R", 222], "amp": 1.759, "rot": [126, 0.518, "wrist.R", 168], "lost": [], "ej": 0}
+[m] barbell-snatch 11.9s  {"pop": [1, 0.525, "head", 180], "amp": 1.807, "rot": [0, 0.937, "wrist.L", 2], "lost": [], "ej": 0}
+[m] sled-drag 4.4s  {"pop": 0, "amp": 0.447, "rot": 0, "lost": [], "ej": 0}
+[m] hanging-knee-raise 3.8s  {"pop": [0, 0.371, "finger3-3.L", 0], "amp": 0.824, "rot": [5, 0.804, "foot.L", 6], "lost": [], "ej": 0}
+[m] captains-chair-knee-raise 3.0s  {"pop": [1, 0.983, "root", 1], "amp": 0.743, "rot": 0, "lost": [], "ej": 0}
+[m] toes-to-bar 6.9s  {"pop": [1, 0.75, "wrist.L", 1], "amp": 2.102, "rot": 0, "lost": [], "ej": 0}
+[m] dragon-flag 3.7s  {"pop": [6, 0.804, "head", 10], "amp": 1.764, "rot": 0, "lost": [], "ej": 0}
+[m] l-sit 4.0s  {"pop": [0, 0.629, "head", 1], "amp": 0.329, "rot": [1, 0.897, "foot.L", 6], "lost": [], "ej": 0}
+[m] windshield-wipers 3.7s  {"pop": 0, "amp": 0.947, "rot": 0, "lost": [], "ej": 0}
+[m] plank-up-down 5.0s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.27, "rot": 0, "lost": [], "ej": 0}
+[m] side-plank-hip-dip 4.0s  {"pop": 0, "amp": 0.344, "rot": 0, "lost": [], "ej": 0}
+[m] stir-the-pot 5.1s  {"pop": 0, "amp": 0.142, "rot": 0, "lost": [], "ej": 0}
+[m] suitcase-carry 5.4s  {"pop": [0, 0.629, "head", 0], "amp": 0.416, "rot": 0, "lost": [], "ej": 0}
+[m] decline-sit-up 13.8s  {"pop": [1, 0.038, "toe1-1.L", 1], "amp": 0.899, "rot": 0, "lost": [], "ej": 0}
+[m] toe-touch-crunch 15.5s  {"pop": 0, "amp": 0.375, "rot": 0, "lost": [], "ej": 0}
+[m] bear-plank-hold 2.9s  {"pop": 0, "amp": 0.015, "rot": 0, "lost": [], "ej": 0}
+[m] suspension-atomic-push-up 31.0s  {"pop": [7, 0.833, "finger3-3.R", 34], "amp": 0.886, "rot": [8, 0.688, "wrist.R", 15], "lost": [], "ej": 0}
+[m] cable-oblique-crunch 5.5s  {"pop": [0, 0.017, "foot.L", 0], "amp": 0.338, "rot": 0, "lost": [], "ej": 0}
+[m] plate-pinch-hold 2.7s  {"pop": [1, 0.962, "root", 1], "amp": 0.014, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] hand-gripper 2.8s  {"pop": [1, 0.371, "root", 1], "amp": 0.055, "rot": [0, 0.371, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] dumbbell-wrist-rotation 3.4s  {"pop": 0, "amp": 0.097, "rot": 0, "lost": [], "ej": 0}
+[m] neck-isometric-hold 8.8s  {"pop": [1, 0.25, "root", 1], "amp": 0.036, "rot": [0, 0.038, "upperarm01.R", 0], "lost": [], "ej": 0}
+[m] lying-neck-flexion 16.7s  {"pop": [1, 0.962, "root", 1], "amp": 0.067, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] lying-neck-extension 16.5s  {"pop": [2, 0.067, "finger3-3.L", 3], "amp": 0.052, "rot": [0, 0.067, "upperarm01.L", 0], "lost": [], "ej": 0}
+[m] pendulum-squat 1.6s  {"pop": 0, "amp": 0.418, "rot": 0, "lost": [], "ej": 0}
+done 27 in 223s
