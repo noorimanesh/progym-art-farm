@@ -123,7 +123,7 @@ def figure8(c, t, L, row):
         return f
     q = t if hold == "R" else t - 0.5                 # both hands take the handle the same way round when it goes from one to the other
     w = max(0.0, 1.0 - min(q, 0.5 - q) / 0.15)
-    return c.stand(legs, hk=0.70, pel=(56, 0, 0), spine=(12, 0, 0), neck=(-26, 0, 0), arms={"L": hand("L"), "R": hand("R")}, balance="com", load=0.0,
+    return c.stand(legs, hk=0.635, pel=(47, 0, 0), spine=(6, 0, 0), neck=(-34, 0, 0), arms={"L": hand("L"), "R": hand("R")}, balance="com", load=0.0,
                    equip=[dict(H("kettlebell", hold, "kb_hang", eid="kb", k=kb), keep=True, turn_to=(1.0 if hold == "R" else -1.0, 180.0, w * w * (3 - 2 * w)))])
 
 

@@ -76,10 +76,10 @@ def bench_press(c, t, L, row):
 def db_bench_press(c, t, L, row):
     kind, ang = bench_of(row)
     n = words(row)
-    squeeze = "squeeze" in n or "svend" in n
+    squeeze = "squeeze" in n or "svend" in n or "touching" in n
     neutral = grip_of(row) == "neutral" or squeeze
-    arms, eq = press_db(c, L(0, 1), "bench", w0=c.sw * (0.6 if squeeze else 1.55),
-                        w1=c.sw * (0.55 if squeeze else 0.95), thumb_mode="neutral" if neutral else "pro")
+    arms, eq = press_db(c, L(0, 1), "bench", w0=0.127 if squeeze else c.sw * 1.55,          # (two bells side by side, pressed together)
+                        w1=0.127 if squeeze else c.sw * 0.95, thumb_mode="neutral" if neutral else "pro", tucked=squeeze)
     if "kettlebell" in n:
         eq = [H("kettlebell", "L", "kb_up"), H("kettlebell", "R", "kb_up")]
     if kind == "floor":
@@ -642,6 +642,10 @@ def olympic(c, t, L, row):
             if then in ("jerk", "split_jerk", "press"):       # the lift overhead gets its own time after the clean
                 when = ((0.0, 0.24, 0.42, 0.545, 0.775, 0.82, 0.90, 1.0), (0.0, 0.17, 0.28, 0.385, 0.575, 0.69, 0.76, 1.0))
                 K = [(float(np.interp(tk, *when)), d) for tk, d in K]
+    if P(row, "first") == "pull":        # one pull from the floor, down again to the hang, then the lift from there
+        w1 = 0.40
+        K = [(0.0, dict(hold=hang, bar_z=PLATE_R, pitch=54, heel=0, neck=-25, arm_ang=-6)), (0.09, dict(hold=hang, bar_z=0.56 * c.S, pitch=46, heel=0, neck=-24, arm_ang=-9)),
+             (0.20, dict(ext))] + [(w1 + (1 - w1) * tk, d) for tk, d in K]
     # after the extension the pelvis is driven by knee bend: start that from
     # the pelvis height the bar-height constraint gave at the extension key
     t_ext = next(tk for tk, d in K if d is ext)
@@ -772,7 +776,7 @@ def assisted_pull_up(c, t, L, row):
     """Kneeling on the counterweighted pad, pulling from the machine handles."""
     n = words(row)
     grip = "sup" if " chin" in n.replace("-", " ") else ("neutral" if "neutral" in n else "pro")
-    gw = c.sw * (1.0 if grip == "sup" else (0.9 if grip == "neutral" else (1.9 if "wide" in n else 1.55)))
+    gw = c.sw * (1.0 if grip == "sup" else (0.9 if grip == "neutral" else (1.9 if "wide" in n else 1.40)))
     legs = legs_fk((0.06, -0.05, -1), knee=92, kbend=(0, -1, 0), fdir=(0, -1, -0.2))
     fr = fam.hang(c, pull=L(0, 1), gw=gw, grip=grip, legs=legs, eq=False, bar_h=2.35 * c.S, spine=(L(0, -5), 0, 0),
                   neck=(L(0, -12), 0, 0),
@@ -882,7 +886,7 @@ def push_up(c, t, L, row):
         return fr
     if not eq and not fh or "pike" in n or "handstand" in n or "medicine" in n:
         return _old_push(c, t, L, row)
-    hw = c.sw * (1.6 if "wide" in n else (0.45 if "diamond" in n else 0.80 if "close" in n else 1.15))
+    hw = c.sw * (1.7 if "wide" in n else (0.45 if "diamond" in n else 0.80 if "close" in n else 1.28))
     if any(e["kind"] == "bosu" for e in eq):
         hw = 0.5 if "wide" in n else 0.44       # the hands stay on the trainer
     extra = list(eq)
@@ -959,7 +963,7 @@ def hack_squat_machine(c, t, L, row):
     pel = top + down * L(0.0, 0.42) * c.S
     n, f = np.array([0.0, -math.sin(math.radians(18)), math.cos(math.radians(18))]), np.array([0.0, math.cos(math.radians(18)), math.sin(math.radians(18))])
     # the soles flat on the footplate, which rises to the front
-    legs = {sd: dict(fam.sole_on(c, sd, np.array([SIDES[sd] * 0.15, 0.3, 0.185]) + n * 0.02 + f * 0.06, n, f, turn=10), pole=np.array([SIDES[sd] * 0.3, 1, 0.3])) for sd in "LR"}
+    legs = {sd: dict(fam.sole_on(c, sd, np.array([SIDES[sd] * (0.155 if c.g == "f" else 0.190), 0.3, 0.185]) + n * 0.02 + f * 0.06, n, f, turn=12), pole=np.array([SIDES[sd] * 0.3, 1, 0.3])) for sd in "LR"}
 
     v, sh = c.v, c.r.joint("upperarm01.R")
     o = np.array([0, c.r.joint("spine01")[1] - 0.13, c.z_sh])                     # the sled's origin on the trunk
@@ -2445,30 +2449,31 @@ def reverse_plank(c, t, L, row):
     from .tpl_floor import MAT
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2 * c.S, -0.42 * c.S, 0.004]), (-0.65, 0.75, 0),
                   (0, -1, 0.0), key="palm", curl=0.05, fing=(0.75, 0.65, 0))
-    fy = 0.85 * c.S
-    legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.1, fy, CRADLE_H + 0.075]), fdir=np.array([0, 0.25, 1]),
-                     fup=np.array([0, -1, 0.1]), pole=np.array([0, 0, 1])) for sd in "LR"}
-    pitch = L(-81, -84)                 # a hold: body straight from the start, breathing only
-    pz = L(0.49, 0.52) * c.S - (0.03 if c.g == "f" else 0.0)    # shorter arms: hands stay on the floor
-    anchor = np.array([0, fy + 0.05, TRX_H])
-    eq = [MAT(0.2), E("trx_anchor", anchor * np.array([1, 1, 0]), eid="trx", h=TRX_H)]   # straps run up out of the picture
     r = c.r
-    for sd in "LR":
-        i = r.bi(f"foot.{sd}")
-        heel = r.joint(f"foot.{sd}") + np.array([0, -0.06, -0.06])
 
-        def cradle(pts, D, Hp, c_, i=i, heel=heel, s_=SIDES[sd]):
-            return Hp[i] + D[i] @ (heel - r.H[i])
+    def frame(k, dip=0.0, nk=0.0):       # a hold: the body one straight line from the start, breathing only (k: the height of the shoulders in straight arms)
+        pel, pitch, fy = fam.face_up_line(c, 1.0, -0.42 * c.S, CRADLE_H + 0.075, sit=False, arm_k=k)
+        legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.1, fy, CRADLE_H + 0.075]), fdir=np.array([0, 0.25, 1]),
+                         fup=np.array([0, -1, 0.1]), pole=np.array([0, 0, 1])) for sd in "LR"}
+        anchor = np.array([0, fy + 0.05, TRX_H])
+        eq = [MAT(0.2), E("trx_anchor", anchor * np.array([1, 1, 0]), eid="trx", h=TRX_H)]   # straps run up out of the picture
+        for sd in "LR":
+            i = r.bi(f"foot.{sd}")
+            heel = r.joint(f"foot.{sd}") + np.array([0, -0.06, -0.06])
 
-        def c0(pts, D, Hp, c_, i=i, heel=heel):
-            return Hp[i] + D[i] @ (heel + np.array([-0.05, 0.0, 0.0]) - r.H[i])
+            def cradle(pts, D, Hp, c_, i=i, heel=heel, s_=SIDES[sd]):
+                return Hp[i] + D[i] @ (heel - r.H[i])
 
-        def c1(pts, D, Hp, c_, i=i, heel=heel):
-            return Hp[i] + D[i] @ (heel + np.array([0.05, 0.0, 0.0]) - r.H[i])
-        eq.append(seg(f"strap{sd}", anchor, cradle, 0.012, "strap"))
-        eq.append(seg(f"cradle{sd}", c0, c1, 0.02, "strap"))
-    return c.stand(legs, pz=pz, py=0.0, pel=(pitch, 0, 0), arms=arms, balance=None, reach=False,
-                   equip=eq, neck=(L(20, -10), 0, 0), planted=())
+            def c0(pts, D, Hp, c_, i=i, heel=heel):
+                return Hp[i] + D[i] @ (heel + np.array([-0.05, 0.0, 0.0]) - r.H[i])
+
+            def c1(pts, D, Hp, c_, i=i, heel=heel):
+                return Hp[i] + D[i] @ (heel + np.array([0.05, 0.0, 0.0]) - r.H[i])
+            eq.append(seg(f"strap{sd}", anchor, cradle, 0.012, "strap"))
+            eq.append(seg(f"cradle{sd}", c0, c1, 0.02, "strap"))
+        return c.stand(legs, pz=float(pel[2]) - dip, py=float(pel[1]), pel=(pitch, 0, 0), arms=arms, balance=None, reach=False,
+                       equip=eq, neck=(nk, 0, 0), planted=())
+    return frame(fam.tune(c, ("susp_reverse_plank",), lambda x: frame(x), 0.94, 1.18), L(0.0, 0.003), L(2, -6))
 
 
 # ================================================================== suspension jump squat: hands stay on the handles

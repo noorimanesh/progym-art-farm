@@ -103,6 +103,7 @@ class Ctx:
         r = self.r = Rig(gender)
         J = r.joint
         self.S = r.height / 1.79
+        self.said = {}                      # what the written steps of the move ask for (see said.py)
         self.pz = r.pc_rest[2]
         self.hw = r.hip_w
         self.sw = r.shoulder_w
@@ -219,6 +220,9 @@ class Ctx:
         """Both feet: w = distance between ball centres, split = front/back
         distance (right foot forward if > 0)."""
         w = self.hw * 1.05 if w is None else w
+        st = self.said.get("stance")
+        if st:                              # the written steps ask for another stance than the family of the move has
+            w, toe = st[0] * (self.hw * 1.3 + 0.06), toe if st[1] is None else st[1]
         return {"L": self.foot(-w / 2 + dx, y - split / 2, toe, heel[0], z[0]),
                 "R": self.foot(w / 2 + dx, y + split / 2, toe, heel[1], z[1])}
 

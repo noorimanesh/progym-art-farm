@@ -1939,7 +1939,25 @@ def bt_frog(c, t, L, row):
     k = L(1.0, 0.0)
     legs = {sd: dict(thigh=unit(np.array([SIDES[sd] * (0.06 + 0.25 * k), 0.9 - 0.4 * k, 0.2 + 0.75 * k])), knee=6 + 105 * k,
                      kbend=np.array([-SIDES[sd] * 0.3 * k, 0.3, -1]), fdir=np.array([0, 0.5, 1])) for sd in "LR"}
-    return _dome_seat(c, legs)
+    fr = _dome_seat(c, legs)
+    b0 = fr.build
+
+    def build():                         # the soles side by side the whole way, the knees fall a little open
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        for sd in "LR":
+            q = spec["leg"][sd]
+            th = unit(D[c.r.bi("root")] @ np.zeros(3) + np.asarray(q["thigh"], float))
+            dm, hip = c.r.dims[sd], c.J(D, Hp, f"upperleg01.{sd}")
+            kb = np.asarray(q["kbend"], float)
+            kb = unit(kb - th * float(kb @ th))
+            a = math.radians(q["knee"])
+            ank = hip + th * dm["T1"] + (th * math.cos(a) + kb * math.sin(a)) * dm["T2"]
+            ank[0] = SIDES[sd] * 0.052
+            spec["leg"][sd] = dict(ankle=ank, fdir=np.array([SIDES[sd] * 0.12, 0.5, 1.0]), fup=np.array([0.0, -1.0, 0.5]), pole=np.array([SIDES[sd] * 0.55, 0.1, 1.0]))
+        return spec, eq, ex
+    fr.build = build
+    return fr
 
 
 @x("balance-trainer-single-leg-lift")

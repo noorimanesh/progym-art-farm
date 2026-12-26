@@ -90,7 +90,7 @@ def _lever_row(c, t, L, row, a0):
     def tgt(D, Hp, c_, sd):
         return reach(c, fam.shoulder(D, Hp, c, sd), np.array([SIDES[sd] * xs, gy, gz]), 0.985 if high else 1.06)
     neutral = (P(row, "grip") or "neutral") == "neutral"
-    arms = arm_ik(tgt, (0, 0, 1) if neutral else (-1, 0, 0), (0.6, -1, 0.3) if not high else (0.7, -0.6, -0.4),
+    arms = arm_ik(tgt, (0, 0, 1) if neutral else (-1, 0, 0), (0.22, -1, -0.55) if not high else (0.7, -0.6, -0.4),
                   curl=0.9, free=False)
     seat_h = 0.5
     eq = [E("row_machine", (0, 0, 0), eid="mach", seat_h=seat_h, chest=False, thigh=high,
@@ -764,16 +764,8 @@ def standing_knee_raise(c, t, L, row, prev):
     and the wall casts no shadow across the floor."""
     if "wall" not in name_of(row):
         return prev(c, t, L, row)
-    wall_y = 0.78 * c.S
-    lean = dict(thigh=np.array([-0.05, L(-0.25, 0.85), L(-1, 0.1)]), knee=L(10, 100),
-                kbend=unit(np.array([0, -1, -1])), fdir=np.array([0, L(0.3, 0.2), -1]))
-    legs = {"R": c.foot(c.hw * 0.4, -0.18 * c.S, 8, 35), "L": lean}
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.22, wall_y - 0.004, 1.3 * c.S]), (-1, 0, 0),
-                  (0.4, -1, -0.3), key="palm", curl=0.0, fing=(0, 0.1, 1))
-    fr = c.stand(legs, hk=0.97, pel=(22, 0, 0), arms=arms, balance=None, planted=["R"],
-                 equip=[E("wall", (0, wall_y, 0), R=rz(180), eid="wall", shadow=False)])
-    fr.cons.append(("reach_arms", Y, ["L", "R"]))
-    return fr
+    from .tpl_x67 import wall_drill
+    return wall_drill(c, {"L": L(0.0, 1.0), "R": 0.0})
 
 
 # ================================================================== lateral step-up with knee drive

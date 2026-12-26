@@ -774,9 +774,13 @@ def view_dir(az, el):
     return np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])
 
 
-def second_view(poses, view, body, keys, weights):
+def second_view(poses, view, body, keys, weights, row=None):
     """6.0: the second camera of an exercise.  Among cameras 60-180 degrees round from the first one it takes the one
-    that sees most of the working muscles and of the athlete, past benches, racks and towers, over the whole loop."""
+    that sees most of the working muscles and of the athlete, past benches, racks and towers, over the whole loop.
+    A move can name its own second camera in the data (params: second = [yaw, pitch])."""
+    own = ((row or {}).get("_p") or {}).get("second")
+    if own:
+        return (float(own[0]), float(own[1])) + tuple(view[2:])
     from mathutils import Vector
     from mathutils.bvhtree import BVHTree
     from .render import equip_mesh
@@ -993,7 +997,7 @@ def main():
         kind = (row.get("_tempo") or {}).get("kind", "rep")
         view = row["_view"] or tpl.view_angles()
         if args.angle == 2:
-            view = second_view(both, view, body, hl_keys, hl_w)
+            view = second_view(both, view, body, hl_keys, hl_w, row)
             row["_view"] = view
         pts, cam, tgt, lens = fit_view(both, row, tpl, ctx.r, args.gender)
         scene.set_camera(cam, tgt, lens)

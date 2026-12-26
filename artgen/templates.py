@@ -34,6 +34,8 @@ class Tpl:
                 return tuple(np.asarray(a, float) * (1 - t) + np.asarray(b, float) * t)
             return a * (1 - t) + b * t
         row = row or {}
+        from . import said
+        ctx.said = said.of(row)
         fr = self.fn(ctx, t, L, row)
         fr = _raise_on_dome(ctx, fr, row)
         ctx.r.sec_offsets = _secondary(t, row, self.fast) if SECONDARY else None

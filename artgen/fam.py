@@ -365,7 +365,7 @@ def tune(c, key, make, lo, hi, target=0.985, measure=None, n=16):
     few times; kept for the same key.  What the solver remembers of the move it is in the middle of is put aside meanwhile, so that the number
     does not depend on where it is asked for."""
     cache = c.__dict__.setdefault("_tuned", {})
-    ck = (c.g,) + tuple(key)
+    ck = (c.g,) + tuple(sorted((k, repr(v)) for k, v in c.said.items())) + tuple(key)
     if ck in cache:
         return cache[ck]
     r = c.r
@@ -450,7 +450,7 @@ def legs_rel(c, D, legs):
 def press_bar(c, press, kind="bench", gw=None, plates=1, bar="barbell", grip="pro", lockz=None):
     """Barbell pressed from the chest (or front rack) to lockout along the
     torso front ('bench') or up ('oh').  press 0 = bottom, 1 = lockout."""
-    gw = c.sw * 1.75 if gw is None else gw
+    gw = c.sw * 1.55 if gw is None else gw
 
     def center(D, Hp):
         Rt = D[c.r.bi("spine01")]
@@ -495,7 +495,7 @@ def press_bar(c, press, kind="bench", gw=None, plates=1, bar="barbell", grip="pr
     return arms, eq
 
 
-def press_db(c, press, kind="bench", w0=None, w1=None, thumb_mode="pro", rot_end=None):
+def press_db(c, press, kind="bench", w0=None, w1=None, thumb_mode="pro", rot_end=None, tucked=False):
     """Dumbbells pressed from beside the chest/shoulders to lockout."""
     w0 = c.sw * 1.45 if w0 is None else w0
     w1 = c.sw * 0.95 if w1 is None else w1
@@ -505,7 +505,7 @@ def press_db(c, press, kind="bench", w0=None, w1=None, thumb_mode="pro", rot_end
         s = SIDES[sd]
         mid = sh_mid(D, Hp, c)
         if kind == "bench":
-            bot = c.lmk(D, Hp, "chest") + Rt @ Y * 0.03 + Rt @ Z * 0.0
+            bot = c.lmk(D, Hp, "chest") + Rt @ Y * 0.03 - Rt @ Z * (0.075 if tucked else 0.045) * c.S
             dirv = Rt @ Y
         else:
             bot = c.lmk(D, Hp, "front_rack") + Rt @ Z * 0.14 * c.S          # beside the ears, elbows under the hands
@@ -531,8 +531,8 @@ def press_db(c, press, kind="bench", w0=None, w1=None, thumb_mode="pro", rot_end
     def pole(D, Hp, c_, sd):
         Rt = D[c.r.bi("spine01")]
         s = SIDES[sd]
-        if kind == "bench":
-            return -(Rt @ Y) * 0.8 + Rt @ X * s * 0.8
+        if kind == "bench":                          # the elbows point down and out, about 50 degrees from the trunk (tucked: along the ribs)
+            return -(Rt @ Y) * 0.8 + Rt @ X * s * (0.22 if tucked else 0.72) - Rt @ Z * (0.9 if tucked else 0.60)
         if thumb_mode == "arnold":                    # the elbows start in front of the ribs and open to the sides
             q = min(1.0, press * 1.6)
             q = q * q * (3 - 2 * q)
@@ -592,7 +592,7 @@ def row_db(c, pull, sides="LR", spread=0.0, thumb="neutral", elbow_out=0.15, bel
         Rt = D[c.r.bi("spine01")]
         sh = shoulder(D, Hp, c, sd)
         hang = sh - Z * c.out(abs(spread), Rt.T @ -Z) + X * s * spread
-        top = c.bp(D, Hp, "spine02", np.array([s * (0.185 if bell == "kettlebell" or thumb != "neutral" else 0.14) * c.S, c.r.joint("spine02")[1] + 0.06, c.z_nip - 0.08]))
+        top = c.bp(D, Hp, "spine02", np.array([s * (0.185 if bell == "kettlebell" or thumb != "neutral" else 0.14) * c.S, c.r.joint("spine02")[1] + 0.06, c.z_nip - (0.18 if c.said.get("trunk") else 0.08)]))
         top = top - Z * 0.03
         return hang * (1 - pull) + top * pull
 
@@ -750,9 +750,11 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
     blen = np.linalg.norm((sh_r - piv_rest)[[1, 2]])
     if knees:
         piv_z = feet_h + 0.055
-    else:
+    else:                               # the ankle of a foot on its toes: the legs and the trunk are one straight line from it
         heel = math.radians(foot_heel)
-        piv_z = feet_h + SOLE + 0.03 + (an_r[2] - 0.03) * 0.25 + c.foot_len * 0.45 * math.sin(heel) * 0.62
+        toe0 = dict(ball=np.array([0.5 * feet_w, 0.0, feet_h + SOLE]), surf=feet_h, yaw=0, heel=foot_heel)
+        ank0 = planted_ankle(c, toe0, "R")[0]
+        piv_z = float(ank0[2])
     # pivot fixed from the top pose
     s_top = shoulder_h(top_down)
     sy = hand_y + (0.02 if not elbows else 0.0)
@@ -798,7 +800,7 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
             arms[sd] = f
     else:
         fing_v = (0, 1, 0) if fingers == "fwd" else (-0.6, 0.6, 0)
-        arms = palm_stays(arm_ik(hand_tgt, (-1, 0.15, 0), (0.25, -1.0, 0.25), curl=0.05, key="palm", fing=fing_v), 110.0)
+        arms = palm_stays(arm_ik(hand_tgt, (-1, 0.15, 0), (c.said.get("flare", 0.25), -1.0, 0.25), curl=0.05, key="palm", fing=fing_v), 110.0)
     if arms_over:
         arms.update(arms_over)
     lg = {}
@@ -807,7 +809,7 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
         if knees:
             lg[sd] = dict(thigh=None, knee=None)
         else:
-            ball_y = py_piv - c.foot_len * 0.25 + 0.035
+            ball_y = py_piv - float(ank0[1]) - 0.0045 * c.S          # (the knees locked, a little straighter than in standing)
             lg[sd] = dict(ball=np.array([s * feet_w / 2, ball_y, feet_h + SOLE]), surf=feet_h, yaw=0, heel=foot_heel,
                           pole=np.array([0, -0.2, -1.0]))
     if knees:
@@ -839,6 +841,46 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
     if fr.planted:   # straight legs: slide the body along its axis until the toes are reached exactly
         fr.cons.append(("reach_legs", unit(np.array([0, -1.0, -0.2])), list(fr.planted)))
     return fr
+
+
+def face_up_line(c, u, hand_y, ank_z, sit=True, arm_k=0.985):
+    """Face up on straight arms with the heels resting: at u 1 the trunk and the legs are one straight line from the heels to the shoulders, at
+    0 (sit) the hips are on the floor, the legs straight on it and the trunk leans back.  The heels stay where they are.
+    -> (pelvis point, pitch, y of the ankles)."""
+    r = c.r
+    mid = lambda a: 0.5 * (r.joint(a + ".L") + r.joint(a + ".R")) * np.array([0, 1, 1])
+    pc = r.pc_rest * np.array([0, 1, 1])
+    sh_r, hip_r = mid("upperarm01") - pc, mid("upperleg01") - pc
+    leg = (r.dims["R"]["T1"] + r.dims["R"]["T2"]) * 0.9985
+    S = np.array([0.0, hand_y + 0.03 * c.S, c.Lpf * arm_k])
+
+    def at(pitch):
+        R = body_rot(pitch, 0, 0)
+        pel = S - R @ sh_r
+        return pel, pel + R @ hip_r
+
+    def off(pitch):                      # the trunk's slope from the hips to the shoulders minus the legs' slope from the heels to the hips
+        pel, h = at(pitch)
+        t = math.atan2(S[2] - h[2], abs(S[1] - h[1]))
+        return t - math.asin(max(-1.0, min(1.0, (h[2] - ank_z) / leg)))
+    a, b = -89.0, -40.0
+    fa = off(a)
+    for _ in range(40):
+        m = 0.5 * (a + b)
+        if (off(m) > 0) == (fa > 0):
+            a = m
+        else:
+            b = m
+    p1 = 0.5 * (a + b)
+    pel1, h1 = at(p1)
+    ay = float(h1[1]) + math.sqrt(leg ** 2 - (float(h1[2]) - ank_z) ** 2)
+    if u >= 1.0 or not sit:
+        return pel1, p1, ay
+    p0, z0 = -30.0, 0.105 * c.S          # sitting: the hips on the floor
+    pitch = p0 * (1 - u) + p1 * u
+    hz = z0 * (1 - u) + float(h1[2]) * u
+    hy = ay - math.sqrt(leg ** 2 - (hz - ank_z) ** 2)
+    return np.array([0.0, hy, hz]) - body_rot(pitch, 0, 0) @ hip_r, pitch, ay
 
 
 # ------------------------------------------------------------------ hanging

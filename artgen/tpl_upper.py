@@ -364,7 +364,7 @@ def reverse_fly_machine(c, t, L, row):
 @tpl("upright_row", (40, 8))
 def upright_row(c, t, L, row):
     n = eqw(row)
-    gw = c.sw * 0.7
+    gw = c.sw * (0.7 if "dumbbell" in n or "kettlebell" in n or "band" in n else 1.12)
     legs, peq = stand_feet(c, row)
     two = "one-arm" not in n and "single" not in n
     low = math.radians(16 if two else 20)
@@ -372,7 +372,7 @@ def upright_row(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         m = fam.sh_mid(D, Hp, c)
         lo = m + (Y * math.sin(low) - Z * math.cos(low)) * c.Lh * 0.97       # in front of the thighs
-        hi = c.lmk(D, Hp, "front_rack") + Y * (0.04 if two else 0.085) + Z * 0.02
+        hi = c.lmk(D, Hp, "front_rack") + Y * (0.04 if two else 0.085) + Z * (0.02 if gw < c.sw else -0.125 * c.S)     # (a wide grip ends on the chest, the upper arms level)
         return lo * (1 - L(0, 1)) + hi * L(0, 1) + Y * 0.05 * math.sin(math.pi * L(0, 1)) + X * SIDES[sd] * gw / 2
     arms = arm_ik(tgt, (-1, 0, 0), (1, -0.4, 0.6), curl=0.9, fing=(0, 0, -1))
     eq = [H("barbell", "C", "bar", eid="bar")]
@@ -381,7 +381,7 @@ def upright_row(c, t, L, row):
     elif "kettlebell" in n:
         eq = [H("kettlebell", "C", "kb", eid="kb")]
     elif "cable" in n:
-        eq = [H("cable_bar", "C", "bar", eid="bar")]
+        eq = [H("cable_bar", "C", "bar", eid="bar", length=round(max(0.52, gw + 0.14), 2))]
         eq += [E("cable_tower", np.array([0, 0.75, 0]), R=fam.rz(180), eid="tower", pulley_h=0.15),
                seg("cable", np.array([0, 0.63, 0.15]), "gripC", 0.006, "darksteel")]
     elif "band" in n:
@@ -435,7 +435,7 @@ def face_pull(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         Rt = D[c.r.bi("spine01")]
         head = c.lmk(D, Hp, "forehead")
-        a = head + Y * 0.12 + X * SIDES[sd] * 0.2 - Z * 0.03
+        a = head + Y * 0.035 + X * SIDES[sd] * 0.225 - Z * 0.045         # beside the ears, the elbows high and back
         b = fam.sh_mid(D, Hp, c) + Y * c.Lh * 0.9 + Z * 0.12 + X * SIDES[sd] * 0.08
         return b * (1 - L(0, 1)) + a * L(0, 1)
     arms = arm_ik(tgt, (0, 0, 1), (1, -0.6, 0.4), curl=0.9)
@@ -646,10 +646,39 @@ def triceps_pushdown(c, t, L, row):
     return c.stand(legs, hk=0.97, pel=(14, 0, 0), arms=arms, equip=eq + peq)
 
 
+def _one_bell_overhead(c, t, L, row):
+    """One dumbbell in both hands: the palms lie under its top plate, the handle hangs down between the thumbs, the bell stays upright.
+    The upper arms stay beside the head; the forearms swing from behind the neck to straight."""
+    legs, peq = stand_feet(c, row, w=c.hw * 1.3 + 0.04)
+    a = math.radians(L(122.0, 0.0))
+    L1, dx, half = c.r.dims["R"]["L1"], 0.5 * c.sw * 0.875 - 0.05, 0.05
+    top = math.sqrt((c.Lp * 0.985) ** 2 - dx ** 2)                       # straight arms that meet over the head
+    up = L1 * 0.93
+    k = L(0.0, 1.0)
+
+    def palm(D, Hp, c_, sd):
+        Rt, m = D[c.r.bi("spine01")], fam.sh_mid(D, Hp, c)
+        rad = (top - up) * (0.90 + 0.10 * k)
+        p = np.array([0.0, 0.035 + 0.02 * (1 - k) - rad * math.sin(a), up + rad * math.cos(a)])
+        return m + Rt @ (p + np.array([SIDES[sd] * half, 0.0, 0.0]))
+
+    def fing(D, Hp, c_, sd):
+        s = SIDES[sd]
+        return D[c.r.bi("spine01")] @ unit(np.array([-s * 0.45, -0.85, 0.42 * k - 0.30 * (1 - k)]))
+    arms = arm_ik(palm, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([-SIDES[sd] * 0.9, 0.45, 0.1])), (0.45, 0.55, 1.0), curl=0.22, key="palm", fing=fing)
+
+    def bell(D, Hp, c_, ex_):
+        p = 0.5 * (palm(D, Hp, c, "L") + palm(D, Hp, c, "R"))
+        return E("dumbbell", p - Z * 0.085, frame3(Z, X), eid="db", dyn=True)
+    return c.stand(legs, arms=arms, equip=[bell] + peq)
+
+
 @tpl("overhead_triceps_extension", (60, 8))
 def overhead_triceps_extension(c, t, L, row):
     n = eqw(row)
-    single = "single" in n
+    if "dumbbell" in n and "both hands" in n:
+        return _one_bell_overhead(c, t, L, row)
+    single = "single" in n and "both hands" not in n
     arms = arm_fk((0.12, 0.12, 1.0), elbow=L(140, 10), thumb="neutral", bend=(0, -1, 0), curl=0.85)
     eq = [H("dumbbell", "C", "vert", eid="db", off=(0, 0, -0.08))]
     if "ez" in n:
@@ -734,8 +763,8 @@ def barbell_row(c, t, L, row):
     if "band" in n:
         eq = band_to_feet(c, legs)
     if "smith" in n:         # the bar goes straight up: straighter legs keep the knees out of its way
-        return c.stand(legs, hk=0.94, pel=(66, 0, 0), spine=(4, 0, 0), neck=(-28, 0, 0), arms=arms, equip=eq + peq, balance="com", load=0.25)
-    return c.stand(legs, hk=0.84 if not pendlay else 0.86, pel=(68 if not pendlay else 82, 0, 0), spine=(4, 0, 0),
+        return c.stand(legs, hk=0.94, pel=(c.said.get("trunk", 66), 0, 0), spine=(4, 0, 0), neck=(-28, 0, 0), arms=arms, equip=eq + peq, balance="com", load=0.25)
+    return c.stand(legs, hk=0.84 if not pendlay else 0.86, pel=(c.said.get("trunk", 68) if not pendlay else 82, 0, 0), spine=(4, 0, 0),
                    neck=(-28, 0, 0), arms=arms, equip=eq + peq, balance="com", load=0.25)
 
 
@@ -749,7 +778,7 @@ def db_row(c, t, L, row):
                           thumb="pro" if "elbows" in n else "neutral", bell="kettlebell" if "kettlebell" in n else "dumbbell")
         if "kettlebell" in n:
             eq = [H("kettlebell", "L", "kb"), H("kettlebell", "R", "kb")]
-        return c.stand(legs, hk=0.86, pel=(66, 0, 0), spine=(4, 0, 0), neck=(-28, 0, 0), arms=arms, equip=eq + peq,
+        return c.stand(legs, hk=0.86, pel=(c.said.get("trunk", 66), 0, 0), spine=(4, 0, 0), neck=(-28, 0, 0), arms=arms, equip=eq + peq,
                        balance="com")
     bench_y = 0.15
     arms, eq = row_db(c, L(0, 1), sides="R")
@@ -803,7 +832,7 @@ def tbar_row(c, t, L, row):
         d = m - pivot
         r_ = float(np.linalg.norm(d))
         return E("landmine_bar", pivot, frame3(d / r_, Z), eid="lm", dyn=True, length=r_ + 0.45, tbar=0.0 if single else r_)
-    return c.stand(legs, hk=0.86 if single else 0.84, pel=(56, 0, 0), spine=(4, 0, 0), neck=(-25, 0, 0), arms=arms, equip=[bar], balance="com")
+    return c.stand(legs, hk=0.86 if single else 0.84, pel=(c.said.get("trunk", 56), 0, 0), spine=(4, 0, 0), neck=(-25, 0, 0), arms=arms, equip=[bar], balance="com")
 
 
 @tpl("cable_row", "side")
@@ -903,7 +932,7 @@ def lat_pulldown(c, t, L, row):
     rev = "reverse" in n or "underhand" in n
     single = "single" in n or "one-arm" in n or "one arm" in n
     wide = "wide" in n
-    gw = c.sw * (0.45 if close else (1.0 if rev else (2.1 if wide else 1.8)))
+    gw = c.sw * (0.45 if close else (1.0 if rev else (1.95 if wide else 1.45)))
     pul = np.array([0, 0.12, 2.25])
 
     def center(D, Hp):

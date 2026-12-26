@@ -406,7 +406,7 @@ def ham_slide(c, t, L, row):
     fy = (0.52 + 0.42 * k) * c.S
     legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.11 * c.S, fy, 0.095]), fdir=np.array([0, 0.75 - 0.4 * k, 0.45 + 0.4 * k]), fup=np.array([0, -0.5, 1]), pole=np.array([0, 0.2, 1])) for sd in "LR"}
     pads = [E("slider", (SIDES[sd] * 0.11 * c.S, fy + 0.0, 0), eid=f"sl{sd}", dyn=True) for sd in "LR"] if "slider" in _kinds() else []
-    return fam.floor_body(c, pitch=-119 + 12 * k, legs=legs, arms=palms_floor(c, 0.02, w=0.25), equip=[MAT(0.0)] + pads, cons=[("joint", "upperarm01.R", 1, -0.36 * c.S)])
+    return fam.floor_body(c, pitch=-119 + 12 * k, legs=legs, arms=palms_floor(c, 0.02, w=0.25), equip=[MAT(-0.56)] + pads, cons=[("joint", "upperarm01.R", 1, -0.36 * c.S)])
 
 
 def _kinds():

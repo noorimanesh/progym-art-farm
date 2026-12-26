@@ -14,6 +14,7 @@ ALIASES = (("suspension", "trx"), ("bent-over", "bent over"), ("bent_over", "ben
 
 def eqw(row):
     s = (row.get("equipment") or "").lower() + " " + (row.get("name_en") or "").lower()
+    s = s.replace("wider than", "more than")        # ("a little wider than the shoulders" is not a wide grip)
     for a, b in ALIASES:
         if a in s:
             s += " " + b
@@ -446,7 +447,7 @@ def deadlift(c, t, L, row):
     if "pvc" in n:
         hold = "pvc_hang"
     z = L(start_z, top_z)
-    pitch, ang, on = pull(c, z, top_z, 42 if "sumo" in n else 55)
+    pitch, ang, on = pull(c, z, top_z, 42 if "sumo" in n else 45 if (row.get("name_en") or "").lower().startswith("clean") else 55)
     k = dict(arm_ang=ang)
     if gw:
         k["gw"] = gw
@@ -601,7 +602,12 @@ def seated_calf_raise(c, t, L, row):
         eq.append(E("seat_machine", (0, 0, 0), eid="mach", back=False))
     else:
         eq.append(E("bench", (0, -0.05, 0), eid="bench", length=0.7))
-    if "dumbbell" in n:
+    if "single-leg" in n:                # one foot on the step with the dumbbell on that thigh, the other foot flat on the floor
+        eq.append(H("dumbbell", "R"))
+        legs["L"] = dict(ball=np.array([-0.16 * c.S, 0.46 * c.S, SOLE]), yaw=8, heel=0)
+        arms.update(arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "lowerleg01.L") * 0.66 + c.J(D, Hp, "upperleg01.L") * 0.34 + Z * 0.075 * c.S, (1, 0.2, 0), (0.8, -0.8, 0.2),
+                           key="palm", curl=0.2, fing=(-0.15, 1, -0.1), sides="L"))
+    elif "dumbbell" in n:
         eq += [H("dumbbell", "L"), H("dumbbell", "R")]
     elif "barbell" in n:
         eq += [H("barbell", "C", "bar", eid="bar")]

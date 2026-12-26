@@ -214,6 +214,14 @@ def plate_held(r=0.17, th=0.04, **_):
     return g
 
 
+def slider(r=0.085, **_):
+    """A gliding disc for one heel, flat on the floor."""
+    g = Geo()
+    g.cyl(RUBBER, (0, 0, 0.001), (0, 0, 0.010), r, n=32)
+    g.cyl(STEEL, (0, 0, 0.010), (0, 0, 0.012), r * 0.80, n=32)
+    return g
+
+
 def cable_bar(length=0.52, **_):
     """Straight cable attachment: knurled bar, end collars, centre swivel."""
     g = Geo()

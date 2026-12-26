@@ -207,7 +207,7 @@ def main():
             _, cam, tgt, lens = R.fit_view(both, row, tpl, ctx.r, a.gender)
             rec["cam"] = [np.round(np.concatenate([cam, tgt, [lens]]), 3).tolist()]
             rec["hash"] = [R.pose_hash(poses, cam)]
-            view = R.second_view(both, view, body, hk, hw)
+            view = R.second_view(both, view, body, hk, hw, row)
             row["_view"] = view
             _, cam, tgt, lens = R.fit_view(both, row, tpl, ctx.r, a.gender)
             rec["cam"].append(np.round(np.concatenate([cam, tgt, [lens]]), 3).tolist())

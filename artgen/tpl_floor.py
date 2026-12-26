@@ -132,7 +132,7 @@ def decline_situp(c, t, L, row, crunch=False):
     lg = {sd: dict(thigh=np.array([SIDES[sd] * 0.12, 0.75, 0.62]), knee=100, kbend=np.array([0, -0.2, -1]),
                    fdir=np.array([0, 0.4, -1])) for sd in "LR"}
     sup = [("plane", np.array([0, 0, BENCH_H]), Rb @ Z, X, 0.14, Rb @ Y, 0.6, PAD_SINK)]
-    pitch = -90 - ang + (L(0, 68) if not crunch else L(0, 15))
+    pitch = -90 - ang + (L(0, c.said.get("rise", 68)) if not crunch else L(0, 15))
     eq = [E("bench", (0, 0.0, 0), eid="bench", decline=ang)] + fam.shin_pads(ang)
     if hold == "medball":
         eq.append(H("medball", "C", "ball", eid="mb"))
@@ -455,6 +455,11 @@ def hip_thrust(c, t, L, row):
                      pole=np.array([SIDES[sd] * 0.15, 0.3, 1])) for sd in "LR"}
     if single:
         legs["L"] = legs_fk((0.05, 0.6, 0.6), knee=90, kbend=(0, 0, -1), sides="L")["L"]
+    if "b-stance" in n:                  # the working foot under the knee, the other one a step further forward on its heel
+        from .tpl_x69 import _toes_up
+        fwd = _toes_up(c, "L", -0.13 * c.S, 8, 24)
+        fwd["ball"] = fwd["ball"] + np.array([0.0, edge + 0.82 * c.S + 0.30 * c.S - c.heel_y, 0.0])
+        legs["L"] = dict(fwd, pole=np.array([-0.12, 0.2, 1.0]))
     # upper back on the bench edge: shoulders pinned at the edge
     sup = [("plane", np.array([0, by, BENCH_H]), Z, X, 0.14, Y, 0.6, PAD_SINK)]
     fr = c.stand(legs, pz=L(0.18, BENCH_H + 0.05), py=edge + 0.35, pel=(L(-60, -92), 0, 0), spine=(L(8, 0), 0, 0),
@@ -479,10 +484,12 @@ def trx_bridge(c, t, L, row):
 @tpl("push_up", (70, 10))
 def push_up(c, t, L, row):
     n = eqw(row)
-    hw = c.sw * 1.15
+    hw = c.sw * 1.28
     if "wide" in n:
-        hw = c.sw * 1.6
-    if "diamond" in n or "tricep" in n or "narrow" in n or "close" in n:
+        hw = c.sw * 1.7
+    if "tricep" in n:                    # the hands under the shoulders, the elbows brush the sides
+        hw = c.sw * 0.92
+    elif "diamond" in n or "narrow" in n or "close" in n:
         hw = c.sw * 0.45
     hands_h, feet_h = 0.0, 0.0
     eq = []
@@ -504,8 +511,9 @@ def push_up(c, t, L, row):
     knees = "knee" in n
     if "pike" in n or "handstand" in n:
         return pike(c, t, L, row, press=True)
-    fr = fam.plank(c, down=L(0, 0.9 if knees else 1), hand_w=hw, hands_h=hands_h, feet_h=feet_h, knees=knees, equip=[MAT(-0.4)] + eq,
-                   neck=(-10, 0, 0), hands_on=hands_h > 0)
+    diamond = "diamond" in n             # thumbs and index fingers touch: the hands close together, turned in
+    fr = fam.plank(c, down=L(0, 0.9 if knees else 1), hand_w=0.172 if diamond else hw, hands_h=hands_h, feet_h=feet_h, knees=knees, equip=[MAT(-0.4)] + eq,
+                   neck=(-10, 0, 0), hands_on=hands_h > 0, fingers="in" if diamond else "fwd")
     return fr
 
 
@@ -871,9 +879,16 @@ def reverse_plank(c, t, L, row):
         pitch = L(-60, -88)
         pz = L(0.2, 0.52) * c.S
     else:
-        legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.1, 0.8 * c.S, 0.075]), fdir=np.array([0, 0.3, 1]),
+        def lifted(k, u):                # k: how high the shoulders are over the hands, in straight arms
+            pel, pitch, ay = fam.face_up_line(c, u, -0.42 * c.S, 0.075, arm_k=k)
+            lg = {sd: dict(ankle=np.array([SIDES[sd] * 0.1, ay, 0.075]), fdir=np.array([0, 0.3, 1]), fup=np.array([0, -1, 0.1]), pole=np.array([0, 0, 1])) for sd in "LR"}
+            return c.stand(lg, pz=float(pel[2]), py=float(pel[1]), pel=(pitch, 0, 0), arms=arms, balance=None, reach=False,
+                           equip=[MAT(0.2)], neck=(14 - 20 * u, 0, 0), planted=())
+        ay = 0.8 * c.S
+        legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.1, ay, 0.075]), fdir=np.array([0, 0.3, 1]),
                          fup=np.array([0, -1, 0.1]), pole=np.array([0, 0, 1])) for sd in "LR"}
-        pitch = L(-50, -79)
+        if not elbows:
+            return lifted(fam.tune(c, ("reverse_plank",), lambda x: lifted(x, 1.0), 0.94, 1.16), hip_up)
         pz = L(0.18, 0.455) * c.S
     spine = (0, 0, 0)
     if elbows and not crab:

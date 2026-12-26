@@ -653,7 +653,7 @@ def walking_lunge(c, t, L, row):
         else:
             legs[sd] = foot(sd, w0, rear(LV))
             swing[sd] = ((v - LV) / (LD - LV), foot(sd, w0, rear(LV)), foot(sd, w0 + 2 * D_, front(LD)))
-    hold = "back_bar" if row["key"] == "walking-lunge" else "db_side"
+    hold = "hips" if row["key"] == "walking-lunge" else "db_side"
     lean = 5.0 + 5.0 * math.sin(math.pi * h) ** 2
     fr = c.stand(legs, pz=pz, py=0.0, pel=(lean, 0, 0), neck=(-3, 0, 0), hold=hold, balance=None, reach=False, planted=pl)
     b0 = fr.build
@@ -886,7 +886,6 @@ def australian_crawl(c, t, L, row):
 def wall_triple(c, t, L, row):
     """Leaning into the wall on straight arms with one knee up: three quick switches of the legs, the last knee stays up, then three again from
     the other side (cycle)."""
-    from .poses import rz as _rz
     t = t % 1.0
     S = c.S
     a, w = 0.100, 0.105                                                  # one switch, the hold before the first one
@@ -901,20 +900,37 @@ def wall_triple(c, t, L, row):
         if t < s + a:
             break
     up = {"R": k, "L": 1.0 - k}
-    wall_y = 0.78 * S
-    foot = lambda sd: c.foot(SIDES[sd] * c.hw * 0.40, -0.18 * S, 8, 35)
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.22, wall_y - 0.004, 1.3 * S]), (-1, 0, 0), (0.4, -1, -0.3), key="palm", curl=0.0, fing=(0, 0.1, 1))
-    hop = 0.030 * S * 4 * k * (1 - k)
-    fr = c.stand({sd: foot(sd) for sd in "LR"}, pz=c.pz * 0.955 + hop, py=0.03 * S, pel=(22, 0, 0), arms=arms, balance=None, reach=False, planted=[sd for sd in "LR" if up[sd] < 1e-6],
-                 equip=[E("wall", (0, wall_y, 0), R=_rz(180), eid="wall", shadow=False)])
+    return wall_drill(c, up, 0.030 * S * 4 * k * (1 - k))
+
+
+def wall_drill(c, up, hop=0.0, lean=53.0):
+    """Hands on the wall at shoulder height, arms and body straight, the body leaning `lean` degrees from the floor on the ball of the foot; up: how
+    far each knee is driven up (0 the foot stands, 1 the knee in front of the hip, the shin along the line of the body)."""
+    from .poses import rz as _rz
+    S, r = c.S, c.r
+    a0 = math.radians(lean)
+    foot = lambda sd: c.foot(SIDES[sd] * c.hw * 0.40, -0.62 * S, 8, 38)
+    ank = 0.5 * (fam.planted_ankle(c, foot("L"), "L")[0] + fam.planted_ankle(c, foot("R"), "R")[0])
+    R0 = body_rot(90.0 - lean, 0, 0)
+    hip_r = 0.5 * (r.joint("upperleg01.L") + r.joint("upperleg01.R")) - r.pc_rest
+    sh_r = 0.5 * (r.joint("upperarm01.L") + r.joint("upperarm01.R")) - r.pc_rest
+    dm = r.dims["R"]
+    hip = np.array([0.0, ank[1], ank[2]]) + (dm["T1"] + dm["T2"]) * 0.984 * np.array([0.0, math.cos(a0), math.sin(a0)])
+    pel = hip - R0 @ (hip_r * [0, 1, 1])
+    sh = pel + R0 @ (sh_r * [0, 1, 1])
+    zh = float(sh[2]) + 0.03 * S
+    wall_y = float(sh[1]) + math.sqrt((c.Lpf * 0.985) ** 2 - (0.03 * S) ** 2) + 0.012
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.21, wall_y - 0.004, zh]), (-1, 0, 0), (0.4, -1, -0.5), key="palm", curl=0.0, fing=(0, 0.1, 1))
+    fr = c.stand({sd: foot(sd) for sd in "LR"}, pz=float(pel[2]) + hop, py=float(pel[1]), pel=(90.0 - lean, 0, 0), neck=(-14, 0, 0), arms=arms, balance=None, reach=False,
+                 planted=[sd for sd in "LR" if up[sd] < 1e-6], equip=[E("wall", (0, wall_y, 0), R=_rz(180), eid="wall", shadow=False)])
     b0 = fr.build
 
     def fk(sd):
         def f(q):
-            th, kn = _pch(q, [(0.0, (-10.0, 18.0)), (0.45, (30.0, 78.0)), (1.0, (84.0, 104.0))])
+            th, kn = _pch(q, [(0.0, (-26.0, 20.0)), (0.45, (14.0, 80.0)), (1.0, (72.0, 106.0))])
             a_ = math.radians(float(th))
-            sh = a_ - math.radians(float(kn))
-            return dict(thigh=np.array([SIDES[sd] * 0.04, math.sin(a_), -math.cos(a_)]), knee=float(kn), kbend=np.array([0.0, -math.cos(a_), -math.sin(a_)]), fdir=np.array([0.0, math.cos(sh - 0.05), math.sin(sh - 0.05)]))
+            sh_ = a_ - math.radians(float(kn))
+            return dict(thigh=np.array([SIDES[sd] * 0.04, math.sin(a_), -math.cos(a_)]), knee=float(kn), kbend=np.array([0.0, -math.cos(a_), -math.sin(a_)]), fdir=np.array([0.0, math.cos(sh_ - 0.05), math.sin(sh_ - 0.05)]))
         return f
 
     def build():

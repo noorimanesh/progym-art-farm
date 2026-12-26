@@ -14,7 +14,7 @@ from .tpl_floor import quadruped, kneeling, supine_knees, MAT, pike
 def pull_up(c, t, L, row):
     n = eqw(row)
     grip = "sup" if "chin" in n or "reverse" in n else ("neutral" if "neutral" in n or "v-bar" in n else "pro")
-    gw = c.sw * (1.0 if grip == "sup" else (0.55 if grip == "neutral" else (1.85 if "wide" in n else 1.5)))
+    gw = c.sw * (1.0 if grip == "sup" else (0.55 if grip == "neutral" else (1.85 if "wide" in n else 1.36)))
     pull = L(0, 1)
     if "dead hang" in n:
         pull = 0.0
@@ -626,7 +626,7 @@ def seated_forward_bend(c, t, L, row):
     if nm == "fan stretch":
         return straddle_fold(c, t, L, row, side=row.get("_side", "R"))
     wide = "pancake" in n or "straddle" in n or "fan" in n or "center split" in n
-    spread = 0.55 if wide else 0.06
+    spread = 0.55 if wide else -0.035
     legs = legs_fk((spread, 1.0, 0.0), knee=3, kbend=(0, 0, -1), fdir=(0, 0.1, 1))
 
     def tgt(D, Hp, c_, sd):
