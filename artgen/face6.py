@@ -14,9 +14,11 @@ def _profile(ctx):
     if "_face" not in ctx.__dict__:
         r = ctx.r
         i = r.bi("head")
-        W = r.W[:, i]
-        w = np.asarray(W.todense()).ravel() if hasattr(W, "todense") else np.asarray(W).ravel()
-        v = np.asarray(r.verts)[w > 0.3] - r.H[i]
+        own = {i}                                       # the head with the jaw, the lips and all the small bones of the face
+        for _ in range(12):
+            own |= {j for j, q in enumerate(r.P) if int(q) in own}
+        w = np.asarray(r.W[:, sorted(own)].sum(1)).ravel()
+        v = np.asarray(r.verts)[:len(w)][w > 0.3] - r.H[i]
         z = np.linspace(-0.075, 0.105, 19)
         got = [(q, float(v[k][:, 1].max())) for q in z for k in [(np.abs(v[:, 2] - q) < 0.012) & (np.abs(v[:, 0]) < 0.085)] if k.any()]
         y = np.interp(z, [a for a, _ in got], [b for _, b in got])
@@ -40,7 +42,7 @@ def round_the_face(ctx, fr, row):
     b = fr.build
 
     def build():
-        ctx.__dict__["_clear"] = False
+        ctx.__dict__["_clear"] = ctx.__dict__["_front"] = False
         spec, eq, ex = b()
         if ctx.__dict__.get("_clear"):
             return spec, eq, ex
@@ -57,14 +59,15 @@ def round_the_face(ctx, fr, row):
         D, Hp = ctx.torso(spec)
         i = ctx.r.bi("head")
         q = D[i].T @ (m - Hp[i])
-        if abs(q[0]) > 0.12 or q[2] < -0.17 or q[2] > 0.62 or q[1] < -0.10:
+        front = bool(ctx.__dict__.get("_front"))
+        if abs(q[0]) > 0.12 or q[2] < -0.17 or q[2] > 0.62 or q[1] < (-0.30 if front else -0.10):
             return spec, eq, ex
         lo = _least(ctx, float(q[2])) + CLEAR
         new = 0.5 * (q[1] + lo + math.sqrt((q[1] - lo) ** 2 + 0.02 ** 2))
         d = new - q[1]
         if d < 0.0015:
             return spec, eq, ex
-        f = min(1.0, (q[1] + 0.10) / 0.04)             # (nothing for a bar that is behind the head already)
+        f = 1.0 if front else min(1.0, (q[1] + 0.10) / 0.04)      # (nothing for a bar that is behind the head already)
         d = D[i] @ np.array([0.0, d * f, 0.0])
         for sd in "LR":
             A[sd] = dict(A[sd], grip=np.asarray(A[sd]["grip"], float) + d)

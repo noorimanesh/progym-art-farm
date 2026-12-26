@@ -1093,7 +1093,7 @@ def hug_knees(c, t, L, row):
     """On the back, both knees drawn to the chest and hugged with the arms round the shins."""
     k = L(0.0, 1.0)
     legs = legs_fk((0.06, -0.25 - 0.45 * k, 0.95 - 0.25 * k), knee=125 + 20 * k, kbend=(0, 1, -1))
-    arms = arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, f"lowerleg01.{sd}") + Z * 0.05 + Y * 0.06 + X * SIDES[sd] * 0.04,
+    arms = arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, f"lowerleg01.{sd}") + Z * 0.05 + Y * 0.06 + X * SIDES[sd] * (0.04 + 0.028 * (1 - k)),
                   (0, 1, 0), (1, 0, 0.5), curl=0.85)
     return supine_legs(c, legs, arms=arms, spine=(6 * k, 0, 0), neck=(6 * k, 0, 0))
 
@@ -1228,7 +1228,7 @@ def seated_twist(c, t, L, row):
     armL = {"L": on_knee}
 
     armR = fam.tented(c, 0.16 if c.g == "f" else 0.21, -0.27 if c.g == "f" else -0.35, to=(0.10, -0.50), sides="R", z=0.012)
-    return fam.floor_body(c, pitch=-4, legs=legs, arms=dict(armL, **armR), spine=(0, 0, -45 * k), neck=(0, 0, -25 * k), py=0.0, pz=0.12,
+    return fam.floor_body(c, pitch=-4, legs=legs, arms=dict(armL, **armR), spine=(0, 0, 45 * k), neck=(0, 0, 25 * k), py=0.0, pz=0.12,
                           equip=[MAT(0.1)])
 
 
@@ -1446,7 +1446,7 @@ def lunge_ankle(c, t, L, row):
             kn = hp + u_ * a_ + w_ * h_
             return kn * (1 - k_) + hp * k_ + np.array([dx, 0.0, 0.066 * c.S])
         return f
-    armL = arm_ik(on_thigh(0.16), (1, 0.2, 0), (-0.5, -1, 0.1), key="palm", curl=0.12, fing=(0, 1, -0.25), sides="L")
+    armL = arm_ik(on_thigh(0.10), (1, 0.2, 0), (0.9, -0.5, 0.1), key="palm", curl=0.12, fing=(0, 1, -0.25), sides="L")
     eq = [MAT(0.1)]
     if couch:
         eq.append(E("wall", (0, 0.1 * c.S - 0.18 - 0.062, 0), eid="wall"))
@@ -1539,7 +1539,7 @@ def ski_erg_m(c, t, L, row):
         sh = fam.shoulder(D, Hp, c, sd)
         up = sh + unit(np.array([SIDES[sd] * 0.1, 0.45, 1.0])) * c.Lh * 0.96
         Rb = D[c.r.bi("spine01")]
-        low = c.lmk(D, Hp, "hip_front") + Rb @ np.array([SIDES[sd] * 0.2, 0.18, -0.1])
+        low = c.lmk(D, Hp, "hip_front") + Rb @ np.array([SIDES[sd] * 0.225, 0.20, -0.1])
         return up * (1 - u) + low * u + Rb @ Y * 0.30 * c.S * math.sin(math.pi * u)      # the handles pass well in front of the face
     def thumb(D, Hp, c_, sd):                                             # the palms face each other, the cords come out on the thumb side
         v = g(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, sd)

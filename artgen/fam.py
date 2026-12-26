@@ -482,7 +482,7 @@ def press_bar(c, press, kind="bench", gw=None, plates=1, bar="barbell", grip="pr
         s = SIDES[sd]
         if kind == "bench":
             if grip != "pro":                        # palms towards the head: the elbows stay by the ribs
-                return -(Rt @ Y) * 0.8 + Rt @ X * s * 0.15 - Rt @ Z * 0.9
+                return -(Rt @ Y) * 0.8 + Rt @ X * s * (0.15 if c.g == "m" else 0.42) - Rt @ Z * 0.9
             return -(Rt @ Y) * 0.8 + Rt @ X * s * 0.7 - Rt @ Z * 0.25
         return -(Rt @ Z) * 0.7 + Rt @ Y * 0.5 + Rt @ X * s * 0.45
 

@@ -121,8 +121,8 @@ def sit_up(c, t, L, row):
     arms = None
     if "overhead" in n or "press" in n:
         arms = arm_fk((0.1, L(0.0, 0.2), 1.0), elbow=8, thumb="fwd")
-    return supine_knees(c, t, L, row, hold=hold, arms=arms, equip=eq, pitch=L(-90, -28),
-                        spine=(L(0, 22), 0, 0), feet_d=0.6)
+    return supine_knees(c, t, L, row, hold=hold, arms=arms, equip=eq, pitch=L(-90, -28 if hold != "cross" else -35),
+                        spine=(L(0, 22 if hold != "cross" else 14), 0, 0), feet_d=0.6)
 
 
 def decline_situp(c, t, L, row, crunch=False):

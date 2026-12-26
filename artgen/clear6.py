@@ -157,6 +157,10 @@ class Clear:
         out = _back(_soft(ang[seq], len(poses)), seq, len(poses))
         big = 0.0
         for i, p in enumerate(poses):
+            if i in fr:                                  # over the shoulders the same turn would bring the bar back into the face
+                up = (float(np.asarray(self.bars(p)[0]["M"], float)[2, 3]) - float(fr[i][3][2]) - 0.05) / 0.08
+                up = min(1.0, max(0.0, up))
+                out[i] *= 1.0 - up * up * (3 - 2 * up)
             if i in fr and out[i] > 1e-4:
                 ax, _, _, sh, d, _ = fr[i]
                 self.turn(p, self.bars(p)[0], side * out[i], ax, sh)

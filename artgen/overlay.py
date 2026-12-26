@@ -240,7 +240,7 @@ def in_fists(ctx, pose, row):
     if shut["L"] and shut["R"] and not has and 0.03 < np.linalg.norm(G["R"] - G["L"]) < 0.17:
         c = 0.5 * (G["L"] + G["R"])
         for i, e in enumerate(eq):
-            loop = e["kind"] == "_seg" and e.get("mat") == "band" and abs(float(unit(G["R"] - G["L"]) @ T["R"])) > 0.8      # a band round both fists, one above the other
+            loop = e["kind"] == "_seg" and e.get("mat") == "band" and abs(float(unit(G["R"] - G["L"]) @ T["R"])) > 0.76      # a band round both fists, one above the other
             if not loop and (e["kind"] != "_seg" or e.get("mat") != "darksteel" or e["r"] >= 0.01 or any(x["kind"] in ("cable_bar", "lat_bar") for x in eq)):
                 continue
             for k, q in (("p0", "p1"), ("p1", "p0")):

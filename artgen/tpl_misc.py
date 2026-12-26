@@ -313,8 +313,8 @@ def power_clean(c, t, L, row):
                 return lo * (1 - L(0, 1)) + hi * L(0, 1) + X * SIDES[sd] * 0.045 + Y * 0.030 * math.sin(math.pi * L(0, 1))
         arms = arm_ik(tgt, (-1, 0, 0) if not kb else (-0.9, -0.05, -0.45), (1, -0.3, 0.8), curl=0.9, fing=(0, 0, -1))
         eq = [H("kettlebell", "C", "kb_hang", eid="kb")] if kb else [H("barbell", "C", "bar", eid="bar")]
-        return c.stand(legs, hk=L(0.8 if kb else 0.88, 0.99), pel=(L(25, -2), 0, 0), arms=arms,
-                       equip=eq, neck=(L(-15, 0), 0, 0))
+        return c.stand(legs, hk=L((0.525 if c.g == "f" else 0.555) if kb else 0.88, 0.99), pel=(L(42 if kb else 25, -2), 0, 0), arms=arms,
+                       equip=eq, neck=(L(-22 if kb else -15, 0), 0, 0))
     if jerk:
         dip = 0.06 * math.sin(math.pi * min(1, t * 1.5))
         split = "split" in n
@@ -497,7 +497,7 @@ def medball_slam(c, t, L, row):
             return a * (1 - L(0, 1)) + b * L(0, 1) + X * SIDES[sd] * 0.12
         arms = arm_ik(tgt2, (0, 0, 1), (1, -0.5, -0.5), key="palm", curl=0.2, fing=(0, 0.3, 1))
         return c.stand(c.feet(w=c.hw * 1.3, split=0.3), hk=0.95, pel=(8, 0, 0), arms=arms, equip=eq)
-    return c.stand(legs, hk=L(0.99, 0.70), pel=(L(-4, 58), 0, 0), spine=(L(-6, 16), 0, 0), neck=(L(6, -14), 0, 0), arms=arms, equip=eq,
+    return c.stand(legs, hk=L(0.99, 0.555 if c.g == "f" else 0.60), pel=(L(-4, 62), 0, 0), spine=(L(-6, 16), 0, 0), neck=(L(6, -16), 0, 0), arms=arms, equip=eq,
                    balance="com")
 
 

@@ -642,9 +642,9 @@ def lever_pair(**_):
     return g
 
 
-def calf_block(**_):
+def calf_block(width=0.6, **_):
     g = Geo()
-    g.box(RUBBER, (0, 0, 0.04), (0.6, 0.22, 0.08))
+    g.box(RUBBER, (0, 0, 0.04), (width, 0.22, 0.08))
     return g
 
 
@@ -1013,9 +1013,9 @@ def leg_curl_seated(**_):
     """Seated leg curl frame (user faces +Y, knee axis at local (0,0,0.5)):
     seat, back pad, thigh hold-down pad above the knees."""
     g = leg_machine(front=0.075)
-    g.cyl(PAD, (-0.2, 0.0, 0.678), (0.2, 0.0, 0.678), 0.05, n=20)
-    g.cyl(DARKSTEEL, (-0.32, 0.0, 0.678), (-0.2, 0.0, 0.678), 0.02)
-    g.cyl(DARKSTEEL, (-0.32, 0.0, 0.678), (-0.32, -0.02, 0.5), 0.022)
+    g.cyl(PAD, (-0.2, 0.0, 0.692), (0.2, 0.0, 0.692), 0.05, n=20)
+    g.cyl(DARKSTEEL, (-0.32, 0.0, 0.692), (-0.2, 0.0, 0.692), 0.02)
+    g.cyl(DARKSTEEL, (-0.32, 0.0, 0.692), (-0.32, -0.02, 0.5), 0.022)
     return g
 
 

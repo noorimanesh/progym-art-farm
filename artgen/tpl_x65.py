@@ -49,9 +49,9 @@ def _thumb_of(f, s, w):
     return unit(s * np.cross(f, unit(q)))
 
 
-def _way(c, u, rel, pole, palm, sides, lo=None, blend=0.22, curl=0.9):
+def _way(c, u, rel, pole, palm, sides, lo=None, blend=0.22, curl=0.9, lies=False):
     """Arms whose hands follow keys given from the shoulders (right-arm convention, times the size of the body); lo(D, Hp, sd): where
-    the hand starts in the room."""
+    the hand starts in the room; lies: the bell lies flat on the floor there."""
     def mk(sd):
         s = SIDES[sd]
         m3 = np.array([s, 1.0, 1.0])
@@ -64,11 +64,15 @@ def _way(c, u, rel, pole, palm, sides, lo=None, blend=0.22, curl=0.9):
                 if b < 1.0:
                     p = (np.asarray(lo(D, Hp, sd), float) - sh) * (1 - b) + p * b
             n = float(np.linalg.norm(p))
-            p = p * min(1.0, c.Lh * 0.985 / max(n, 1e-6))
+            p = p * min(1.0, c.Lh * (0.985 + 0.013 * (1 - _ez(0.0, 0.3, u)) * (lo is not None)) / max(n, 1e-6))
             po = _pch(u, pole) * m3
             el = _elbow_of(c, sh, sh + p, po, sd)
             f_ = unit(sh + p - el)
-            return dict(grip=sh + p, thumb=_thumb_of(f_, s, _pch(u, palm)), fing=f_, pole=po, curl=curl)
+            th = _thumb_of(f_, s, _pch(u, palm))
+            if lies and u < 0.6 * blend:                 # level on the floor, then it turns into the line of the arm
+                th = unit(th * np.array([1.0, 1.0, _ez(0.0, 0.6 * blend, u)]))
+                f_ = unit(f_ - th * float(f_ @ th))
+            return dict(grip=sh + p, thumb=th, fing=f_, pole=po, curl=curl)
         return f
     return {sd: mk(sd) for sd in sides}
 
@@ -96,21 +100,23 @@ def kb_clean(c, t, L, row):
         lo = lambda D, Hp, sd: np.array([SIDES[sd] * (c.hw * 1.30 + 0.15), c.ball_y * 0.35 if not snatch else c.ball_y + 0.085, 0.066])
     w0 = 1.0 if (not single and not snatch) or "neutral" in (row.get("equipment") or "") and not single else 0.0
     bell = [(0.0, 0.0), (1.0, 0.0)]
-    P0 = 52 if kb else (40 if hang else 50)
-    H0 = 0.80 if kb else (0.88 if hang else 0.64)
+    P0 = 52 if kb else (40 if hang else 70)                              # from the floor: the hips as low as the knees, so that the hand reaches the bell
+    H0 = 0.80 if kb else (0.88 if hang else ((0.510, 0.555) if single else (0.490, 0.550))[c.g == "m"])
+    low = ((-0.25, 0.75, 0.3) if kb else (-0.35, -1.0, 0.0)) if single else (0.7, -0.7, 0.0)            # between the legs the elbow stays inside the knee
+    mid = (0.9, 0.35, 0.0) if single else (0.7, -0.7, 0.0)              # and passes in front of the hip
     ft = (xh, 0.10, -0.96 * R_)                                         # at full stretch: one dumbbell passes in front of the thighs
     if single or snatch:
         yf = 0.175 if kb else 0.225
         ft = (xh, yf, -math.sqrt((0.975 * R_) ** 2 - xh * xh - yf ** 2))
     if jerk:
         rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.20, ft), (0.31, (xh * 0.6, 0.25, -0.34)), (0.42, ((-0.03, 0.165, -0.005) if kb else (0.030, 0.212, 0.056))), (0.60, ((-0.03, 0.165, -0.005) if kb else (0.030, 0.212, 0.056))), (0.70, (0.02, 0.12, 0.26)), (0.80, (0.02, 0.0, 0.97 * R_)), (1.0, (0.02, 0.0, 0.975 * R_))]
-        pole = [(0.0, (0.7, -0.7, 0.0)), (0.20, (0.7, -0.7, 0.0)), (0.31, (0.9, -0.5, -0.1)), (0.42, (0.22, 0.20, -1.0)), (0.60, (0.22, 0.20, -1.0)), (0.74, (0.75, 0.2, -0.5)), (1.0, (0.8, -0.3, 0.0))]
+        pole = [(0.0, low), (0.20, mid), (0.31, (0.9, -0.5, -0.1)), (0.42, (0.22, 0.20, -1.0)), (0.60, (0.22, 0.20, -1.0)), (0.74, (0.75, 0.2, -0.5)), (1.0, (0.8, -0.3, 0.0))]
         palm = [(0.0, w0), (0.20, w0), (0.42, 0.95), (0.62, 0.95), (0.80, 0.5), (1.0, 0.5)]
         bell = [(0.0, 0.0), (0.33, 0.0), (0.44, RACK), (1.0, RACK)]
         body = [(0.0, (P0, H0, 0)), (0.10, (P0 - 8, H0 + 0.55 * (0.985 - H0), 0)), (0.20, (-2, 1.0, 14)), (0.34, (6, 0.93, 0)), (0.46, (1, 0.985, 0)), (0.57, (2, 0.905, 0)), (0.67, (0, 1.0, 20)), (0.79, (2, 0.89, 0)), (0.95, (1, 0.985, 0)), (1.0, (1, 0.985, 0))]
     elif snatch:
         rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.42, ft), (0.58, (xh * 0.55 + 0.02, 0.24, -0.20)), (0.70, (0.045, 0.30, 0.12)), (0.84, (0.03, 0.03, 0.965 * R_)), (1.0, (0.02, 0.0, 0.975 * R_))]
-        pole = [(0.0, (0.7, -0.7, 0.0)), (0.40, (0.7, -0.7, 0.0)), (0.58, (1.0, -0.25, 0.45)), (0.72, (1.0, -0.1, 0.05)), (0.86, (0.8, -0.3, -0.2)), (1.0, (0.8, -0.3, 0.0))]
+        pole = [(0.0, low), (0.40, mid), (0.58, (1.0, -0.25, 0.45)), (0.72, (1.0, -0.1, 0.05)), (0.86, (0.8, -0.3, -0.2)), (1.0, (0.8, -0.3, 0.0))]
         palm = [(0.0, w0), (0.42, w0), (0.62, 0.15), (0.84, 0.5), (1.0, 0.5)]
         bell = [(0.0, 0.0), (0.66, 0.0), (0.88, RACK), (1.0, RACK)]
         body = [(0.0, (P0, H0, 0)), (0.21, (P0 - 9, H0 + 0.55 * (0.985 - H0), 0)), (0.42, (-3, 1.0, 18)), (0.60, (4, 0.95, 0)), (0.82, (5, 0.90 if not kb else 0.95, 0)), (1.0, (1, 0.985, 0))]
@@ -118,15 +124,15 @@ def kb_clean(c, t, L, row):
         end = (-0.030, 0.165, -0.005) if kb and not up_ else ((0.0, 0.205, 0.035) if up_ else (0.030, 0.212, 0.056))
         rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.42, ft), (0.62, (xh * 0.5 + 0.01, 0.255, -0.33)), (0.84, (end[0], end[1] + 0.03, end[2] - 0.02)), (1.0, end)]
         hi = (0.9, -0.4, 0.1) if not kb else (0.7, -0.6, -0.4)
-        pole = [(0.0, (0.7, -0.7, 0.0)), (0.40, (0.7, -0.7, 0.0)), (0.62, hi), (0.84, (0.30, 0.10, -1.0)), (1.0, (0.22, 0.20, -1.0))]
+        pole = [(0.0, low), (0.40, mid), (0.62, hi), (0.84, (0.30, 0.10, -1.0)), (1.0, (0.22, 0.20, -1.0))]
         palm = [(0.0, w0), (0.42, w0), (0.80, 0.95), (1.0, 0.95)]
         if not up_:
             bell = [(0.0, 0.0), (0.64, 0.0), (0.88, RACK), (1.0, RACK)]
         body = [(0.0, (P0, H0, 0)), (0.21, (P0 - 9, H0 + 0.55 * (0.985 - H0), 0)), (0.42, (-3, 1.0, 14 if not kb else 0)), (0.62, (4, 0.95, 0)), (0.80, (7 if not kb else 3, 0.875 if not kb else 0.96, 0)), (1.0, (1, 0.985, 0))]
     pitch, hk, heel = _pch(u, body)
-    arms = _way(c, u, rel, pole, palm, sides, lo=lo, blend=0.42 if not jerk else 0.20)
+    arms = _way(c, u, rel, pole, palm, sides, lo=lo, blend=0.42 if not jerk else 0.20, lies=not kb and not hang)
     if single:
-        arms.update(arm_fk((0.30, 0.10 + 0.25 * _ez(0.0, 0.4, 1 - u), -1), elbow=14, sides="L"))
+        arms.update(arm_fk((0.30 + 0.14 * (1 - _ez(0.0, 0.42, u)), 0.10 + 0.25 * _ez(0.0, 0.4, 1 - u), -1), elbow=14, sides="L"))
     a = _pch(u, bell)
     eq = [H("kettlebell", sd, ("kbr", a)) if kb else H("dumbbell", sd) for sd in sides]
     w = c.hw * (1.80 if single else 1.15)
@@ -360,7 +366,7 @@ def zottman_pad(c, t, L, row):
         up = unit(-u0 * math.sin(a) + n * math.cos(a))
         w = math.radians(tw)
         th = unit((X - f * float(f[0])) * math.cos(w) + up * math.sin(w))
-        spec["arm"]["R"] = _bend(c, D, Hp, "R", u0, f, th, up=-n)
+        spec["arm"]["R"] = dict(ua=u0, elbow=math.degrees(a), bend=n, thumb=th, fing=f, curl=0.9)       # the upper arm stays on the pad
         return spec, eq, ex
     fr.build = build
     return fr
@@ -642,7 +648,7 @@ def back_machine(c, t, L, row):
         return fam.shoulder(D, Hp, c, o) + R0 @ (np.array([SIDES[sd] * 0.045, 0.152 + (0.035 if sd == "R" else 0.0), -0.070]) * c.S)
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.0, 0.2, 1.0]), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.7, 0.8, -1.0]), curl=0.15, key="palm", fing=lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([-SIDES[sd], 0.15, 0.35])))
     legs = {sd: dict(ball=np.array([SIDES[sd] * 0.13 * c.S, 0.56 * c.S, 0.055 + SOLE]), yaw=6, heel=0, surf=0.055, pole=np.array([SIDES[sd] * 0.15, 1.0, 0.6])) for sd in "LR"}
-    fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=34 - 40 * k, spine=(22 - 24 * k, 0, 0), neck=(-8 * (1 - k), 0, 0), arms=arms, legs=legs, equip=[E("seat_machine", (0, 0, 0), eid="mach", seat_h=round(0.47 * c.S, 3), back=False), E("plyo_box", (0, 0.60 * c.S, 0), eid="fp", size=(0.52, 0.30, 0.055))])
+    fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=27 - 33 * k, spine=(21 - 23 * k, 0, 0), neck=(-8 * (1 - k), 0, 0), arms=arms, legs=legs, equip=[E("seat_machine", (0, 0, 0), eid="mach", seat_h=round(0.47 * c.S, 3), back=False), E("plyo_box", (0, 0.60 * c.S, 0), eid="fp", size=(0.52, 0.30, 0.055))])
 
     def rig(spec, eq, ex):
         D, Hp = c.torso(spec)
@@ -890,20 +896,24 @@ def gorilla_row(c, t, L, row):
     """A wide stance over two bells that stand between the feet, back flat: one bell is rowed to the side of the ribs while the other
     hand presses its bell into the floor."""
     k = L(0.0, 1.0)
-    legs = c.feet(w=c.hw * 2.55, toe=26)
-    x0, y0, z0 = 0.128, 0.085 * c.S, 0.2455
+    legs = c.feet(w=c.hw * 2.85, toe=30)
+    x0, y0, z0 = 0.128, 0.150 * c.S, 0.2455
+
+    def elbow(s, q):                                # back when the arm hangs, then out over the knee and up beside the ribs
+        out = (s * 1.0, -0.35, 0.55)
+        return _turn((s * 0.35, -1.0, 0.3), out, min(1.0, q / 0.35)) if q < 0.35 else _turn(out, (s * 0.35, -0.6, 1.0), (q - 0.35) / 0.65)
 
     def tgt(D, Hp, c_, sd):
         s = SIDES[sd]
         lo = np.array([s * x0, y0, z0])
         if sd == "L":
             return lo
-        top = c.bp(D, Hp, "spine02", np.array([s * 0.175 * c.S, c.r.joint("spine02")[1] + 0.095, c.z_nip - 0.085]))
+        top = c.bp(D, Hp, "spine02", np.array([s * 0.120 * c.S, c.r.joint("spine02")[1] + (0.192 if c.g == "f" else 0.232), c.z_nip - 0.030]))
         return lo * (1 - k) + top * k + np.array([-0.012, 0.03, 0.0]) * math.sin(math.pi * k)
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: unit(np.array([0.0, 1.0, 0.0]) + (D[c.r.bi("spine01")] @ Z * 0.25 if sd == "R" else 0) * k),
-                  lambda D, Hp, c_, sd: _turn((SIDES[sd] * 1.0, -0.8, 0.2), (SIDES[sd] * 0.25, -0.6, 1.0), min(1.0, 1.6 * k) if sd == "R" else 0.0), curl=0.88)
+                  lambda D, Hp, c_, sd: elbow(SIDES[sd], k if sd == "R" else 0.0), curl=0.88)
     eq = [H("kettlebell", "R", "kb_hang"), E("kettlebell", (-x0, y0, z0), R=fam.rz(90), eid="kbL")]
-    return c.stand(legs, hk=0.70, pel=(60, 0, -4 * k), spine=(5, 0, 7 * k), neck=(-30, 0, 0), arms=arms, equip=eq, balance="com", load=0.12)
+    return c.stand(legs, hk=0.735 if c.g == "f" else 0.755, pel=(62, 0, -4 * k), spine=(5, 0, 7 * k), neck=(-32, 0, 0), arms=arms, equip=eq, balance="com", load=0.12)
 
 
 @x("smith-machine-reverse-lunge")

@@ -457,7 +457,7 @@ def hip_cars(c, t, L, row):
     th = unit(_round_trip(t, K))
     leg = dict(thigh=th, knee=float(_round_trip(t, N)[0]), kbend=unit(_round_trip(t, B)))
     side = max(0.0, -float(th[0]))
-    fr = _one_leg(c, t, L, row, leg, hold="hips", pel=(1.0, 4.0 * side, 0), spine=(0, -3.0 * side, 0))
+    fr = _one_leg(c, t, L, row, leg, hold=("hips", dict(waist=True)), pel=(1.0, 4.0 * side, 0), spine=(0, -3.0 * side, 0))
     return _hold_rail(c, fr, x_=0.41 if c.g == "f" else 0.45)
 
 

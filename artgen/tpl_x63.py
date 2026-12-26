@@ -163,7 +163,7 @@ def triceps_stretch(c, t, L, row):
     def onelbow(D, Hp, c_, sd):
         e = _elbow_of(c, fam.shoulder(D, Hp, c, "R"), back(D, Hp), pole(D))
         return e + D[c.r.bi("spine01")] @ (np.array([-0.012, 0.0, 0.055]) * c.S)
-    Lh = arm_ik(onelbow, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.0, 1.0, 0.0]), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([-1.0, 0.1, 0.55]), key="palm", curl=0.45,
+    Lh = arm_ik(onelbow, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.0, 1.0, 0.0]), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([-1.0, -0.8, 0.2]), key="palm", curl=0.45,
                 fing=lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([1.0, 0.0, -0.1]), sides="L")
     return _stand(c, t, L, arms=dict(R, **Lh), legs=c.feet(w=c.hw * 1.25, toe=8), neck=(6, 0, 0))
 
@@ -258,7 +258,7 @@ def waiter_curl(c, t, L, row):
         R0 = D[c.r.bi("spine01")]
         e = fam.sh_mid(D, Hp, c) + R0 @ np.array([0.0, 0.05, -1.0]) * c.r.dims["R"]["L1"]
         return e + R0 @ np.array([0.0, math.sin(a), -math.cos(a)]) * (c.Lp - c.r.dims["R"]["L1"]) * 0.96
-    arms = arm_ik(lambda D, Hp, c_, sd: mid(D, Hp) + X * SIDES[sd] * 0.045 * c.S, lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.35, 1.0, 0.0]), (0.8, -0.8, -0.6), key="palm", curl=0.12,
+    arms = arm_ik(lambda D, Hp, c_, sd: mid(D, Hp) + X * SIDES[sd] * 0.045 * c.S, lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.35, 1.0, 0.0]), (1.0, 0.1, -0.3), key="palm", curl=0.12,
                   fing=lambda D, Hp, c_, sd: np.array([-SIDES[sd] * 1.0, 0.45, 0.02]))
     fr = _stand(c, t, L, arms=arms)
 
@@ -1235,7 +1235,7 @@ def roll_adductor(c, t, L, row):
     r = L(-0.09, 0.09)
     legs = {"L": dict(thigh=np.array([-0.05, -1, -0.02]), knee=6, kbend=np.array([0, 0, 1]), fdir=np.array([0, -0.35, -1])),
             "R": dict(thigh=unit(np.array([1.0, 0.16, -0.05])), knee=88, kbend=np.array([0.0, -1.0, 0.0]), fdir=unit(np.array([0.5, -0.5, -0.25])))}
-    eq = [_roller((0.36 * c.S, 0.02, 0), fam.rz(90))]
+    eq = [_roller((0.36 * c.S, -0.06, 0), fam.rz(90))]
     return _prone_roll(c, 0.0, legs, eq, 0.215, 82) if False else _shift_x(c, _prone_roll(c, 0.0, legs, eq, 0.215, 82), r)
 
 

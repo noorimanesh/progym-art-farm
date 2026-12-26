@@ -413,9 +413,9 @@ def deadlift(c, t, L, row):
             return c.stand(legs, pel=(L(30, 1), 0, 0), spine=(L(8, 0), 0, 0), neck=(L(-25, 0), 0, 0),
                            hold="suitcase" if "kettlebell" in n else "db_side", balance="com", hk=L(0.66, 0.99))
         legs = c.feet(w=c.hw * 1.2, toe=10)
-        return c.stand(legs, pel=(L(42, 1), 0, 0), neck=(L(-30, 0), 0, 0),
+        return c.stand(legs, pel=(L(66, 1), 0, 0), neck=(L(-36, 0), 0, 0),
                        hold=("db_side", dict(fy=0.0, spread=0.12)) if "kettlebell" not in n else "kb_side",
-                       balance="shoulder", hk=L(0.66, 0.99))
+                       balance="shoulder", hk=L(0.46 if c.g == "f" else 0.52, 0.99))
     w = c.hw * 1.0 + 0.04
     gw = None
     toe = 8
@@ -448,7 +448,7 @@ def deadlift(c, t, L, row):
         hold = "pvc_hang"
     z = L(start_z, top_z)
     pitch, ang, on = pull(c, z, top_z, 42 if "sumo" in n else 45 if (row.get("name_en") or "").lower().startswith("clean") else 55)
-    k = dict(arm_ang=ang)
+    k = dict(arm_ang=ang, inner=L(1.0, 0.0) if "sumo" in n else 0.0)
     if gw:
         k["gw"] = gw
     return c.stand(legs, pel=(pitch, 0, 0), neck=(-0.72 * pitch, 0, 0),
@@ -537,7 +537,8 @@ def kb_swing(c, t, L, row):
         return m + d * c.Lh * 0.97 + X * SIDES[sd] * 0.03
 
     sides = "R" if single else "LR"
-    arms = arm_ik(tgt, (0, 0, 1), (1, 0, 0.3), curl=0.9, sides=sides)
+    b = L(1.0, 0.0)                                 # behind the legs the arms are close together, the forearms lie against the inner thighs
+    arms = arm_ik(tgt, (0, 0, 1), (1 - 1.25 * b, 0.55 * b, 0.3), curl=0.9, sides=sides)
     if single:
         arms.update(arm_fk((0.62, -0.3, -1), elbow=14, sides="L"))
     eq = [H("kettlebell", "R" if single else "C", "kb", eid="kb", off=(0, 0, 0.02))]
@@ -604,9 +605,15 @@ def seated_calf_raise(c, t, L, row):
         eq.append(E("bench", (0, -0.085, 0), eid="bench", length=0.7))
     if "single-leg" in n:                # one foot on the step with the dumbbell on that thigh, the other foot flat on the floor
         eq.append(H("dumbbell", "R"))
-        legs["L"] = dict(ball=np.array([-0.16 * c.S, 0.46 * c.S, SOLE]), yaw=8, heel=0)
-        arms.update(arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "lowerleg01.L") * 0.66 + c.J(D, Hp, "upperleg01.L") * 0.34 + Z * 0.075 * c.S, (1, 0.2, 0), (0.8, -0.8, 0.2),
-                           key="palm", curl=0.2, fing=(-0.15, 1, -0.1), sides="L"))
+        eq[0] = E("calf_block", (0.12 * c.S, 0.5 * c.S + c.ball_y - 0.05, 0), eid="block", width=0.24)
+        legs["L"] = dict(ball=np.array([-0.17 * c.S, 0.46 * c.S, SOLE]), yaw=8, heel=0)
+
+        def on_thigh(D, Hp, c_, sd):
+            kn, hp = c.J(D, Hp, "lowerleg01.L"), c.J(D, Hp, "upperleg01.L")
+            a = (kn - hp) / np.linalg.norm(kn - hp)
+            up = Z - a * float(a @ Z)
+            return kn * 0.70 + hp * 0.30 + up / np.linalg.norm(up) * (0.092 if c.g == "f" else 0.104)
+        arms.update(arm_ik(on_thigh, (-1, 0.2, 0), (0.8, -0.8, 0.2), key="palm", curl=0.2, fing=(-0.15, 1, -0.1), sides="L"))
     elif "dumbbell" in n:
         eq += [H("dumbbell", "L"), H("dumbbell", "R")]
     elif "barbell" in n:

@@ -23,7 +23,7 @@ HANDS = {
     "suspension-lunge": "LR", "suspension-pulse-lunge": "LR", "lunge-to-lateral-reach": "R", "cable-knee-drive": "L", "banded-leg-drive": "L", "mini-band-standing-hip-flexion": "L",
     "mini-band-alternating-leg-raise": "LR", "bulgarian-split-jump": "R",
     "split-squat": "R", "suspension-split-squat": "R", 
-    "shin-box-hip-flexor": "R", "lunge-with-ankle-grab": "L", "lateral-step-up-with-knee-drive": "R",
+    "lunge-with-ankle-grab": "L", "lateral-step-up-with-knee-drive": "R",
 }
 LIFT = 0.007            # the palm's distance from the cloth
 

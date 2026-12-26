@@ -262,7 +262,7 @@ def lateral_raise(c, t, L, row):
     if "plate" in n:
         eq = []
     if "cable" in n:
-        y0 = -0.34 if "behind" in n else 0.36
+        y0 = (-0.45 if c.g == "f" else -0.36) if "behind" in n else 0.36
         arms = arm_fk((L(-0.25, 1.0), L(y0, 0.12), L(-1, 0.02)), elbow=L(12, 18), thumb="fwd", curl=0.85, sides="R")
         arms.update(arm_fk((0.2, 0.15, -1), elbow=60, sides="L"))
         pul = np.array([-0.50 if c.g == "f" else -0.60, -0.2 if "behind" in n else 0.2, 0.15])         # the cable runs in front of the legs, or behind them
@@ -599,7 +599,7 @@ def concentration_curl(c, t, L, row):
     arms = arm_fk((0.18, 0.25, -1), elbow=L(10, 130), thumb="sup", bend=(-0.6, 0.7, 0), curl=0.88, sides="R",
                   world=True)
     arms.update(arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "lowerleg01.L") + Z * 0.08 + Y * 0.05, (0, 1, 0),
-                       (-1, -0.3, 0.3), key="palm", curl=0.3, sides="L", fing=(0.6, 0.6, 0)))
+                       (1, 0.1, 0.2), key="palm", curl=0.3, sides="L", fing=(0.6, 0.6, 0)))
     return fam.seated(c, seat_h=BENCH_H, seat_y=0.0, pitch=38, arms=arms, feet_w=0.6 * c.S, spine=(18, 0, 0),
                       neck=(-15, 0, 0), equip=[H("dumbbell", "R"), E("bench", (0, -0.1, 0), eid="bench", length=0.9)])
 
@@ -702,7 +702,7 @@ def overhead_triceps_extension(c, t, L, row):
 
 @tpl("triceps_kickback", "side")
 def triceps_kickback(c, t, L, row):
-    arms = arm_fk((0.17, -0.85, 0.15), elbow=L(95, 4), thumb="neutral", bend=(0, 0, -1), curl=0.88, world=True)
+    arms = arm_fk((0.17 if "cable" not in eqw(row) else 0.25, -0.85, 0.15), elbow=L(95, 4), thumb="neutral", bend=(0, 0, -1), curl=0.88, world=True)
     legs, peq = stand_feet(c, row, w=c.hw * 1.1, split=0.3)
     eq = [H("dumbbell", "L"), H("dumbbell", "R")]
     if "cable" in eqw(row):
@@ -771,7 +771,7 @@ def barbell_row(c, t, L, row):
         eq = band_to_feet(c, legs)
     if "smith" in n:         # the bar goes straight up: straighter legs keep the knees out of its way
         return c.stand(legs, hk=0.94, pel=(c.said.get("trunk", 66), 0, 0), spine=(4, 0, 0), neck=(-28, 0, 0), arms=arms, equip=eq + peq, balance="com", load=0.25)
-    return c.stand(legs, hk=0.84 if not pendlay else 0.86, pel=(c.said.get("trunk", 68) if not pendlay else 82, 0, 0), spine=(4, 0, 0),
+    return c.stand(legs, hk=0.84 if not pendlay else 0.86 if c.g == "f" else 0.90, pel=(c.said.get("trunk", 68) if not pendlay else 82, 0, 0), spine=(4, 0, 0),
                    neck=(-28, 0, 0), arms=arms, equip=eq + peq, balance="com", load=0.25)
 
 
@@ -816,7 +816,7 @@ def tbar_row(c, t, L, row):
     if single:                                                           # the near foot is back, the other hand rests on the thigh in front
         legs = {"L": c.foot(-c.hw * 0.75, 0.17 * c.S, 6), "R": c.foot(c.hw * 0.60, -0.26 * c.S, 10)}
     else:
-        legs, _ = stand_feet(c, row, w=c.hw * 1.5, toe=12)
+        legs, _ = stand_feet(c, row, w=c.hw * (1.5 if c.g == "f" else 1.8), toe=14)
     side = 0.275 * c.S
     pivot = np.array([side if single else 0.0, -1.65 * c.S if single else -1.25, 0.06])
 

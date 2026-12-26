@@ -380,19 +380,20 @@ def _bell_deadlift(c, t, L, row, w, toe, sides, x0, both=False):
     def tgt(D, Hp, c_, sd):
         s = SIDES[sd]
         sh = fam.shoulder(D, Hp, c, sd)
-        lo = np.array([s * x0, 0.055 * c.S, 0.285])
+        lo = np.array([s * x0, (0.085 if both and w <= c.hw * 2.3 else 0.055) * c.S, 0.2455])
         hi = sh + unit(np.array([s * (x0 - c.sw / 2) / (c.Lh), (0.27 if both else 0.22) if x0 < 0.2 else 0.03, -1.0])) * c.Lh * 0.985
         p = lo * d + hi * k
         v = p - sh
-        return sh + unit(v) * min(float(np.linalg.norm(v)), c.Lh * 0.985)
+        return sh + unit(v) * min(float(np.linalg.norm(v)), c.Lh * (0.985 + 0.012 * d))
     th = (-1, 0, 0) if both or x0 < 0.2 else (0, 1, 0)
-    arms = arm_ik(tgt, th, (0.7, -1.0, 0.1), curl=0.9, sides=sides)
+    arms = arm_ik(tgt, th, (0.7, -1.0, 0.1) if not both and sides != "R" else (0.7 * k - 0.25 * d, -1.0, 0.1 * k) if both else (0.9 * k - 0.35 * d, 0.45 * k - 1.0 * d, 0.0), curl=0.9, sides=sides)
     if sides == "R":
         arms.update(arm_fk((0.30, 0.10, -1), elbow=14, sides="L"))
     eq = [H("kettlebell", "C", "kb_hang", eid="kb")] if both else [H("kettlebell", q, "kb_hang") for q in sides]
-    wide = w > c.hw * 2
-    hk = (0.985 if not wide else 0.955) - (0.36 if not wide else 0.40) * d
-    fr = c.stand(legs, hk=hk, pel=(2 + (52 if not wide else 38) * d, 0, 0), spine=(4 * d, 0, 0), neck=(-24 * d, 0, 0), arms=arms, equip=eq, balance="com", load=0.2)
+    wide = w > c.hw * 2.3
+    hinge = (both or sides == "R") and not wide      # the hips go far back, the arms hang straight between the knees
+    hk = (0.985 if not wide else 0.955) - ((0.250 if c.g == "f" else 0.235) if hinge else 0.40 if not wide else 0.45 if c.g == "f" or not both else 0.41) * d
+    fr = c.stand(legs, hk=hk, pel=(2 + (69 if hinge else 52 if not wide else 39) * d, 0, 0), spine=(4 * d, 0, 0), neck=(-24 * d, 0, 0), arms=arms, equip=eq, balance="com", load=0.2)
     return fr
 
 
@@ -405,7 +406,7 @@ def kb_suitcase2(c, t, L, row):
 @x("kettlebell-deadlift")
 def kb_dead(c, t, L, row):
     """One bell between the feet, feet a little wider than the hips, both hands on the handle: the hips go back, then the body stands up."""
-    return _bell_deadlift(c, t, L, row, c.hw * 1.80, 14, "LR", 0.032, both=True)
+    return _bell_deadlift(c, t, L, row, c.hw * (2.0 if c.g == "f" else 2.2), 20, "LR", 0.032, both=True)
 
 
 @x("kettlebell-sumo-deadlift")
@@ -417,7 +418,7 @@ def kb_sumo(c, t, L, row):
 @x("single-arm-kettlebell-deadlift")
 def kb_one_mid(c, t, L, row):
     """The bell between the feet, one hand on the handle, the other free: stand with level shoulders."""
-    return _bell_deadlift(c, t, L, row, c.hw * 1.45, 16, "R", 0.015)
+    return _bell_deadlift(c, t, L, row, c.hw * (1.6 if c.g == "f" else 1.95), 18, "R", 0.015)
 
 
 # ================================================================== lunges
@@ -747,7 +748,7 @@ def heel_bend(c, t, L, row):
     fy = 0.30 * c.S
     legs = {"L": c.foot(-c.hw * 0.55, -0.12 * c.S, 8)}
     legs["R"] = dict(ankle=np.array([c.hw * 0.45, fy, 0.088]), fdir=unit(np.array([0.05, 0.75, 0.62])), fup=unit(np.array([0, -0.62, 0.75])), pole=np.array([0.05, 0.8, 0.8]))
-    fr = c.stand(legs, pz=c.pz * (0.94 - 0.16 * k), py=(-0.085 - 0.175 * k) * c.S, pel=(26 + 32 * k, 0, 0), neck=(-8 - 8 * k, 0, 0), balance=None, reach=False, planted=("L",))
+    fr = c.stand(legs, pz=c.pz * (0.90 - 0.13 * k), py=(-0.125 - 0.145 * k) * c.S, pel=((42 if c.g == "f" else 49) + (20 if c.g == "f" else 14) * k, 0, 0), neck=(-16 - 4 * k, 0, 0), balance=None, reach=False, planted=("L",))
     b0 = fr.build
 
     def build():

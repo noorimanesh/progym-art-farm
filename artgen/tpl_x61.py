@@ -315,12 +315,12 @@ def hack_squat_bar(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, sd)
         y = c.heel_y - 0.085 * c.S + 0.02 * k
-        z = 0.235 + (c.pz * 0.985 - 0.10 * c.S - 0.235) * k
+        z = 0.245 + (c.pz * 0.985 - 0.10 * c.S - 0.245) * k
         p = np.array([SIDES[sd] * c.sw * 0.66, y, z])
         d = p - sh
         return sh + d * min(1.0, c.Lh * 0.985 / np.linalg.norm(d))
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: SIDES[sd] * X * -1.0, (0.6, -1, 0.1), curl=0.9)
-    return c.stand(legs, pz=c.pz * (0.52 + 0.465 * k), level=True, py=-0.03 * (1 - k), pel=(24 * (1 - k) - 2 * k, 0, 0), neck=(-14 * (1 - k), 0, 0), arms=arms,
+    return c.stand(legs, pz=c.pz * (0.395 + 0.59 * k), level=True, py=-0.03 * (1 - k), pel=(41 * (1 - k) - 2 * k, 0, 0), neck=(-22 * (1 - k), 0, 0), arms=arms,
                    equip=[H("barbell", "C", "bar", eid="bar")], balance=None, load=0.4)
 
 
@@ -379,7 +379,7 @@ def figure_four(c, t, L, row):
         spec["leg"]["R"] = dict(ankle=on, fdir=unit(np.array([-0.35, 0.25, 0.8])), fup=unit(np.array([-1.0, 0.0, -0.2])), pole=np.array([1.0, 0.05, 0.25]))
         back = hipL + thL * dm["T1"] * 0.60 - front * 0.085 * c.S
         spec["arm"] = {sd: dict(palm=back + X * SIDES[sd] * 0.028 + thL * 0.01, thumb=thL, fing=unit(np.array([-SIDES[sd] * 1.0, 0.25, 0.1])),
-                                pole=np.array([SIDES[sd] * 1.0, 0.2, -0.5]) if sd == "L" else np.array([0.55, -0.15, 1.0]), curl=0.35) for sd in "LR"}      # the right arm comes over the right thigh, through the gap
+                                pole=np.array([SIDES[sd] * 1.0, 0.2, -0.5]) if sd == "L" else np.array([0.9, 0.1, -0.6]), curl=0.35) for sd in "LR"}      # the right arm goes through the gap between the legs
         return spec, eq, ex
     fr.build = build
     return fr

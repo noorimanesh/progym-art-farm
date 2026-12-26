@@ -757,7 +757,7 @@ class Ctx:
                 s = SIDES[sd]
                 # on the side of the hip, on the clothes: fingers forward and down, elbow out (frame of the pelvis)
                 Rp, i = D[r.bi("root")], r.bi("root")
-                p = Hp[i] + Rp @ (np.array([s * 0.199, 0.055, 0.075]) * self.S)
+                p = Hp[i] + Rp @ (np.array([s * 0.199, 0.055, 0.075]) * self.S if not k.get("waist") else np.array([s * (0.150 if self.g == "f" else 0.168), 0.050, 0.205]) * self.S)      # waist: above the hip, out of the way of a leg that opens to the side
                 arms[sd] = dict(palm=p, thumb=Rp @ np.array([0.0, 0.3, 1.0]), fing=Rp @ np.array([-s * 0.2, 0.8, -0.55]),
                                 pole=Rp @ np.array([s, -0.55, 0.0]), curl=0.3)
         elif name == "fwd":
@@ -865,8 +865,9 @@ class Ctx:
             c = mid - Z * hd * math.cos(arm_ang) + horiz * hd * math.sin(arm_ang)
             c = c + k.get("bar_off", np.zeros(3))
             gtype = "sup" if name == "bar_hang_sup" else "pro"
+            inn = float(k.get("inner") or 0.0)           # 1: the arms hang between the knees, the elbows point back and not out
             bar_grips(c, X if k.get("world_axis", True) else lat, w, gtype,
-                      pole=lambda sd: -fwd * 0.3 + lat * SIDES[sd] * 0.6 + Z * 0.2)
+                      pole=lambda sd: (-fwd * 0.3 + lat * SIDES[sd] * 0.6 + Z * 0.2) * (1 - inn) + (-fwd * 0.9 - lat * SIDES[sd] * 0.15) * inn)
             if name == "db_front":
                 arms.clear()
                 for sd in "LR":
@@ -924,7 +925,7 @@ class Ctx:
 
     # ================================================================ FAMILIES
     def stand(self, legs, pz=None, py=0.0, px=0.0, pel=(0, 0, 0), spine=(0, 0, 0), neck=(0, 0, 0),
-              hold="none", hold2=None, mix=0.0, hk=None, arms=None, clav=None, balance="com", load=0.0,
+              hold="none", hold2=None, mix=0.0, hk=None, arms=None, clav=None, balance="com", load=0.0, com_y=0.0,
               bar_z=None, shoulder_y=None, equip=(), planted=("L", "R"), reach=True, settle=(), wsupport=None,
               free_legs=None, post=None, level=False):
         """Generic standing family.  legs: per-side foot specs (planted) or
@@ -971,7 +972,7 @@ class Ctx:
         mf = self.midfoot({k: v for k, v in legs.items() if "ball" in v}, wsupport)
         if balance == "com" and mf is not None:
             loads = [("bar", load), ("load", load), ("gripL", load / 2), ("gripR", load / 2)] if load else []
-            cons.append(("com", mf, [1], loads))
+            cons.append(("com", mf + np.array([0.0, com_y, 0.0]), [1], loads))
         elif balance == "bar" and mf is not None:
             cons.append(("joint", "bar", 1, mf[1] + (shoulder_y or 0.0)))
         elif balance == "shoulder" and mf is not None:
@@ -1023,6 +1024,7 @@ class Ctx:
         a1, e1, x1 = one(h1)
         n1, n2 = [h[0] if isinstance(h, tuple) else h for h in (h1, h2)]
         self.__dict__["_clear"] = n1 in OVERHEAD and (n2 is None or n2 in OVERHEAD) or n1 in ("back_bar", "high_pull") and n2 in OVERHEAD   # (this path keeps clear of the head by itself)
+        self.__dict__["_front"] = str(n1).startswith("front_")            # (it goes up from the front rack: never through the head)
         if h2 is None or mix <= 1e-6:
             return a1, e1, x1
         a2, e2, x2 = one(h2)
@@ -1111,7 +1113,15 @@ class Ctx:
             Rh = r.hand_axes(fing, thumb, sd) @ hr["F"].T
             g = G[0] * (1 - t) + G[1] * t + fwd * 0.050 * self.S * math.sin(math.pi * t)
             fa = _over(W[0] - E_[0], W[1] - E_[1], t, True)
-            ua = unit(g - Rh @ hr["grip"] - fa * r.dims[sd]["L2"] - sh)
+            L1, L2 = r.dims[sd]["L1"], r.dims[sd]["L2"]
+            d = g - Rh @ hr["grip"] - sh                                      # the wrist stays where the bar wants it; the elbow comes as near to its way round as the arm allows
+            n = min(max(float(np.linalg.norm(d)), abs(L1 - L2) + 0.03), (L1 + L2) * 0.996)
+            u = unit(d)
+            a0 = (L1 * L1 - L2 * L2 + n * n) / (2 * n)
+            v = d - fa * L2
+            v = v - u * float(v @ u)
+            e = u * a0 + unit(v) * math.sqrt(max(L1 * L1 - a0 * a0, 0.0)) if np.linalg.norm(v) > 1e-4 else u * a0
+            ua, fa = unit(e), unit(u * n - e)
             q = float(np.clip(ua @ fa, -1, 1))
             c = a1[sd].get("curl", 0.8) * (1 - t) + a2[sd].get("curl", 0.5) * t
             out[sd] = dict(ua=ua, elbow=math.degrees(math.acos(q)), bend=unit(fa - ua * q), fing=fing, thumb=thumb, curl=c)

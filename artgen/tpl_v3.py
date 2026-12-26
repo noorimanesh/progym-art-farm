@@ -664,7 +664,7 @@ def olympic(c, t, L, row):
              (0.20, dict(ext))] + [(w1 + (1 - w1) * tk, d) for tk, d in K]
     # after the extension the pelvis is driven by knee bend: start that from
     # the pelvis height the bar-height constraint gave at the extension key
-    t_ext = next(tk for tk, d in K if d is ext)
+    t_ext, com_y = next(tk for tk, d in K if d is ext), 0.0
     if t > t_ext + 1e-6 and start != "rack":
         ck = ("oly_ext", c.g, row.get("name_en"), json_key(row))
         cache = c.__dict__.setdefault("_cache", {})
@@ -672,8 +672,16 @@ def olympic(c, t, L, row):
             fr_e = olympic(c, t_ext, lambda a_, b_: a_, row)
             pe = c.run(fr_e)
             cache[ck] = pe.Hp[c.r.bi("root")][2]
+            cache[ck + ("y",)] = float(pe.Hp[c.r.bi("root")][1])
         ext["hk"] = None
         ext["pz"] = cache[ck]
+        # up to here the bar was over the middle of the feet, from here on it is the centre of mass: the body goes over from one to the other in a few pictures
+        if ck + ("dy",) not in cache:
+            cache[ck + ("dy",)] = 0.0
+            pc = c.run(olympic(c, t_ext + 1e-5, lambda a_, b_: a_, row))
+            cache[ck + ("dy",)] = cache[ck + ("y",)] - float(pc.Hp[c.r.bi("root")][1])
+        q_ = min(1.0, (t - t_ext) / min(0.22, 0.6 * (1.0 - t_ext)))
+        com_y = cache[ck + ("dy",)] * (1.0 - q_ * q_ * (3 - 2 * q_))
     a, b, wgt = _seg_of(K, t)
     hold_a, hold_b = a["hold"], b["hold"]
     split = _mix(a, b, wgt, "split")
@@ -701,14 +709,14 @@ def olympic(c, t, L, row):
 
     def H_(h):
         if h in ("bar_hang", "pvc_hang"):
-            return (h, dict(arm_ang=arm_ang, gw=gw))
+            return (h, dict(arm_ang=arm_ang, gw=gw, inner=max(0.0, min(1.0, 1.35 - 3.6 * t)) if sumo else 0.0))
         if h in ("oh_bar", "oh_pvc"):
             return (h, dict(gw=gw))
         if h == "high_pull":
             return ("high_pull", dict(gw=gw))
         return h
     fr = c.stand(legs, hk=hk, pz=pz, pel=(_mix(a, b, wgt, "pitch"), 0, 0), neck=(_mix(a, b, wgt, "neck"), 0, 0),
-                 hold=H_(hold_a), hold2=H_(hold_b), mix=wgt, load=0.4, bar_z=bz, level=True,
+                 hold=H_(hold_a), hold2=H_(hold_b), mix=wgt, load=0.4, bar_z=bz, level=True, com_y=com_y,
                  balance="bar" if bz is not None else "com", planted=() if split > 0.05 else ("L", "R"),
                  clav={"L": (clav, 0), "R": (clav, 0)} if clav else None)
     if start == "blocks":
@@ -1967,6 +1975,9 @@ def combo(c, t, L, row, kind):
             top = c.lmk(D, Hp, "chest_hi") + Rt @ Y * 0.06 + X * s * (0.14 if dbs else gw / 2) - Z * 0.04
         else:
             top = hang + Z * 0.06          # the shrug lifts the hands with the shoulders
+        if second == "row" and not dbs:
+            top = top + Rt @ (np.array([0.0, 0.055 if c.g == "f" else 0.085, 0.02]) * c.S)
+            return hang * (1 - k2) + top * k2 + Y * 0.055 * c.S * math.sin(math.pi * min(1.0, k2))
         return hang * (1 - k2) + top * k2
 
     def pole(D, Hp, c_, sd):
@@ -2074,7 +2085,7 @@ def _half_kneel_band(c, t, L, row, mode):
         def tgt(D, Hp, c_, sd):
             sh = fam.shoulder(D, Hp, c, sd)
             far = sh + unit(foot + np.array([SIDES[sd] * 0.155 * c.S, 0.10, 0.36]) - sh) * c.Lh * 1.015        # a straight arm (the shoulder goes with it), the hand beside the front shin
-            near = c.bp(D, Hp, "spine02", np.array([SIDES[sd] * 0.205 * c.S, c.r.joint("spine02")[1] + 0.09, c.z_nip - 0.07]))
+            near = c.bp(D, Hp, "spine02", np.array([SIDES[sd] * 0.225 * c.S, c.r.joint("spine02")[1] + 0.105, c.z_nip - 0.07]))
             return far * (1 - u) + near * u
         kpol = lambda D, Hp, c_, sd: unit(Z * 0.5 - Y * 1.0 + X * SIDES[sd] * 0.3)
         arms = arm_ik(tgt, lambda D, Hp, c_, sd: fam.easy_thumb(c, D, Hp, sd, tgt(D, Hp, c, sd), kpol(D, Hp, c, sd)), kpol, curl=0.85, sides="L")

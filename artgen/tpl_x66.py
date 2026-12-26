@@ -84,15 +84,17 @@ def boxing(c, t, L, row):
 # ================================================================== kettlebell figure 8
 @x("kettlebell-figure-8")
 def figure8(c, t, L, row):
-    """A wide low stance, back flat.  The bell draws an eight round the legs: the right hand carries it round the outside of the right
-    leg to the front and back between the legs, the left hand takes it behind and carries it round the left leg the same way (cycle)."""
+    """Wide feet, soft knees, the flat back nearly level.  The bell draws an eight round the legs: a hand brings it between the legs to the
+    back of the other knee, where the other hand, which reaches round that leg from outside, takes it and carries it round to the front
+    (cycle)."""
     t = t % 1.0
-    S = c.S
+    S, f_ = c.S, c.g == "f"
     legs = c.feet(w=c.hw * 2.75, toe=22)
     kb = 0.85
-    lx, ly, R0 = (0.218, 0.0, 0.158) if c.g == "f" else (0.259, 0.0, 0.170)      # a shin at the height of the bell; as near as the bell may come to its middle
-    half = [(0.0, (0.075 * S, ly - R0 + 0.004, 0.400 * S)), (0.070, (lx + 0.01, ly - R0 - 0.004, 0.405 * S)), (0.178, (lx + R0 * 0.99, ly - 0.01, 0.425 * S)),
-            (0.300, (lx + 0.01, ly + R0 + 0.035, 0.450 * S)), (0.425, (0.012, ly + 0.02, 0.430 * S))]
+    lx, ly, R0 = (0.222, 0.015, 0.160) if f_ else (0.262, 0.020, 0.176)          # a shin at the height of the bell; as near as the bell may come to its middle
+    x0 = 0.100 * S                                                               # the hand-over: behind the inside of the knee of the leg it goes round next
+    half = [(0.0, (x0, ly - R0 + 0.022, 0.390 * S)), (0.070, (lx + 0.004, ly - R0 - 0.012, 0.385 * S)), (0.178, (lx + R0 * 0.99, ly - 0.01, 0.400 * S)),
+            (0.300, (lx - 0.01, ly + R0 + 0.035, 0.430 * S)), (0.425, (-0.010, ly + 0.025, 0.400 * S))]
     way = half + [(q + 0.5, np.array(p_) * [-1.0, 1.0, 1.0]) for q, p_ in half]
 
     def bell(q):                                      # q 0..1 from one hand-over (behind the legs) to the same hand-over again
@@ -104,26 +106,26 @@ def figure8(c, t, L, row):
         s = SIDES[sd]
 
         def place(q):
-            p = bell(q if q <= 0.5 else 0.0)
             if q <= 0.5:
-                return p
-            rel, tak = bell(0.5), bell(0.0)
-            return _pch(q, [(0.5, rel), (0.60, (0.02, ly + 0.03, 0.49 * S)), (0.72, (lx - 0.03, ly + 0.25 * S, 0.57 * S)), (0.85, (lx + 0.21 * S, ly + 0.02, 0.53 * S)), (0.94, (lx + 0.08 * S, ly - 0.19 * S, 0.46 * S)),
+                return bell(q)
+            rel, tak = bell(0.5), bell(0.0)           # back between the legs, up in front of the knee, out and down behind the own leg
+            return _pch(q, [(0.5, rel), (0.60, (0.00, ly + 0.05, 0.47 * S)), (0.72, (lx - 0.02, ly + 0.27 * S, 0.56 * S)), (0.85, (lx + 0.23 * S, ly + 0.05, 0.50 * S)), (0.94, (lx + 0.09 * S, ly - 0.20 * S, 0.42 * S)),
                             (1.0, tak)])
         p = place(q) * np.array([s, 1.0, 1.0])
-        ot = _pch(q, [(0.0, (1.0, -0.9, 0.35)), (0.12, (1.0, -0.5, 0.2)), (0.25, (0.9, -0.5, 0.2)), (0.5, (0.8, 0.1, 0.5)), (0.62, (0.9, -0.2, 0.4)), (0.80, (1.0, -0.6, 0.3)), (1.0, (1.0, -0.9, 0.35))])
+        ot = _pch(q, [(0.0, (1.0, -0.35, 0.25)), (0.12, (1.0, -0.4, 0.2)), (0.25, (0.9, -0.5, 0.2)), (0.5, (0.35, 0.8, 0.4)), (0.62, (0.7, 0.3, 0.5)), (0.80, (1.0, -0.4, 0.3)), (1.0, (1.0, -0.35, 0.25))])
         thumb = _pch(q, [(0.0, (-0.9, 0.35, 0.0)), (0.14, (-0.1, 1.0, 0.0)), (0.30, (-0.85, 0.5, 0.0)), (0.5, (-0.9, 0.35, 0.0)), (0.75, (-0.4, 0.9, 0.0)), (1.0, (-0.9, 0.35, 0.0))])
         cl = 0.88 if q <= 0.5 else 0.88 - 0.6 * math.sin(math.pi * (q - 0.5) / 0.5)
 
         def f(D, Hp, c_):
             sh = fam.shoulder(D, Hp, c, sd)
             v = p - sh
-            g = sh + v * min(1.0, c.Lh * 0.985 / max(float(np.linalg.norm(v)), 1e-6))
+            g = sh + v * min(1.0, c.Lh * 0.992 / max(float(np.linalg.norm(v)), 1e-6))
             return dict(grip=g, thumb=unit(np.array([thumb[0] * s, thumb[1], thumb[2]])), pole=np.array([ot[0] * s, ot[1], ot[2]]), curl=float(cl))
         return f
     q = t if hold == "R" else t - 0.5                 # both hands take the handle the same way round when it goes from one to the other
     w = max(0.0, 1.0 - min(q, 0.5 - q) / 0.15)
-    return c.stand(legs, hk=0.635, pel=(47, 0, 0), spine=(6, 0, 0), neck=(-34, 0, 0), arms={"L": hand("L"), "R": hand("R")}, balance="com", load=0.0,
+    sway = math.cos(2 * math.pi * t)                  # the shoulder of the hand that takes the bell goes down and back a little
+    return c.stand(legs, hk=0.72, pel=(82 if f_ else 78, 0, 0), spine=(6, 0, -3 * sway), neck=(-44, 0, 4 * sway), arms={"L": hand("L"), "R": hand("R")}, balance="com", load=0.0,
                    equip=[dict(H("kettlebell", hold, "kb_hang", eid="kb", k=kb), keep=True, turn_to=(1.0 if hold == "R" else -1.0, 180.0, w * w * (3 - 2 * w)))])
 
 
@@ -259,7 +261,7 @@ def alt_swing(c, t, L, row):
         def f(D, Hp, c_):
             g = grip(D, Hp)
             if sd == P:
-                return dict(grip=g + X * s * e, thumb=np.array([-s, 0.0, 0.0]), pole=np.array([s, -0.2, 0.3]), curl=0.9)
+                return dict(grip=g + X * s * e, thumb=np.array([-s, 0.0, 0.0]), pole=np.array([s * (1 - 1.25 * (1 - w)), -0.2 + 0.75 * (1 - w), 0.3]), curl=0.9)
             sh, R0 = fam.shoulder(D, Hp, c, sd), D[c.r.bi("spine01")]
             free = sh + R0 @ unit(np.array([s * 0.52, -0.34, -1.0])) * c.Lh * 0.93
             p = (g + X * s * 0.045) * (1 - off) + free * off + X * s * 0.07 * math.sin(math.pi * off)
@@ -830,14 +832,16 @@ def shin_box_hip(c, t, L, row):
 
         def f(D, Hp, c_):
             sh = fam.shoulder(D, Hp, c, sd)
-            tip = np.array([s * 0.27 * S, -0.06 * S, 0.003])             # the fingertips on the floor beside the hips
+            tip = np.array([s * 0.27 * S, -0.06 * S, 0.003]) if sd == "R" else np.array([-0.235 * S, -0.165 * S, 0.003])      # the fingertips on the floor beside the hips (left: behind the thigh that points to the side)
             f0 = unit(np.array([s * 0.10, -0.10, -1.0]))
             flo = tip - f0 * (fam.hand_length(c, sd) * 0.985 - 0.004)
-            top = sh + unit(np.array([s * 0.22, 0.10, -1.0])) * c.Lpf * 0.96
-            v = _ez(0.0, 0.55, k)
-            fg = unit(f0 * (1 - v) + np.array([0.0, 0.0, -1.0]) * v)
-            tb = np.array([-s * 0.35 * (1 - v), 1.0, 0.0])
-            return dict(palm=flo * (1 - v) + top * v + X * s * 0.05 * math.sin(math.pi * v), thumb=unit(tb - fg * float(tb @ fg)), pole=np.array([s * 0.5, -1.0, 0.1]), fing=fg, curl=0.10 + 0.21 * v)
+            Rp, i = D[c.r.bi("root")], c.r.bi("root")                    # and from there up to the hips
+            top = Hp[i] + Rp @ (np.array([s * 0.199, 0.055, 0.075]) * S)
+            v = _ez(0.05, 0.80, k)
+            fg = unit(f0 * (1 - v) + Rp @ np.array([-s * 0.2, 0.8, -0.55]) * v)
+            tb = np.array([-s * 0.35, 1.0, 0.0]) * (1 - v) + Rp @ np.array([0.0, 0.3, 1.0]) * v
+            arc = X * s * 0.07 * S if sd == "R" else np.array([-0.06, -0.08, 0.05]) * S
+            return dict(palm=flo * (1 - v) + top * v + arc * math.sin(math.pi * v), thumb=unit(tb - fg * float(tb @ fg)), pole=unit(np.array([s * 0.5, -1.0, 0.1]) * (1 - v) + Rp @ np.array([s, -0.55, 0.0]) * v), fing=fg, curl=0.10 + 0.20 * v)
         return f
     return c.stand(legs, pz=float(p[2]), px=float(p[0]), py=float(p[1]), pel=(pit, 0, 0), spine=(6 - 8 * k, 0, 0), neck=(-3, 0, 0), arms={"L": hand("L"), "R": hand("R")}, balance=None, reach=False, planted=(), equip=[MAT(0.0)])
 
