@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 695.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.64,
+ "thumb": "end@1.00",
+ "pose_hash": "c8f2fa9b5686100d",
+ "view": [
+  36,
+  10
+ ],
+ "key": "assisted-chin-up",
+ "name_en": "Assisted Chin-up",
+ "template": "assisted_pull_up",
+ "gender": "m",
+ "seconds": 158.1,
+ "pose_seconds": 5.7,
+ "quality": 27,
+ "bytes": 67132,
+ "frames": 48,
+ "unique": 25
+}

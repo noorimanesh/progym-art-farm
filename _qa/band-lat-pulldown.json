@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "grip:gripL:115mm",
+  "pop:lowerarm01.L@0.02:16mm,lowerarm01.R@0.02:16mm"
+ ],
+ "grip_mm": 114.6,
+ "feet": {
+  "L": {
+   "slide": 2.7755575615628914e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.7755575615628914e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.L@0.02:16mm",
+  "lowerarm01.R@0.02:16mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "3528c8687b5522ac",
+ "view": [
+  78,
+  8
+ ],
+ "key": "band-lat-pulldown",
+ "name_en": "Band Lat Pulldown",
+ "template": "lat_pulldown",
+ "gender": "m",
+ "seconds": 148.7,
+ "pose_seconds": 2.5,
+ "quality": 27,
+ "bytes": 77113,
+ "frames": 48,
+ "unique": 25
+}
