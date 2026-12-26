@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.33@0.33",
+ "pose_hash": "1e11d85bb539cb8f",
+ "view": [
+  74.0,
+  7.0
+ ],
+ "key": "running",
+ "name_en": "Running",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 287.4,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 151269,
+ "frames": 48,
+ "unique": 48
+}
