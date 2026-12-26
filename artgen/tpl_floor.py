@@ -579,8 +579,8 @@ def plank(c, t, L, row):
         def drag(D, Hp, c_, sd):
             if sd == "L":
                 return np.array([-hw / 2, 0.0, 0.004])
-            a = np.array([-0.16 * c.S, -0.16, 0.075])
-            b = np.array([hw / 2 + 0.08, -0.16, 0.075])
+            a = np.array([-0.14 * c.S, -0.225, 0.075])
+            b = np.array([hw / 2 + 0.08, -0.225, 0.075])
             return a * (1 - u) + b * u + Z * 0.03 * math.sin(math.pi * u)
         arms_over = arm_ik(drag, (0, 1, 0), (0.6, -0.4, 0.6), curl=0.9, key="grip", fing=(0, 0, -1), sides="R")
         arms_over.update(arm_ik(drag, (-1, 0.15, 0), (0.25, -1.0, 0.25), curl=0.05, key="palm", fing=(0, 1, 0),

@@ -334,7 +334,7 @@ def _ball_back_extension(c, t, L, row, lean=None, curve=None):
     w = 0.21 * S
     v = rot(X, -heel) @ (f0["ankle"] - f0["ball"])
     az = SOLE + v[2]
-    gap, s0 = RB + (0.088 if c.g == "f" else 0.116) * S, 0.05 * S                                   # the line hip-shoulder runs this far from the middle of the ball, which touches it a little above the hip joints
+    gap, s0 = RB + (0.088 if c.g == "f" else 0.116) * S, (-0.10 if plate else 0.05) * S                                   # the line hip-shoulder runs this far from the middle of the ball, which touches it a little above the hip joints
     lh = math.sqrt(leg ** 2 - (w - 0.09) ** 2)
     th = 0.6                                                             # the slope of the straight body
     for _ in range(40):
@@ -346,18 +346,18 @@ def _ball_back_extension(c, t, L, row, lean=None, curve=None):
     legs = {sd: c.foot(SIDES[sd] * w, an[1] - v[1] - c.ball_y, 0, heel) for sd in "LR"}
     for sd in "LR":
         legs[sd]["pole"] = np.array([SIDES[sd] * 0.1, 0.4, -1.0])
-    lean = 2.0 if lean is None else lean
+    lean = (11.0 if plate else 2.0) if lean is None else lean
     curve = (14.0 if plate else 20.0) if curve is None else curve
     p = 90.0 - math.degrees(th) + lean * (1 - u)
     off = body_rot(p, 0, 0) @ (c.r.joint("upperleg01.R") - c.r.pc_rest)
     kw = dict(hold="head")
     eq = [ball_eq()]
     if plate:                                                            # the plate lies on the upper chest, the elbows point out to the sides
-        pr = 0.115
+        pr = 0.095
 
         def spot(D, Hp):
             Rt = D[c.r.bi("spine01")]
-            return c.lmk(D, Hp, "chest") + Rt @ np.array([0.0, 0.045, 0.105]) * S, Rt
+            return c.lmk(D, Hp, "chest") + Rt @ np.array([0.0, 0.040, 0.125]) * S, Rt
 
         def hand(D, Hp, c_, sd):
             q, Rt = spot(D, Hp)

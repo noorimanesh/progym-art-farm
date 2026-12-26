@@ -277,7 +277,7 @@ def landmine_base(**_):
 
 
 # ------------------------------------------------------------------ benches
-def bench(length=1.2, height=0.44, incline=0.0, decline=0.0, seat=True, **_):
+def bench(length=1.2, height=0.44, incline=0.0, decline=0.0, seat=True, back=0.82, post=0.75, **_):
     """Flat / incline / decline bench.  Pad top at `height`, long axis along Y.
     The head end is -Y.  incline: back pad angle (deg) raised at the -Y end,
     pivot at y=-0.05.  decline: whole pad tilted head-down."""
@@ -291,12 +291,12 @@ def bench(length=1.2, height=0.44, incline=0.0, decline=0.0, seat=True, **_):
             g.cyl(FRAME, (0, 0.17, height - th), (0, 0.17, 0.06), 0.03)
         else:
             g.cyl(FRAME, (0, 0.02, height - th - 0.03), (0, 0.10, 0.06), 0.03)
-        back_len = 0.82
+        back_len = back
         R = rx(-incline)
         piv = np.array([0, -0.02, height])
         c = piv + R @ np.array([0, -back_len / 2, -th / 2])
         g.box(PAD, c, (w, back_len, th), R)
-        top = piv + R @ np.array([0, -back_len * 0.75, -th])
+        top = piv + R @ np.array([0, -back_len * post, -th])
         g.cyl(FRAME, top, (0, top[1], 0.05), 0.025)
         g.box(FRAME, (0, -0.105, 0.03), (0.06, 0.75, 0.06))
         g.box(FRAME, (0, 0.24, 0.03), (0.42, 0.06, 0.06))

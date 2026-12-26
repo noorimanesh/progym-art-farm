@@ -820,7 +820,7 @@ def chest_supported(c, t, L, row):
                      pole=np.array([SIDES[sd] * 0.1, 1, 0.3])) for sd in "LR"}
     fr = c.stand(legs, pz=BENCH_H + 0.62 * c.S, py=0.05, pel=(lean, 0, 0), neck=(-10, 0, 0), arms=arms, balance=None,
                  reach=True, planted=("L", "R"),
-                 equip=eq + [E("bench", (0, 0, 0), R=fam.rz(180), eid="bench", incline=ang, seat=False)],
+                 equip=eq + [E("bench", (0, 0, 0), R=fam.rz(180), eid="bench", incline=ang, seat=False, **({"back": 0.60 if c.g == "m" else 0.52, "post": 0.55} if arm == "curl" else {}))],     # (curls: the arms hang over its upper end)
                  settle=[("plane", piv + Rb @ np.array([0, 0.4, 0]), n_pad, X, 0.14, Rb @ Y, 0.38, PAD_SINK)])
     return fr
 

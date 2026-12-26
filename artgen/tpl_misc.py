@@ -309,8 +309,8 @@ def power_clean(c, t, L, row):
             def tgt(D, Hp, c_, sd):
                 m = fam.sh_mid(D, Hp, c)
                 lo = m - Z * c.Lh * 0.95
-                hi = c.lmk(D, Hp, "chest_hi") + Y * 0.08
-                return lo * (1 - L(0, 1)) + hi * L(0, 1) + X * SIDES[sd] * 0.045
+                hi = c.lmk(D, Hp, "chest_hi") + Y * 0.092
+                return lo * (1 - L(0, 1)) + hi * L(0, 1) + X * SIDES[sd] * 0.045 + Y * 0.030 * math.sin(math.pi * L(0, 1))
         arms = arm_ik(tgt, (-1, 0, 0) if not kb else (-0.9, -0.05, -0.45), (1, -0.3, 0.8), curl=0.9, fing=(0, 0, -1))
         eq = [H("kettlebell", "C", "kb_hang", eid="kb")] if kb else [H("barbell", "C", "bar", eid="bar")]
         return c.stand(legs, hk=L(0.8 if kb else 0.88, 0.99), pel=(L(25, -2), 0, 0), arms=arms,

@@ -145,11 +145,11 @@ def spider_curl(c, t, L, row):
 
 
 # ================================================================== presses
-def seat_bench_upright(c, arms=None, hold=None, hold2=None, mix=0.0, equip=(), angle=82):
+def seat_bench_upright(c, arms=None, hold=None, hold2=None, mix=0.0, equip=(), angle=82, **pad):
     Rb = fam.rx(-angle)
     piv = np.array([0, -0.02, BENCH_H])
     back = (piv + Rb @ np.array([0, -0.45, 0]), Rb @ Z)
-    eq = [E("bench", (0, 0, 0), eid="bench", incline=angle)] + list(equip)
+    eq = [E("bench", (0, 0, 0), eid="bench", incline=angle, **pad)] + list(equip)
     return fam.seated(c, seat_h=BENCH_H, seat_y=0.15, pitch=-4, arms=arms, hold=hold, hold2=hold2, mix=mix,
                       equip=eq, back=back, feet_y=0.62 * c.S)
 
@@ -659,7 +659,7 @@ def _one_bell_overhead(c, t, L, row):
     def palm(D, Hp, c_, sd):
         Rt, m = D[c.r.bi("spine01")], fam.sh_mid(D, Hp, c)
         rad = (top - up) * (0.90 + 0.10 * k)
-        p = np.array([0.0, 0.035 + 0.02 * (1 - k) - rad * math.sin(a), up + rad * math.cos(a)])
+        p = np.array([0.0, 0.035 - (0.03 * k ** 3 if c.g == "f" else 0.0) + 0.02 * (1 - k) - rad * math.sin(a), up + rad * math.cos(a)])
         return m + Rt @ (p + np.array([SIDES[sd] * half, 0.0, 0.0]))
 
     def fing(D, Hp, c_, sd):
@@ -669,7 +669,7 @@ def _one_bell_overhead(c, t, L, row):
 
     def bell(D, Hp, c_, ex_):
         p = 0.5 * (palm(D, Hp, c, "L") + palm(D, Hp, c, "R"))
-        return E("dumbbell", p - Z * 0.085, frame3(Z, X), eid="db", dyn=True)
+        return E("dumbbell", p - Z * 0.085, frame3(Z, X), eid="db", dyn=True, **({"out": 0.115} if c.g == "f" else {}))
     return c.stand(legs, arms=arms, equip=[bell] + peq)
 
 
@@ -695,7 +695,7 @@ def overhead_triceps_extension(c, t, L, row):
         arms.update(arm_fk((0.2, 0.05, -1), elbow=12, sides="L"))
         eq = [H("dumbbell", "R")]
     if "seated" in n:
-        return seat_bench_upright(c, arms=arms, equip=eq, angle=85)
+        return seat_bench_upright(c, arms=arms, equip=eq, angle=85, **({"back": 0.50} if single else {}))       # (a low back: the bell goes down behind the head)
     legs, peq = stand_feet(c, row, split=0.32 * c.S if "band" in n or "rope" in n or "cable" in n else 0.0)
     return c.stand(legs, pel=(8 if "rope" in n or "cable" in n else 0, 0, 0), arms=arms, equip=eq + peq)
 

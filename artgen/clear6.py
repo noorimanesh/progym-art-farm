@@ -169,7 +169,7 @@ class Clear:
         from .render import equip_mesh
         if not hasattr(self, "_gr"):
             self._gr = {}
-        key = (e["kind"], repr(sorted((e.get("shape") or {}).items())))
+        key = (e["kind"], n, repr(sorted((e.get("shape") or {}).items())))
         if key not in self._gr:
             m = equip_mesh(dict(e, M=np.eye(4)))
             V = np.asarray(m[0], float)
@@ -257,12 +257,15 @@ class Clear:
             return 0.0
         V = {}
         at = lambda e: self.grain(e) @ np.asarray(e["M"], float)[:3, :3].T + np.asarray(e["M"], float)[:3, 3]
+        pads = lambda p: np.concatenate([self.surface(p)] + [self.grain(e, 15000) @ np.asarray(e["M"], float)[:3, :3].T + np.asarray(e["M"], float)[:3, 3]
+                                                             for e in p.equip if e.get("kind") == "bench" and e.get("M") is not None])        # the athlete and the bench he is on
         # an arm that crosses the body keeps its way across it and only goes further out in front
         ts = [math.radians(d) for d in ((80, 95, 110) if front else (0, 25, 50, 75, 100, 130, 180, -25, -50, -90))]
         cost, hit = np.zeros(len(ts)), 0.0
         few = it[:: max(1, len(it) // 24)]
         for i, sd, e in few:                             # the way that costs least over the whole loop, the same for both arms
-            V.setdefault(i, self.surface(poses[i]))
+            if i not in V:
+                V[i] = pads(poses[i])
             Q = at(e)
             for j, t in enumerate(ts):
                 a, o, k, n, J = self.ways(poses[i], sd, Q, t)
@@ -271,7 +274,8 @@ class Clear:
         t = ts[int(np.argmin(cost))]
         ang, info = {"L": np.zeros(len(poses)), "R": np.zeros(len(poses))}, {}
         for i, sd, e in it:
-            V.setdefault(i, self.surface(poses[i]))
+            if i not in V:
+                V[i] = pads(poses[i])
             Q = at(e)
             a, o, k, n, J = self.ways(poses[i], sd, Q, t)
             x = self.apart(V[i], Q, a, o)

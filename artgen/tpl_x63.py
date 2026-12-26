@@ -837,11 +837,11 @@ def kb_situp_press(c, t, L, row):
     """A light kettlebell on the chest in both hands: sit up, press it overhead at the top, back to the chest and down (cycle)."""
     up = float(_cyc(t, (0.0, 0.0), (0.06, 0.0), (0.38, 1.0), (0.74, 1.0), (1.0, 0.0)))
     pr = float(_cyc(t, (0.0, 0.0), (0.36, 0.0), (0.52, 1.0), (0.58, 1.0), (0.74, 0.0), (1.0, 0.0)))
-    fr = supine_knees(c, t, L, row, pitch=-90 + 74 * up, spine=(24 * up - 14 * up * pr, 0, 0), feet_d=0.6)
+    fr = supine_knees(c, t, L, row, pitch=-90 + 74 * up, spine=(24 * up - 14 * up * pr, 0, 0), feet_d=0.68)
 
     def mid(D, Hp):
         R0 = D[c.r.bi("spine01")]
-        a = c.lmk(D, Hp, "goblet") + R0 @ np.array([0.0, 0.105, 0.080])
+        a = c.lmk(D, Hp, "goblet") + R0 @ np.array([0.0, 0.092, 0.095 if c.g == "m" else 0.118])
         b = fam.sh_mid(D, Hp, c) + R0 @ unit(np.array([0.0, 0.14, 1.0])) * c.Lh * 0.945
         return a + (b - a) * pr + R0 @ Y * 0.10 * math.sin(math.pi * pr)
     arms = arm_ik(lambda D, Hp, c_, sd: mid(D, Hp) + X * SIDES[sd] * 0.055, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([0.0, -0.6 * pr, 1.0 - 0.6 * pr])), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * (0.9 - 0.2 * pr), 0.35 * pr, -1.0 + 0.4 * pr]), curl=0.9)
@@ -851,7 +851,7 @@ def kb_situp_press(c, t, L, row):
         D, Hp = c.torso(spec)
         R0 = D[c.r.bi("spine01")]
         M = np.stack([X, R0 @ Y, R0 @ Z], axis=1)
-        return [E("kettlebell", mid(D, Hp) + R0 @ Z * 0.02, M, eid="kb", dyn=True)]
+        return [E("kettlebell", mid(D, Hp) + R0 @ Z * 0.02, M, eid="kb", dyn=True, k=0.86)]
     return _with_eq(fr, bell)
 
 
