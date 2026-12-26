@@ -1,0 +1,33 @@
+{
+ "issues": [
+  "pop:lowerarm01.L@0.98:22mm,lowerarm01.R@0.98:22mm"
+ ],
+ "grip_mm": 0.6,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 576.2,
+ "pops": [
+  "lowerarm01.L@0.98:22mm",
+  "lowerarm01.R@0.98:22mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.66,
+ "thumb": "end@1.00",
+ "pose_hash": "f39e82e3ccfb1ab2",
+ "line_moved_mm": 45.4,
+ "view": [
+  140,
+  10
+ ],
+ "key": "band-negative-chin-up",
+ "name_en": "Band Negative Chin-up",
+ "template": "pull_up",
+ "gender": "f",
+ "seconds": 116.0,
+ "pose_seconds": 6.1,
+ "quality": 27,
+ "bytes": 59530,
+ "frames": 48,
+ "unique": 25
+}

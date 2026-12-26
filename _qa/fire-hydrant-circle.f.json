@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "9c5b9eba0e4e3f19",
+ "view": [
+  70,
+  14
+ ],
+ "key": "fire-hydrant-circle",
+ "name_en": "Fire Hydrant Circle",
+ "template": "fire_hydrant",
+ "gender": "f",
+ "seconds": 181.4,
+ "pose_seconds": 3.6,
+ "quality": 27,
+ "bytes": 114780,
+ "frames": 48,
+ "unique": 25
+}

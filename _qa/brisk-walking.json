@@ -1,0 +1,30 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 7.9,
+ "pops": [
+  "foot.L@0.08:36mm",
+  "foot.R@0.58:36mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.25@0.25",
+ "pose_hash": "b583baf0ff7167fe",
+ "view": [
+  80,
+  8
+ ],
+ "key": "brisk-walking",
+ "name_en": "Brisk Walking",
+ "template": "treadmill_run",
+ "gender": "m",
+ "seconds": 199.7,
+ "pose_seconds": 3.6,
+ "quality": 27,
+ "bytes": 115007,
+ "frames": 48,
+ "unique": 48
+}

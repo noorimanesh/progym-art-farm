@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "942f193270c899ab",
+ "view": [
+  80.0,
+  6.0
+ ],
+ "key": "partner-handstand",
+ "name_en": "Partner Handstand",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 140.7,
+ "pose_seconds": 5.1,
+ "quality": 27,
+ "bytes": 57725,
+ "frames": 48,
+ "unique": 25
+}

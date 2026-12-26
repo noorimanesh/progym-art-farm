@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:palmL:134mm",
+  "foot_slideL:92mm",
+  "foot_slideR:92mm"
+ ],
+ "grip_mm": 134.2,
+ "feet": {
+  "L": {
+   "slide": 92.49531852162684,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7853113301098347
+  },
+  "R": {
+   "slide": 92.49531852162684,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7853113301098347
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.66,
+ "thumb": "0.75@0.75",
+ "pose_hash": "e0209d7319461048",
+ "view": [
+  20.0,
+  14.0
+ ],
+ "key": "balance-trainer-traveling-dome-plank",
+ "name_en": "Balance Trainer Traveling Dome Plank",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 373.1,
+ "pose_seconds": 5.8,
+ "quality": 27,
+ "bytes": 129069,
+ "frames": 48,
+ "unique": 48
+}
