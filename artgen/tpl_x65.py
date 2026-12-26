@@ -882,7 +882,7 @@ def gorilla_row(c, t, L, row):
     hand presses its bell into the floor."""
     k = L(0.0, 1.0)
     legs = c.feet(w=c.hw * 2.55, toe=26)
-    x0, y0, z0 = 0.128, 0.085 * c.S, 0.262
+    x0, y0, z0 = 0.128, 0.085 * c.S, 0.2455
 
     def tgt(D, Hp, c_, sd):
         s = SIDES[sd]
@@ -893,7 +893,7 @@ def gorilla_row(c, t, L, row):
         return lo * (1 - k) + top * k + np.array([-0.012, 0.03, 0.0]) * math.sin(math.pi * k)
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: unit(np.array([0.0, 1.0, 0.0]) + (D[c.r.bi("spine01")] @ Z * 0.25 if sd == "R" else 0) * k),
                   lambda D, Hp, c_, sd: _turn((SIDES[sd] * 1.0, -0.8, 0.2), (SIDES[sd] * 0.25, -0.6, 1.0), min(1.0, 1.6 * k) if sd == "R" else 0.0), curl=0.88)
-    eq = [H("kettlebell", "R", "kb_hang"), E("kettlebell", (-x0, y0, z0 - 0.017), eid="kbL")]
+    eq = [H("kettlebell", "R", "kb_hang"), E("kettlebell", (-x0, y0, z0), R=fam.rz(90), eid="kbL")]
     return c.stand(legs, hk=0.70, pel=(60, 0, -4 * k), spine=(5, 0, 7 * k), neck=(-30, 0, 0), arms=arms, equip=eq, balance="com", load=0.12)
 
 

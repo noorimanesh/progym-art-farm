@@ -139,7 +139,7 @@ def spider_curl(c, t, L, row):
     piv = np.array([0, -0.02, BENCH_H])
     Rb = fam.rx(-45)
     return c.stand(lg, pz=1.0 * c.S, py=-0.35, pel=(48, 0, 0), arms=arms, balance=None, reach=True,
-                   equip=eq + [E("bench", (0, 0.0, 0), R=fam.rz(180), eid="bench", incline=45)],
+                   equip=eq + [E("bench", (0, 0.0, 0), R=fam.rz(180), eid="bench", incline=45, seat=False)],
                    settle=[("plane", np.array([0, 0.3, 0.95]), np.array([0, -0.7, 0.7]), X, 0.15,
                             np.array([0, 0.7, 0.7]), 0.3, PAD_SINK)])
 
@@ -593,7 +593,7 @@ def concentration_curl(c, t, L, row):
 @tpl("overhead_cable_curl", "front")
 def overhead_cable_curl(c, t, L, row):
     legs, peq = stand_feet(c, row)
-    arms = arm_fk((1.0, 0.0, 0.12), elbow=L(10, 120), thumb="up", bend=(0, 0, 1), curl=0.88)
+    arms = arm_fk((1.0, 0.0, 0.12), elbow=L(10, 124), thumb=(0.0, -1.0, 0.05), bend=(0, 0, 1), curl=0.88)
     eq = []
     for sd in "LR":
         p = np.array([SIDES[sd] * 1.25, 0.0, 1.75 * c.S])
@@ -891,8 +891,8 @@ def lat_pulldown(c, t, L, row):
                   lambda D, Hp, c_, sd: (-Y if close else -SIDES[sd] * X * (1 if not rev else -1)),      # (neutral: palms facing each other)
                   (1, -0.4, -1) if not (rev or close) else (0.3, 0.45, -1), curl=0.9, fing=(0, 0, 1), sides=sides)
     if single:
-        arms.update(arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "lowerleg01.L") + Z * 0.1, (0, 1, 0), (-1, -0.4, 0),
-                           key="palm", curl=0.3, sides="L"))
+        arms.update(arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.155, 0.185, 0.755]), (-1, 0, 0), (0.7, -0.8, -0.2),
+                           key="palm", curl=0.35, fing=(0.05, 1, -0.45), sides="L"))      # the free hand rests on the thigh pad
     lg = {sd: dict(ball=np.array([SIDES[sd] * 0.18 * c.S, 0.48 * c.S, SOLE]), yaw=10, heel=0,
                    pole=np.array([SIDES[sd] * 0.2, 1, 0.6])) for sd in "LR"}
     eq = [E("lat_station", (0, 0, 0), eid="lat"), seg("cable", pul, "gripC" if not single else "gripR", 0.006,

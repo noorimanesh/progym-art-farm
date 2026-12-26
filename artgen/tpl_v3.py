@@ -605,8 +605,8 @@ def olympic(c, t, L, row):
             K.append((0.42, ext))
             rack = oh if snatch else ("front_bar" if imp != "kb" else "kb_rack")
             depth = {"power": 0.82, "squat": 0.56, "split": 0.8, "muscle": 0.995}[catch]
-            K.append((0.58, dict(hold="high_pull", pitch=4, heel=0, neck=-5, hk=min(0.97, depth + 0.1))))
-            K.append((0.74, dict(hold=rack, pitch=20 if catch == "squat" else 10, heel=0, neck=-8, hk=depth,
+            K.append((0.55, dict(hold="high_pull", pitch=4, heel=0, neck=-5, hk=min(0.97, depth + 0.1))))
+            K.append((0.76, dict(hold=rack, pitch=20 if catch == "squat" else 10, heel=0, neck=-8, hk=depth,
                                  split=0.75 if catch == "split" else 0.0)))
             if then == "none":
                 K.append((1.0, dict(hold=rack, pitch=2, heel=0, neck=0, hk=0.99)))
@@ -619,7 +619,7 @@ def olympic(c, t, L, row):
                 K.append((1.0, dict(hold=oh, pitch=0, heel=0, neck=0, hk=0.86 if then != "press" else 0.99,
                                     split=0.75 if then == "split_jerk" else 0.0)))
             if then in ("jerk", "split_jerk", "press"):       # the lift overhead gets its own time after the clean
-                when = ((0.0, 0.24, 0.42, 0.58, 0.74, 0.82, 0.90, 1.0), (0.0, 0.17, 0.31, 0.42, 0.54, 0.69, 0.76, 1.0))
+                when = ((0.0, 0.24, 0.42, 0.55, 0.76, 0.82, 0.90, 1.0), (0.0, 0.17, 0.30, 0.39, 0.56, 0.69, 0.76, 1.0))
                 K = [(float(np.interp(tk, *when)), d) for tk, d in K]
     # after the extension the pelvis is driven by knee bend: start that from
     # the pelvis height the bar-height constraint gave at the extension key
@@ -752,15 +752,13 @@ def assisted_pull_up(c, t, L, row):
     n = words(row)
     grip = "sup" if "chin" in n else ("neutral" if "neutral" in n else "pro")
     gw = c.sw * (1.0 if grip == "sup" else (0.9 if grip == "neutral" else (1.9 if "wide" in n else 1.55)))
-    legs = legs_fk((0.06, -0.05, -1), knee=95, kbend=(0, -1, 0), fdir=(0, -1, -0.2))
+    legs = legs_fk((0.06, -0.05, -1), knee=92, kbend=(0, -1, 0), fdir=(0, -1, -0.2))
     fr = fam.hang(c, pull=L(0, 1), gw=gw, grip=grip, legs=legs, eq=False, bar_h=2.35 * c.S, spine=(L(0, -5), 0, 0),
                   neck=(L(0, -12), 0, 0),
                   extra_eq=[dict(E("assist_frame", (0, 0.05, 0), eid="af", height=2.35 * c.S), fit=True)])
 
     def post(spec, eq, ex):
-        return eq + [dict(kind="knee_pad", M=np.eye(4), id="kpad", shape={}, bone="lowerleg01.R",
-                          bone_pt=c.r.joint("lowerleg01.R") + np.array([-c.r.joint("lowerleg01.R")[0], 0.02, -0.06]),
-                          bone_R=np.eye(3))]
+        return eq + [fam.shin_rest(c)]
     return _wrap_build(fr, post)
 
 
@@ -796,7 +794,7 @@ def chest_supported(c, t, L, row):
                      pole=np.array([SIDES[sd] * 0.1, 1, 0.3])) for sd in "LR"}
     fr = c.stand(legs, pz=BENCH_H + 0.62 * c.S, py=0.05, pel=(lean, 0, 0), neck=(-10, 0, 0), arms=arms, balance=None,
                  reach=True, planted=("L", "R"),
-                 equip=eq + [E("bench", (0, 0, 0), R=fam.rz(180), eid="bench", incline=ang)],
+                 equip=eq + [E("bench", (0, 0, 0), R=fam.rz(180), eid="bench", incline=ang, seat=False)],
                  settle=[("plane", piv + Rb @ np.array([0, 0.4, 0]), n_pad, X, 0.14, Rb @ Y, 0.38, PAD_SINK)])
     return fr
 
@@ -927,8 +925,9 @@ def hack_squat_machine(c, t, L, row):
     down = np.array([0, 0.62, -0.78])
     top = np.array([0, -0.32, 0.93 * c.S])
     pel = top + down * L(0.0, 0.42) * c.S
-    legs = {sd: dict(ball=np.array([SIDES[sd] * 0.15, 0.3, 0.17 + SOLE]), yaw=10, heel=-14, surf=0.17,
-                     pole=np.array([SIDES[sd] * 0.3, 1, 0.3])) for sd in "LR"}
+    n, f = np.array([0.0, -math.sin(math.radians(18)), math.cos(math.radians(18))]), np.array([0.0, math.cos(math.radians(18)), math.sin(math.radians(18))])
+    # the soles flat on the footplate, which rises to the front
+    legs = {sd: dict(fam.sole_on(c, sd, np.array([SIDES[sd] * 0.15, 0.3, 0.185]) + n * 0.02 + f * 0.06, n, f, turn=10), pole=np.array([SIDES[sd] * 0.3, 1, 0.3])) for sd in "LR"}
 
     v, sh = c.v, c.r.joint("upperarm01.R")
     o = np.array([0, c.r.joint("spine01")[1] - 0.13, c.z_sh])                     # the sled's origin on the trunk

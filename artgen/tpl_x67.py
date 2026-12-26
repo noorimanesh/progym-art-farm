@@ -4,7 +4,7 @@ from .templates import E, H, seg, X, Y, Z, np, math, SIDES, REG
 from .rig import unit, rot
 from . import fam
 from .fam import arm_fk, arm_ik, legs_fk, BENCH_H
-from .poses import SOLE, SKIN_FLOOR, body_rot
+from .poses import SOLE, PAD_SINK, SKIN_FLOOR, body_rot
 from .equipment import PLATE_R, rz
 from .tpl_x61 import _ez, _cyc
 from .tpl_x63 import x
@@ -1266,6 +1266,31 @@ def depth_jump(c, t, L, row):
     return _sequence(c, t, start, segs, body, lean, heels, arm, [E("plyo_box", (0, d - 0.02, 0), eid="box", size=(0.6, 0.5, bh))])
 
 
+@x("box-drop")
+def box_drop(c, t, L, row):
+    """Standing on the box: one foot steps out over the edge, the body drops off without a jump, both feet land together and the bent hips and
+    knees take the landing, which is held for a moment; then a step back up (cycle)."""
+    S, z = c.S, c.pz
+    t = t % 1.0
+    bh, d, w = 0.40 * S, -0.62 * S, c.hw * 0.62
+    P = lambda q, h, o=0.0: (0.0, d * q + o, h)
+    segs, start, heels = {}, {}, {}
+    for sd in "LR":
+        s = SIDES[sd]
+        fl, top = np.array([s * w, 0.0, 0.0]), np.array([s * w, d, bh])
+        a = 0.060 if sd == "R" else 0.130
+        u = (0.625, 0.785) if sd == "R" else (0.785, 0.950)
+        start[sd] = top
+        segs[sd] = [(a, 0.270, fl, 0.030 * S), (u[0], u[1], top, 0.060 * S)]
+        heels[sd] = [(0.0, 0.0), (a, 4.0), (a + 0.05, 14.0), (0.255, 32.0), (0.335, 0.0), (u[0], 0.0), (u[0] + 0.05, 30.0), (u[1], 2.0), (1.0, 0.0)]
+    lo = -0.045 * S
+    body = [(0.0, P(1.0, 0.985 * z + bh)), (0.08, P(0.98, 0.975 * z + bh)), (0.17, P(0.60, 0.95 * z + 0.72 * bh)), (0.270, P(0.08, 0.89 * z, -0.02)), (0.360, P(0.0, 0.685 * z, lo)), (0.450, P(0.0, 0.680 * z, lo)),
+            (0.600, P(0.0, 0.975 * z)), (0.71, P(0.20, 0.955 * z)), (0.840, P(0.72, 0.90 * z + 0.60 * bh)), (0.955, P(0.98, 0.965 * z + bh)), (1.0, P(1.0, 0.985 * z + bh))]
+    lean = [(0.0, 3.0), (0.11, 5.0), (0.270, 14.0), (0.360, 36.0), (0.450, 37.0), (0.600, 4.0), (0.79, 18.0), (0.955, 6.0), (1.0, 3.0)]
+    arm = [(0.0, HANG), (0.13, HANG), (0.27, (0.17, 0.45, -0.85, 22.0)), (0.36, REACH), (0.45, REACH), (0.605, HANG), (0.79, (0.14, 0.30, -0.95, 24.0)), (1.0, HANG)]
+    return _sequence(c, t, start, segs, body, lean, heels, arm, [E("plyo_box", (0, d - 0.02, 0), eid="box", size=(0.6, 0.5, bh))])
+
+
 @x("step-up", "dumbbell-step-up", "barbell-step-up")
 def step_up(c, t, L, row):
     """The right foot whole on the box, the left one on the floor behind its edge: the right leg stands the body up, the left foot rises clear of
@@ -1408,4 +1433,347 @@ def lateral_step_up_drive(c, t, L, row):
             spec["leg"]["L"] = fam.leave_floor(c, D, Hp, spec["leg"]["L"], "L", fk, q, 0.42)
             return spec, eq, ex
         fr.build = build
+    return fr
+
+
+# ================================================================== machines where the body has to touch the right places
+@x("back-extension", "45-degree-glute-hyperextension")
+def back_extension(c, t, L, row):
+    """On the 45-degree bench: the top edge of the pad just under the hip bones, the ankles under the rollers, legs straight along the frame; the
+    trunk hinges down over the pad and comes up until head, hips and heels are in one line (for the glutes: toes out, chin in, back a little round)."""
+    glute = row["key"].startswith("45")
+    k = L(0.0, 1.0)                                                      # 0 hanging, 1 in line
+    r, S = c.r, c.S
+    h0 = 0.80
+    d, n = np.array([0.0, 0.70711, 0.70711]), np.array([0.0, -0.70711, 0.70711])
+    th = 0.108 * S
+    pad = np.array([0.0, 0.0, h0])
+    H_ = pad + d * 0.172 * S + n * th                                    # the hip joints, a hand over the middle of the pad
+    leg = (r.dims["R"]["T1"] + r.dims["R"]["T2"]) * 0.996
+    down = leg - 0.172 * S                                               # from the middle of the pad to the ankles
+    pitch = 114.0 + (45.0 - 114.0) * k
+    rd = (20.0 - 8.0 * k) if glute else (13.0 * (1 - k) - 2.0 * k)
+    hip = 0.5 * (r.joint("upperleg01.L") + r.joint("upperleg01.R"))
+    P = H_ - body_rot(pitch, 0, 0) @ (hip - r.pc_rest)
+    out = 0.34 if glute else 0.06
+    legs = {}
+    for sd in "LR":
+        s = SIDES[sd]
+        an = pad - d * down + n * th + X * s * 0.095 * S
+        legs[sd] = dict(ankle=an, pole=-n * 0.6 + X * s * 0.05, fdir=unit(-n + X * s * out), fup=d)
+    return c.stand(legs, pz=P[2], py=P[1], pel=(pitch, 0, 0), spine=(rd, 0, 0), neck=(-4 + (18 if glute else 0) - 6 * (1 - k), 0, 0), hold="cross", balance=None, reach=False, planted=(),
+                   equip=[E("roman_chair", pad, eid="rc", leg=down, h=h0, thick=th)])
+
+
+@x("rowing-machine")
+def rowing(c, t, L, row):
+    """One stroke: the legs drive first with straight arms, then the back opens, then the hands pull to the lower ribs; on the way back the arms go
+    out first, the body leans over and the knees bend last.  The feet stay strapped on the plates (cycle)."""
+    r, S = c.r, c.S
+    t = t % 1.0
+    leg = r.dims["R"]["T1"] + r.dims["R"]["T2"]
+    pn, pu = np.array([0.0, -math.cos(math.radians(40)), math.sin(math.radians(40))]), np.array([0.0, math.sin(math.radians(40)), math.cos(math.radians(40))])
+    foot = {sd: fam.sole_on(c, sd, np.array([SIDES[sd] * 0.12, 0.83, 0.31]) + pn * 0.015 + pu * 0.075, pn, pu) for sd in "LR"}      # flat on the foot plates
+    ank = foot["R"]["ankle"] * [0, 1, 1]
+    zh = 0.535
+    dz = zh - ank[2]
+    near, far = 0.50 * leg, 0.985 * leg
+    e = _ez(0.02, 0.31, t) - _ez(0.62, 0.99, t)
+    back = _ez(0.15, 0.40, t) - _ez(0.55, 0.74, t)
+    pull = _ez(0.25, 0.43, t) - _ez(0.48, 0.60, t)
+    d = near + (far - near) * e
+    yh = ank[1] - math.sqrt(max(d * d - dz * dz, 0.01))
+    pitch = 27.0 - 47.0 * back
+    hip = 0.5 * (r.joint("upperleg01.L") + r.joint("upperleg01.R"))
+    P = np.array([0.0, yh, zh]) - body_rot(pitch, 0, 0) @ (hip - r.pc_rest)
+    a = 0.22
+    out = np.array([0.0, 0.98 + a, 0.47])
+
+    def hand(D, Hp, c_, sd):
+        m = fam.sh_mid(D, Hp, c)
+        aim = np.array([0.0, out[1], 0.63])
+        w = aim - m
+        lng = min(float(np.linalg.norm(w)) - 0.10, c.Lh * 0.985)
+        long_ = m + unit(w) * lng
+        ribs = c.lmk(D, Hp, "chest") - Z * 0.155 * S + Y * 0.055
+        p = long_ * (1 - pull) + ribs * pull + X * SIDES[sd] * 0.165
+        sh = fam.shoulder(D, Hp, c, sd)
+        return sh + unit(p - sh) * min(float(np.linalg.norm(p - sh)), c.Lh * 0.988)
+    arms = arm_ik(hand, (-1, 0, 0), (0.45, -0.55 * pull - 0.15, -1.0 + 0.35 * pull), curl=0.92, fing=(0, 1, 0.1))
+    legs = {sd: dict(foot[sd], pole=np.array([SIDES[sd] * 0.12, 0.25, 1])) for sd in "LR"}
+    seat = E("rower_seat", (0, yh - 0.02, 0.43), eid="rws", dyn=True)
+    return c.stand(legs, pz=P[2], py=P[1], pel=(pitch, 0, 0), spine=(5.0 - 4.0 * back, 0, 0), neck=(-0.45 * pitch, 0, 0), arms=arms, balance=None, reach=False, planted=(),
+                   equip=[E("rower_frame", (0, 0, 0), eid="rwf", dyn=True, ahead=a), seat, H("row_handle", "C", "bar", eid="rwh"), seg("rwchain", out + np.array([0, 0, 0.0]), "gripC", 0.005, "darksteel")],
+                   settle=[("plane", np.array([0, yh - 0.02, 0.43]), Z, X, 0.15, Y, 0.15, -0.012)])
+
+
+@x("box-shuffle")
+def box_toe_tap(c, t, L, row):
+    """Facing a low box, the toes of one foot tap the top of its front edge; a quick skip changes the feet, as if running on the spot (cycle)."""
+    from .tpl_x66 import _jumps, _turn
+    S, w, z = c.S, c.hw * 0.62, c.pz
+    h, ye = 0.24 * S, 0.215 * S                                          # height of the box, its front edge
+    y = ye + 0.035 * S
+    A = dict(fL=(-w, 0, 0), fR=(w * 0.85, y, h + 0.006), hL=11, hR=24, p=(-0.32 * w, 0.015), z=z * 0.96)
+    B = dict(fL=(-w * 0.85, y, h + 0.006), fR=(w, 0, 0), hL=24, hR=11, p=(0.32 * w, 0.015), z=z * 0.96)
+    a = (t % 1.0) * 4 % 2.0
+    k = 0.5 - 0.5 * math.cos(math.pi * a)                                # 0: right foot on the box, 1: left foot
+    arms = {sd: arm_fk(tuple(_turn((0.15, 0.40, -0.85), (0.15, -0.45, -0.85), k if sd == "L" else 1 - k)), elbow=85, sides=sd)[sd] for sd in "LR"}
+    return _jumps(c, t, [A, B, A, B], apex=0.02, t0=0.20, t1=0.88, lean=(6, 5), clear=0.05, arms=arms, edge="soft",
+                  equip=[E("plyo_box", (0, ye + 0.21, 0), eid="box", size=(0.62, 0.42, h))])
+
+
+@x("shoulder-dislocates")
+def dislocates(c, t, L, row):
+    """A light stick in a very wide overhand grip, the arms straight all the way: from the thighs up over the head, on behind the back down to the
+    glutes, and the same way back (cycle)."""
+    from .tpl_x54 import _stand
+    k = _cyc(t, (0.0, 0.0), (0.46, 1.0), (0.54, 1.0), (1.0, 0.0))
+    a = math.radians(14.0 + 308.0 * k)                                   # 0 hanging, 90 in front, 180 overhead, 270 behind at shoulder height
+    top = max(0.0, 1.0 - abs(math.degrees(a) - 215.0) / 95.0)            # the hard part, just behind the head
+    A = c.Lh * 0.998
+    half = 0.19 * c.S + 0.70 * A                                         # the hands do not slide on the stick
+    q = a - math.pi / 2
+
+    def arm(sh, sd):
+        w = min(0.95, max(0.45, (half - abs(float(sh[0]))) / A))
+        h = math.sqrt(1.0 - w * w)
+        d = np.array([SIDES[sd] * w, h * math.sin(a), -h * math.cos(a)])
+        return dict(grip=sh + d * A, thumb=-X * SIDES[sd], fing=d, pole=np.array([SIDES[sd] * 0.35, 0.9 * math.sin(q), -0.9 * math.cos(q)]), curl=0.85)
+    fr = _stand(c, t, L, arms={sd: (lambda D, Hp, c_, sd=sd: arm(fam.shoulder(D, Hp, c, sd), sd)) for sd in "LR"}, pel=(2.0 + 2.0 * top, 0, 0), spine=(4.0 * top, 0, 0),
+                neck=(6.0 * top, 0, 0))
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        for _ in range(3):
+            sh = {sd: _real_shoulder(c, spec, sd) for sd in "LR"}
+            spec["arm"] = {sd: arm(sh[sd], sd) for sd in "LR"}
+        end = lambda s: (lambda pts, D, Hp, cx: 0.5 * (np.asarray(pts["gripL"], float) + np.asarray(pts["gripR"], float))
+                         + s * unit(np.asarray(pts["gripR"], float) - np.asarray(pts["gripL"], float)) * (half + 0.09))
+        return spec, list(eq) + [seg("dowel", end(1.0), end(-1.0), 0.014, "pvc")], ex
+    fr.build = build
+    return fr
+
+
+@x("wrist-roller")
+def wrist_roller(c, t, L, row):
+    """Arms straight out in front at shoulder height: the wrists turn one after the other and wind the cord on to the bar until the plate is close
+    under it, a short stop, and the other way round the plate comes down again (cycle)."""
+    from .tpl_x54 import _stand, _dowel
+    s_ = _cyc(t, (0.0, 0.0), (0.44, 1.0), (0.52, 1.0), (0.96, 0.0), (1.0, 0.0))
+    a = 2 * math.pi * 4.0 * s_
+
+    def g(D, Hp, c_, sd):
+        sh = fam.shoulder(D, Hp, c, sd)
+        return sh + np.array([-SIDES[sd] * 0.05, c.Lh * 0.955, -0.035])
+    arms = arm_ik(g, lambda D, Hp, c_, sd: -SIDES[sd] * X, lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.4, -0.2, -1]), curl=0.88,
+                  fing=lambda D, Hp, c_, sd: np.array([0, 1, 0.1 + 0.55 * math.cos(a + (0 if sd == "R" else math.pi))]))
+    fr = _stand(c, t, L, arms=arms)
+    drop = 0.62 - 0.44 * s_
+    mid = lambda pts: 0.5 * (np.asarray(pts["gripL"], float) + np.asarray(pts["gripR"], float))
+    low = lambda pts: mid(pts) - np.array([0, 0, drop])
+    r = 0.017 + 0.010 * s_                                               # the cord on the bar
+    return _with_eq(fr, lambda spec, eq, ex: [_dowel(da=0.05, db=0.05), seg("wound", lambda p, D, Hp, cx: mid(p) - X * 0.035, lambda p, D, Hp, cx: mid(p) + X * 0.035, r, "rope"),
+                                              seg("cord", lambda p, D, Hp, cx: mid(p) + Y * r, lambda p, D, Hp, cx: low(p) + Y * r, 0.005, "rope"),
+                                              seg("plate", lambda p, D, Hp, cx: low(p) + np.array([0, r - 0.013, -0.095]), lambda p, D, Hp, cx: low(p) + np.array([0, r + 0.013, -0.095]), 0.105, "rubber"),
+                                              seg("hub", lambda p, D, Hp, cx: low(p) + np.array([0, r - 0.017, -0.095]), lambda p, D, Hp, cx: low(p) + np.array([0, r + 0.017, -0.095]), 0.026, "steel")])
+
+
+@x("leg-press", "single-leg-leg-press", "leg-press-calf-raise")
+def leg_press(c, t, L, row):
+    """The 45-degree leg press: hips and back stay on the pads, the soles lie flat on the platform and the sled runs along its rails until the knees
+    are bent to a right angle (never quite straight at the top).  One leg: the other foot stands on the step plate.  Calf raise: straight legs,
+    only the balls of the feet on the lower edge of the platform."""
+    S, r = c.S, c.r
+    key = row["key"]
+    one, calf = key.startswith("single"), key.endswith("calf-raise")
+    lean, seat_h, tilt, drop = 52.0, 0.44, 35.0, 0.42
+    gy = -0.17 if c.g == "m" else -0.225                                # the grips, where the hands reach them
+    r45, u45 = np.array([0.0, math.sqrt(0.5), math.sqrt(0.5)]), np.array([0.0, -math.sqrt(0.5), math.sqrt(0.5)])
+    ti, al = math.radians(tilt), math.radians(lean)
+    n, f = np.array([0.0, -math.cos(ti), -math.sin(ti)]), np.array([0.0, -math.sin(ti), math.cos(ti)])      # off the platform, up along it
+    q = r.foot_rest["R"]
+    l, h = float(q["ball"][1] - q["ankle"][1]), float(q["ankle"][2]) + 0.003
+    leg = r.dims["R"]["T1"] + r.dims["R"]["T2"]
+    k = L(0.0, 1.0)
+    w = 0.135 * S
+    jn = np.array([0.0, -0.335, seat_h - 0.01])
+    tr, nb = np.array([0.0, -math.sin(al), math.cos(al)]), np.array([0.0, math.cos(al), math.sin(al)])
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.305, gy, seat_h + 0.03]), (0, 1, 0), (0.8, -0.6, 0.2), curl=0.88)
+    legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.1, 0.5, 0.8]), knee=60, kbend=np.array([0, 0.5, -0.8])) for sd in "LR"}
+    fr = fam.seated(c, seat_h=seat_h, seat_y=-0.17, pitch=-lean, legs=legs, back=(jn + tr * 0.40, nb), arms=arms, equip=[], neck=(26, 0, 0), planted=())
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        H_ = 0.5 * (np.asarray(Hp[r.bi("upperleg01.L")], float) + np.asarray(Hp[r.bi("upperleg01.R")], float))
+        low = H_ + np.array([0.0, 0.412, 0.472]) * leg / 0.87            # the ankles with the knees at a right angle
+        P0 = low + f * (l - 0.055) - n * h                               # the middle of the platform there
+        far = lambda A: float(np.linalg.norm((A - H_) * [0, 1, 1]))
+
+        def along(at, reach):                                            # how far up the rails the ankles are `reach` from the hips
+            a, b = 0.0, 0.9
+            for _ in range(30):
+                m = 0.5 * (a + b)
+                a, b = (m, b) if far(at(m)) < reach else (a, m)
+            return 0.5 * (a + b)
+        if calf:
+            th = math.radians(-17.0 + 51.0 * k)                          # heels sunk ... heels lifted
+            fs, ns = f * math.cos(th) - n * math.sin(th), n * math.cos(th) + f * math.sin(th)
+            edge = -0.275 + 0.042                                        # the balls of the feet on the platform
+            at = lambda d: P0 + r45 * d + f * edge - fs * l + ns * h
+            d = along(at, 0.985 * leg)
+            for sd in "LR":
+                spec["leg"][sd] = dict(ankle=at(d) + X * SIDES[sd] * 0.11 * S, fdir=fs, fup=ns, pole=np.array([SIDES[sd] * 0.12, -0.2, 1.0]))
+        else:
+            d = (1.0 - k) * along(lambda m: low + r45 * m, 0.965 * leg)
+            for sd in "LR":
+                x_ = SIDES[sd] * w if not one else 0.045
+                spec["leg"][sd] = dict(fam.sole_on(c, sd, P0 + r45 * d + f * 0.055 + X * x_, n, f, turn=8), pole=np.array([SIDES[sd] * (0.22 if not one else 0.10), -0.2, 1.0]))
+            if one:
+                spec["leg"]["L"] = dict(fam.sole_on(c, "L", np.array([-0.20, 0.40, 0.082]), Z, Y, turn=8), pole=np.array([-0.15, 0.6, 1.0]))
+        P = P0 + r45 * d
+        rail = float(P0 @ u45) - drop
+        eq = list(eq) + [E("leg_press", (0, 0, 0), eid="lp", rail=round(rail, 3), seat_h=seat_h, lean=lean, grip=gy), E("leg_press_sled", P, eid="sled", dyn=True, tilt=tilt, drop=drop)]
+        return spec, eq, ex
+    fr.build = build
+    fr.planted = []
+    return fr
+
+
+@x("recumbent-bike")
+def recumbent_bike(c, t, L, row):
+    """Leaned back against the backrest, hands on the side grips, pedalling in front (cycle)."""
+    lean = 24.0
+    leg = c.r.dims["R"]["T1"] + c.r.dims["R"]["T2"]
+    crank = np.array([0, -0.405 + 0.955 * leg, 0.45])                    # so that the knee stays a little bent at the far end
+    a, al = 2 * math.pi * t, math.radians(lean)
+    legs = {}
+    for sd, ph in (("R", a), ("L", a + math.pi)):
+        p = crank + np.array([SIDES[sd] * 0.13, 0.155 * math.cos(ph), 0.155 * math.sin(ph)])
+        legs[sd] = dict(ankle=p + np.array([0, -0.09, 0.05]), fdir=np.array([0, 0.3, 1.0]), fup=np.array([0, -1, 0.3]), pole=np.array([SIDES[sd] * 0.1, 0.3, 1.0]))
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.3, -0.2, 0.6]), (0, 1, 0), (0.6, -0.6, 0.2), curl=0.9)
+    back = np.array([0.0, -0.47, 0.85])
+    n = np.array([0.0, math.cos(al), math.sin(al)])
+    eq = [E("recumbent", (0, 0, 0), eid="rb", lean=lean, back=(float(back[1]), float(back[2])), crank=round(float(crank[1]), 3))]
+    for sd, s in SIDES.items():
+        eq += [seg(f"crank{sd}", crank + X * s * 0.045, legs[sd]["ankle"] - np.array([s * 0.055, -0.09, 0.05]), 0.014, "steel"),
+               E("pedal", legs[sd]["ankle"] - np.array([0, -0.095, 0.05]), fam.rx(72), eid=f"ped{sd}")]
+    return c.stand(legs, pz=0.66, py=-0.27, pel=(-lean, 0, 0), spine=(4, 0, 0), neck=(14, 0, 0), arms=arms, balance=None, reach=False, planted=(), equip=eq,
+                   settle=[("plane", np.array([0, -0.25, 0.56]), Z, X, 0.15, Y, 0.16, PAD_SINK, "pelvis"),
+                           ("plane", back, n, X, 0.18, unit(np.cross(X, n)), 0.28, PAD_SINK)])
+
+
+@x("glute-kickback-machine")
+def kickback_machine(c, t, L, row):
+    """Chest on the pad, hands on the grips, the left foot on the plate: the right leg swings from the hip, the roller of the machine's arm behind
+    its ankle, back and up until the thigh is in line with the body."""
+    S, r = c.S, c.r
+    k = L(0.0, 1.0)
+    lean = 46.0
+    a = math.radians(-16.0 + 60.0 * k)                                   # the thigh: 0 hanging, forward negative
+    th, kb = np.array([0.03, -math.sin(a), -math.cos(a)]), np.array([0.0, -math.cos(a), math.sin(a)])
+    knee = 30.0 - 10.0 * k
+    col = 0.62 * S + 0.02
+    up = 0.072                                                           # the foot plate
+    legs = {"L": c.foot(-c.hw * 0.62, -0.02, 6, 0, z=up), "R": dict(thigh=th, knee=knee, kbend=kb, **fam.foot_of(th, kb, knee, 6))}
+    legs["L"]["surf"] = up
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.20, col - 0.085, 1.13]), (0, -0.3, 1), (0.75, -0.65, -0.6), curl=0.9)
+    fr = c.stand(legs, pz=c.pz * 0.945 + up, py=-0.07 * S, pel=(lean, 0, 0), spine=(-3, 0, 0), neck=(-24, 0, 0), arms=arms, balance=None, reach=False, planted=("L",))
+    b0 = fr.build
+    bone, pt = c.lm["chest"]
+    J = lambda Hp, n: np.asarray(Hp[r.bi(n)], float)
+
+    def roller(Hp):
+        A, K, H_ = J(Hp, "foot.R"), J(Hp, "lowerleg01.R"), J(Hp, "upperleg01.R")
+        u = unit(K - A)
+        b = np.array([0.0, -u[2], u[1]])                                 # behind the shin
+        b = b if float(b @ kb) > 0 else -b
+        return A + u * 0.085 * S + b * (0.050 * S + 0.045), H_
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        H_ = J(Hp, "upperleg01.R")
+        px = 0.30
+        q = lambda pts, D, Hp, cx: roller(Hp)[0]
+        out = [E("kick_base", (0, 0, 0), eid="kb", col=round(col, 3), piv_x=px + 0.03, piv=(round(float(H_[1]), 3), round(float(H_[2]), 3))),
+               dict(kind="chest_pad", M=np.eye(4), id="cpad", shape=dict(h=0.34), bone=bone, bone_pt=pt + np.array([0, 0.006, -0.05])),
+               seg("cstem", lambda pts, D, Hp, cx: c.lmk(D, Hp, "chest") + D[r.bi(bone)] @ np.array([0, 0.13, -0.06]), np.array([0, col, 0.92]), 0.030, "frame"),
+               seg("arm", lambda pts, D, Hp, cx: np.array([px, *roller(Hp)[1][1:]]), lambda pts, D, Hp, cx: np.array([px, *roller(Hp)[0][1:]]), 0.022, "frame"),
+               seg("axle", lambda pts, D, Hp, cx: np.array([px, *roller(Hp)[0][1:]]), lambda pts, D, Hp, cx: q(pts, D, Hp, cx) - X * 0.09, 0.013, "steel"),
+               seg("roll", lambda pts, D, Hp, cx: q(pts, D, Hp, cx) + X * 0.10, lambda pts, D, Hp, cx: q(pts, D, Hp, cx) - X * 0.09, 0.045, "pad")]
+        return spec, list(eq) + out, ex
+    fr.build = build
+    return fr
+
+
+@x("stair-climber")
+def stair_climber(c, t, L, row):
+    """On the stair climber, hands light on the rails: the steps run down and back, each foot rides down on its step while the other one climbs
+    over it on to the next but one (cycle)."""
+    t = t % 1.0
+    w = c.hw * 0.52
+    at = lambda s: np.array([-0.40 + 0.20 * s, 0.17 + 0.20 * s])          # middle of the top of step s (y, height)
+    off = -0.035                                                         # the ball of the foot on it
+
+    def foot(sd):
+        q = (t - (0.0 if sd == "R" else 0.5)) % 1.0
+        s = SIDES[sd] * w
+        if q <= 0.5:                                                     # riding down from step 2 to step 1
+            y, z = at(2.0 - 2.0 * q)
+            return np.array([s, y + off, z]), 1.0, z, 0.0
+        u = (q - 0.5) / 0.5
+        a, b = at(1.0 - 0.0 * u), at(2.0)
+        go = _pch(u, [(0.0, 0.0), (0.18, -0.10), (0.42, 0.05), (0.70, 0.62), (1.0, 1.0)])
+        up = _pch(u, [(0.0, -0.10), (0.10, 0.06), (0.50, 1.38), (0.70, 1.62), (1.0, 1.0)])
+        up = up if u > 0.0 else 0.0
+        y, z = a[0] + (b[0] - a[0]) * go, a[1] + (b[1] - a[1]) * up
+        return np.array([s, y + off, z]), 0.0, 0.0, _pch(u, [(0.0, 8.0), (0.12, 34.0), (0.50, 18.0), (0.85, 2.0), (1.0, 0.0)])
+    kv = {}
+    for sd in "LR":
+        kv["f" + sd], kv["g" + sd], kv["s" + sd], kv["h" + sd] = foot(sd)
+    y1, z1 = at(1.0)
+    kv.update(pz=c.pz * 0.955 + z1 + 0.018 * math.cos(4 * math.pi * t), py=y1 + 0.075, px=0.020 * math.cos(2 * math.pi * (t - 0.22)), pitch=9.0, neck=-6.0, ua=(0.1, 0.1, -1), el=20)
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.36, 0.06, 1.068]), (0, 0.9, 0.3), (0.7, -0.6, -0.4), curl=0.62)
+    eq = [E("stair_frame", (0, 0, 0), eid="sc")]
+    ph = (2.0 * t) % 1.0
+    for i in range(6):
+        y, z = at(i - ph)
+        if z > 0.075:
+            eq.append(E("tread", (0, float(y), float(z)), eid=f"tread{i}", dyn=False))
+    return keyed_stand(c, kv, arms=arms, equip=eq)
+
+
+@x("zottman-curl")
+def zottman(c, t, L, row):
+    """Both dumbbells up with the palms up; at the top the wrists turn over, palms down on the slow way back, and they turn again at the bottom
+    (cycle)."""
+    from .tpl_x54 import _stand
+    e = float(_cyc(t, (0.0, 0.0), (0.30, 1.0), (0.44, 1.0), (0.86, 0.0), (1.0, 0.0)))
+    w = math.radians(170.0 * float(_cyc(t, (0.0, 0.0), (0.29, 0.0), (0.45, 1.0), (0.86, 1.0), (1.0, 0.0))))
+    fr = _stand(c, t, L, pel=(2, 0, 0), equip=[H("dumbbell", "L"), H("dumbbell", "R")])
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        R0 = D[c.r.bi("spine01")]
+        a = math.radians(9.0 + 119.0 * e)
+        spec["arm"] = {}
+        for sd in "LR":
+            s = SIDES[sd]
+            u0 = unit(R0 @ np.array([s * 0.10, 0.05 + 0.10 * e, -1.0]))
+            n = unit(R0 @ np.array([s * 0.05, 1.0, 0.0]))
+            n = unit(n - u0 * float(n @ u0))
+            f = unit(u0 * math.cos(a) + n * math.sin(a))                 # the forearm
+            out = R0 @ X * s
+            out = unit(out - f * float(out @ f))                         # the thumb with the palm up
+            fore = unit(-u0 * math.sin(a) + n * math.cos(a))             # over the forearm: that is the way the thumb goes round
+            th = unit(out * math.cos(w) + fore * math.sin(w))
+            spec["arm"][sd] = _forearm(u0, f, thumb=th, curl=0.88)
+        return spec, eq, ex
+    fr.build = build
     return fr

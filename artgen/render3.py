@@ -257,6 +257,30 @@ def camera_points(poses, rig=None, gender="m", fit_equip=()):
     return np.concatenate([body] + held) if held else body
 
 
+GROUND_MAX = 1.30
+
+
+def ground_points(poses, body):
+    """Where the support of an athlete who never touches the floor stands on it: the feet of the bench or machine under the body (or the spot
+    below the body); empty when the athlete is on the floor."""
+    from .render import equip_mesh
+    if float(body[:, 2].min()) < 0.075:
+        return np.zeros((0, 3))
+    lo, hi = body.min(0) - 0.05, body.max(0) + 0.05
+    out = [np.array([[*(0.5 * (lo + hi))[:2], 0.0]])]
+    for e in poses[0].equip:
+        if e["kind"] in ("_seg", "mat") or e.get("hand") or e.get("bone"):
+            continue
+        q = equip_mesh(e)
+        if q is None:
+            continue
+        v = np.asarray(q[0], float)
+        m = (v[:, 2] < 0.07) & (v[:, 0] > lo[0]) & (v[:, 0] < hi[0]) & (v[:, 1] > lo[1]) & (v[:, 1] < hi[1])
+        if m.any():
+            out.append(v[m] * [1, 1, 0])
+    return np.concatenate(out)
+
+
 def project(pts, cam, tgt, lens, aspect=1.5):
     d = (np.asarray(cam) - np.asarray(tgt))
     d = d / np.linalg.norm(d)
@@ -340,6 +364,7 @@ def fit_view(poses, row, tpl, rig=None, gender="m"):
     from .render import fit_camera
     pts = camera_points(poses, rig, gender, tuple((row.get("_p") or {}).get("fit_equip") or ()))
     body = np.concatenate([p.verts[::9] for p in poses])
+    ground = ground_points(poses, body)
     foc = (row.get("_p") or {}).get("focus")
     if foc and rig is not None:
         pts, body = focus_points(foc, poses, rig, pts, body)
@@ -347,6 +372,16 @@ def fit_view(poses, row, tpl, rig=None, gender="m"):
     lens = float(row.get("lens") or tpl.lens)
     m_row = float((row.get("_p") or {}).get("fit_margin") or 0.0)      # a row may ask for a wider free border
     cam, tgt = fit_camera(pts, *view, lens=lens, margin=max(FIT_MARGIN_H, m_row), margin_v=max(FIT_MARGIN, m_row))
+    if len(ground) and not foc:
+        # an athlete who is on a machine or a bench all the time: the picture goes down to where it stands on the floor, as long as
+        # the athlete does not get much smaller by that
+        d0 = float(np.linalg.norm(cam - tgt))
+        for k in (0.0, 0.25, 0.5, 0.75):
+            more = np.concatenate([pts, ground * [1, 1, 0] + [0, 0, k * float(body[:, 2].min())]])
+            c2, t2 = fit_camera(more, *view, lens=lens, margin=max(FIT_MARGIN_H, m_row), margin_v=max(FIT_MARGIN, m_row))
+            if float(np.linalg.norm(c2 - t2)) <= GROUND_MAX * d0:
+                pts, cam, tgt = more, c2, t2
+                break
     if depth_ratio(body, cam, tgt) > DEPTH_TRIGGER:
         for _ in range(16):
             if depth_ratio(body, cam, tgt) <= DEPTH_TARGET or lens >= LENS_MAX:

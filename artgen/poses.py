@@ -476,11 +476,13 @@ class Ctx:
                 continue
             if e.get("bone"):          # attached to a body part (ankle cuff, ...)
                 i = self.r.bi(e["bone"])
-                Rb = D[i] @ np.asarray(e.get("bone_R", np.eye(3)))
+                Rb = D[i] @ np.asarray(e.get("bone_R", np.eye(3))) if not e.get("bone_level") else np.eye(3)      # level: carried by the body, square to the room
                 bp = e.get("bone_pt")
                 if bp is None and e.get("_ankle"):
                     bp = self.r.joint(f"foot.{e['_ankle']}") + np.array([0, 0, 0.07])
                 pos = Hp[i] + D[i] @ (np.asarray(bp) - self.r.H[i])
+                if e.get("bone_level"):
+                    pos = pos * np.array([0.0, 1.0, 1.0])
                 out.append(dict(e, M=Mx(pos, Rb)))
                 continue
             if e.get("pivot") is not None:  # landmine: bar from the floor pivot through the hands
@@ -868,6 +870,7 @@ class Ctx:
             if clav:
                 spec["clav"] = clav
             D, Hp = self.torso(spec)
+            self._hold_spec = spec
             a, eq, ex = self._holds(hold, hold2, mix, D, Hp)
             if arms:
                 for sd, A in arms.items():
@@ -929,8 +932,11 @@ class Ctx:
                 o["swing"] = A.get("swing", 1.0) * (1 - mix) + B.get("swing", 1.0) * mix
             if "fing" in A or "fing" in B:
                 fa = np.asarray(A.get("fing", pa[2])); fb = np.asarray(B.get("fing", pb[2]))
-                o["fing"] = unit(fa * (1 - mix) + fb * mix)
+                o["fing"] = _over(fa, fb, mix)
             out[sd] = o
+        rack = 1e-6 < mix < 1 - 1e-6 and all("wrist_to" in a2.get(sd, {}) and "wrist_to" not in a1.get(sd, {}) for sd in "LR")
+        if rack:
+            out = self._turnover(a1, a2, mix)
         ex = {}
         for k in set(x1) | set(x2):
             if k in x1 and k in x2:
@@ -951,8 +957,40 @@ class Ctx:
                 Ra, Rb = ea["M"][:3, :3], eb["M"][:3, :3]
                 M[:3, :3] = _blend_R(Ra, Rb, mix)
                 e = dict(ea, M=M)
+                if rack and eid == "bar":                                # the bar stays in the hands
+                    e = H(ea["kind"], "C", "bar", eid="bar", **(ea.get("shape") or {}))
             eqs.append(e)
         return out, eqs, ex
+
+    def _turnover(self, a1, a2, t):
+        """Into the front rack (a clean): the elbows go round under the bar.  Both holds are solved; the wrists go from one place to the other, a
+        little in front, while the forearms and the hands turn about the bar - down, forward, up, back - evenly.  -> arms by joints."""
+        r = self.r
+        keep = {k: dict(r.__dict__.get(k) or {}) for k in ("_twist", "_swing", "_laid")}
+        sol = [r.solve(dict(self._hold_spec, arm=a))[:2] for a in (a1, a2)]
+        for k, v in keep.items():
+            r.__dict__[k] = v
+        out = {}
+        fwd = self._fwd_of(sol[0][0])
+        for sd in "LR":
+            S, E_, W, F = [], [], [], []
+            for D, Hp in sol:
+                S.append(np.asarray(Hp[r.bi(f"upperarm01.{sd}")], float))
+                E_.append(np.asarray(Hp[r.bi(f"lowerarm01.{sd}")], float))
+                W.append(np.asarray(Hp[r.bi(f"wrist.{sd}")], float))
+                F.append(np.asarray(D[r.bi(f"wrist.{sd}")], float) @ r.hand_rest[sd]["F"])
+            sh = S[0] * (1 - t) + S[1] * t
+            fa = _over(W[0] - E_[0], W[1] - E_[1], t, True)
+            w = W[0] * (1 - t) + W[1] * t + fwd * 0.050 * self.S * math.sin(math.pi * t)
+            ua = unit(w - fa * r.dims[sd]["L2"] - sh)
+            q = float(np.clip(ua @ fa, -1, 1))
+            c = a1[sd].get("curl", 0.8) * (1 - t) + a2[sd].get("curl", 0.5) * t
+            out[sd] = dict(ua=ua, elbow=math.degrees(math.acos(q)), bend=unit(fa - ua * q), fing=_over(F[0][:, 0], F[1][:, 0], t, True), thumb=unit(F[0][:, 1] * (1 - t) + F[1][:, 1] * t), curl=c)
+        return out
+
+    def _fwd_of(self, D):
+        f = np.asarray(D[self.r.bi("spine01")], float) @ Y
+        return unit(f * np.array([1.0, 1.0, 0.0]))
 
     def _hand_point(self, A, D, Hp, sd):
         """Grip point, pole and finger hint for an arm spec (resolving FK)."""
@@ -984,6 +1022,20 @@ def frame3(xaxis, yhint):
     x = unit(xaxis)
     y = orth(yhint, x)
     return np.stack([x, y, np.cross(x, y)], axis=1)
+
+
+def _over(a, b, t, always=False):
+    """From one direction of the hand to another; when they are nearly opposite (a clean: from hanging under the bar to lying on the shoulders)
+    the hand goes round the bar: down, forward, up and back, instead of turning over in one picture."""
+    a, b = unit(np.asarray(a, float)), unit(np.asarray(b, float))
+    if float(a @ b) > -0.2 and not always:
+        return unit(a * (1 - t) + b * t)
+    pa, pb = math.atan2(a[2], a[1]), math.atan2(b[2], b[1])
+    while pb < pa:
+        pb += 2 * math.pi
+    p, x = pa + (pb - pa) * t, float(a[0]) * (1 - t) + float(b[0]) * t
+    m = math.sqrt(max(1.0 - x * x, 0.05))
+    return unit(np.array([x, m * math.cos(p), m * math.sin(p)]))
 
 
 def _bar_R(axis):

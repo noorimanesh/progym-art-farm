@@ -112,23 +112,25 @@ def band_post(h=0.25, **_):
     return g
 
 
-def rower_frame(**_):
+def rower_frame(ahead=0.0, **_):
     """Air rower without its seat: monorail, front legs and flywheel housing,
-    footplate pair, rear foot (the seat rides on the rail as its own part)."""
+    footplate pair, rear foot (the seat rides on the rail as its own part).  ahead: how much further in front of the footplates the
+    flywheel stands."""
     g = Geo()
-    g.box(FRAME, (0, -0.05, 0.2), (0.09, 2.3, 0.06))                     # monorail, top z 0.23
+    a = ahead
+    g.box(FRAME, (0, -0.05 + a / 2, 0.2), (0.09, 2.3 + a, 0.06))         # monorail, top z 0.23
     g.box(FRAME, (0, -1.15, 0.1), (0.4, 0.08, 0.04))
     g.cyl(FRAME, (0, -1.15, 0.12), (0, -1.15, 0.2), 0.03)
-    g.box(FRAME, (0, 1.12, 0.03), (0.55, 0.1, 0.06))
-    g.cyl(FRAME, (0, 1.1, 0.06), (0, 1.0, 0.25), 0.04)
-    g.cyl(DARKSTEEL, (-0.14, 1.18, 0.5), (0.14, 1.18, 0.5), 0.27, n=36)    # flywheel cage
-    g.cyl(GREY, (-0.145, 1.18, 0.5), (0.145, 1.18, 0.5), 0.08, n=20)
-    g.cyl(FRAME, (0, 1.0, 0.23), (0, 1.12, 0.72), 0.035)                  # neck to the monitor
-    g.box(SCREEN, (0, 1.08, 0.86), (0.2, 0.05, 0.16), rx(-20))
+    g.box(FRAME, (0, 1.12 + a, 0.03), (0.55, 0.1, 0.06))
+    g.cyl(FRAME, (0, 1.1 + a, 0.06), (0, 1.0 + a, 0.25), 0.04)
+    g.cyl(DARKSTEEL, (-0.14, 1.18 + a, 0.5), (0.14, 1.18 + a, 0.5), 0.27, n=36)    # flywheel cage
+    g.cyl(GREY, (-0.145, 1.18 + a, 0.5), (0.145, 1.18 + a, 0.5), 0.08, n=20)
+    g.cyl(FRAME, (0, 1.0 + a, 0.23), (0, 1.12 + a, 0.72), 0.035)                  # neck to the monitor
+    g.box(SCREEN, (0, 1.08 + a, 0.86), (0.2, 0.05, 0.16), rx(-20))
     for x in (-0.12, 0.12):
         g.box(DARKSTEEL, (x, 0.83, 0.31), (0.13, 0.03, 0.3), rx(-40))       # footplates
         g.box(FRAME, (x, 0.9, 0.2), (0.03, 0.12, 0.08))
-    g.cyl(DARKSTEEL, (-0.03, 0.98, 0.47), (0.03, 0.98, 0.47), 0.03)       # chain outlet
+    g.cyl(DARKSTEEL, (-0.03, 0.98 + a, 0.47), (0.03, 0.98 + a, 0.47), 0.03)       # chain outlet
     return g
 
 

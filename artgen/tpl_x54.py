@@ -1646,7 +1646,8 @@ def plate_flips(c, t, L, row):
             c0 = g + np.array([0, 0.0, -0.14 + hop])
             ax = np.array([0, math.cos(a), math.sin(a)]) * 0.03 * s
             return c0 + ax
-        return [seg("plate", lambda p, D, Hp, cx: ctr(p, D, Hp, cx, 1), lambda p, D, Hp, cx: ctr(p, D, Hp, cx, -1), 0.14, "rubber")]
+        return [seg("plate", lambda p, D, Hp, cx: ctr(p, D, Hp, cx, 0.7), lambda p, D, Hp, cx: ctr(p, D, Hp, cx, -0.7), 0.14, "rubber"),
+                seg("hub", lambda p, D, Hp, cx: ctr(p, D, Hp, cx, 0.86), lambda p, D, Hp, cx: ctr(p, D, Hp, cx, -0.86), 0.030, "steel")]
     return _with_eq(fr, plate)
 
 
@@ -1661,7 +1662,7 @@ def sl_leg_press(c, t, L, row):
         spec, eq, ex = b0()
         D, Hp = c.torso(spec)
         R0 = D[c.r.bi("root")]
-        spec["leg"]["L"] = dict(thigh=unit(R0 @ np.array([-0.15, 0.85, -0.4])), knee=95, kbend=R0 @ np.array([0, -0.2, -1]),
+        spec["leg"]["L"] = dict(thigh=unit(R0 @ np.array([-0.15, 0.85, -0.32])), knee=95, kbend=R0 @ np.array([0, -0.2, -1]),
                                fdir=R0 @ np.array([0, 0.4, -1]))
         if "ball" in spec["leg"].get("R", {}):
             spec["leg"]["R"]["ball"] = np.asarray(spec["leg"]["R"]["ball"], float) + np.array([-0.12, 0, 0])

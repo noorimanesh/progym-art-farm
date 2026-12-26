@@ -133,7 +133,7 @@ def decline_situp(c, t, L, row, crunch=False):
                    fdir=np.array([0, 0.4, -1])) for sd in "LR"}
     sup = [("plane", np.array([0, 0, BENCH_H]), Rb @ Z, X, 0.14, Rb @ Y, 0.6, PAD_SINK)]
     pitch = -90 - ang + (L(0, 68) if not crunch else L(0, 15))
-    eq = [E("bench", (0, 0.0, 0), eid="bench", decline=ang)]
+    eq = [E("bench", (0, 0.0, 0), eid="bench", decline=ang)] + fam.shin_pads(ang)
     if hold == "medball":
         eq.append(H("medball", "C", "ball", eid="mb"))
     return c.stand(lg, pz=BENCH_H + 0.3, py=0.32, pel=(pitch, 0, 0), spine=(L(0, 25), 0, L(0, 25) if "oblique" in eqw(row) or "twist" in eqw(row) else 0),
@@ -284,7 +284,7 @@ def russian_twist(c, t, L, row):
                        fdir=np.array([0, 0.4, -1])) for sd in "LR"}
         sup = [("plane", np.array([0, 0, BENCH_H]), Rb @ Z, X, 0.14, Rb @ Y, 0.6, PAD_SINK)]
         return c.stand(lg, pz=BENCH_H + 0.3, py=0.32, pel=(-90 - ang + 52, 0, tw * 0.15), spine=(10, 0, tw * 0.75),
-                       arms=arms, balance=None, reach=False, equip=[E("bench", (0, 0.0, 0), eid="bench", decline=ang)] + eq,
+                       arms=arms, balance=None, reach=False, equip=[E("bench", (0, 0.0, 0), eid="bench", decline=ang)] + fam.shin_pads(ang) + eq,
                        settle=sup, planted=())
     if "balance" in n:
         eq.append(E("bosu", (0, -0.05, 0), eid="bosu"))
@@ -983,9 +983,14 @@ def bird_dog(c, t, L, row):
 
 @tpl("donkey_kick", "side")
 def donkey_kick(c, t, L, row):
-    straight = "straight" in eqw(row)
-    leg = {"R": dict(thigh=np.array([0.06, L(0.05, -0.95), L(-1, 0.35)]), knee=L(92, 5 if straight else 90),
-                     kbend=np.array([0, -1, 0.0]), fdir=np.array([0, 0.1, 1]) if not straight else np.array([0, -1, -0.2]))}
+    """On hands and knees: one knee, bent to a right angle all the way, goes back and up until the thigh is level with the back and the sole
+    looks at the ceiling; the ankle stays bent."""
+    if "straight" in eqw(row):
+        leg = {"R": dict(thigh=np.array([0.06, L(0.05, -0.95), L(-1, 0.35)]), knee=L(92, 5), kbend=np.array([0, -1, 0.0]), fdir=np.array([0, -1, -0.2]))}
+        return quadruped(c, t, L, row, legs_over=leg)
+    a = math.radians(L(-3.0, 96.0))                                      # the thigh: 0 straight down, 90 level
+    th, sh = np.array([0.0, -math.sin(a), -math.cos(a)]), np.array([0.0, -math.cos(a), math.sin(a)])
+    leg = {"R": dict(thigh=th + X * 0.06, knee=90, kbend=sh, fdir=unit(th * 0.94 + sh * 0.34), fup=-sh)}
     return quadruped(c, t, L, row, legs_over=leg)
 
 

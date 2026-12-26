@@ -123,8 +123,8 @@ def dip(c, t, L, row):
         eq = [E("gym_rings", (s * gap / 2, 0, h + 0.09), eid=f"grip_ring{sd}") for sd, s in SIDES.items()]
         eq += [seg(f"ring{sd}", np.array([s * gap / 2, 0, 2.6]), np.array([s * gap / 2, 0, h + 0.18]), 0.012, "strap") for sd, s in SIDES.items()]
     if "assisted" in n:     # knees rest on the assistance pad that rises and falls with them
-        eq.append(dict(kind="knee_pad", M=np.eye(4), id="kpad", shape={}, bone="lowerleg01.R",
-                       bone_pt=c.r.joint("lowerleg01.R") * np.array([0, 1, 1]) + np.array([0, 0.0, -0.06])))
+        eq = [E("assist_frame", (0, 0.05, 0), eid="af", height=2.3, dip_h=round(h, 3), dip_gap=round(gap, 3)), fam.shin_rest(c)]
+        legs = legs_fk((0.05, -0.08, -1), knee=90, kbend=(0, -1, 0), fdir=(0, -1, -0.2))
     fr = c.stand(legs, pz=h - 0.5 * c.S - sh_drop * 0.0, py=-0.03, pel=(pitch, 0, 0), arms=arms, balance=None,
                  reach=False, planted=(), equip=eq)
     # shoulders sit sh_drop above the bars at the top, just above at the bottom

@@ -268,7 +268,11 @@ def bench(length=1.2, height=0.44, incline=0.0, decline=0.0, seat=True, **_):
     w = 0.28
     if incline > 0:
         seat_len = 0.36
-        g.box(PAD, (0, 0.17, height - th / 2), (w, seat_len, th))
+        if seat:
+            g.box(PAD, (0, 0.17, height - th / 2), (w, seat_len, th))
+            g.cyl(FRAME, (0, 0.17, height - th), (0, 0.17, 0.06), 0.03)
+        else:
+            g.cyl(FRAME, (0, 0.02, height - th - 0.03), (0, 0.10, 0.06), 0.03)
         back_len = 0.82
         R = rx(-incline)
         piv = np.array([0, -0.02, height])
@@ -279,7 +283,6 @@ def bench(length=1.2, height=0.44, incline=0.0, decline=0.0, seat=True, **_):
         g.box(FRAME, (0, 0.05, 0.03), (0.06, 0.95, 0.06))
         g.box(FRAME, (0, 0.42, 0.03), (0.42, 0.06, 0.06))
         g.box(FRAME, (0, -0.45, 0.03), (0.42, 0.06, 0.06))
-        g.cyl(FRAME, (0, 0.17, height - th), (0, 0.17, 0.06), 0.03)
     elif decline > 0:
         R = rx(decline)
         c = np.array([0, 0.0, height])
@@ -292,7 +295,6 @@ def bench(length=1.2, height=0.44, incline=0.0, decline=0.0, seat=True, **_):
         roll = c + R @ np.array([0, length / 2 + 0.12, 0.05])
         g.cyl(FRAME, high, roll + np.array([0, 0, -0.04]), 0.022)
         g.cyl(PAD, roll + np.array([-0.18, 0, 0]), roll + np.array([0.18, 0, 0]), 0.055, n=20)
-        g.cyl(PAD, roll + np.array([-0.18, -0.14, -0.13]), roll + np.array([0.18, -0.14, -0.13]), 0.05, n=20)
     else:
         g.box(PAD, (0, 0, height - th / 2), (w, length, th))
         for y in (-length / 2 + 0.12, length / 2 - 0.12):
@@ -317,17 +319,34 @@ def preacher(height=0.62, foot=0.0, foot_y=0.3, **_):
     return g
 
 
-def roman_chair(angle=45, **_):
-    """45-degree back extension: hip pad at the origin facing up-back, user faces +Y."""
+def roman_chair(angle=45, leg=0.76, h=0.80, thick=0.085, **_):
+    """45-degree back extension bench.  Origin: the middle of the hip pad's face, the user leans on it facing +Y, his legs go down and back
+    along the frame.  leg: from there down to the ankles, h: height of the pad over the floor, thick: how far the leg's axis lies off the pad."""
     g = Geo()
-    R = rx(angle)
-    hip = np.array([0, 0.0, 0.0])
-    g.box(PAD, hip + R @ np.array([0, 0, -0.05]), (0.4, 0.22, 0.09), R)
-    foot = hip + R @ np.array([0, 0, -0.0]) + np.array([0, -0.62, -0.62]) * 1.0
-    g.cyl(PAD, foot + np.array([-0.15, 0.07, 0.07]), foot + np.array([0.15, 0.07, 0.07]), 0.045)
-    g.box(FRAME, foot + np.array([0, 0.0, -0.02]), (0.34, 0.25, 0.03))
-    g.cyl(FRAME, hip + R @ np.array([0, 0, -0.1]), foot + np.array([0, 0.0, -0.02]), 0.03)
-    g.cyl(FRAME, hip + R @ np.array([0, 0, -0.1]), np.array([0, 0.1, -1.0 + 0.03]) + hip * 0, 0.03)
+    d = np.array([0.0, math.cos(math.radians(angle)), math.sin(math.radians(angle))])     # up along the legs
+    n = np.array([0.0, -d[2], d[1]])                                                       # off the pad, towards the user
+    R = rx(angle)                                                                          # local Y along the legs, local Z off the pad
+    for x in (-0.115, 0.115):
+        g.box(PAD, x * np.array([1, 0, 0]) - n * 0.045, (0.17, 0.24, 0.09), R)             # two pads with a gap
+    ank = -d * leg + n * thick
+    sole = ank - d * 0.092
+    g.box(DARKSTEEL, sole - d * 0.012 - n * 0.05, (0.40, 0.022, 0.32), R)                  # plate under the soles, square to the legs
+    for s in (-1, 1):
+        g.cyl(PAD, ank + d * 0.055 + n * 0.095 + np.array([s * 0.05, 0, 0]), ank + d * 0.055 + n * 0.095 + np.array([s * 0.19, 0, 0]), 0.045, n=20)     # rollers behind the ankles
+    g.cyl(STEEL, ank + d * 0.055 + n * 0.095 - np.array([0.19, 0, 0]), ank + d * 0.055 + n * 0.095 + np.array([0.19, 0, 0]), 0.014, n=12)
+    low = sole - d * 0.03 - n * 0.10
+    g.cyl(FRAME, -n * 0.13 + d * 0.02, low, 0.032)                                         # the beam under the legs
+    g.cyl(FRAME, ank + d * 0.055 + n * 0.095, low + d * 0.09, 0.018)
+    fl = np.array([0.0, 0.0, -h + 0.03])
+    g.cyl(FRAME, -n * 0.13, np.array([0, (-n * 0.13)[1] + 0.10, -h + 0.03]), 0.032)         # front post
+    g.cyl(FRAME, low, np.array([0, low[1] - 0.04, -h + 0.03]), 0.030)                      # rear post
+    y0, y1 = low[1] - 0.12, 0.30
+    g.box(FRAME, np.array([0, (y0 + y1) / 2, -h + 0.03]), (0.07, y1 - y0, 0.05))
+    for y in (y0, y1):
+        g.box(FRAME, np.array([0, y, -h + 0.03]), (0.52, 0.07, 0.05))
+    for s in (-1, 1):                                                                      # grips beside the pad
+        g.cyl(FRAME, np.array([s * 0.03, 0, 0]) - n * 0.12, np.array([s * 0.27, 0.02, 0.0]) - n * 0.10, 0.014)
+        g.cyl(RUBBER, np.array([s * 0.27, 0.02, 0.0]) - n * 0.10, np.array([s * 0.27, 0.02, 0.0]) - n * 0.10 + d * 0.13, 0.017)
     return g
 
 
@@ -469,49 +488,75 @@ def smith_bar(plates=1, plate_r=PLATE_R, **_):
     return g
 
 
-def leg_press(**_):
-    """45-degree leg press.  Seat back at the -Y end, sled slides up +Y/+Z.
-    Local origin: seat-back pivot on the floor."""
+def leg_press(rail=0.18, seat_h=0.44, lean=52.0, length=1.62, grip=-0.17, **_):
+    """45-degree leg press: a low seat with a leaned back pad, two rails that rise away from it at 45 degrees and stand on the base at both ends.
+    rail: how high the rails lie over the 45-degree line through the origin; lean: the back pad from upright (degrees)."""
     g = Geo()
-    g.box(FRAME, (0, 0.6, 0.04), (0.8, 2.2, 0.08))
-    R = rx(45)
+    r45, up = np.array([0.0, math.sqrt(0.5), math.sqrt(0.5)]), np.array([0.0, -math.sqrt(0.5), math.sqrt(0.5)])
+    lo = up * rail + r45 * 0.34
+    hi = lo + r45 * length
+    y0, y1 = -0.86, hi[1] + 0.10
     for x in (-0.36, 0.36):
-        g.cyl(STEEL, (x, 0.15, 0.3), np.array([x, 0.15, 0.3]) + R @ np.array([0, 1.7, 0]), 0.025)
-    g.box(PAD, (0, -0.2, 0.42), (0.5, 0.4, 0.08))  # seat
-    Rb = rx(-62)
-    g.box(PAD, (0, -0.48, 0.66), (0.5, 0.65, 0.08), Rb)  # back
-    g.cyl(FRAME, (0, -0.2, 0.38), (0, -0.2, 0.08), 0.04)
-    g.cyl(FRAME, (0, -0.55, 0.6), (0, -0.55, 0.08), 0.04)
+        o = np.array([x, 0, 0])
+        g.box(FRAME, (x, (y0 + y1) / 2, 0.035), (0.08, y1 - y0, 0.07))                                 # the base: two beams ...
+        g.cyl(STEEL, lo + o, hi + o, 0.025)
+        g.cyl(FRAME, lo + o - r45 * 0.03, np.array([x, lo[1] - 0.05, 0.06]), 0.032)                    # the rails stand on them in front ...
+        g.cyl(FRAME, hi + o + r45 * 0.02, np.array([x, hi[1] + 0.03, 0.06]), 0.036)                    # ... and behind
+        g.cyl(RUBBER, lo + o + r45 * 0.02, lo + o + r45 * 0.07, 0.042, n=20)                           # buffers
+    for y in (y0 + 0.05, 0.0, y1 - 0.05):
+        g.box(FRAME, (0, y, 0.035), (0.72, 0.08, 0.07))                                                # ... with cross members
+    g.box(DARKSTEEL, (0, 0.34, 0.075), (0.62, 0.44, 0.012))                                            # and a step plate between the rails
+    g.cyl(FRAME, hi + np.array([-0.40, 0.015, 0.015]), hi + np.array([0.40, 0.015, 0.015]), 0.034)
+    g.box(PAD, (0, -0.17, seat_h - 0.04), (0.5, 0.36, 0.08))                                           # seat
+    a = math.radians(lean)
+    t, n = np.array([0.0, -math.sin(a), math.cos(a)]), np.array([0.0, math.cos(a), math.sin(a)])       # up the back pad, off it
+    j = np.array([0.0, -0.335, seat_h - 0.01])
+    g.box(PAD, j + t * 0.40 - n * 0.045, (0.5, 0.80, 0.09), rx(lean - 90.0))                            # back pad
+    g.cyl(FRAME, (0, -0.17, seat_h - 0.08), (0, -0.17, 0.06), 0.040)
+    b = j + t * 0.52 - n * 0.10
+    g.cyl(FRAME, b, (0, b[1], 0.06), 0.040)
+    g.box(FRAME, (0, (y0 - 0.17) / 2, 0.035), (0.09, abs(y0) - 0.17, 0.07))
+    for s in (-1, 1):                                                                                  # grips beside the seat
+        g.cyl(FRAME, (s * 0.12, grip - 0.02, seat_h - 0.09), (s * 0.305, grip - 0.02, seat_h - 0.09), 0.014)
+        g.cyl(FRAME, (s * 0.305, grip - 0.02, seat_h - 0.09), (s * 0.305, grip - 0.02, seat_h + 0.03), 0.014)
+        g.cyl(RUBBER, (s * 0.305, grip - 0.075, seat_h + 0.03), (s * 0.305, grip + 0.075, seat_h + 0.03), 0.0165)
     return g
 
 
-def leg_press_sled(**_):
-    """Foot platform: local origin at the platform centre, face normal -Y-ish."""
+def leg_press_sled(tilt=35.0, drop=0.42, **_):
+    """The sled of the leg press.  Origin: the middle of the platform's face; the face looks at the user (its normal is tilted `tilt` degrees over
+    the horizontal), the carriage behind it runs on the rails `drop` below."""
     g = Geo()
-    R = rx(45)
-    g.box(DARKSTEEL, (0, 0.03, 0), (0.75, 0.04, 0.55), R)
-    # carriage behind the platform; the weight horns sit on it up the rails,
-    # clear of the feet (plates beside the platform covered the legs)
+    R, R45 = rx(tilt), rx(45)
+    g.box(DARKSTEEL, R @ np.array([0, 0.02, 0]), (0.70, 0.04, 0.55), R)
     for s in (-1, 1):
-        g.box(FRAME, R @ np.array([s * 0.33, 0.12, 0.0]), (0.05, 0.22, 0.5), R)
-        a = R @ np.array([s * 0.36, 0.22, 0.12])
-        g.cyl(STEEL, a, a + np.array([s * 0.16, 0, 0]), 0.025)
-        g.cyl(RUBBER, a + np.array([s * 0.05, 0, 0]), a + np.array([s * 0.1, 0, 0]), 0.17, n=32)
+        g.box(FRAME, R45 @ np.array([s * 0.33, 0.17, (0.14 - drop + 0.02) / 2]), (0.045, 0.24, 0.12 + drop), R45)
+        for y in (0.09, 0.25):
+            q = R45 @ np.array([s * 0.36, y, -drop + 0.030 + 0.026])
+            g.cyl(DARKSTEEL, q - np.array([0.028, 0, 0]), q + np.array([0.028, 0, 0]), 0.030, n=20)     # wheels on the rails
+        a = R45 @ np.array([s * 0.35, 0.22, 0.09])                                                     # the weights sit up the rails, clear of the feet
+        g.cyl(STEEL, a, a + np.array([s * 0.18, 0, 0]), 0.025)
+        g.cyl(RUBBER, a + np.array([s * 0.035, 0, 0]), a + np.array([s * 0.08, 0, 0]), 0.17, n=32)
+        g.cyl(RUBBER, a + np.array([s * 0.085, 0, 0]), a + np.array([s * 0.125, 0, 0]), 0.14, n=32)
+    for z in (-0.16, 0.12):
+        g.cyl(FRAME, R45 @ np.array([-0.33, 0.19, z]), R45 @ np.array([0.33, 0.19, z]), 0.022)
     return g
 
 
-def leg_machine(**_):
+def leg_machine(front=0.0, **_):
     """Leg extension / seated leg curl frame; user sits facing +Y.
-    Local origin: knee axis at (0,0,0.5)."""
+    Local origin: knee axis at (0,0,0.5).  front: how much earlier the seat ends."""
     g = Geo()
-    g.box(PAD, (0, -0.24, 0.47), (0.42, 0.46, 0.08))
+    g.box(PAD, (0, -0.255 - front / 2, 0.47), (0.42, 0.43 - front, 0.08))
     g.box(PAD, (0, -0.5, 0.82), (0.42, 0.08, 0.6), rx(-12))
     g.box(FRAME, (0, -0.25, 0.03), (0.7, 0.9, 0.06))
-    g.cyl(FRAME, (0, -0.24, 0.43), (0, -0.24, 0.06), 0.045)
+    g.cyl(FRAME, (0, -0.28, 0.43), (0, -0.28, 0.06), 0.045)
     upright(g, -0.32, -0.05, 1.1, 0.07)
     g.cyl(DARKSTEEL, (-0.33, 0, 0.5), (-0.25, 0, 0.5), 0.07, n=24)
-    for s in (-1, 1):
-        g.cyl(PAD, (-0.2, -0.24, 0.58), (-0.2, -0.24, 0.72) if s < 0 else (-0.2, -0.24, 0.72), 0.0, n=4)
+    for s in (-1, 1):                                                       # grips beside the seat
+        g.cyl(FRAME, (s * 0.15, -0.19, 0.42), (s * 0.27, -0.19, 0.42), 0.014)
+        g.cyl(FRAME, (s * 0.27, -0.19, 0.42), (s * 0.27, -0.19, 0.50), 0.014)
+        g.cyl(RUBBER, (s * 0.27, -0.26, 0.50), (s * 0.27, -0.12, 0.50), 0.0165)
     return g
 
 
@@ -784,14 +829,21 @@ def hack_frame(angle=45, **_):
     the floor rising toward -Y."""
     g = Geo()
     R = rx(-angle)
-    g.box(FRAME, (0, -0.4, 0.04), (0.9, 1.9, 0.08))
-    g.box(DARKSTEEL, (0, 0.0, 0.12), (0.7, 0.55, 0.04), rx(-18))
+    up = R @ np.array([0, -1.0, 0])                                                       # up along the rails
+    lo = np.array([0, -0.35, 0.2])
+    hi = lo + up * 1.9
+    y0, y1 = hi[1] - 0.10, 0.36
     for x in (-0.3, 0.3):
-        a = np.array([x, -0.35, 0.2])
-        g.cyl(STEEL, a, a + R @ np.array([0, -1.9, 0]) * -1 * -1, 0.028)
-    for x in (-0.3, 0.3):
-        top = np.array([x, -0.35, 0.2]) + R @ np.array([0, -1.9, 0])
-        g.cyl(FRAME, top, (x, top[1], 0.05), 0.035)
+        o = np.array([x, 0, 0])
+        g.box(FRAME, (x, (y0 + y1) / 2, 0.035), (0.08, y1 - y0, 0.07))                    # the base: two beams with cross members
+        g.cyl(STEEL, lo + o, hi + o, 0.028)
+        g.cyl(FRAME, lo + o - up * 0.02, np.array([x, -0.31, 0.06]), 0.035)               # the rails stand on it at both ends
+        g.cyl(FRAME, hi + o, np.array([x, hi[1], 0.06]), 0.035)
+        g.cyl(FRAME, np.array([x * 0.85, 0.20, 0.06]), np.array([x * 0.85, 0.20, 0.235]), 0.026)
+    for y in (y0 + 0.05, -0.24, y1 - 0.05):
+        g.box(FRAME, (0, y, 0.035), (0.60, 0.08, 0.07))
+    g.box(DARKSTEEL, (0, 0.0, 0.185), (0.7, 0.55, 0.04), rx(18))                          # the footplate rises to the front
+    g.cyl(FRAME, hi + np.array([-0.33, 0, 0]), hi + np.array([0.33, 0, 0]), 0.032)
     return g
 
 
@@ -817,9 +869,11 @@ def row_station(pulley_h=0.42, seat_h=0.42, **_):
     """Seated cable row: long low seat (user faces +Y, seat centre at the
     origin), foot plate at +Y and the pulley in front."""
     g = Geo()
-    g.box(PAD, (0, -0.1, seat_h - 0.035), (0.32, 0.8, 0.07))
+    g.box(PAD, (0, -0.23, seat_h - 0.035), (0.32, 0.62, 0.07))                            # ends before the bent knees
     g.box(FRAME, (0, 0.25, 0.04), (0.14, 1.9, 0.08))
-    g.cyl(FRAME, (0, -0.1, seat_h - 0.07), (0, -0.1, 0.06), 0.035)
+    g.cyl(FRAME, (0, -0.2, seat_h - 0.07), (0, -0.2, 0.06), 0.035)
+    for y in (-0.62, 0.9):
+        g.box(FRAME, (0, y, 0.03), (0.44, 0.08, 0.06))
     fp = np.array([0, 0.78, 0.2])
     g.box(DARKSTEEL, fp, (0.48, 0.03, 0.28), rx(-25))
     g.cyl(FRAME, fp + np.array([0, 0.05, -0.12]), (0, 0.85, 0.06), 0.03)
@@ -846,27 +900,40 @@ def press_machine(seat_h=0.46, back_angle=10, **_):
     return g
 
 
-def assist_frame(height=2.3, **_):
-    """Assisted pull-up machine: tall frame with handles at `height`, knee
-    platform rail; the moving knee pad is a separate dynamic part."""
+def assist_frame(height=2.3, dip_h=0.0, dip_gap=0.52, **_):
+    """Assisted pull-up / dip machine: tall frame with handles at `height`, the weight stack behind, steps; dip handles at dip_h when given.
+    The moving knee pad is a separate dynamic part."""
     g = Geo()
     for x in (-0.45, 0.45):
         upright(g, x, -0.3, height + 0.1, 0.08)
         g.cyl(FRAME, (x, -0.3, height), (x * 0.95, 0.12, height), 0.03)
         g.cyl(RUBBER, (x * 0.95, 0.12, height), (x * 0.95, 0.12 + 0.02, height - 0.14), 0.018)
+        g.box(FRAME, (x, -0.28, 0.03), (0.09, 1.26, 0.06))                          # floor beams
+        if dip_h:
+            s = 1 if x > 0 else -1
+            a = np.array([s * dip_gap / 2, -0.24, dip_h])
+            g.cyl(FRAME, (x, -0.3, dip_h - 0.14), a, 0.026)
+            g.cyl(FRAME, a, (s * dip_gap / 2, -0.12, dip_h), 0.022)
+            g.cyl(RUBBER, (s * dip_gap / 2, -0.13, dip_h), (s * dip_gap / 2, 0.10, dip_h), 0.0175)
     g.box(FRAME, (0, -0.3, height + 0.1), (0.98, 0.08, 0.08))
-    g.box(FRAME, (0, -0.15, 0.03), (1.0, 0.8, 0.06))
-    g.box(DARKSTEEL, (0, -0.45, 0.7), (0.26, 0.12, 1.0))
-    for x in (-0.2, 0.2):
-        g.box(DARKSTEEL, (x, 0.05, 0.45), (0.16, 0.3, 0.05))   # steps
+    g.box(FRAME, (0, -0.86, 0.03), (0.98, 0.10, 0.06))
+    g.box(FRAME, (0, -0.58, height + 0.1), (0.08, 0.56, 0.08))
+    g.box(FRAME, (0, -0.76, (height + 0.1) / 2), (0.06, 0.06, height + 0.1))        # the column on which the pad's arms run, behind the feet
+    g.box(DARKSTEEL, (0, -0.87, 0.62), (0.26, 0.12, 1.1))                           # the weight stack
+    for x in (-0.33, 0.33):
+        g.box(DARKSTEEL, (x, 0.05, 0.42), (0.17, 0.26, 0.04))                       # steps, beside the pad's way
+        g.cyl(FRAME, (x, -0.04, 0.40), (0.45 if x > 0 else -0.45, -0.3, 0.30), 0.022)
     return g
 
 
 def knee_pad(**_):
+    """Cushion of the assistance machine: top face through the origin, two arms go back to the column."""
     g = Geo()
-    g.box(PAD, (0, 0, -0.035), (0.42, 0.34, 0.07))
-    for x in (-0.18, 0.18):
-        g.cyl(DARKSTEEL, (x, -0.12, -0.07), (x, -0.32, -0.45), 0.02)
+    g.box(PAD, (0, 0, -0.035), (0.44, 0.34, 0.07))
+    g.box(FRAME, (0, 0.0, -0.085), (0.30, 0.26, 0.03))
+    for x in (-0.12, 0.12):
+        g.cyl(DARKSTEEL, (x, -0.10, -0.09), (x * 0.35, -0.56, -0.18), 0.020)
+    g.box(DARKSTEEL, (0, -0.58, -0.18), (0.13, 0.11, 0.16))                         # the slide on the column
     return g
 
 
@@ -907,7 +974,7 @@ def rear_fly_frame(seat_h=0.46, pad_y=0.16, pad_z=0.92, piv_y=0.0, piv_z=1.40, p
 def leg_curl_seated(**_):
     """Seated leg curl frame (user faces +Y, knee axis at local (0,0,0.5)):
     seat, back pad, thigh hold-down pad above the knees."""
-    g = leg_machine()
+    g = leg_machine(front=0.075)
     g.cyl(PAD, (-0.2, 0.0, 0.66), (0.2, 0.0, 0.66), 0.05, n=20)
     g.cyl(DARKSTEEL, (-0.32, 0.0, 0.66), (-0.2, 0.0, 0.66), 0.02)
     g.cyl(DARKSTEEL, (-0.32, 0.0, 0.66), (-0.32, -0.02, 0.5), 0.022)
@@ -997,20 +1064,75 @@ def hurdle(h=0.42, w=0.7, **_):
     return g
 
 
-def recumbent(**_):
-    """Recumbent bike: low seat with a reclined backrest, side handles, the crank in front at hip height."""
+def recumbent(lean=24.0, back=(-0.47, 0.85), crank=0.42, **_):
+    """Recumbent bike: low seat with a leaned backrest, side handles, the crank in front at hip height.  back: a point (y, z) of the
+    backrest's face, lean: its angle from upright, crank: how far in front the crank turns."""
     g = Geo()
-    g.box(FRAME, (0, 0.1, 0.03), (0.5, 1.5, 0.06))
+    a = math.radians(lean)
+    t, n = np.array([0.0, -math.sin(a), math.cos(a)]), np.array([0.0, math.cos(a), math.sin(a)])
+    p = np.array([0.0, *back])
+    y1 = crank + 0.20
+    g.box(FRAME, (0, (y1 - 0.72) / 2, 0.05), (0.09, y1 + 0.72, 0.07))
+    for y in (-0.70, y1):
+        g.box(FRAME, (0, y, 0.03), (0.52, 0.08, 0.06))
     g.box(PAD, (0, -0.25, 0.52), (0.42, 0.42, 0.08))
-    g.box(PAD, (0, -0.52, 0.85), (0.42, 0.08, 0.6), rx(-22))
+    g.box(PAD, p - n * 0.04, (0.42, 0.08, 0.60), rx(lean))
     g.cyl(FRAME, (0, -0.25, 0.06), (0, -0.25, 0.48), 0.035)
+    g.cyl(FRAME, p - n * 0.09 - t * 0.22, (0, -0.36, 0.44), 0.026)
+    g.cyl(FRAME, p - n * 0.09 + t * 0.16, p - n * 0.09 - t * 0.24, 0.026)
     for s_ in (-1, 1):
-        g.cyl(RUBBER, (s_ * 0.3, -0.35, 0.58), (s_ * 0.3, -0.1, 0.58), 0.018, n=10)
-        g.cyl(FRAME, (s_ * 0.3, -0.25, 0.1), (s_ * 0.3, -0.25, 0.58), 0.02)
-    g.cyl(FRAME, (0, 0.0, 0.3), (0, 0.62, 0.45), 0.04)
-    g.cyl(DARKSTEEL, (-0.03, 0.62, 0.45), (0.03, 0.62, 0.45), 0.2, n=32)
-    g.cyl(FRAME, (0, 0.62, 0.45), (0, 0.72, 1.0), 0.03)
-    g.box(SCREEN, (0, 0.72, 1.05), (0.3, 0.06, 0.18), rx(30))
+        g.cyl(RUBBER, (s_ * 0.3, -0.35, 0.58), (s_ * 0.3, -0.1, 0.58), 0.018, n=12)
+        g.cyl(FRAME, (s_ * 0.3, -0.25, 0.50), (s_ * 0.3, -0.25, 0.58), 0.018)
+        g.cyl(FRAME, (s_ * 0.10, -0.25, 0.46), (s_ * 0.3, -0.25, 0.50), 0.018)
+    g.cyl(FRAME, (0, crank - 0.48, 0.08), (0, crank, 0.45), 0.036)
+    g.cyl(DARKSTEEL, (-0.03, crank + 0.02, 0.45), (0.03, crank + 0.02, 0.45), 0.19, n=40)
+    g.cyl(FRAME, (0, crank + 0.17, 0.06), (0, crank + 0.17, 1.02), 0.032)
+    g.box(SCREEN, (0, crank + 0.15, 1.08), (0.3, 0.06, 0.18), rx(30))
+    return g
+
+
+def kick_base(col=0.62, piv_x=0.34, piv=(0.0, 0.95), **_):
+    """Standing kickback machine without its moving arm: base with a foot plate, front column at y = col with two grips, the side column that
+    carries the arm's axle at (piv_x, piv)."""
+    g = Geo()
+    y0, y1 = -0.34, col + 0.12
+    for x in (-0.26, 0.26):
+        g.box(FRAME, (x, (y0 + y1) / 2, 0.03), (0.07, y1 - y0, 0.06))
+    for y in (y0 + 0.04, y1 - 0.04):
+        g.box(FRAME, (0, y, 0.03), (0.52, 0.08, 0.06))
+    g.box(DARKSTEEL, (-0.135, 0.02, 0.066), (0.25, 0.56, 0.012))                         # for the standing foot
+    g.box(FRAME, (0, col, 0.52), (0.08, 0.08, 0.98))
+    g.box(DARKSTEEL, (0, col + 0.12, 0.55), (0.24, 0.12, 0.90))                          # weight stack
+    g.cyl(FRAME, (-0.20, col, 0.98), (0.20, col, 0.98), 0.022)
+    for s in (-1, 1):
+        g.cyl(FRAME, (s * 0.20, col, 0.98), (s * 0.20, col - 0.05, 1.04), 0.018)
+        g.cyl(RUBBER, (s * 0.20, col - 0.05, 1.04), (s * 0.20, col - 0.10, 1.18), 0.0175)
+    g.box(FRAME, (piv_x, piv[0], (piv[1] + 0.05) / 2), (0.06, 0.09, piv[1] + 0.05))
+    g.box(FRAME, (piv_x - 0.04, piv[0], 0.03), (0.12, 0.09, 0.06))
+    g.cyl(STEEL, (piv_x - 0.075, piv[0], piv[1]), (piv_x + 0.045, piv[0], piv[1]), 0.045, n=24)
+    return g
+
+
+def stair_frame(**_):
+    """Stair climber without its treads: base, side cheeks, rails, the housing into which the treads run at the top."""
+    g = Geo()
+    g.box(FRAME, (0, 0.0, 0.05), (0.75, 1.3, 0.1))
+    for x in (-0.36, 0.36):
+        g.cyl(FRAME, (x, -0.55, 0.1), (x, 0.55, 1.2), 0.03)
+        g.box(FRAME, (x, 0.42, 0.55), (0.05, 0.34, 0.95))
+        g.cyl(FRAME, (x, 0.3, 1.05), (x, -0.25, 1.05), 0.022)
+        g.cyl(FRAME, (x, -0.25, 1.05), (x, -0.25, 0.45), 0.018)
+    g.box(FRAME, (0, 0.63, 0.64), (0.70, 0.36, 1.20))
+    g.box(SCREEN, (0, 0.62, 1.40), (0.5, 0.1, 0.24), rx(25))
+    g.cyl(FRAME, (0, 0.62, 1.22), (0, 0.63, 1.34), 0.04)
+    return g
+
+
+def tread(**_):
+    """One step of the stair climber; origin: the middle of its top face."""
+    g = Geo()
+    g.box(DARKSTEEL, (0, 0, -0.02), (0.62, 0.26, 0.04))
+    g.box(RUBBER, (0, -0.118, 0.001), (0.62, 0.024, 0.006))
     return g
 
 
@@ -1141,11 +1263,11 @@ def cylinder_between(name, p0, p1, r, matdef=ROPE):
     ob = bpy.data.objects.get(name)
     if ob is None:
         g = Geo()
-        g.cyl(matdef, (0, 0, 0), (0, 0, 1), 1.0, n=10)
+        g.cyl(matdef, (0, 0, 0), (0, 0, 1), 1.0, n=10 if r < 0.024 else 20 if r < 0.06 else 40)      # a roller or a plate is round, a cord may be ten-sided
         vs, fs, _ = g.parts[matdef]
         me = bpy.data.meshes.new(name)
         me.from_pydata(np.concatenate(vs).tolist(), [], fs)
-        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+        me.polygons.foreach_set("use_smooth", [len(q) <= 4 for q in fs])                            # the round side is smooth, the ends are flat
         ob = bpy.data.objects.new(name, me)
         bpy.context.scene.collection.objects.link(ob)
         me.materials.append(flat_material(matdef[0], matdef[1], rough=matdef[2], metal=matdef[3]))

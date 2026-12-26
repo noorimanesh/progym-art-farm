@@ -263,10 +263,11 @@ def alt_swing(c, t, L, row):
 
 
 # ================================================================== jumps from place to place
-def _jumps(c, t, st, low=0.80, apex=0.10, t0=0.36, t1=0.80, lean=(24, 6), ua=((0.15, -0.45, -0.85), (0.15, 0.60, 0.25)), el=(20, 30), clear=0.09, equip=(), arms=None, glide=0.5):
+def _jumps(c, t, st, low=0.80, apex=0.10, t0=0.36, t1=0.80, lean=(24, 6), ua=((0.15, -0.45, -0.85), (0.15, 0.60, 0.25)), el=(20, 30), clear=0.09, equip=(), arms=None, glide=0.5, edge=False):
     """Jumps from station to station and round again (cycle).  A station is the lowest point of a crouch: fL, fR (feet), p (pelvis x, y),
     hL, hR (heels up), z (pelvis height).  The legs stretch, both feet leave the floor at t0 and land at t1 on the toes; what flies
-    keeps its speed over the ground and follows a throw in height."""
+    keeps its speed over the ground and follows a throw in height.  edge: a foot that goes up on to a box rises before it moves in over it
+    (and comes out before it drops)."""
     n = len(st)
     v = (t % 1.0) * n
     i = min(int(v), n - 1)
@@ -284,7 +285,19 @@ def _jumps(c, t, st, low=0.80, apex=0.10, t0=0.36, t1=0.80, lean=(24, 6), ua=((0
         a, b = np.asarray(A["f" + sd], float), np.asarray(B["f" + sd], float)
         ha, hb = A.get("h" + sd, 0.0), B.get("h" + sd, 0.0)
         kv["f" + sd] = a + (b - a) * fs + Z * (clear * 4 * f * (1 - f))
-        kv["h" + sd] = _pch(h, [(0.0, ha), (0.5 * t0, ha + 3.0), (t0, max(ha, 44.0)), (0.5 * (t0 + t1), max(30.0, 0.5 * (ha + hb))), (t1, max(hb, 20.0)), (t1 + 0.45 * (1 - t1), hb), (1.0, hb)])
+        dz = float(b[2] - a[2])
+        if edge and abs(dz) > 0.05 and 0.0 < f < 1.0:
+            q = f if dz > 0 else 1.0 - f
+            if edge == "soft":                                           # there is room in front of the edge
+                go = _pch(q, [(0.0, 0.0), (0.30, 0.17), (0.62, 0.62), (1.0, 1.0)])
+                up_ = _pch(q, [(0.0, 0.0), (0.28, 0.42), (0.60, 1.0 + 0.8 * clear / abs(dz)), (0.80, 1.0 + 0.55 * clear / abs(dz)), (1.0, 1.0)])
+            else:
+                go = _pch(q, [(0.0, 0.0), (0.34, 0.09), (0.60, 0.50), (1.0, 1.0)])
+                up_ = _pch(q, [(0.0, 0.0), (0.30, 0.66), (0.54, 1.0 + clear / abs(dz)), (0.80, 1.0 + 0.45 * clear / abs(dz)), (1.0, 1.0)])
+            lo_, hi_ = (a, b) if dz > 0 else (b, a)
+            kv["f" + sd] = np.array([*(lo_ + (hi_ - lo_) * go)[:2], lo_[2] + abs(dz) * up_])
+        kv["h" + sd] = _pch(h, [(0.0, ha), (0.5 * t0, ha + 3.0), (t0, max(ha, 44.0)), (0.5 * (t0 + t1), max(30.0, 0.5 * (ha + hb))), (t1, max(hb, 20.0)), (t1 + 0.45 * (1 - t1), hb), (1.0, hb)]) if edge != "soft" else \
+            _pch(h, [(0.0, ha), (0.5 * t0, ha + 0.40 * max(0.0, 26.0 - ha)), (t0, max(ha, 26.0)), (0.5 * (t0 + t1), 30.0), (t1, max(hb, 18.0)), (1.0, hb)])      # light on the toes all the time
         kv["g" + sd] = 1.0 if h <= t0 or h >= t1 else 0.0
     k = _pch(h, [(0.0, 0.0), (t0, 0.72), (0.5 * (t0 + t1), 1.0), (t1, 0.62), (1.0, 0.0)])
     kv["ua"], kv["el"] = _turn(ua[0], ua[1], k), el[0] + (el[1] - el[0]) * k
@@ -301,7 +314,7 @@ def box_shuffle(c, t, L, row):
     A = dict(fL=(-w, 0, 0), fR=(m, 0, h), p=(-0.42 * w, 0.0), z=c.pz * 0.86 + 0.25 * h)
     B = dict(fL=(-m, 0, h), fR=(w, 0, 0), p=(0.42 * w, 0.0), z=c.pz * 0.86 + 0.25 * h)
     eq = [E("bosu", (0, 0.05, 0), eid="bosu")] if dome else [E("plyo_box", (0, 0.05, 0), eid="box", size=(0.36, 0.62, h))]
-    return _jumps(c, t, [A, B] if dome else [A, B, A, B], apex=0.10 if dome else 0.05, lean=(18, 8), ua=((0.18, -0.25, -0.95), (0.35, 0.35, -0.75)), el=(70, 75), clear=0.10, equip=eq)
+    return _jumps(c, t, [A, B] if dome else [A, B, A, B], apex=0.10 if dome else 0.05, lean=(18, 8), ua=((0.18, -0.25, -0.95), (0.35, 0.35, -0.75)), el=(70, 75), clear=0.10 if dome else 0.05, equip=eq, edge=not dome)
 
 
 @x("balance-trainer-lateral-jump")

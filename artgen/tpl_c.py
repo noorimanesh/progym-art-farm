@@ -156,8 +156,11 @@ def preacher_curl(c, t, L, row, prev):
     if machine:
         eq = [H("machine_handles", "C", "ball", eid="hnd", width=0.0)]
     if single or P(row, "freeze") == "L":
-        # the free arm rests on the pad, hand open beside the working arm
-        arms["L"] = arm_fk(tuple(v * np.array([1.6, 1, 1])), elbow=20, sides="L", world=True, thumb="sup", curl=0.3)["L"]
+        # the free hand rests on its own thigh, the arm passes the pad on the outside
+        def lap(D, Hp, c_, sd):
+            h, k = c.J(D, Hp, "upperleg01.L"), c.J(D, Hp, "lowerleg01.L")
+            return h + (k - h) * 0.66 + Z * 0.092 * c.S - X * 0.012
+        arms["L"] = arm_ik(lap, (-1, 0, 0), (0.95, -0.45, -0.10), key="palm", curl=0.30, fing=(-0.10, 1, -0.30), sides="L")["L"]
         eq = [e for e in eq if e.get("hand") != "L" and e.get("kind") != "ezbar"]
         if not any(e.get("hand") == "R" for e in eq):
             eq.append(H("dumbbell", "R"))
@@ -353,7 +356,8 @@ def barbell_curl(c, t, L, row, prev):
     the upper arms stay level.  Both columns are in the picture."""
     if name_of(row) != "high cable curl":
         return prev(c, t, L, row)
-    arms = arm_fk((1.0, 0.04, 0.06), elbow=L(10, 140), thumb="sup", bend=(0.0, 0.1, 1.0), curl=0.88, world=True)
+    # palms up at the start and towards the ears at the end: the thumbs point back all the way
+    arms = arm_fk((1.0, 0.04, 0.06), elbow=L(10, 136), thumb=(0.0, -1.0, 0.05), bend=(0.0, 0.1, 1.0), curl=0.88, world=True)
     pz = 1.5 * c.S
     eq = []
     for sd in "LR":

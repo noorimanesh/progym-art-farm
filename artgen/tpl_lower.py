@@ -706,16 +706,15 @@ def leg_press(c, t, L, row):
     seat = np.array([0, -0.2, 0.46])
     travel = L(0.0, 0.34) if not calf else 0.0
     plat0 = np.array([0, 0.14, 0.82]) * c.S
-    plat = plat0 + R45 * (0.35 * c.S - travel)    # knees keep a soft bend at the top
+    plat = plat0 + R45 * (0.35 * c.S - travel + 0.062)    # knees keep a soft bend at the top
     nrm = -R45  # platform faces the user
-    heel = L(-10, 25) if calf else 0.0
+    fdir = np.array([0, -math.sin(math.radians(45)), math.cos(math.radians(45))])      # up along the platform
     legs = {}
     for sd in "LR":
         s = SIDES[sd]
-        ball = plat + np.array([s * 0.15 * c.S, 0, 0]) + R45 * 0.06 + nrm * 0.0
-        fdir = np.array([0, -math.sin(math.radians(45)), math.cos(math.radians(45))])
-        ank = ball - fdir * (c.ball_y - c.r.foot_rest["R"]["ankle"][1]) * 1.0 + nrm * 0.075
-        legs[sd] = dict(ankle=ank, fdir=fdir, fup=nrm * -1 * -1, pole=np.array([s * 0.25, 0.2, 1.0]))
+        # the soles flat on the platform (its face runs through `plat`); for the calf raise only the balls of the feet, on its lower edge
+        spot = plat + np.array([s * 0.15 * c.S, 0, 0]) + fdir * 0.055
+        legs[sd] = dict(fam.sole_on(c, sd, spot, nrm, fdir), pole=np.array([s * 0.25, 0.2, 1.0]))
     back = (np.array([0, -0.48, 0.66]), np.array([0, math.sin(math.radians(62)), math.cos(math.radians(62))]))
     eq = [E("leg_press", (0, 0, 0), eid="lp"), E("leg_press_sled", plat + R45 * 0.0, eid="sled", dyn=True)]
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.3, -0.18, 0.48]), (0, 1, 0), (1, -0.5, 0),
@@ -1009,8 +1008,8 @@ def lying_leg_curl(c, t, L, row):
     k = L(5, 110)
 
     def lg(sd):
-        return dict(thigh=np.array([SIDES[sd] * 0.06, -1, -0.04]), knee=k, kbend=np.array([0, 0, 1]),
-                    fdir=np.array([0, -0.3, -1]))
+        th = np.array([SIDES[sd] * 0.06, -1, -0.04])
+        return dict(thigh=th, knee=k, kbend=np.array([0, 0, 1]), **fam.foot_of(th, (0, 0, 1), k, 12))
     arms = arm_ik(lambda D, Hp, c_, sd: fam.shoulder(D, Hp, c, sd) + np.array([SIDES[sd] * 0.09, 0.27 * c.S, -0.2 * c.S]), (-0.75, 0.65, 0),
                   (1, -0.35, 0.1), curl=0.9, fing=(0, 0.25, -1))
     if "band" in n and "ball" not in n:

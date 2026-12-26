@@ -362,6 +362,54 @@ def bench_eq(kind="flat", y=0.0, angle=0.0):
     return None
 
 
+def shin_rest(c):
+    """The cushion of an assistance machine: level under the shins of somebody who kneels on it, and it goes up and down with them."""
+    k = c.r.joint("lowerleg01.R")
+    return dict(kind="knee_pad", M=np.eye(4), id="kpad", shape={}, bone="lowerleg01.R", bone_level=True,
+                bone_pt=k * np.array([0, 1, 1]) + np.array([0, 0.050 * c.S, -0.12 * c.S]))
+
+
+def foot_of(thigh, kbend, knee, point=20.0):
+    """How the foot of a bent leg stands to its own shin: ankle about square, toes `point` degrees down.  A fixed direction in the room would run
+    through the line of the shin on the way and turn the foot over.  -> fdir, fup."""
+    th = unit(np.asarray(thigh, float))
+    b = np.asarray(kbend, float)
+    b = unit(b - th * float(b @ th))
+    a, p = math.radians(knee), math.radians(point)
+    s, n = th * math.cos(a) + b * math.sin(a), th * math.sin(a) - b * math.cos(a)      # the shin, and what its front looks at
+    return dict(fdir=unit(n * math.cos(p) + s * math.sin(p)), fup=unit(-s * math.cos(p) + n * math.sin(p)))
+
+
+def sole_on(c, sd, spot, n, f, turn=0.0):
+    """The foot flat on a plate: `spot` = where the ball of the foot stands on the surface, n = the way off the surface, f = the way of the
+    toes along it; turn = toes out (degrees).  -> the leg entries ankle, fdir, fup."""
+    n = unit(np.asarray(n, float))
+    f = np.asarray(f, float)
+    f = unit(f - n * float(f @ n))
+    if turn:
+        f = rot(n, -turn * SIDES[sd]) @ f
+    q = c.r.foot_rest[sd]
+    return dict(ankle=np.asarray(spot, float) - f * float(q["ball"][1] - q["ankle"][1]) + n * float(q["ankle"][2] + 0.003), fdir=f, fup=n)
+
+
+def shin_pads(angle, by=0.0, length=1.2):
+    """What holds the feet on a decline bench: a roller over each shin just above the foot, on an axle that an arm carries from the high end of
+    the bench."""
+    from .poses import seg
+
+    def mid(D, Hp, cx, sd):
+        a, k, h = (np.asarray(cx.J(D, Hp, f"{j}.{sd}"), float) for j in ("foot", "lowerleg01", "upperleg01"))
+        u = unit((k - a) * [0, 1, 1])
+        n = (h - k) * [0, 1, 1]
+        n = -unit(n - u * float(n @ u))
+        return a + u * 0.070 * cx.S + n * (0.036 * cx.S + 0.043)
+    end = lambda sd, o: (lambda pts, D, Hp, cx: mid(D, Hp, cx, sd) + X * SIDES[sd] * o)
+    high = np.array([0, by, 0.44]) + rx(angle) @ np.array([0, length / 2 + 0.02, -0.085])
+    return [seg("shinL", end("L", -0.075), end("L", 0.085), 0.043, "pad"), seg("shinR", end("R", -0.075), end("R", 0.085), 0.043, "pad"),
+            seg("shinaxle", end("L", 0.095), end("R", 0.095), 0.013, "frame"),
+            seg("shinarm", lambda pts, D, Hp, cx: (mid(D, Hp, cx, "L") + mid(D, Hp, cx, "R")) * 0.5, high, 0.021, "frame")]
+
+
 def supine_on_bench(c, kind="flat", angle=0.0, arms=None, hold_eq=(), legs="floor", extra_eq=(),
                     spine=(0, 0, 0), neck=(0, 0, 0), by=0.0, pel_extra=0.0, feet_y=None):
     """Lying on a bench (head toward -Y).  Flat / incline (back pad raised
@@ -407,7 +455,7 @@ def supine_on_bench(c, kind="flat", angle=0.0, arms=None, hold_eq=(), legs="floo
         lg = {sd: dict(thigh=np.array([SIDES[sd] * 0.1, 0.35, 0.95]), knee=85, kbend=np.array([0, 1, -0.4]))
               for sd in "LR"}
     eqs = [bench_eq(kind, by, angle)] if kind != "floor" else []
-    eqs += list(hold_eq) + list(extra_eq)
+    eqs += list(hold_eq) + list(extra_eq) + (shin_pads(angle, by) if legs == "decline" else [])
     return c.stand(lg, pz=pz, py=py, pel=(pitch, 0, 0), spine=spine, neck=neck, arms=arms, balance=None,
                    equip=eqs, reach=False, settle=sup, planted=("L", "R") if legs == "floor" else ())
 

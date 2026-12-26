@@ -34,7 +34,7 @@ bench-dip,Bench Dip,dip,"flat bench (hands behind) ; seated ; pronated, fingers 
 diamond-push-up,Diamond Push-up,push_up,"plank_hands ; pronated, hands together forming diamond under chest","{""grip"": ""pro""}",rep,ecc,,,end,triceps,mid_chest;front_delts;abs,missing,high
 barbell-squat,Barbell Squat,back_squat,"barbell (back rack) ; standing ; pronated, slightly wider than shoulder","{""grip"": ""pro""}",rep,ecc,"50,8",,end,quads,glutes;hamstrings;abs;lower_back,missing,high
 goblet-squat,Goblet Squat,goblet_squat,dumbbell single (vertical at chest) ; standing ; both hands cup top plate,{},rep,ecc,,,end,quads,glutes;hamstrings;abs,missing,high
-leg-press,Leg Press,leg_press,leg press ; machine seat ; seated ; none (hands on safety handles),{},rep,ecc,"86,12",,end,quads,glutes;hamstrings,missing,high
+leg-press,Leg Press,x54,leg press ; machine seat ; seated ; none (hands on safety handles),{},rep,ecc,"96,12",,end,quads,glutes;hamstrings,missing,high
 leg-extension,Leg Extension,leg_extension,leg_extension ; machine seat ; seated ; hands on side handles,{},rep,con,,,end,quads,,missing,high
 dumbbell-lunge,Dumbbell Lunge,forward_lunge,dumbbell pair ; lunge ; neutral (at sides),"{""grip"": ""neutral""}",rep,ecc,,,end,quads,glutes;hamstrings;calves,missing,high
 bulgarian-split-squat,Bulgarian Split Squat,bulgarian_split_squat,dumbbell pair ; flat bench (rear foot) ; split_stance ; neutral (at sides),"{""grip"": ""neutral""}",rep,ecc,,,end,quads,glutes;hamstrings,missing,high
@@ -78,7 +78,7 @@ push-press,Push Press,olympic,"barbell ; standing ; pronated, slightly wider tha
 band-lateral-raise,Band Lateral Raise,lateral_raise,band under feet ; standing ; neutral,"{""grip"": ""neutral""}",rep,con,,,end,side_delts,,ok,high
 standing-cable-curl,Standing Cable Curl,barbell_curl,"cable low pulley + straight bar ; standing ; supinated, shoulder-width","{""attach"": ""bar"", ""grip"": ""sup"", ""pulley"": ""low""}",rep,con,,,end,biceps,front_delts,ok,high
 spider-curl,Spider Curl,chest_supported,ez bar (or barbell) ; incline bench 45 ; prone ; supinated,"{""bench"": ""incline"", ""bench_angle"": 45, ""grip"": ""sup""}",rep,con,"90,16",,end,biceps,front_delts,wrong_exercise,high
-zottman-curl,Zottman Curl,db_curl,"dumbbell pair ; standing ; supinated up, pronated down","{""grip"": ""sup""}",rep,con,"15,8",,end,biceps,forearms,ok,medium
+zottman-curl,Zottman Curl,x54,"dumbbell pair ; standing ; supinated up, pronated down","{""grip"": ""sup"", ""slow"": 1.4}",cycle,even,"30,8",,0.2,biceps,forearms,ok,medium
 drag-curl,Drag Curl,barbell_curl,"barbell ; standing ; supinated, slightly narrower than shoulder","{""grip"": ""sup"", ""width"": ""close""}",rep,con,,,end,biceps,front_delts,wrong_motion,high
 high-cable-curl,High Cable Curl,barbell_curl,"cable high pulley x2 + d-handle (crossover, slightly above shoulder) ; standing ; supinated","{""attach"": ""d"", ""grip"": ""sup"", ""pulley"": ""high""}",rep,con,"15,8",,end,biceps,front_delts,wrong_exercise,high
 reverse-grip-triceps-pushdown,Reverse-Grip Triceps Pushdown,triceps_pushdown,"cable high pulley + straight bar ; standing ; supinated, shoulder-width","{""attach"": ""bar"", ""grip"": ""sup"", ""pulley"": ""high""}",rep,con,,,end,triceps,,ok,medium
@@ -90,7 +90,7 @@ jump-squat,Jump Squat,jump_squat,standing,{},rep,even,,,end,quads,glutes;hamstri
 pistol-squat,Pistol Squat,pistol_squat,"none (steps mention optional kettlebell at chest) ; standing ; none, arms forward (or kettlebell by horns)",{},rep,ecc,,,end,quads,glutes;hamstrings;abs,ok,medium
 sissy-squat,Sissy Squat,squat,none (hand on a support) ; standing ; one hand on support,{},rep,ecc,,,end,quads,abs,wrong_exercise,high
 sled-push,Sled Push,x54,sled ; standing ; neutral on vertical posts,"{""grip"": ""neutral""}",cycle,even,"78,8",,0.27,quads,glutes;hamstrings;calves;upper_back,ok,high
-leg-press-calf-raise,Leg Press Calf Raise,leg_press,leg press ; machine seat ; seated ; hands on handles,{},rep,ecc,"96,12",,end,calves,,wrong_motion,high
+leg-press-calf-raise,Leg Press Calf Raise,x54,leg press ; machine seat ; seated ; hands on handles,{},rep,con,"96,12",,end,calves,,wrong_motion,high
 donkey-calf-raise,Donkey Calf Raise,x54,step (or plate) + bench/machine to lean on ; step ; bent_over_hinge ; hands resting on support,{},rep,con,"85,8",,end,calves,,wrong_position,high
 step-up-with-knee-raise,Step-up with Knee Raise,x54,box ; box ; standing,{},rep,con,"74,8",,end,glutes,quads;hamstrings;abs,wrong_motion,high
 cable-pull-through,Cable Pull-through,cable_pull_through,"cable low pulley + rope ; standing ; neutral, rope between legs","{""attach"": ""rope"", ""grip"": ""neutral"", ""pulley"": ""low""}",rep,con,,,end,glutes,hamstrings;lower_back,ok,high
@@ -117,7 +117,7 @@ chest-and-shoulder-stretch,Chest and Shoulder Stretch,arm_stretch,wall or doorfr
 cross-body-shoulder-stretch,Cross-Body Shoulder Stretch,arm_stretch,standing ; other hand above elbow,{},hold,even,,,end,front_delts;rear_delts,upper_back,ok,high
 standing-toe-touch,Standing Toe Touch,standing_forward_bend,standing,{},hold,even,,,end,hamstrings,calves;upper_back,ok,high
 dynamic-chest-stretch,Dynamic Chest Stretch,x54,standing,{},rep,even,"20,10",,end,mid_chest,front_delts,wrong_motion,high
-shoulder-dislocates,Shoulder Dislocates,x54,pvc dowel ; standing ; pronated very wide,"{""grip"": ""pro"", ""width"": ""wide""}",cycle,even,"75,10",,0.5,front_delts;rear_delts,mid_chest;upper_back,wrong_implement,high
+shoulder-dislocates,Shoulder Dislocates,x54,pvc dowel ; standing ; pronated very wide,"{""grip"": ""pro"", ""width"": ""wide"", ""slow"": 2.0}",cycle,even,"75,10",,0.5,front_delts;rear_delts,mid_chest;upper_back,wrong_implement,high
 neck-stretch,Neck Stretch,standing_still,standing ; optional hand on head,"{""focus"": ""upper""}",hold,even,,,end,neck,,wrong_motion,high
 smith-machine-bench-press,Smith Machine Bench Press,bench_press,"smith ; flat bench ; supine ; pronated, slightly wider than shoulder","{""bench"": ""flat"", ""grip"": ""pro""}",rep,con,"38,24",,start,mid_chest;upper_chest;lower_chest,front_delts;triceps,ok,high
 smith-machine-incline-press,Smith Machine Incline Press,bench_press,"smith ; incline bench 30 ; supine ; pronated, slightly wider than shoulder","{""bench"": ""incline"", ""bench_angle"": 30, ""grip"": ""pro""}",rep,con,"38,26",,start,upper_chest;upper_chest,front_delts;triceps,ok,high
@@ -203,7 +203,7 @@ heel-touch,Heel Touch,crunch,mat ; supine ; arms straight at sides,{},alt,even,"
 jackknife-sit-up,Jackknife Sit-up,v_up,mat ; supine,{},rep,con,,,end,abs,quads,ok,high
 spider-crawl,Spider Crawl,x54,plank_hands ; pronated,"{""grip"": ""pro""}",alt,even,"70,12",,end,abs,front_delts;triceps;mid_chest,wrong_position,medium
 barbell-wrist-curl,Barbell Wrist Curl,x54,barbell + bench ; flat bench (forearms) ; kneeling ; supinated,"{""grip"": ""sup"", ""focus"": ""hands:0.56""}",rep,con,"58,18",,end,forearms,,wrong_position,medium
-wrist-roller,Wrist Roller,x54,wrist_roller (handle + rope + weight) ; standing ; pronated,"{""attach"": ""rope"", ""freeze"": ""L"", ""grip"": ""pro""}",cycle,con,"40,8",,0.5,forearms,front_delts,wrong_implement,high
+wrist-roller,Wrist Roller,x54,wrist_roller (handle + rope + weight) ; standing ; pronated,"{""attach"": ""rope"", ""freeze"": ""L"", ""grip"": ""pro"", ""slow"": 2.0}",cycle,even,"40,8",,0.5,forearms,front_delts,wrong_implement,high
 finger-curl,Finger Curl,x54,"barbell ; standing ; supinated, shoulder-width","{""grip"": ""sup"", ""focus"": ""hands:0.5""}",rep,con,"30,8",,end,forearms,,wrong_position,medium
 recumbent-bike,Recumbent Bike,x54,recumbent_bike ; machine seat (reclined with backrest) ; seated ; hands on side handles,{},cycle,even,"80,8",,0.0,quads;glutes;calves,,wrong_implement,high
 battle-ropes,Battle Ropes,battle_ropes,battle_rope ; standing ; neutral,"{""attach"": ""rope"", ""grip"": ""neutral""}",cycle,even,,,0.25,front_delts;side_delts;abs,upper_back;forearms,ok,high
@@ -278,7 +278,7 @@ chin-up,Chin-up,pull_up,"pull-up bar ; hanging ; hanging ; supinated, shoulder-w
 t-bar-row,T-Bar Row,tbar_row,landmine (t-bar) + v-bar handle ; bent_over_hinge ; neutral,"{""attach"": ""v"", ""grip"": ""neutral""}",rep,con,,,end,upper_back;lats,,ok,high
 close-grip-lat-pulldown,Close-Grip Lat Pulldown,lat_pulldown,"lat_pulldown + v-bar handle ; machine seat ; seated ; neutral, close","{""attach"": ""v"", ""grip"": ""neutral"", ""width"": ""close""}",rep,con,"108,8",,end,lats,biceps,ok,high
 straight-arm-pulldown,Straight-Arm Pulldown,straight_arm_pulldown,"cable high pulley + straight bar ; standing ; pronated, shoulder-width","{""attach"": ""bar"", ""grip"": ""pro"", ""pulley"": ""high""}",rep,con,,,end,lats,,ok,high
-back-extension,Back Extension,back_extension,hyperextension_bench (45 deg) ; hyperextension_bench ; prone ; arms crossed or hands by temples,{},rep,con,,,end,lower_back;upper_back,,ok,high
+back-extension,Back Extension,x54,hyperextension_bench (45 deg) ; hyperextension_bench ; prone ; arms crossed or hands by temples,{},rep,con,"84,8",,end,lower_back;upper_back,,ok,high
 inverted-row,Inverted Row,inverted_row,"barbell in rack ; floor (heels) ; supine ; pronated, slightly wider than shoulder","{""grip"": ""pro""}",rep,con,"-95,16",,end,upper_back;lats,,ok,high
 good-morning,Good Morning,good_morning,barbell (back rack) ; standing ; pronated on bar,"{""grip"": ""pro""}",rep,ecc,"50,8",,end,hamstrings,,ok,high
 sumo-deadlift,Sumo Deadlift,deadlift,"barbell ; bent_over_hinge ; pronated or mixed, shoulder-width inside the legs","{""grip"": ""pro""}",rep,con,"15,10",,start,glutes,lower_back;traps;forearms,wrong_camera,medium
@@ -299,9 +299,9 @@ side-plank,Side Plank,side_plank,mat ; side_plank ; forearm on floor,{},hold,eve
 ab-wheel-rollout,Ab Wheel Rollout,x54,ab_wheel ; kneeling ; pronated on wheel handles,"{""grip"": ""pro""}",rep,ecc,"80,10",,end,abs,,wrong_implement,high
 flutter-kicks,Flutter Kicks,x54,mat ; supine ; hands by sides or under hips,{},cycle,even,"74,14",,0.08,abs,,ok,high
 dead-bug,Dead Bug,dead_bug,mat ; supine,{},rep,even,,,end,abs,,ok,high
-rowing-machine,Rowing Machine,rower,rower ; machine seat (sliding) ; seated ; pronated on handle,"{""grip"": ""pro""}",rep,even,,,end,lats;upper_back;quads,,ok,high
+rowing-machine,Rowing Machine,x54,rower ; machine seat (sliding) ; seated ; pronated on handle,"{""grip"": ""pro"", ""slow"": 1.25}",cycle,even,"60,9",,0.44,lats;upper_back;quads,,ok,high
 elliptical-trainer,Elliptical Trainer,elliptical,elliptical ; elliptical pedals ; standing ; hands on moving handles,{},rep,even,,,end,quads;glutes;calves,,ok,medium
-stair-climber,Stair Climber,x54,stair_climber ; stair_climber ; standing ; light hold on rails,{},cycle,con,"60,8",,0.0,quads;glutes;calves,,wrong_implement,high
+stair-climber,Stair Climber,x54,stair_climber ; stair_climber ; standing ; light hold on rails,"{""slow"": 1.2}",cycle,con,"60,8",,0.0,quads;glutes;calves,,wrong_implement,high
 box-jump,Box Jump,x54,box ; standing,"{""slow"": 1.5}",cycle,even,"80,8",,0.29,quads,,ok,high
 farmers-walk,Farmer's Walk,x54,dumbbell pair ; standing ; neutral at sides,"{""grip"": ""neutral""}",cycle,even,"48,8",,0.30,quads;glutes;upper_back,,ok,high
 bayesian-cable-curl,Bayesian Cable Curl,x54,cable low pulley + d-handle ; split_stance ; supinated,"{""attach"": ""d"", ""freeze"": ""L"", ""grip"": ""sup"", ""pulley"": ""low""}",rep,con,"62,8",,end,biceps,forearms;front_delts,wrong_exercise,high
@@ -390,7 +390,7 @@ overhead-squat,Overhead Squat,overhead_squat,barbell ; standing ; pronated wide 
 pause-squat,Pause Squat,x54,barbell ; standing ; pronated,"{""grip"": ""pro"", ""slow"": 1.45}",cycle,ecc,"50,8",,0.31,quads;glutes,hamstrings;lower_back;abs,ok,high
 reverse-nordic,Reverse Nordic,glute_ham_raise,mat ; kneeling,{},rep,ecc,,,end,quads,abs,wrong_motion,high
 spanish-squat,Spanish Squat,x54,"band_mid (behind knees, anchored to post) ; standing",{},rep,ecc,"80,8",,end,quads,glutes,wrong_implement,high
-single-leg-leg-press,Single-Leg Leg Press,x54,leg press ; machine seat ; seated ; neutral handles,"{""grip"": ""neutral""}",rep,ecc,"88,16",,end,quads;glutes,hamstrings;adductors,wrong_sides,medium
+single-leg-leg-press,Single-Leg Leg Press,x54,leg press ; machine seat ; seated ; neutral handles,"{""grip"": ""neutral""}",rep,ecc,"70,10",,end,quads;glutes,hamstrings;adductors,wrong_sides,medium
 smith-machine-split-squat,Smith Machine Split Squat,split_squat,smith ; split_stance ; pronated,"{""grip"": ""pro""}",rep,ecc,"58,6",,end,quads;glutes,hamstrings;adductors,ok,high
 cossack-squat,Cossack Squat,cossack_squat,standing (very wide stance),{},rep,ecc,,,end,quads;adductors,glutes;hamstrings,wrong_motion,high
 bodyweight-lunge,Bodyweight Lunge,forward_lunge,standing,{},rep,ecc,,,end,quads;glutes,hamstrings;calves;adductors,ok,high
@@ -408,7 +408,7 @@ machine-hip-thrust,Machine Hip Thrust,x54,hip_thrust_machine ; machine seat ; su
 b-stance-hip-thrust,B-Stance Hip Thrust,hip_thrust,barbell ; flat bench (upper back) ; supine (bridge) ; pronated,"{""grip"": ""pro""}",rep,con,"60,24",,end,glutes,hamstrings;quads;abductors,wrong_position,medium
 smith-machine-hip-thrust,Smith Machine Hip Thrust,hip_thrust,smith ; flat bench ; flat bench (upper back) ; supine (bridge) ; pronated,"{""grip"": ""pro""}",rep,con,"16,28",,end,glutes,hamstrings;quads,wrong_implement,high
 kettlebell-sumo-deadlift,Kettlebell Sumo Deadlift,x54,kettlebell single ; standing (wide sumo stance) ; neutral (both hands on handle),"{""grip"": ""neutral""}",rep,con,"26,8",,start,glutes;adductors,quads;hamstrings;lower_back,wrong_implement,high
-45-degree-glute-hyperextension,45-Degree Glute Hyperextension,back_extension,hyperextension_45 ; hyperextension pad ; prone (45° bench) ; none (arms crossed),{},rep,con,,,end,glutes,hamstrings;lower_back,ok,high
+45-degree-glute-hyperextension,45-Degree Glute Hyperextension,x54,hyperextension_45 ; hyperextension pad ; prone (45° bench) ; none (arms crossed),{},rep,con,"84,8",,end,glutes,hamstrings;lower_back,ok,high
 deficit-reverse-lunge,Deficit Reverse Lunge,x54,dumbbell pair ; step ; step ; standing to lunge ; neutral,"{""grip"": ""neutral""}",rep,ecc,"78,8",,end,glutes;quads,hamstrings;adductors,wrong_implement,high
 seated-dumbbell-calf-raise,Seated Dumbbell Calf Raise,seated_calf_raise,dumbbell pair ; step ; flat bench ; seated ; neutral (dumbbells upright on knees),"{""grip"": ""neutral""}",rep,con,,,end,calves,,ok,high
 pogo-hops,Pogo Hops,x54,standing,{},cycle,even,"75,8",,.17,calves,quads,ok,high
@@ -584,7 +584,7 @@ band-single-arm-triceps-extension,Band Single-Arm Triceps Extension,x54,band_low
 mini-band-triceps-press,Mini Band Triceps Press,x54,mini band (between hands) ; standing ; neutral,"{""freeze"": ""L"", ""grip"": ""neutral""}",rep,con,"15,8",,end,triceps,,wrong_implement,medium
 cobra-triceps-extension,Cobra Triceps Extension,cobra,mat ; prone,{},rep,even,,,end,triceps,mid_chest;front_delts;lower_back,ok,high
 ring-dip,Ring Dip,dip,gymnastic_rings ; hanging (support) ; support on rings ; neutral turning forward,"{""grip"": ""neutral""}",rep,ecc,,,end,triceps;lower_chest,front_delts;abs,ok,medium
-assisted-dip,Assisted Dip,dip,assisted_dip machine ; assisted platform ; kneeling on pad ; neutral,"{""grip"": ""neutral""}",rep,ecc,,,end,triceps;lower_chest,front_delts,wrong_implement,medium
+assisted-dip,Assisted Dip,dip,assisted_dip machine ; assisted platform ; kneeling on pad ; neutral,"{""grip"": ""neutral""}",rep,ecc,"48,8",,end,triceps;lower_chest,front_delts,wrong_implement,medium
 dowel-triceps-stretch,Dowel Triceps Stretch,x54,pvc dowel ; standing ; neutral,"{""grip"": ""neutral""}",hold,even,"150,10",,end,triceps,lats,wrong_implement,high
 cable-wrist-curl,Cable Wrist Curl,wrist_curl,cable low pulley ; straight bar ; flat bench ; seated ; supinated,"{""attach"": ""bar"", ""grip"": ""sup"", ""pulley"": ""low"", ""focus"": ""hands:0.56""}",rep,con,"48,24",,end,forearms,,wrong_implement,high
 palms-down-barbell-wrist-curl,Palms-Down Barbell Wrist Curl,wrist_curl,barbell ; flat bench ; seated ; pronated,"{""grip"": ""pro"", ""focus"": ""hands:0.56""}",rep,con,"42,24",,end,forearms,,ok,medium
@@ -733,7 +733,7 @@ step-up,Step-up,x54,box ; standing,{},rep,con,"68,9",,end,quads;glutes,hamstring
 kneeling-squat,Kneeling Squat,squat,barbell;mat ; kneeling ; pronated on bar across upper back (or none),"{""grip"": ""pro""}",rep,ecc,"28,12",,end,glutes,hamstrings;abs,wrong_exercise,high
 balance-trainer-rear-glute-raise,Balance Trainer Rear Glute Raise,x54,balance trainer bosu;mat ; quadruped,{},rep,con,"85,10",,end,glutes,abs;front_delts,wrong_implement,high
 partner-banded-reverse-leg-raise,Partner Banded Reverse Leg Raise,x54,band;mat ; prone,{},rep,con,"78,11",,end,glutes,hamstrings;lower_back,wrong_motion,high
-box-drop,Box Drop,x54,box ; box ; standing,{},cycle,even,"78,8",,0.38,quads;glutes,calves;hamstrings,ok,high
+box-drop,Box Drop,x54,box ; box ; standing,"{""slow"": 1.35}",cycle,even,"78,8",,0.38,quads;glutes,calves;hamstrings,ok,high
 mini-band-standing-hip-extension,Mini Band Standing Hip Extension,x54,"mini band_ankles ; standing ; none, one hand on a wall/chair",{},rep,con,"-76,8",,end,glutes,hamstrings,wrong_implement,high
 straight-leg-kickback,Straight Leg Kickback,x54,mat ; quadruped,{},rep,con,"88,10",,end,glutes,hamstrings,ok,high
 suspension-glute-bridge,Suspension Glute Bridge,x54,"suspension straps trx;mat ; supine ; none, arms on the floor",{},rep,con,"80,10",,end,glutes;hamstrings,abs,wrong_position,high
@@ -958,7 +958,7 @@ high-depth-jump,High Depth Jump,x54,box ; box ; standing,"{""slow"": 1.7}",cycle
 2-box-depth-jump,2-Box Depth Jump,x54,box pair ; box ; standing,"{""slow"": 1.8}",cycle,even,"84,8",,0.285,quads;glutes,calves;hamstrings,wrong_exercise,high
 broad-depth-jump,Broad Depth Jump,x54,box ; box ; standing,{},cycle,even,"82,8",,0.28,glutes;quads,hamstrings;calves,wrong_exercise,high
 lateral-box-shuffle,Lateral Box Shuffle,x54f,box ; standing,"{""slow"": 1.15}",cycle,even,"8,6",,0.0,quads;glutes;calves,adductors,wrong_implement,high
-box-shuffle,Box Shuffle,x54f,box ; standing,"{""slow"": 1.15}",cycle,even,"8,6",,0.0,quads;glutes;calves,,wrong_implement,high
+box-shuffle,Box Shuffle,x54f,box ; standing,"{""slow"": 1.6}",cycle,even,"48,8",,0.0,quads;glutes;calves,,wrong_implement,high
 bulgarian-split-jump,Bulgarian Split Jump,bulgarian_split_squat,bench ; flat bench ; split_stance,{},rep,ecc,,,end,quads;glutes,calves;hamstrings;abs,wrong_motion,high
 dumbbell-bulgarian-split-jump,Dumbbell Bulgarian Split Jump,bulgarian_split_squat,dumbbell pair;bench ; flat bench ; split_stance ; neutral at sides,"{""grip"": ""neutral""}",rep,ecc,,,end,quads;glutes,calves;hamstrings;abs,wrong_motion,high
 barbell-bulgarian-split-jump,Barbell Bulgarian Split Jump,bulgarian_split_squat,"barbell;bench ; flat bench ; split_stance ; pronated, bar on back","{""grip"": ""pro""}",rep,ecc,"35,10",,end,quads;glutes,calves;hamstrings;abs,wrong_motion,high
