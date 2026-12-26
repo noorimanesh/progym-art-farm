@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "grip:gripL:85mm",
+  "pop:lowerarm01.L@0.90:23mm,lowerarm01.R@0.90:23mm"
+ ],
+ "grip_mm": 85.2,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.L@0.90:23mm",
+  "lowerarm01.R@0.90:23mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "start@0.00",
+ "pose_hash": "f701d6199b91e076",
+ "view": [
+  -52.0,
+  22.0
+ ],
+ "key": "incline-dumbbell-press",
+ "name_en": "Incline Dumbbell Press",
+ "template": "db_bench_press",
+ "gender": "m",
+ "seconds": 265.4,
+ "pose_seconds": 3.7,
+ "quality": 27,
+ "bytes": 83951,
+ "frames": 48,
+ "unique": 25
+}
