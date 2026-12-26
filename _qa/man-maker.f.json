@@ -1,0 +1,35 @@
+{
+ "issues": [
+  "grip:gripL:52mm",
+  "equip_floor:-16mm",
+  "twist:lowerarm01.L@0.90:66deg,lowerarm01.R@0.90:66deg"
+ ],
+ "grip_mm": 52.2,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.2,
+ "pops": [],
+ "twists": [
+  "lowerarm01.L@0.90:66deg",
+  "lowerarm01.R@0.90:66deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "0.32@0.32",
+ "pose_hash": "288ba67e007a9b34",
+ "bar_moved_mm": 42.0,
+ "view": [
+  75.0,
+  12.0
+ ],
+ "key": "man-maker",
+ "name_en": "Man Maker",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 559.7,
+ "pose_seconds": 16.2,
+ "quality": 27,
+ "bytes": 210910,
+ "frames": 125,
+ "unique": 125
+}

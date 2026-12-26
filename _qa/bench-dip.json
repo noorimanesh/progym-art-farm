@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -1.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "1921210651150198",
+ "view": [
+  75,
+  8
+ ],
+ "key": "bench-dip",
+ "name_en": "Bench Dip",
+ "template": "dip",
+ "gender": "m",
+ "seconds": 126.5,
+ "pose_seconds": 2.1,
+ "quality": 27,
+ "bytes": 84675,
+ "frames": 48,
+ "unique": 25
+}
