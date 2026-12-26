@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 236.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "0.25@0.25",
+ "pose_hash": "a9934b255831e56c",
+ "view": [
+  90,
+  7
+ ],
+ "key": "stationary-bike",
+ "name_en": "Stationary Bike",
+ "template": "bike",
+ "gender": "f",
+ "seconds": 287.6,
+ "pose_seconds": 3.5,
+ "quality": 27,
+ "bytes": 90759,
+ "frames": 48,
+ "unique": 48
+}

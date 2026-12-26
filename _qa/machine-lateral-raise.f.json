@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.4,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "8ae565588447945a",
+ "view": [
+  142.0,
+  16.0
+ ],
+ "key": "machine-lateral-raise",
+ "name_en": "Machine Lateral Raise",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 203.5,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 90717,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "aca6cc1fd750f7cb",
+ "line_moved_mm": 266.8,
+ "view": [
+  72.0,
+  26.0
+ ],
+ "key": "banded-glute-bridge",
+ "name_en": "Banded Glute Bridge",
+ "template": "glute_bridge",
+ "gender": "m",
+ "seconds": 280.7,
+ "pose_seconds": 8.1,
+ "quality": 27,
+ "bytes": 181137,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:71mm"
+ ],
+ "grip_mm": 71.1,
+ "feet": {
+  "L": {
+   "slide": 8.326672684688674e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 8.326672684688674e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "start@0.00",
+ "pose_hash": "7e48601cda230fb0",
+ "view": [
+  62.0,
+  10.0
+ ],
+ "key": "band-chest-press",
+ "name_en": "Band Chest Press",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 185.8,
+ "pose_seconds": 3.8,
+ "quality": 27,
+ "bytes": 81614,
+ "frames": 48,
+ "unique": 25
+}

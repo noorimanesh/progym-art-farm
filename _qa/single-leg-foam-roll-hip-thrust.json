@@ -1,0 +1,37 @@
+{
+ "issues": [
+  "pop:head@0.20:17mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 8.886119947416683e-13,
+   "gap_min": -7.550934672355653,
+   "gap_max": -7.550934672355653
+  }
+ },
+ "support_mm": 0.5,
+ "floor_mm": 128.6,
+ "pops": [
+  "head@0.20:17mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "e398f4a723784c91",
+ "view": [
+  80.0,
+  8.0
+ ],
+ "key": "single-leg-foam-roll-hip-thrust",
+ "name_en": "Single-Leg Foam Roll Hip Thrust",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 263.1,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 141104,
+ "frames": 48,
+ "unique": 25
+}
