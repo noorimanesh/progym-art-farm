@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:palmR:13mm"
+ ],
+ "grip_mm": 13.1,
+ "feet": {
+  "R": {
+   "slide": 2.482534153247273e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": -1.9004678055644038,
+   "gap_max": -1.9004678055644038
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -3.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "333d4a2db7d8187b",
+ "view": [
+  62.0,
+  14.0
+ ],
+ "key": "worlds-greatest-stretch",
+ "name_en": "World's Greatest Stretch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 228.5,
+ "pose_seconds": 3.7,
+ "quality": 27,
+ "bytes": 88845,
+ "frames": 48,
+ "unique": 25
+}

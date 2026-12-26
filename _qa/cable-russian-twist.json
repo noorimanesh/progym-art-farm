@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripR:84mm"
+ ],
+ "grip_mm": 83.6,
+ "feet": {},
+ "support_mm": 0.1,
+ "floor_mm": -1.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.84,
+ "thumb": "end@1.00",
+ "pose_hash": "a0782eea531c7c04",
+ "view": [
+  20,
+  8
+ ],
+ "key": "cable-russian-twist",
+ "name_en": "Cable Russian Twist",
+ "template": "russian_twist",
+ "gender": "m",
+ "seconds": 282.7,
+ "pose_seconds": 5.4,
+ "quality": 27,
+ "bytes": 153329,
+ "frames": 48,
+ "unique": 25
+}

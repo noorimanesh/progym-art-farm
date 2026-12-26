@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "frame:0.48"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.2,
+ "floor_mm": -2.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.48,
+ "thumb": "end@1.00",
+ "pose_hash": "0bb5698cdbf5cbe7",
+ "view": [
+  35.0,
+  12.0
+ ],
+ "key": "barbell-glute-bridge",
+ "name_en": "Barbell Glute Bridge",
+ "template": "glute_bridge",
+ "gender": "f",
+ "seconds": 261.3,
+ "pose_seconds": 7.3,
+ "quality": 27,
+ "bytes": 118493,
+ "frames": 48,
+ "unique": 25
+}
