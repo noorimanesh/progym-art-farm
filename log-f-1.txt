@@ -1,0 +1,28 @@
+[f] reverse-grip-triceps-pushdown 7.4s  {"pop": [1, 0.983, "root", 1], "amp": 0.33, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] tate-press 7.1s  {"pop": 0, "amp": 0.308, "rot": 0, "lost": [], "ej": 0}
+[f] close-grip-incline-push-up 8.5s  {"pop": 0, "amp": 0.412, "rot": 0, "lost": [], "ej": 0}
+[f] dumbbell-split-squat 9.8s  {"pop": [8, 0.435, "lowerleg01.R", 53], "amp": 0.23, "rot": 0, "lost": [], "ej": 0}
+[f] dumbbell-reverse-lunge 10.0s  {"pop": [0, 0.854, "toe1-1.R", 0], "amp": 0.885, "rot": 0, "lost": [], "ej": 0}
+[f] jump-squat 4.1s  {"pop": [0, 0.371, "foot.L", 0], "amp": 0.667, "rot": 0, "lost": [], "ej": 0}
+[f] pistol-squat 4.1s  {"pop": 0, "amp": 0.894, "rot": 0, "lost": [], "ej": 0}
+[f] sissy-squat 6.2s  {"pop": 0, "amp": 0.461, "rot": 0, "lost": [], "ej": 0}
+[f] sled-push 2.9s  {"pop": 0, "amp": 0.513, "rot": 0, "lost": [], "ej": 0}
+[f] leg-press-calf-raise 3.9s  {"pop": [1, 0.038, "root", 1], "amp": 0.009, "rot": [0, 0.038, "upperarm01.L", 0], "lost": [], "ej": 0}
+[f] donkey-calf-raise 2.9s  {"pop": 0, "amp": 0.143, "rot": 0, "lost": [], "ej": 0}
+[f] step-up-with-knee-raise 2.0s  {"pop": [23, 0.146, "toe1-1.L", 55], "amp": 1.115, "rot": [20, 0.75, "wrist.R", 66], "lost": [], "ej": 0}
+[f] cable-pull-through 6.3s  {"pop": [0, 0.067, "toe1-1.L", 0], "amp": 0.561, "rot": 0, "lost": [], "ej": 0}
+[f] cable-glute-kickback 17.7s  {"pop": [1, 0.897, "lowerleg01.L", 1], "amp": 0.239, "rot": [1, 0.309, "wrist.L", 4], "lost": [], "ej": 0}
+[f] donkey-kick 9.4s  {"pop": [0, 0.933, "finger3-3.L", 0], "amp": 1.075, "rot": [45, 0.804, "foot.R", 66], "lost": [], "ej": 0}
+[f] reverse-crunch 4.0s  {"pop": 0, "amp": 0.242, "rot": 0, "lost": [], "ej": 0}
+[f] sit-up 23.7s  {"pop": [0, 0.371, "foot.L", 0], "amp": 0.783, "rot": 0, "lost": [], "ej": 0}
+[f] decline-crunch 13.5s  {"pop": [1, 0.371, "lowerleg01.L", 1], "amp": 0.366, "rot": 0, "lost": [], "ej": 0}
+[f] pallof-press 5.8s  {"pop": [1, 0.804, "root", 1], "amp": 0.174, "rot": [0, 0.804, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] v-up 3.4s  {"pop": 0, "amp": 1.539, "rot": [1, 0.804, "foot.L", 6], "lost": [], "ej": 0}
+[f] hanging-pike 6.9s  {"pop": [0, 0.25, "wrist.L", 0], "amp": 1.888, "rot": 0, "lost": [], "ej": 0}
+[f] landmine-rotation 4.0s  {"pop": [0, 0.067, "foot.R", 0], "amp": 0.593, "rot": 0, "lost": [], "ej": 0}
+[f] medicine-ball-slam 5.3s  {"pop": [0, 0.5, "foot.L", 0], "amp": 1.626, "rot": 0, "lost": [], "ej": 0}
+[f] kettlebell-thruster 9.1s  {"pop": [0, 0.371, "toe1-1.L", 0], "amp": 1.115, "rot": 0, "lost": [], "ej": 0}
+[f] turkish-get-up 32.7s  {"pop": [38, 0.32, "lowerleg01.R", 48], "amp": 1.787, "rot": [23, 0.688, "foot.L", 38], "lost": [], "ej": 0}
+[f] power-clean 7.6s  {"pop": [17, 0.525, "finger3-3.L", 138], "amp": 1.141, "rot": [62, 0.674, "wrist.L", 164], "lost": [], "ej": 0}
+[f] cat-cow-stretch 2.6s  {"pop": [0, 0.146, "finger3-3.L", 0], "amp": 0.058, "rot": 0, "lost": [], "ej": 0}
+done 27 in 221s
