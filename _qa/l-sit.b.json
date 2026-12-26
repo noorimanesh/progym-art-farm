@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 995.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.75,
+ "thumb": "end@1.00",
+ "pose_hash": "f020f1ccb219175c",
+ "view": [
+  -10.0,
+  22.0
+ ],
+ "key": "l-sit",
+ "name_en": "L-Sit",
+ "template": "l_sit",
+ "gender": "m",
+ "seconds": 104.8,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 60973,
+ "frames": 48,
+ "unique": 25
+}
