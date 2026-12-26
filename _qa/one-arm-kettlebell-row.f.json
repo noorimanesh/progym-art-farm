@@ -1,0 +1,36 @@
+{
+ "issues": [
+  "grip:gripR:76mm"
+ ],
+ "grip_mm": 76.2,
+ "feet": {
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.93,
+ "thumb": "end@1.00",
+ "pose_hash": "da0291df19918e93",
+ "bar_moved_mm": 94.6,
+ "view": [
+  62.0,
+  10.0
+ ],
+ "key": "one-arm-kettlebell-row",
+ "name_en": "One-Arm Kettlebell Row",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 265.8,
+ "pose_seconds": 27.4,
+ "quality": 27,
+ "bytes": 105787,
+ "frames": 48,
+ "unique": 25
+}

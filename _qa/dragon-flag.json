@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": 373.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "end@1.00",
+ "pose_hash": "f517ee3cca1f0248",
+ "view": [
+  80,
+  8
+ ],
+ "key": "dragon-flag",
+ "name_en": "Dragon Flag",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 182.8,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 83504,
+ "frames": 48,
+ "unique": 25
+}

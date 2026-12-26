@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:39mm"
+ ],
+ "grip_mm": 38.6,
+ "feet": {
+  "L": {
+   "slide": 9.437916079723832e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.0103182026100663e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "5406cac8fe604864",
+ "view": [
+  20,
+  8
+ ],
+ "key": "cable-wood-chop",
+ "name_en": "Cable Wood Chop",
+ "template": "woodchop",
+ "gender": "f",
+ "seconds": 200.1,
+ "pose_seconds": 5.3,
+ "quality": 27,
+ "bytes": 119418,
+ "frames": 48,
+ "unique": 25
+}
