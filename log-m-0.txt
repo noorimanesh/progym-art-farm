@@ -1,0 +1,28 @@
+[m] wall-calf-stretch 6.8s  {"pop": [0, 0.5, "foot.L", 0], "amp": 0.083, "rot": [1, 0.25, "upperarm01.L", 3], "lost": [], "ej": 0}
+[m] inchworm 57.9s  {"pop": [42, 0.16, "finger3-3.L", 91], "amp": 1.542, "rot": [27, 0.16, "wrist.R", 34], "lost": [], "ej": 0}
+[m] bird-dog 16.4s  {"pop": [25, 0.103, "lowerarm01.L", 36], "amp": 0.823, "rot": [6, 0.103, "upperarm01.L", 8], "lost": [], "ej": 0}
+[m] hollow-body-hold 1.7s  {"pop": 0, "amp": 0.06, "rot": 0, "lost": [], "ej": 0}
+[m] plank-shoulder-tap 7.6s  {"pop": 0, "amp": 0.814, "rot": 0, "lost": [], "ej": 0}
+[m] bear-crawl 8.5s  {"pop": [48, 0.062, "finger3-3.R", 67], "amp": 0.222, "rot": [25, 0.062, "wrist.R", 30], "lost": [], "ej": 0}
+[m] wall-sit 1.6s  {"pop": [0, 0.75, "foot.L", 0], "amp": 0.218, "rot": 0, "lost": [], "ej": 0}
+[m] lateral-lunge 1.4s  {"pop": [0, 0.196, "foot.L", 0], "amp": 1.002, "rot": 0, "lost": [], "ej": 0}
+[m] curtsy-lunge 4.9s  {"pop": [0, 0.691, "foot.L", 0], "amp": 0.377, "rot": 0, "lost": [], "ej": 0}
+[m] fire-hydrant 4.6s  {"pop": [25, 0.103, "lowerarm01.L", 36], "amp": 0.567, "rot": [6, 0.103, "upperarm01.L", 8], "lost": [], "ej": 0}
+[m] clamshell 6.7s  {"pop": [0, 0.565, "foot.R", 0], "amp": 0.203, "rot": 0, "lost": [], "ej": 0}
+[m] glute-kickback-machine 2.7s  {"pop": 0, "amp": 0.821, "rot": 0, "lost": [], "ej": 0}
+[m] cable-hip-abduction 4.3s  {"pop": [9, 0.75, "foot.R", 98], "amp": 0.544, "rot": 0, "lost": [], "ej": [7, 0.75, "ankle_cuff", "ccuff", 91]}
+[m] frog-pump 1.8s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.321, "rot": 0, "lost": [], "ej": 0}
+[m] knee-push-up 2.6s  {"pop": [0, 0.933, "lowerleg01.R", 0], "amp": 0.4, "rot": 0, "lost": [], "ej": 0}
+[m] pike-push-up 2.6s  {"pop": [8, 0.25, "lowerarm01.L", 15], "amp": 0.246, "rot": [0, 0.25, "lowerarm02.L", 4], "lost": [], "ej": 0}
+[m] assisted-pull-up-machine 1.3s  {"pop": [0, 0.565, "finger3-3.L", 0], "amp": 0.478, "rot": 0, "lost": [], "ej": 0}
+[m] machine-lateral-raise 1.0s  {"pop": 0, "amp": 0.316, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-bent-over-row 3.1s  {"pop": [5, 0.067, "lowerarm01.L", 19], "amp": 0.588, "rot": [1, 0.067, "lowerarm02.R", 2], "lost": [], "ej": 0}
+[m] dead-hang 1.0s  {"pop": [1, 0.25, "root", 1], "amp": 0.141, "rot": 0, "lost": [], "ej": 0}
+[m] tibialis-raise 1.3s  {"pop": [2, 0.691, "lowerleg01.L", 4], "amp": 0.095, "rot": [0, 0.691, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] skater-jump 1.3s  {"pop": [7, 0.688, "foot.L", 58], "amp": 1.316, "rot": [2, 0.688, "foot.L", 20], "lost": [], "ej": 0}
+[m] shadow-boxing 2.0s  {"pop": [0, 0.292, "lowerleg01.R", 2], "amp": 0.583, "rot": 0, "lost": [], "ej": 0}
+[m] leg-swings 2.8s  {"pop": [0, 0.017, "lowerleg01.R", 1], "amp": 1.271, "rot": [0, 0.25, "foot.L", 1], "lost": [], "ej": 0}
+[m] cobra-stretch 1.3s  {"pop": [0, 0.038, "lowerarm01.L", 5], "amp": 0.53, "rot": [0, 0.038, "upperarm01.L", 2], "lost": [], "ej": 0}
+[m] downward-dog 14.7s  {"pop": [2, 0.983, "lowerarm01.L", 3], "amp": 0.037, "rot": [0, 0.983, "upperarm01.L", 1], "lost": [], "ej": 0}
+[m] pigeon-stretch 1.5s  {"pop": 0, "amp": 0.301, "rot": 0, "lost": [], "ej": 0}
+done 27 in 163s
