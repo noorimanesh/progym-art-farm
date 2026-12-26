@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "pop:lowerarm01.R@0.02:50mm,lowerarm01.L@0.07:29mm"
+ ],
+ "grip_mm": 4.6,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 446.4,
+ "pops": [
+  "lowerarm01.R@0.02:50mm",
+  "lowerarm01.L@0.07:29mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.72,
+ "thumb": "end@1.00",
+ "pose_hash": "1c9dfafef59d951f",
+ "view": [
+  -135.0,
+  8.0
+ ],
+ "key": "archer-pull-up",
+ "name_en": "Archer Pull-up",
+ "template": "pull_up",
+ "gender": "m",
+ "seconds": 146.3,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 68170,
+ "frames": 48,
+ "unique": 25
+}

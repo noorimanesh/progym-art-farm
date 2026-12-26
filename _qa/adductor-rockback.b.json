@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 3.3422138886441676e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "d10c93cea520cf7e",
+ "view": [
+  -105.0,
+  22.0
+ ],
+ "key": "adductor-rockback",
+ "name_en": "Adductor Rockback",
+ "template": "child_pose",
+ "gender": "m",
+ "seconds": 285.8,
+ "pose_seconds": 3.0,
+ "quality": 27,
+ "bytes": 143652,
+ "frames": 48,
+ "unique": 25
+}

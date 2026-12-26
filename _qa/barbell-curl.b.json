@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:47mm"
+ ],
+ "grip_mm": 47.3,
+ "feet": {
+  "L": {
+   "slide": 7.47341745035227e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 7.47341745035227e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "9dae46e0cba28614",
+ "bar_moved_mm": 47.3,
+ "view": [
+  -25.0,
+  8.0
+ ],
+ "key": "barbell-curl",
+ "name_en": "Barbell Curl",
+ "template": "barbell_curl",
+ "gender": "m",
+ "seconds": 254.3,
+ "pose_seconds": 7.8,
+ "quality": 27,
+ "bytes": 113373,
+ "frames": 48,
+ "unique": 25
+}

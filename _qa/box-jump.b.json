@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.29@0.29",
+ "pose_hash": "254af5327b5bc61c",
+ "view": [
+  -20.0,
+  8.0
+ ],
+ "key": "box-jump",
+ "name_en": "Box Jump",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 420.9,
+ "pose_seconds": 4.8,
+ "quality": 27,
+ "bytes": 147671,
+ "frames": 72,
+ "unique": 72
+}
