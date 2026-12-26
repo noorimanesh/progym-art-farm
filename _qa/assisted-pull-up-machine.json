@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 731.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.62,
+ "thumb": "end@1.00",
+ "pose_hash": "d2ca21fb9f97056c",
+ "view": [
+  36,
+  10
+ ],
+ "key": "assisted-pull-up-machine",
+ "name_en": "Assisted Pull-up Machine",
+ "template": "assisted_pull_up",
+ "gender": "m",
+ "seconds": 161.8,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 68610,
+ "frames": 48,
+ "unique": 25
+}

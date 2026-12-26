@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 0.0846925247363581,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.138957433402538
+  },
+  "L": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": -1.881570339202881,
+   "gap_max": -1.881570339202881
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "d97000d043eefa7a",
+ "view": [
+  58.0,
+  6.0
+ ],
+ "key": "smith-machine-split-squat",
+ "name_en": "Smith Machine Split Squat",
+ "template": "split_squat",
+ "gender": "f",
+ "seconds": 205.0,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 93968,
+ "frames": 48,
+ "unique": 25
+}
