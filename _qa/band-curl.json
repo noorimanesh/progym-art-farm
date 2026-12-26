@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "5f4837f0ce1bf130",
+ "view": [
+  55,
+  8
+ ],
+ "key": "band-curl",
+ "name_en": "Band Curl",
+ "template": "db_curl",
+ "gender": "m",
+ "seconds": 166.8,
+ "pose_seconds": 3.7,
+ "quality": 27,
+ "bytes": 84103,
+ "frames": 48,
+ "unique": 25
+}
