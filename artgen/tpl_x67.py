@@ -1922,3 +1922,38 @@ def plank_surrender(c, t, L, row):
         return spec, eq, ex
     fr.build = build
     return fr
+
+
+# ================================================================== a band over the back
+@x("band-push-up")
+def band_push_up(c, t, L, row):
+    """A band across the upper back and over the outside of both shoulders, its ends pinned under the palms: a full push-up against it."""
+    r = c.r
+    if not hasattr(c, "_strap_pts"):
+        v, J = r.verts, r.joint
+        z = c.z_neck - 0.105 * c.S
+        m = (np.abs(v[:, 2] - z) < 0.012) & (np.abs(np.abs(v[:, 0]) - 0.115 * c.S) < 0.016)
+        blade = np.array([0.115 * c.S, float(v[m, 1].min()) - 0.013, z])
+        out = {}
+        for sd in "LR":
+            j, d = J(f"upperarm01.{sd}"), unit(np.array([SIDES[sd] * 0.80, -0.62, 0.10]))
+            near = np.linalg.norm(v - j, axis=1) < 0.085 * c.S
+            q = v[near]
+            out[sd] = q[int(np.argmax((q - j) @ d))] + d * 0.012
+        j = J("upperarm01.R")
+        q = v[np.linalg.norm(v - j, axis=1) < 0.10 * c.S] - j
+        wide = max(float((q @ unit(np.array([math.cos(a), 0.0, math.sin(a)]))).max()) for a in (0.2, 0.5, 0.8))      # from the joint to the outside of the shoulder
+        c._strap_pts = (blade, out, wide + 0.024)
+    blade, out, wide = c._strap_pts
+    fr = fam.plank(c, down=L(0.0, 1.0), equip=[E("mat", (0, -0.4, 0), eid="mat")], neck=(-10, 0, 0), hands_on=True)
+
+    def band(spec, eq, ex):
+        back = lambda sd: (lambda pts, D, Hp, cx: c.bp(D, Hp, "spine01", blade * np.array([SIDES[sd], 1, 1])))
+        over = lambda sd: (lambda pts, D, Hp, cx: c.bp(D, Hp, f"upperarm01.{sd}", out[sd]))
+        palm = lambda sd: (lambda pts, D, Hp, cx: np.asarray(pts["grip" + sd], float) + np.array([SIDES[sd] * 0.030, -0.01, -0.02]))
+        s = []
+        edge = lambda sd: (lambda pts, D, Hp, cx: np.asarray(Hp[r.bi(f"upperarm01.{sd}")], float) + np.array([SIDES[sd] * wide, -0.012, -0.004]))
+        for sd in "LR":
+            s += [seg(f"bandA{sd}", palm(sd), edge(sd), 0.009, "band"), seg(f"bandE{sd}", edge(sd), over(sd), 0.009, "band"), seg(f"bandB{sd}", over(sd), back(sd), 0.009, "band")]
+        return s + [seg("bandC", back("L"), back("R"), 0.009, "band")]
+    return _with_eq(fr, band)
