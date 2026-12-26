@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.1,
+ "floor_mm": 8.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "91a0cad5f094817c",
+ "view": [
+  70,
+  6
+ ],
+ "key": "tibialis-raise",
+ "name_en": "Tibialis Raise",
+ "template": "calf_raise",
+ "gender": "f",
+ "seconds": 171.8,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 46313,
+ "frames": 48,
+ "unique": 25
+}

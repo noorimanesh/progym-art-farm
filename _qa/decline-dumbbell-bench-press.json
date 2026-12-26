@@ -1,0 +1,33 @@
+{
+ "issues": [
+  "grip:gripL:87mm",
+  "pop:lowerarm01.L@0.90:17mm,lowerarm01.R@0.90:17mm"
+ ],
+ "grip_mm": 87.5,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": 333.1,
+ "pops": [
+  "lowerarm01.L@0.90:17mm",
+  "lowerarm01.R@0.90:17mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.76,
+ "thumb": "start@0.00",
+ "pose_hash": "e15b14e87bc5ebca",
+ "view": [
+  80.0,
+  16.0
+ ],
+ "key": "decline-dumbbell-bench-press",
+ "name_en": "Decline Dumbbell Bench Press",
+ "template": "db_bench_press",
+ "gender": "m",
+ "seconds": 281.2,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 91406,
+ "frames": 48,
+ "unique": 25
+}

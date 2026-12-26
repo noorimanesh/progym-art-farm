@@ -1,0 +1,31 @@
+{
+ "issues": [
+  "pop:lowerarm01.R@0.75:40mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.4,
+ "floor_mm": -2.4,
+ "pops": [
+  "lowerarm01.R@0.75:40mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.61,
+ "thumb": "0.5@0.50",
+ "pose_hash": "328cf8c2500db335",
+ "view": [
+  55.0,
+  12.0
+ ],
+ "key": "partner-leg-toss-windshields",
+ "name_en": "Partner Leg Toss Windshields",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 238.6,
+ "pose_seconds": 6.1,
+ "quality": 27,
+ "bytes": 155399,
+ "frames": 48,
+ "unique": 25
+}
