@@ -1,0 +1,57 @@
+[m] belt-squat 7.3s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.413, "rot": 0, "lost": [], "ej": 0}
+<m> belt-squat {"arm": {}, "line": [[120, 35, 1.0, "darksteel"], [52, 22, 1.0, "strap"]], "bar": [], "solid": []}
+[m] safety-bar-squat 5.3s  {"pop": [0, 0.017, "foot.L", 0], "amp": 0.533, "rot": 0, "lost": [], "ej": 0}
+<m> safety-bar-squat {"arm": {}, "line": [], "bar": [], "solid": [[13, 1, 0.63, "ssb", "spine01"], [12, 2, 0.75, "ssb", "neck01"]]}
+[m] heel-elevated-goblet-squat 9.2s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.642, "rot": 0, "lost": [], "ej": 0}
+<m> heel-elevated-goblet-squat {"arm": {}, "line": [], "bar": [], "solid": [[6, 3, 0.0, "plate_held", "foot.L"], [6, 3, 0.0, "plate_held", "foot.R"]]}
+[m] zercher-squat 4.4s  {"pop": 0, "amp": 0.653, "rot": 0, "lost": [], "ej": 0}
+<m> zercher-squat {"arm": {}, "line": [], "bar": [], "solid": [[10, 3, 0.0, "barbell", "lowerarm01.L"], [10, 2, 0.0, "barbell", "lowerarm01.R"], [8, 3, 0.0, "barbell", "upperarm02.L"], [8, 3, 0.0, "barbell", "upperarm02.R"]]}
+[m] overhead-squat 7.8s  {"pop": [0, 0.962, "foot.L", 0], "amp": 0.466, "rot": [2, 0.25, "wrist.L", 2], "lost": [], "ej": 0}
+<m> overhead-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] pause-squat 59.7s  {"pop": [1, 0.457, "lowerleg01.L", 1], "amp": 0.598, "rot": [0, 0.457, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> pause-squat {"arm": {"L": [0.002, 2, 0.0, "lowerarm01.L", "spine02"], "R": [0.002, 2, 0.83, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] reverse-nordic 3.9s  {"pop": 0, "amp": 0.894, "rot": 0, "lost": [], "ej": 0}
+<m> reverse-nordic {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] spanish-squat 7.8s  {"pop": [0, 0.196, "foot.L", 0], "amp": 0.652, "rot": 0, "lost": [], "ej": [9, 0.691, "_seg:band", "bandB", 26]}
+<m> spanish-squat {"arm": {}, "line": [[80, 37, 0.96, "band"]], "bar": [], "solid": []}
+[m] single-leg-leg-press 6.4s  {"pop": [2, 0.962, "root", 2], "amp": 0.234, "rot": [0, 0.962, "wrist.L", 0], "lost": [], "ej": 0}
+<m> single-leg-leg-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-split-squat 20.4s  {"pop": [0, 0.103, "toe1-1.R", 0], "amp": 0.284, "rot": 0, "lost": [], "ej": 0}
+<m> smith-machine-split-squat {"arm": {"L": [0.002, 2, 0.0, "lowerarm01.L", "spine02"], "R": [0.002, 2, 0.0, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] cossack-squat 3.9s  {"pop": 0, "amp": 0.786, "rot": 0, "lost": [], "ej": 0}
+<m> cossack-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] bodyweight-lunge 17.2s  {"pop": 0, "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+<m> bodyweight-lunge {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] broad-jump 11.0s  {"pop": [0, 0.521, "foot.L", 0], "amp": 2.183, "rot": 0, "lost": [], "ej": 0}
+<m> broad-jump {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] tuck-jump 5.5s  {"pop": 0, "amp": 1.517, "rot": [5, 0.333, "upperleg01.L", 10], "lost": [], "ej": 0}
+<m> tuck-jump {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] copenhagen-plank 16.5s  {"pop": [5, 0.067, "foot.R", 6], "amp": 0.124, "rot": [0, 0.067, "upperleg01.R", 1], "lost": [], "ej": 0}
+<m> copenhagen-plank {"arm": {}, "line": [], "bar": [], "solid": [[19, 13, 0.0, "bench", "foot.L"], [13, 8, 0.0, "bench", "toe1-1.L"]]}
+[m] suspension-pistol-squat 6.3s  {"pop": [0, 0.067, "foot.R", 0], "amp": 0.737, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-pistol-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-reverse-lunge 18.5s  {"pop": [0, 0.038, "toe1-1.R", 0], "amp": 0.7, "rot": 0, "lost": [], "ej": 0}
+<m> smith-machine-reverse-lunge {"arm": {"L": [0.002, 2, 0.0, "lowerarm01.L", "spine02"], "R": [0.002, 2, 0.0, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] band-leg-curl 16.7s  {"pop": 0, "amp": 0.746, "rot": [0, 0.691, "upperleg01.R", 0], "lost": [], "ej": 0}
+<m> band-leg-curl {"arm": {"L": [0.011, 6, 0.5, "finger1-3.L", "head"], "R": [0.056, 14, 0.0, "finger1-3.R", "head"]}, "line": [[140, 31, 0.93, "band"]], "bar": [], "solid": []}
+[m] single-leg-romanian-deadlift 8.7s  {"pop": [0, 0.017, "foot.R", 0], "amp": 1.009, "rot": 0, "lost": [], "ej": 0}
+<m> single-leg-romanian-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-deadlift 10.5s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.821, "rot": 0, "lost": [], "ej": 0}
+<m> kettlebell-deadlift {"arm": {"L": [0.013, 28, 0.0, "lowerarm01.L", "upperleg02.L"], "R": [0.013, 28, 0.0, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] suspension-hamstring-curl 13.0s  {"pop": 0, "amp": 0.43, "rot": 0, "lost": [], "ej": [1, 0.146, "_seg:strap", "cr00_13", 36]}
+<m> suspension-hamstring-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-hip-thrust 9.1s  {"pop": [5, 0.103, "head", 17], "amp": 0.237, "rot": [0, 0.103, "upperarm01.L", 1], "lost": [], "ej": 0}
+<m> dumbbell-hip-thrust {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] machine-hip-thrust 7.1s  {"pop": [8, 0.038, "lowerarm01.L", 11], "amp": 0.232, "rot": [0, 0.038, "lowerarm02.L", 1], "lost": [], "ej": 0}
+<m> machine-hip-thrust {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] b-stance-hip-thrust 9.4s  {"pop": [9, 0.038, "lowerarm01.L", 11], "amp": 0.233, "rot": [1, 0.25, "upperleg01.L", 4], "lost": [], "ej": 0}
+<m> b-stance-hip-thrust {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-hip-thrust 10.2s  {"pop": [9, 0.038, "lowerarm01.L", 11], "amp": 0.234, "rot": [0, 0.038, "upperarm01.L", 1], "lost": [], "ej": 0}
+<m> smith-machine-hip-thrust {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-sumo-deadlift 15.2s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.657, "rot": 0, "lost": [], "ej": 0}
+<m> kettlebell-sumo-deadlift {"arm": {"L": [0.022, 26, 0.0, "lowerarm01.L", "upperleg02.L"], "R": [0.022, 26, 0.0, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] 45-degree-glute-hyperextension 17.3s  {"pop": [0, 0.75, "lowerleg01.L", 0], "amp": 0.793, "rot": [0, 0.435, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> 45-degree-glute-hyperextension {"arm": {}, "line": [], "bar": [], "solid": [[23, 8, 0.0, "roman_chair", "spine04"], [12, 6, 0.0, "roman_chair", "upperleg02.L"], [12, 6, 0.0, "roman_chair", "upperleg02.R"], [11, 5, 0.0, "roman_chair", "lowerarm01.L"], [11, 5, 0.0, "roman_chair", "lowerarm01.R"], [9, 2, 0.0, "roman_chair", "spine03"]]}
+[m] deficit-reverse-lunge 6.9s  {"pop": [0, 0.25, "foot.R", 0], "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+<m> deficit-reverse-lunge {"arm": {}, "line": [], "bar": [], "solid": []}
+done 28 in 335s
