@@ -495,11 +495,18 @@ def side_lunge(c, t, L, row):
     back to the middle."""
     k = L(0.0, 1.0)
     st, dn = _ez(0.0, 0.62, k), _ez(0.18, 1.0, k)
-    w = c.hw * 3.0 + 0.20
     x0 = c.hw * 0.42
-    legs = {"L": c.foot(-x0, 0, 10), "R": c.foot(x0 + (w - 2 * x0) * st, 0, 10 + 6 * st, z=0.09 * math.sin(math.pi * st))}
-    px = (w - 2 * x0) * (0.10 * st + 0.62 * dn)
-    fr = c.stand(legs, pz=c.pz * (0.985 - 0.395 * dn), px=px, py=-0.10 * dn, pel=(3 + 30 * dn, -3 * dn, 0), neck=(-14 * dn, 0, 0), arms=None if "ball" in row["key"] else _clasp(c, 0.20), hold="medball" if "ball" in row["key"] else "none", balance=None, reach=False,
+    dm = c.r.dims["L"]
+    h0 = c.r.joint("upperleg01.L")
+    low = c.pz * 0.590                                                   # the hips at the bottom
+    # so wide that the leg that stays is straight when the hips are down
+    dz = low + float((h0 - c.r.pc_rest)[2]) - float(c.r.foot_rest["L"]["ankle"][2])
+    side = math.sqrt(max(0.05, (0.985 * (dm["T1"] + dm["T2"])) ** 2 - dz ** 2 - (0.10 * c.S) ** 2))
+    pb = -x0 + side + float(abs(h0[0])) - 0.02                           # the middle of the hips at the bottom
+    w = (pb + x0) / 0.70 + 0.02
+    legs = {"L": c.foot(-x0, 0, 10), "R": c.foot(-x0 + 2 * x0 + (w - 2 * x0) * st, 0, 10 + 8 * st, z=0.09 * math.sin(math.pi * st))}
+    px = pb * (0.12 * st + 0.88 * dn)
+    fr = c.stand(legs, pz=c.pz * 0.985 + (low - c.pz * 0.985) * dn, level=True, px=px, py=-0.10 * dn, pel=(3 + 30 * dn, -3 * dn, 0), neck=(-14 * dn, 0, 0), arms=None if "ball" in row["key"] else _clasp(c, 0.20), hold="medball" if "ball" in row["key"] else "none", balance=None, reach=False,
                  planted=("L",) if 0.02 < st < 0.98 else ("L", "R"))
     return fr
 
@@ -1008,7 +1015,7 @@ def hip_circles(c, t, L, row):
     legs = c.feet(w=c.hw * 1.55, toe=10)
     n = 0.50 * c.S
     pitch, roll = -math.degrees(math.asin(dy / n)) * 1.0, -math.degrees(math.asin(dx / n)) * 1.0
-    return c.stand(legs, pz=c.pz * 0.952, px=dx, py=dy - 0.01, pel=(pitch * 0.62 + 2, roll * 0.62, 0), spine=(pitch * 0.34, roll * 0.34, 0), neck=(-pitch * 0.8, -roll * 0.8, 0), hold="hips", balance=None, reach=False)
+    return c.stand(legs, pz=c.pz * 0.972, px=dx, py=dy - 0.01, pel=(pitch * 0.62 + 2, roll * 0.62, 0), spine=(pitch * 0.34, roll * 0.34, 0), neck=(-pitch * 0.8, -roll * 0.8, 0), hold="hips", balance=None, reach=False)
 
 
 @x("balance-trainer-sumo-squat-jump")
@@ -1061,10 +1068,11 @@ def row_squat(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         s = SIDES[sd]
         sh = fam.shoulder(D, Hp, c, sd)
-        a = sh + unit(pul + X * s * 0.05 - sh) * c.Lh * 0.975
+        w = unit(pul + X * s * 0.05 - sh)
+        a = sh + w * c.out(0.0, D[c.r.bi("spine01")].T @ w)
         b = c.lmk(D, Hp, "chest") + np.array([s * 0.045, 0.085, -0.150]) * c.S
         return a + (b - a) * pull
-    arms = arm_ik(tgt, (0, 0, 1), (0.45, -0.7, -0.9), curl=0.9)
+    arms = arm_ik(tgt, (0, 0, 1), (0.45, -0.7, -0.9), curl=0.9, free=False)
     fr = c.stand(c.feet(w=c.hw * 1.25, toe=12), hk=0.56 + 0.425 * st, pel=(30 - 28 * st, 0, 0), neck=(-14 * (1 - st), 0, 0), arms=arms, balance="com")
     return _with_eq(fr, kit.cable_kit(pul, "v", eid="c"))
 
@@ -1163,7 +1171,8 @@ def landmine_thruster(c, t, L, row):
 @x("treadmill")
 def treadmill_walk(c, t, L, row):
     """A brisk walk on the raised belt, tall, arms swinging, from heel to toe (cycle)."""
-    fr = REG["treadmill_run"].fn(c, t, L, dict(row, name_en="Brisk Walking", equipment="standing"))
+    from .tpl_x67 import brisk_walking
+    fr = brisk_walking(c, t, L, row)
     b0 = fr.build
     z = 0.105
 

@@ -292,7 +292,7 @@ def _band_press(c, t, L, zpost, up, one=False):
         s = SIDES[sd]
         sh = fam.shoulder(D, Hp, c, sd)
         a = sh + R0 @ (np.array([s * 0.085, 0.10, -0.125]) * c.S)
-        b = sh + unit(np.array([-s * (0.17 if not one else 0.10), 1.0, up])) * c.Lh * 0.955
+        b = sh + unit(np.array([-s * (0.17 if not one else 0.10), 1.0, up])) * c.Lh * 0.985
         return a + (b - a) * k + Z * 0.0
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: np.array([-SIDES[sd] * 1.0, 0.0, 0.25]), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.9, -0.8, -0.55]), curl=0.88, sides="R" if one else "LR")
     if one:
@@ -488,6 +488,11 @@ def ball_rollout(c, t, L, row):
 
 @x("high-butt-bear-crawl")
 def high_crawl(c, t, L, row):
+    dp = fam.tune(c, ("high_crawl",), lambda x: _high_crawl(c, 0.0, L, row, x), 0.0, 30.0, target=0.985, measure=lambda p: max(fam.arm_share(p, c, "L"), fam.arm_share(p, c, "R")))
+    return _high_crawl(c, t, L, row, dp)                                 # (dp: degrees less head-down, until the arms are straight)
+
+
+def _high_crawl(c, t, L, row, _dp):
     """Hands and feet on the floor, hips high like an upside-down V, knees nearly straight: the right hand and the left foot step
     together, then the other two (cycle, on the spot)."""
     d = 0.085 * c.S
@@ -505,7 +510,7 @@ def high_crawl(c, t, L, row):
     for sd in "LR":
         arms.update(arm_ik(lambda D, Hp, c_, s, o=H_[sd]: np.array([SIDES[s] * c.sw * 0.55, hy + o[0], 0.004 + o[1]]), (-1, 0.1, 0), (0.5, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0), sides=sd))
     legs = {sd: dict(ball=np.array([SIDES[sd] * 0.11 * c.S, fy + F_[sd][0], SOLE + F_[sd][1]]), yaw=0, heel=30, pole=np.array([0, 1, -0.1])) for sd in "LR"}
-    return c.stand(legs, pz=0.872 * c.S, py=-0.17 * c.S, pel=(134, 0, 0), neck=(-4, 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.1)], planted=())
+    return c.stand(legs, pz=0.872 * c.S, py=-0.17 * c.S, pel=(134 - _dp, 0, 0), neck=(-4, 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.1)], planted=())
 
 
 @x("quadruped-plank-with-leg-extensions")
@@ -534,12 +539,16 @@ def hover_leg_ext(c, t, L, row):
 
 @x("balance-trainer-bird-dog")
 def dome_birddog(c, t, L, row):
+    return _dome_birddog(c, t, L, row, fam.tune(c, ("dome_birddog",), lambda x: _dome_birddog(c, 0.0, lambda a, b: a, row, x), -0.02, 0.16, target=0.98))
+
+
+def _dome_birddog(c, t, L, row, _up):
     """Kneeling on the dome with the hands on the floor: the right arm and the left leg reach out in one line."""
     r, k, top = c.r, L(0.0, 1.0), 0.215
     pz = r.dims["R"]["T1"] + top + 0.05
     sh_r = r.joint("upperarm01.R")
     d = float(np.linalg.norm((sh_r - r.pc_rest)[[1, 2]]))
-    sz = c.straight(k=0.97)
+    sz = c.straight(k=0.97) + _up
     pitch = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (sz - pz) / d))))
     hy = float((body_rot(pitch, 0, 0) @ (sh_r - r.pc_rest))[1]) + 0.02
 
@@ -1332,7 +1341,7 @@ def susp_glute_bridge(c, t, L, row):
     k = L(0.0, 1.0)
     a = np.array([0, 0.98 * c.S, 2.4])
     hz = 0.34
-    legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.10, 0.52 * c.S, hz + 0.05]), fdir=np.array([0, 0.45, 1]), fup=np.array([0, -1, 0.4]), pole=np.array([0, -0.05, 1])) for sd in "LR"}
+    legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.10, 0.66 * c.S, hz + 0.05]), fdir=np.array([0, 0.45, 1]), fup=np.array([0, -1, 0.4]), pole=np.array([0, -0.05, 1])) for sd in "LR"}
     st = []
     for sd in "LR":
         s = SIDES[sd]

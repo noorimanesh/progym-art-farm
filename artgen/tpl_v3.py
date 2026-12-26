@@ -143,10 +143,9 @@ def cable_row(c, t, L, row):
 
     def tgt(D, Hp, c_, sd):
         m = fam.sh_mid(D, Hp, c)
-        sh = fam.shoulder(D, Hp, c, sd)
         lat = X * SIDES[sd] * ((gw / 2 if attach != "v" else 0.053) if not single else 0.1)
-        # arms long in front (within reach of the shoulder), handle pulled to the stomach
-        far = fam.within(c, sh, (m + lat + unit(np.array([0, 1, -0.32])) * c.Lh * 0.97) - sh, 0.93)
+        # straight arms in front, handle pulled to the stomach
+        far = m + lat + unit(np.array([0, 1, -0.32])) * c.Lh * 0.97
         near = c.lmk(D, Hp, "chest") - Z * (0.13 if attach != "bar" else 0.07) + Y * 0.07 + lat
         return far * (1 - L(0, 1)) + near * L(0, 1)
     thumb = (0, 0, 1) if attach in ("v", "d") else None
@@ -413,7 +412,7 @@ def keyed_stand(c, kv, equip=(), arms=None):
     fr = c.stand(legs, pz=float(kv["pz"]), py=float(kv.get("py", 0.0)), px=float(kv.get("px", 0.0)),
                  pel=(float(kv["pitch"]), 0, 0),
                  neck=(float(kv.get("neck", 0.0)), 0, 0), spine=(float(kv.get("spine", 0.0)), 0, 0), arms=arms,
-                 balance=None, reach=False, planted=planted, equip=list(equip))
+                 balance=None, reach=False, planted=planted, equip=list(equip), level=True)
     return fr
 
 
@@ -505,7 +504,7 @@ def standing_band_row(c, t, L, row):
 
     def tgt(D, Hp, c_, sd):
         m = fam.sh_mid(D, Hp, c)
-        far = m + unit(np.array([0, 1, -0.25])) * c.Lh * 0.96
+        far = m + unit(np.array([0, 1, -0.25])) * c.Lh * 0.97
         near = c.lmk(D, Hp, "chest") - Z * 0.12 + Y * 0.08
         return far * (1 - L(0, 1)) + near * L(0, 1) + X * SIDES[sd] * 0.13
     sides = "R" if single else "LR"
@@ -689,7 +688,7 @@ def olympic(c, t, L, row):
             return ("high_pull", dict(gw=gw))
         return h
     fr = c.stand(legs, hk=hk, pz=pz, pel=(_mix(a, b, wgt, "pitch"), 0, 0), neck=(_mix(a, b, wgt, "neck"), 0, 0),
-                 hold=H_(hold_a), hold2=H_(hold_b), mix=wgt, load=0.4, bar_z=bz,
+                 hold=H_(hold_a), hold2=H_(hold_b), mix=wgt, load=0.4, bar_z=bz, level=True,
                  balance="bar" if bz is not None else "com", planted=() if split > 0.05 else ("L", "R"),
                  clav={"L": (clav, 0), "R": (clav, 0)} if clav else None)
     if start == "blocks":
@@ -715,7 +714,7 @@ def handstand(c, t, L, row):
     wall = "wall" in n
     down = L(0.0, 1.0) if push else L(0.0, 0.04)
     hw = c.sw * 1.15
-    sh_top = c.straight(body_rot(180, 0, 0), 0.98)
+    sh_top = c.straight(body_rot(180, 0, 0), 1.005)
     sh_bot = 0.395 * c.S
     sz = sh_top * (1 - down) + sh_bot * down
     sh_r = c.r.joint("upperarm01.R")
@@ -1737,15 +1736,17 @@ def arm_stretch_side(c, t, L, row):
         # hinge to a level torso, straight arms with the hands on a box top; the chest sinks
         legs = c.feet(w=c.hw * 1.1, toe=6)
         top_z = 0.92 * c.S
-        box_y = 1.05 * c.S
 
-        def hands(D, Hp, c_, sd):
-            return np.array([SIDES[sd] * 0.2, box_y - 0.12, top_z + 0.004])
-        arms = arm_ik(hands, (-1, 0.2, 0), (0.3, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0))
-        fr = c.stand(legs, hk=0.97, pel=(L(55, 82), 0, 0), spine=(L(0, -12), 0, 0), neck=(-20, 0, 0), arms=arms,
-                     balance=None, equip=[E("plyo_box", (0, box_y, 0), eid="box", size=(0.6, 0.4, top_z))])
-        fr.cons.append(("reach_arms", Y, ["L", "R"]))
-        return fr
+        def at(q, box_y):
+            def hands(D, Hp, c_, sd):
+                return np.array([SIDES[sd] * 0.2, box_y - 0.12, top_z + 0.004])
+            arms = arm_ik(hands, (-1, 0.2, 0), (0.3, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0))
+            fr = c.stand(legs, hk=0.97, pel=(58 + 24 * q, 0, 0), spine=(-12 * q, 0, 0), neck=(-20, 0, 0), arms=arms,
+                         balance=None, equip=[E("plyo_box", (0, box_y, 0), eid="box", size=(0.6, 0.4, top_z))])
+            fr.cons.append(("reach_arms", Y, ["L", "R"]))
+            return fr
+        far = fam.tune(c, ("bent_over_stretch",), lambda b: at(1.0, b), 0.95 * c.S, 1.45 * c.S, target=0.982)      # so far that the arms are straight when the torso is level
+        return at(L(0.0, 1.0), far)
     if "open book" not in name and "sleeper" not in name:
         return _old_arm_stretch2(c, t, L, row)
     from .tpl_floor import side_lying

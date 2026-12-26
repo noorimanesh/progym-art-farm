@@ -787,13 +787,13 @@ def tbar_row(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         s, S3 = SIDES[sd], c.r.joint("spine03")
         lo = fam.shoulder(D, Hp, c, "R") if single else fam.sh_mid(D, Hp, c)
-        lo = lo - Z * c.Lh * 0.965
+        lo = lo - Z * c.out(abs(0.048 - 0.5 * c.sw) if not single else abs(side - 0.5 * c.sw), D[c.r.bi("spine01")].T @ -Z)
         hi = c.bp(D, Hp, "spine03", np.array([0.0, S3[1] + (0.05 if single else 0.215) * c.S, S3[2] - (0.05 * c.S if single else 0.0)]))
         p = lo * (1 - k) + hi * k
         p[0] = side if single else s * 0.048
         return p
     sides = "R" if single else "LR"
-    arms = arm_ik(tgt, (0, 1, 0.25 * k), (0.3 if single else 0.45, -0.6, 1), curl=0.9, sides=sides)
+    arms = arm_ik(tgt, (0, 1, 0.25 * k), (0.3 if single else 0.45, -0.6, 1), curl=0.9, sides=sides, free=False)
     if single:
         arms.update(arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "lowerleg01.L") * 0.62 + c.J(D, Hp, "upperleg01.L") * 0.38 + np.array([0.0, 0.058, 0.062]) * c.S, (-1, 0.2, 0.2),
                            (1, -0.5, 0.3), key="palm", curl=0.25, sides="L", fing=(0.1, 0.75, -0.65)))
@@ -864,7 +864,7 @@ def inverted_row(c, t, L, row):
     gw = c.sw * (1.0 if chin else 1.45)
     # body angle from heels to shoulders; shoulders hang below the bar
     pull = L(0, 1)
-    hang_d = c.Lh * (0.84 if not chin else 0.78) * (1 - pull) + (0.25 if trx else 0.16) * pull
+    hang_d = c.out(max(gw - c.sw, 0) / 2 if not trx else 0.03, (0, 1, 0), k=0.970) * (1 - pull) + (0.25 if trx else 0.16) * pull      # on straight arms at first
     heel = np.array([0, 1.05 * c.S, 0.03])
     sh_r = c.r.joint("upperarm01.R")
     an_r = c.r.joint("foot.R")
@@ -1098,7 +1098,7 @@ def pallof_press(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         Rt = D[c.r.bi("spine01")]          # chest frame: press straight out from the sternum (any body position)
         a = c.lmk(D, Hp, "chest") + Rt @ Y * 0.1
-        b = fam.within(c, fam.sh_mid(D, Hp, c), Rt @ Y * c.Lh * 0.95 - Rt @ Z * 0.12, 0.9)
+        b = fam.out_front(c, D, Hp)
         return a * (1 - L(0, 1)) + b * L(0, 1) + Rt @ X * SIDES[sd] * 0.03
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ Z, (1, -0.5, -0.4), curl=0.9)
     sup_ = "supine" in n
@@ -1149,8 +1149,7 @@ def landmine_rotation(c, t, L, row):
         m = fam.sh_mid(D, Hp, c)
         off = np.array([0.42 * sw, 0.45, 0.2 - 0.32 * abs(sw)]) * c.S     # arc: high in front, low at the hips
         k = np.linalg.norm(off)
-        if k > c.Lpf * 0.8:
-            off = off * c.Lpf * 0.8 / k
+        off = off * c.Lh * 0.96 / k                                       # nearly straight arms all the way
         return m + off + X * SIDES[sd] * 0.02
     arms = arm_ik(tgt, (0, 0, 1), (1, -0.4, -0.6), curl=0.88)
     fr = c.stand(legs, hk=0.95, pel=(6, 0, sw * 18), spine=(4, 0, sw * 30), arms=arms, equip=peq)

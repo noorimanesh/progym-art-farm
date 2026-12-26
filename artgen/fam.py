@@ -57,9 +57,32 @@ def turning(k, arms):
     return {sd: mk(f, sd) for sd, f in arms.items()}
 
 
-def arm_ik(target_fn, thumb, pole, curl=0.85, key="grip", fing=None, sides="LR"):
+_UPPER = {}
+_STEP = np.array([0.013, 0.017, 0.011])
+
+
+def _with_the_shoulders(c, fn, p, D, Hp, sd):
+    """1: the hand is told where to be from the shoulders and the chest (it goes with them); 0: from something that stands in the room,
+    or from the legs."""
+    up = _UPPER.get(c.g)
+    if up is None:
+        up = _UPPER[c.g] = np.array([n.startswith(("spine", "neck", "head", "clavicle", "shoulder", "upperarm", "lowerarm", "wrist", "breast", "finger", "metacarpal", "jaw", "eye")) for n in c.r.names])
+    H2 = np.array(Hp, float, copy=True)
+    H2[up] += _STEP
+    try:
+        q = np.asarray(fn(D, H2, c, sd), float)
+    except Exception:
+        return 0.0
+    m = q - np.asarray(p, float)
+    f = float(m @ _STEP) / float(_STEP @ _STEP)
+    off = float(np.linalg.norm(m - _STEP * f)) / float(np.linalg.norm(_STEP))
+    return float(np.clip(f - off, 0.0, 1.0)) if f < 1.5 else 0.0
+
+
+def arm_ik(target_fn, thumb, pole, curl=0.85, key="grip", fing=None, sides="LR", free=None):
     """IK arms; target_fn(D, Hp, c, sd) -> point; thumb/pole: callables or
-    vectors in the right-arm convention (x mirrored for the left)."""
+    vectors in the right-arm convention (x mirrored for the left).
+    free=False: the hand stays exactly where it is told to be (something else is drawn from the same point)."""
     def mk(sd):
         s = SIDES[sd]
 
@@ -73,6 +96,10 @@ def arm_ik(target_fn, thumb, pole, curl=0.85, key="grip", fing=None, sides="LR")
             a = {key: target_fn(D, Hp, c, sd), "thumb": m(thumb), "pole": m(pole), "curl": curl}
             if fing is not None:
                 a["fing"] = m(fing)
+            if key in ("grip", "palm") and free is not False:
+                w = _with_the_shoulders(c, target_fn, a[key], D, Hp, sd)
+                if w > 0.02:
+                    a["free"] = w                      # (a hand that is only held out from the body: Rig._lockout gives it a straight arm)
             return a
         return f
     return {sd: mk(sd) for sd in sides}
@@ -175,6 +202,16 @@ def within(c, base, off, k=0.85):
     n = np.linalg.norm(off)
     lim = c.Lpf * k
     return base + (off * lim / n if n > lim else off)
+
+
+def out_front(c, D, Hp, drop=0.12, x=0.03, k=0.975, bone="spine01"):
+    """Middle point between two hands that hold one thing straight out in front of the chest, so far that both arms are straight
+    (drop: below the shoulders, x: each hand from the middle)."""
+    Rt = D[c.r.bi(bone)]
+    a, b = shoulder(D, Hp, c, "L"), shoulder(D, Hp, c, "R")
+    m = 0.5 * (a + b)
+    w = 0.5 * float(np.linalg.norm(b - a)) - x
+    return m + Rt @ Y * math.sqrt(max((c.Lh * k) ** 2 - drop ** 2 - w ** 2, 0.04)) - Rt @ Z * drop
 
 
 def floor_palm(c, D, Hp, sd, x, y, z=0.004, k=0.97):
@@ -307,6 +344,52 @@ def reach_by(c, body, target, lo, hi, sides="LR", k=0.985):
     return hi
 
 
+def arm_share(p, c, sd="L"):
+    """How long an arm of a solved pose is: shoulder to wrist as a share of the straight arm (0.985: the elbow at about 160 degrees)."""
+    b = c.r.bi
+    return float(np.linalg.norm(p.Hp[b(f"wrist.{sd}")] - p.Hp[b(f"upperarm01.{sd}")])) / c.arm
+
+
+def tune(c, key, make, lo, hi, target=0.985, measure=None, n=9):
+    """The number x between lo and hi with which the pose of make(x) has the wanted measure (it grows with x), found by solving the pose a
+    few times; kept for the same key."""
+    cache = c.__dict__.setdefault("_tuned", {})
+    ck = (c.g,) + tuple(key)
+    if ck in cache:
+        return cache[ck]
+    r = c.r
+    keep = {k: dict(r.__dict__.get(k) or {}) for k in ("_twist", "_swing", "_laid")}
+    adj = np.array(c.adj, float, copy=True)
+    measure = measure or (lambda p: arm_share(p, c))
+
+    def f(x):
+        for k in keep:
+            r.__dict__[k] = {}
+        return measure(c.run(make(x))) - target
+    a, b = lo, hi
+    fa, fb = f(a), f(b)
+    if fa >= 0:
+        x = a
+    elif fb <= 0:
+        x = b
+    else:
+        for i in range(n):
+            x = a - fa * (b - a) / (fb - fa) if i % 3 < 2 else 0.5 * (a + b)
+            x = min(max(x, a + 0.02 * (b - a)), b - 0.02 * (b - a))
+            v = f(x)
+            if abs(v) < 0.0012:
+                break
+            if v < 0:
+                a, fa = x, v
+            else:
+                b, fb = x, v
+    for k, v in keep.items():
+        r.__dict__[k] = v
+    c.adj = adj
+    cache[ck] = float(x)
+    return cache[ck]
+
+
 def sh_mid(D, Hp, c):
     return 0.5 * (c.J(D, Hp, "upperarm01.L") + c.J(D, Hp, "upperarm01.R"))
 
@@ -360,7 +443,7 @@ def press_bar(c, press, kind="bench", gw=None, plates=1, bar="barbell", grip="pr
             bot = c.lmk(D, Hp, "front_rack") + Rt @ Y * 0.035 + Rt @ Z * 0.068 * c.S
             dirv = Rt @ Z
         mid = sh_mid(D, Hp, c)
-        h = math.sqrt(max(c.Lh ** 2 - max(gw / 2 - c.sw / 2, 0) ** 2, 0.01)) * 0.975
+        h = c.out(max(gw / 2 - c.sw / 2, 0), (0, 1, 0) if kind == "bench" else None)
         top = mid + dirv * h
         if kind == "oh":
             top = top - Rt @ Y * 0.03
@@ -408,7 +491,7 @@ def press_db(c, press, kind="bench", w0=None, w1=None, thumb_mode="pro", rot_end
             bot = c.lmk(D, Hp, "front_rack") + Rt @ Z * 0.14 * c.S          # beside the ears, elbows under the hands
             dirv = Rt @ Z
         w = w0 * (1 - press) + w1 * press
-        h = math.sqrt(max(c.Lh ** 2 - max(w / 2 - c.sw / 2, 0) ** 2, 0.01)) * 0.975
+        h = c.out(max(w / 2 - c.sw / 2, 0), (0, 1, 0) if kind == "bench" else None)
         top = mid + dirv * h
         p = bot * (1 - press) + top * press
         return p + Rt @ X * s * (w / 2) - (Rt @ X * s) @ (p - mid) * 0 * Rt @ X
@@ -466,7 +549,7 @@ def row_bar(c, pull, gw=None, kind="barbell", grip="pro", touch="belly"):
     def center(D, Hp):
         Rt = D[c.r.bi("spine01")]
         mid = sh_mid(D, Hp, c)
-        hang = mid - Z * math.sqrt(max(c.Lh ** 2 - max(gw / 2 - c.sw / 2, 0) ** 2, 0.01)) * 0.98
+        hang = mid - Z * c.out(max(gw / 2 - c.sw / 2, 0), Rt.T @ -Z)
         lm = "hip_front" if touch == "belly" else "chest"
         top = c.lmk(D, Hp, lm) - Z * 0.02
         if touch == "belly":
@@ -488,7 +571,7 @@ def row_db(c, pull, sides="LR", spread=0.0, thumb="neutral", elbow_out=0.15, bel
         s = SIDES[sd]
         Rt = D[c.r.bi("spine01")]
         sh = shoulder(D, Hp, c, sd)
-        hang = sh - Z * c.Lh * 0.98 + X * s * spread
+        hang = sh - Z * c.out(abs(spread), Rt.T @ -Z) + X * s * spread
         top = c.bp(D, Hp, "spine02", np.array([s * (0.185 if bell == "kettlebell" or thumb != "neutral" else 0.14) * c.S, c.r.joint("spine02")[1] + 0.06, c.z_nip - 0.08]))
         top = top - Z * 0.03
         return hang * (1 - pull) + top * pull
@@ -616,13 +699,20 @@ def supine_on_bench(c, kind="flat", angle=0.0, arms=None, hold_eq=(), legs="floo
 # -------------------------------------------------------------------- plank
 def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=None, knees=False,
           elbows=False, legs_over=None, arms_over=None, equip=(), hands_on=None, spine=(0, 0, 0),
-          hip_raise=0.0, foot_heel=72.0, top_down=0.0, neck=(0, 0, 0), fingers="fwd"):
+          hip_raise=0.0, foot_heel=72.0, top_down=0.0, neck=(0, 0, 0), fingers="fwd", _up=None):
     """Prone plank / push-up: hands (palms) at hand_y on a surface of height
     hands_h, toes on a surface of height feet_h; the body stays a straight
     line pivoting about the toes (or knees).  down: 0 = arms straight,
     1 = chest just above the hands."""
     hand_w = c.sw * 1.15 if hand_w is None else hand_w
     feet_w = 0.2 * c.S if feet_w is None else feet_w
+    if elbows:
+        _up = 0.0
+    if _up is None:                     # the shoulders are as high as straight arms (and the bend of the trunk) want it
+        q = lambda v: tuple(round(float(x), 3) for x in v)
+        _up = tune(c, ("plank",) + q((hand_w, hand_y, hands_h, feet_h, feet_w, foot_heel, hip_raise)) + (knees, bool(hands_on), fingers) + q(spine),
+                   lambda x: plank(c, down=0.0, hand_w=hand_w, hand_y=hand_y, hands_h=hands_h, feet_h=feet_h, feet_w=feet_w, knees=knees, hands_on=hands_on, spine=spine,
+                                   hip_raise=hip_raise, foot_heel=foot_heel, top_down=top_down, neck=neck, fingers=fingers, _up=x), -0.03, 0.16)
     r = c.r
     sh_r = r.joint("upperarm01.R")
     an_r = r.joint("foot.R")
@@ -632,7 +722,7 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
     def shoulder_h(dn):
         if elbows:
             return hands_h + c.r.dims["R"]["L1"] + 0.09
-        top = hands_h + c.straight() * math.sqrt(max(1 - ((hand_w - c.sw) / 2 / c.Lpf) ** 2, 0.5))
+        top = hands_h + c.straight() * math.sqrt(max(1 - ((hand_w - c.sw) / 2 / c.Lpf) ** 2, 0.5)) + _up
         bottom = hands_h + 0.235 * c.S
         return top * (1 - dn) + bottom * dn
 

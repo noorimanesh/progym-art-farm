@@ -109,7 +109,7 @@ def _gait(c, sd, p, duty, step, lift=0.055, toe=6, w=None, strike=12.0, push=36.
     return g, p < duty
 
 
-def _walk(c, t, strides=2, duty=0.62, step=0.50, z=0.972, bob=0.010, sway=0.018, pel=(3, 0, 0), spine=(0, 0, 0), neck=(0, 0, 0), arms=None, hold="none", equip=(), yaw=4.0, roll=1.5, back=False, lead=0.0, py=0.0, **kw):
+def _walk(c, t, strides=2, duty=0.62, step=0.50, z=0.976, bob=0.010, sway=0.018, pel=(3, 0, 0), spine=(0, 0, 0), neck=(0, 0, 0), arms=None, hold="none", equip=(), yaw=4.0, roll=1.5, back=False, lead=0.0, py=0.0, **kw):
     """Walking on the spot (cycle): both legs, the pelvis over the standing foot, a little turn of the hips against the shoulders."""
     t = (t % 1.0) * strides % 1.0
     legs, pl = {}, []
@@ -120,7 +120,10 @@ def _walk(c, t, strides=2, duty=0.62, step=0.50, z=0.972, bob=0.010, sway=0.018,
     mid = duty / 2                                                       # the middle of the stance of the right foot
     a = 2 * math.pi * (t - mid)
     b = -1.0 if back else 1.0
-    return c.stand(legs, pz=c.pz * z + bob * c.S * math.cos(2 * a), px=sway * c.S * math.cos(a), py=py * c.S, pel=(pel[0], pel[1] - roll * math.cos(a), pel[2] + b * yaw * math.sin(a)),
+    tall = 0.0
+    if z > 0.94:                                                         # on a leg that is straight but not locked in the middle of its stance
+        tall = c._upright({"R": c.foot(c.hw * 0.4, 0.0, 6)}, 0.985, (pel[0], 0, 0), 0.0, ("R",)) - 0.985 * c.pz
+    return c.stand(legs, pz=c.pz * z + tall + bob * c.S * math.cos(2 * a), px=sway * c.S * math.cos(a), py=py * c.S, pel=(pel[0], pel[1] - roll * math.cos(a), pel[2] + b * yaw * math.sin(a)),
                    spine=(spine[0], spine[1] + roll * math.cos(a), spine[2] - 1.7 * b * yaw * math.sin(a)), neck=(neck[0], neck[1], neck[2] + 0.7 * b * yaw * math.sin(a)), arms=arms, hold=hold, equip=list(equip), balance=None, reach=False, planted=pl)
 
 
@@ -1318,7 +1321,7 @@ def step_up(c, t, L, row):
         legs["L"]["surf"] = 0.0
         legs["L"]["pole"] = np.array([-0.06, 1.0, 0.25])
     y1 = top[1] + 0.012
-    pz = _pch(u, [(0.0, 0.930 * c.pz), (0.18, 0.950 * c.pz), (0.55, 0.960 * c.pz + 0.52 * bh), (0.92, 0.985 * c.pz + bh), (1.0, 0.988 * c.pz + bh)])
+    pz = _pch(u, [(0.0, 0.930 * c.pz), (0.18, 0.950 * c.pz), (0.55, 0.960 * c.pz + 0.52 * bh), (0.92, 0.998 * c.pz + bh), (1.0, 1.003 * c.pz + bh)])
     py = _pch(u, [(0.0, 0.42 * y1 + 0.58 * fl[1]), (0.22, 0.72 * y1 + 0.28 * fl[1]), (0.55, y1 - 0.02), (1.0, y1 - 0.005)])
     px = _pch(u, [(0.0, 0.012), (0.25, 0.30 * w), (0.70, 0.45 * w), (1.0, 0.0)])
     lean = _pch(u, [(0.0, 14.0), (0.25, 22.0), (0.62, 13.0), (1.0, 2.0)])
@@ -1503,13 +1506,14 @@ def rowing(c, t, L, row):
         m = fam.sh_mid(D, Hp, c)
         aim = np.array([0.0, out[1], 0.63])
         w = aim - m
-        lng = min(float(np.linalg.norm(w)) - 0.10, c.Lh * 0.985)
+        long = c.out(abs(0.165 - 0.5 * c.sw), D[c.r.bi("spine01")].T @ unit(w))
+        lng = min(float(np.linalg.norm(w)) - 0.10, long)
         long_ = m + unit(w) * lng
         ribs = c.lmk(D, Hp, "chest") - Z * 0.155 * S + Y * 0.055
         p = long_ * (1 - pull) + ribs * pull + X * SIDES[sd] * 0.165
         sh = fam.shoulder(D, Hp, c, sd)
-        return sh + unit(p - sh) * min(float(np.linalg.norm(p - sh)), c.Lh * 0.988)
-    arms = arm_ik(hand, (-1, 0, 0), (0.45, -0.55 * pull - 0.15, -1.0 + 0.35 * pull), curl=0.92, fing=(0, 1, 0.1))
+        return sh + unit(p - sh) * min(float(np.linalg.norm(p - sh)), long + 0.02)
+    arms = arm_ik(hand, (-1, 0, 0), (0.45, -0.55 * pull - 0.15, -1.0 + 0.35 * pull), curl=0.92, fing=(0, 1, 0.1), free=False)
     legs = {sd: dict(foot[sd], pole=np.array([SIDES[sd] * 0.12, 0.25, 1])) for sd in "LR"}
     seat = E("rower_seat", (0, yh - 0.02, 0.43), eid="rws", dyn=True)
     return c.stand(legs, pz=P[2], py=P[1], pel=(pitch, 0, 0), spine=(5.0 - 4.0 * back, 0, 0), neck=(-0.45 * pitch, 0, 0), arms=arms, balance=None, reach=False, planted=(),

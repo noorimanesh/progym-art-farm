@@ -407,8 +407,8 @@ def band_sp_row(c, t, L, row):
 
     def arm(D, Hp, c_):
         sh = fam.shoulder(D, Hp, c, "L")
-        reach = sh + unit(anchor - sh) * c.Lh * 0.95
         Rb = D[c.r.bi("spine01")]
+        reach = sh + unit(anchor - sh) * c.out(0.0, Rb.T @ unit(anchor - sh))
         rowed = sh + Rb @ np.array([-0.07, 0.03, -0.27]) * c.S          # beside the ribs, not in them
         g = reach * (1 - u) + rowed * u + Rb @ np.array([-0.05, 0.05, 0.0]) * math.sin(math.pi * u)
         return dict(grip=g, thumb=Rb @ Z, pole=Rb @ np.array([-0.35, -1.0, -0.2]), curl=0.9)
@@ -625,7 +625,9 @@ def _strap_lean(c, t, L, down, hands_h=0.95):
         for sd in "LR":
             a = spec["arm"][sd]
             if "palm" in a:
-                spec["arm"][sd] = dict(grip=np.asarray(a["palm"], float), thumb=np.array([-SIDES[sd], 0.0, 0.0]), pole=a["pole"], curl=0.9)
+                D, Hp = c.torso(spec)
+                p = np.asarray(a["palm"], float)
+                spec["arm"][sd] = dict(grip=p + unit(p - fam.shoulder(D, Hp, c, sd)) * (c.Lh - c.Lpf - 0.012), thumb=np.array([-SIDES[sd], 0.0, 0.0]), pole=a["pole"], curl=0.9)
         return spec, eq, ex
     fr.build = build
     return _with_eq(fr, [dict(E("trx_anchor", anchor * np.array([1, 1, 0]), eid="trx", h=2.45), fit=True),
@@ -1412,7 +1414,7 @@ def lunge_ankle(c, t, L, row):
     couch = row["key"] == "couch-stretch"
     k = L(0.0, 1.0)
     T1 = c.r.dims["R"]["T1"]
-    fy = 0.55 * c.S
+    fy = (0.66 if couch else 0.55) * c.S                                 # (couch stretch: the front knee at a right angle)
     py = 0.1 * c.S + 0.06 * k
     pz = T1 * 0.95 + 0.05
     knee_r = np.array([c.hw * 0.4, py - 0.18, 0.07])

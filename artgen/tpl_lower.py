@@ -185,8 +185,8 @@ def jump_squat(c, t, L, row):
         legs[sd]["surf"] = jz          # in the air: no floor contact expected
     h, load = squat_hold(c, row, default="none")
     hk = 0.58 + 0.42 * min(1.0, t / 0.55)          # continuous: drive up, then leave the floor
-    pz = c.pz * min(hk, 0.995) + jz
-    return c.stand(legs, pz=pz, pel=(L(36, 2), 0, 0), hold=h if h != "none" else "none",
+    pz = c.pz * min(hk, 0.995) + jz + 0.92 * c.ankle_rise(45 * min(1, jz / 0.08))      # (on the toes the legs are still straight)
+    return c.stand(legs, pz=pz, level=True, pel=(L(36, 2), 0, 0), hold=h if h != "none" else "none",
                    arms=None if h != "none" else arm_fk((L(0.2, 0.25), L(-0.6, 0.0), L(-0.8, -1)), elbow=L(20, 10)),
                    load=load, neck=(L(-20, 0), 0, 0))
 

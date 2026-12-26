@@ -4,7 +4,7 @@ implement.  Each override applies to the rows it is written for (by the
 row's data) and hands every other row to the archetype it replaces."""
 from .templates import REG, E, H, seg, PLATE_R, X, Y, Z, np, math, SIDES, rz
 from .poses import SOLE, PAD_SINK, SKIN_FLOOR
-from .rig import unit, orth
+from .rig import unit, orth, rot, body_rot
 from . import fam, kit
 from .fam import arm_fk, arm_ik
 from .spec3 import P
@@ -63,15 +63,21 @@ def reach(c, sh, p, k=0.985):
 # ================================================================== lever row machines
 @override("machine_row")
 def machine_row(c, t, L, row, prev):
+    high = "high" in name_of(row)
+    a0 = 45.0 if high else fam.tune(c, ("lever_row",), lambda x: _lever_row(c, 0.0, lambda a, b: a, row, x), 4.0, 32.0, target=0.985)      # the handles start where the arms are straight
+    return _lever_row(c, t, L, row, a0)
+
+
+def _lever_row(c, t, L, row, a0):
     """Chest-supported lever row (axle overhead in front) and high row (axle
     low in front, handles start above the head).  The handles travel on the
     lever's arc, so the lever arms keep their length every frame."""
     high = "high" in name_of(row)
     if high:
-        piv, Lv, a0, a1 = np.array([1.0, 0.92]), 0.80, 45.0, 4.0       # (y, z), length, start / end angle
+        piv, Lv, a1 = np.array([1.0, 0.92]), 0.80, 4.0                 # (y, z), length, end angle (a0: start angle)
         xs = 0.22
     else:
-        piv, Lv, a0, a1 = np.array([0.55, 1.62]), 0.785, (15.4 if c.g == "m" else 8.0), -20.0
+        piv, Lv, a1 = np.array([0.55, 1.62]), 0.785, -20.0
         xs = 0.2
     a = math.radians(L(a0, a1))
 
@@ -82,10 +88,10 @@ def machine_row(c, t, L, row, prev):
     gy, gz = grip_yz(a)
 
     def tgt(D, Hp, c_, sd):
-        return reach(c, fam.shoulder(D, Hp, c, sd), np.array([SIDES[sd] * xs, gy, gz]))
+        return reach(c, fam.shoulder(D, Hp, c, sd), np.array([SIDES[sd] * xs, gy, gz]), 0.985 if high else 1.06)
     neutral = (P(row, "grip") or "neutral") == "neutral"
     arms = arm_ik(tgt, (0, 0, 1) if neutral else (-1, 0, 0), (0.6, -1, 0.3) if not high else (0.7, -0.6, -0.4),
-                  curl=0.9)
+                  curl=0.9, free=False)
     seat_h = 0.5
     eq = [E("row_machine", (0, 0, 0), eid="mach", seat_h=seat_h, chest=False, thigh=high,
             pivot=(float(piv[0]), float(piv[1])), front_y=1.15 if not high else 1.2),
@@ -263,7 +269,7 @@ def pallof_press(c, t, L, row, prev):
     def tgt(D, Hp, c_, sd):
         Rt = D[c.r.bi("spine01")]
         a = c.lmk(D, Hp, "chest") + Rt @ Y * 0.1
-        b = fam.within(c, fam.sh_mid(D, Hp, c), Rt @ Y * c.Lh * 0.95 - Rt @ Z * 0.12, 0.9)
+        b = fam.out_front(c, D, Hp)
         return a * (1 - tp) + b * tp + Rt @ X * SIDES[sd] * 0.03
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ Z, (1, -0.5, -0.4), curl=0.9)
     pul = np.array([0.95, 0.35, 1.15 * c.S])
@@ -289,7 +295,7 @@ def pallof_press(c, t, L, row, prev):
         planted = [sd for sd in "LR" if legs[sd]["ball"][2] < SOLE + 0.01]
     else:
         planted = ["L", "R"]
-    return c.stand(legs, hk=0.94, px=shift, pel=(6, 0, -10 * tr), spine=(0, 0, -30 * tr), arms=arms,
+    return c.stand(legs, hk=0.965, px=shift, pel=(5, 0, -10 * tr), spine=(0, 0, -30 * tr), arms=arms,
                    equip=eq, planted=planted or ["L", "R"])
 
 
@@ -870,12 +876,20 @@ def good_morning(c, t, L, row, prev):
     T1 = c.r.dims["R"]["T1"]
     knee = dict(thigh=np.array([0.06, -0.02, -1]), knee=86, kbend=np.array([0, -1, 0.0]),
                 fdir=np.array([0, -1, -0.6]), fup=np.array([0, 0.3, 1]))
-    front = c.foot(-c.hw * 0.5, 0.5 * c.S, 4, -30, 0.083)
+    # both legs are rigid (the knee stays on the dome, the other leg is straight to its heel), so the trunk hinges about the hip joints
+    pitch = L(4, 54)
+    off = body_rot(pitch, 0, 0) @ (c.r.joint("upperleg01.R") - c.r.pc_rest)
+    hip = np.array([0.0, -0.02, dome + T1 + 0.012 + float((c.r.joint("upperleg01.R") - c.r.pc_rest)[2])])
+    f0 = c.r.foot_rest["R"]
+    v = rot(X, 30) @ (f0["ankle"] - f0["ball"])                          # toes up, the heel on the floor
+    leg = 0.992 * (T1 + c.r.dims["R"]["T2"])
+    ay = hip[1] + math.sqrt(leg ** 2 - (hip[2] - (0.083 + SOLE + v[2])) ** 2)
+    front = c.foot(-c.hw * 0.5, ay - v[1] - c.ball_y, 4, -30, 0.083)
     front["surf"] = 0.0          # toes up: the heel is on the floor
     legs = {"R": knee, "L": front}
-    eq = [E("bosu", (c.hw * 0.5, -0.03, 0), eid="bosu", dyn=True), E("mat", (0, 0.0, 0), eid="mat")]
-    return c.stand(legs, pz=dome + T1 + 0.012, py=0.0, pel=(L(4, 50), 0, 0), spine=(L(0, 4), 0, 0),
-                   neck=(L(0, -18), 0, 0), hold="head", balance=None, reach=True, planted=["L"], equip=eq)
+    eq = [E("bosu", (c.hw * 0.5, -0.03, 0), eid="bosu", dyn=True), E("mat", (0, 0.16, 0), eid="mat")]
+    return c.stand(legs, pz=hip[2] - off[2], py=hip[1] - off[1], pel=(pitch, 0, 0), spine=(L(0, 3), 0, 0),
+                   neck=(L(0, -18), 0, 0), hold="head", balance=None, reach=False, planted=["L"], equip=eq)
 
 
 # ================================================================== balance trainer: lying toe tap
@@ -907,7 +921,7 @@ def dead_bug(c, t, L, row, prev):
 
 
 # ================================================================== balance trainer (dome down) under the hands
-def _pike_hands_up(c, hand_y, hz, feet_y, heel, guess, straight=0.99):
+def _pike_hands_up(c, hand_y, hz, feet_y, heel, guess, straight=0.99, up=0.0):
     """Pitch and pelvis with straight legs (ankles at feet_y on the floor)
     and straight arms to palms at (hand_y, hz): for each pitch the hip joint
     lies where a leg-length circle around the ankle meets an arm-length
@@ -923,7 +937,7 @@ def _pike_hands_up(c, hand_y, hz, feet_y, heel, guess, straight=0.99):
     best = None
     for pitch in np.linspace(60, 175, 231):
         R = body_rot(pitch, 0, 0)
-        arm = c.straight(R, 0.98)
+        arm = c.straight(R, 0.98) + up
         oh = (R @ (hj_r - c.r.pc_rest))[[1, 2]]
         os_ = (R @ (sh_r - c.r.pc_rest))[[1, 2]]
         B = np.array([hand_y, hz]) - (os_ - oh)          # hip must be `arm` from here
@@ -946,12 +960,18 @@ def _pike_hands_up(c, hand_y, hz, feet_y, heel, guess, straight=0.99):
 
 
 @override("walkout")
-def walkout(c, t, L, row, prev):
+def walkout(c, t, L, row, prev, _up=None):
     """Balance trainer walk-out: hands grip the edges of the upturned trainer;
     the feet walk back in small alternating steps from a hinge (hips high,
     feet near the trainer) to a straight plank, and in again."""
     if not ("balance" in name_of(row) or "bosu" in eqw(row)):
         return prev(c, t, L, row)
+    if _up is None:
+        _up = fam.tune(c, ("bosu_walkout", round(float(t), 3)), lambda x: _bosu_walkout(c, t, L, row, x), -0.02, 0.14, target=0.98)
+    return _bosu_walkout(c, t, L, row, _up)
+
+
+def _bosu_walkout(c, t, L, row, _up):
     hz = 0.25
     hand_y = 0.0
     near, far = 0.78 * c.S, 1.27 * c.S
@@ -971,7 +991,7 @@ def walkout(c, t, L, row, prev):
         lift[sd] = lf
     feet_y = 0.5 * (fy["L"] + fy["R"])
     heel = 30 - 10 * t
-    pitch, pel = _pike_hands_up(c, hand_y, hz, feet_y + c.ball_y * 0, heel, 128 - 52 * _smooth(t), 0.972)
+    pitch, pel = _pike_hands_up(c, hand_y, hz, feet_y + c.ball_y * 0, heel, 128 - 52 * _smooth(t), 0.972, _up)
     hw = 0.42
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * hw / 2, hand_y, hz + 0.004]), (-1, 0.2, 0),
                   (0.2, -0.3, 1.0), key="palm", curl=0.35, fing=(0, 1, 0))
@@ -1041,13 +1061,13 @@ def barbell_row(c, t, L, row, prev):
     down to the bar, which is rowed up to the underside of the bench."""
     if "seal" not in name_of(row):
         return prev(c, t, L, row)
-    bh = 0.78
+    bh = 0.84
     u = L(0, 1)
     gw = c.sw * 1.35
 
     def tgt(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, sd)
-        lo = reach(c, sh, np.array([SIDES[sd] * gw / 2, sh[1] + 0.02, sh[2] - c.Lh]), 0.82)
+        lo = np.array([SIDES[sd] * gw / 2, sh[1] + 0.02, sh[2] - c.out(0.5 * abs(gw - c.sw), (0, 1, 0), k=0.965)])
         hi = np.array([SIDES[sd] * gw / 2, sh[1] - 0.06, bh - 0.15])
         return lo * (1 - u) + hi * u
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: -SIDES[sd] * X, (0.5, -0.4, 0.8), curl=0.85,
@@ -1130,8 +1150,10 @@ def plank(c, t, L, row, prev):
         return base * (1 - u) + top * u
     arms_over = arm_ik(rt, (0, 1, 0), (0.2, -0.6, 0.8), curl=0.92, key="grip", fing=RENEGADE_FING, sides="LR")
     eq = [MAT(-0.4), H("dumbbell", "R"), H("dumbbell", "L")]
+    stay = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * hw / 2, 0.0, g_z]), (0, 1, 0), (0.2, -0.6, 0.8), curl=0.92, key="grip", fing=RENEGADE_FING, sides="LR")
+    up = fam.tune(c, ("renegade",), lambda x: fam.plank(c, down=0.0, elbows=False, hands_h=0.095, equip=[], arms_over=stay, feet_w=0.45 * c.S, hands_on=True, _up=x), -0.02, 0.14, target=0.98)
     return fam.plank(c, down=0.0, elbows=False, hands_h=0.095, equip=eq, arms_over=arms_over,
-                     feet_w=0.45 * c.S, hands_on=True)
+                     feet_w=0.45 * c.S, hands_on=True, _up=up)
 
 
 # ================================================================== balance trainer lateral floor toe tap

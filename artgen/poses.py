@@ -14,6 +14,14 @@ import numpy as np
 from .rig import Rig, X, Y, Z, SIDES, unit, orth, rot, body_rot, frame
 from .equipment import Mx, rx, ry, rz, PLATE_R
 
+STAND = 0.9925     # a straight leg that is not locked (share of its full length: the knee at about 166 degrees)
+
+
+def _fall(x, a, b):
+    """1 up to a, 0 from b on, smooth between."""
+    q = min(1.0, max(0.0, (x - a) / (b - a)))
+    return 1.0 - q * q * (3 - 2 * q)
+
 SOLE = 0.008      # shoe sole thickness: foot targets sit this far above the floor
 PAD_SINK = -0.004 # bodies sink this much into padded supports
 SKIN_FLOOR = -0.002
@@ -177,6 +185,11 @@ class Ctx:
         (to: where the arms point in the room; straight down unless told otherwise)."""
         d = (0, 1, 0) if R is None else np.asarray(R, float).T @ unit(np.asarray(to, float))
         return self.Lpf * k + self.girdle(d)
+
+    def out(self, dx=0.0, d=None, k=0.985):
+        """Distance from the shoulders to what straight arms hold.  dx: how far each hand is out to the side of its shoulder; d: the way of
+        the arms in the frame of the chest, when the shoulder girdle goes with them (forward, hanging); None: overhead."""
+        return math.sqrt(max((self.Lh * k) ** 2 - dx ** 2, 0.01)) + (0.0 if d is None else self.girdle(d))
 
     def hang_z(self, name="bar_hang", hk=0.996, pitch=1, **k):
         """Height of a bar that hangs in both hands when the body has stood up straight, knees locked."""
@@ -464,17 +477,25 @@ class Ctx:
         """A bar or ball that is placed by itself between both hands goes up with them (see Rig._lockout)."""
         sh = info.get("arm_shift") or {}
         a = spec.get("arm", {})
-        if len(sh) < 2 or not all("grip" in a.get(sd, {}) for sd in "LR"):
+        at = {sd: a[sd].get("grip", a[sd].get("palm")) for sd in sh if isinstance(a.get(sd), dict)}
+        at = {sd: np.asarray(p, float) for sd, p in at.items() if p is not None}
+        if not at:
             return equip
-        d = 0.5 * (sh["L"] + sh["R"])
-        g = 0.5 * (np.asarray(a["L"]["grip"], float) + np.asarray(a["R"]["grip"], float))
+        two = len(at) == 2
         out = []
         for e in equip:
-            if e.get("kind") != "_seg" and e.get("M") is not None and not e.get("hand") and not e.get("bone") and e.get("pivot") is None and \
-                    np.linalg.norm(np.asarray(e["M"], float)[:3, 3] - g) < 0.13:
-                M = np.asarray(e["M"], float).copy()
-                M[:3, 3] += d
-                e = dict(e, M=M)
+            if e.get("kind") != "_seg" and e.get("M") is not None and not e.get("hand") and not e.get("bone") and e.get("pivot") is None:
+                p = np.asarray(e["M"], float)[:3, 3]
+                near = min(at, key=lambda sd: np.linalg.norm(p - at[sd]))
+                d = None
+                if two and np.linalg.norm(p - 0.5 * (at["L"] + at["R"])) < 0.13:
+                    d = 0.5 * (sh["L"] + sh["R"])
+                elif np.linalg.norm(p - at[near]) < 0.09:
+                    d = sh[near]
+                if d is not None:
+                    M = np.asarray(e["M"], float).copy()
+                    M[:3, 3] += d
+                    e = dict(e, M=M)
             out.append(e)
         return out
 
@@ -764,7 +785,7 @@ class Ctx:
         elif name in ("oh_bar", "oh_pvc", "oh_bar_n"):
             mid = 0.5 * (sh["L"] + sh["R"])
             w = k.get("gw", self.sw * 2.3 if name != "oh_bar_n" else self.rack_gw)
-            h = math.sqrt(max(self.Lh ** 2 - max(w / 2 - self.sw / 2, 0) ** 2, 0.01)) * 0.965
+            h = self.out(max(w / 2 - self.sw / 2, 0))
             c = mid + Z * h - fwd * 0.02 + Z * 0.0
             bar_grips(c, lat, w, "pro", pole=lambda sd: -fwd + lat * SIDES[sd] * 0.4 - Z * 0.3)
             eq.append(E("pvc" if name == "oh_pvc" else "barbell", c, _bar_R(lat), eid="bar", dyn=True,
@@ -783,19 +804,19 @@ class Ctx:
             ex["load"] = c
         elif name == "mb_oh":            # a medicine ball held overhead in straight arms, palms on its sides
             mid = 0.5 * (sh["L"] + sh["R"])
-            c = mid + Z * (self.Lh * 0.93) + fwd * 0.03
+            c = mid + Z * math.sqrt((self.Lp * 0.985) ** 2 - (0.5 * self.sw - 0.112) ** 2) + fwd * 0.03
             for sd in "LR":
                 s = SIDES[sd]
                 arms[sd] = dict(palm=c + lat * s * 0.112, thumb=-fwd, fing=Z, pole=lat * s * 0.6 + fwd * 0.8, curl=0.25)
             eq.append(E("medball", c, frame3(lat, fwd), eid="mb", dyn=True))
             ex["load"] = c
         elif name in ("medball", "plate_chest"):
-            c = self.lmk(D, Hp, "goblet") + fwd * 0.04
+            c = self.lmk(D, Hp, "goblet") + fwd * (0.04 if name == "medball" else -0.05) + up * k.get("u", 0.0) * self.S
             for sd in "LR":
                 s = SIDES[sd]
-                arms[sd] = dict(palm=c + lat * s * 0.11, thumb=up, fing=fwd,     # palms on the sides of the ball
+                arms[sd] = dict(palm=c + lat * s * (0.11 if name == "medball" else k.get("r", 0.17) + 0.002), thumb=up, fing=fwd,     # palms on the sides of the ball (on the rim of the plate)
                                 pole=-up + lat * s * 0.5, curl=0.25)
-            eq.append(E("medball" if name == "medball" else "plate_held", c, frame3(lat, fwd), eid="mb", dyn=True))
+            eq.append(E("medball", c, frame3(lat, fwd), eid="mb", dyn=True) if name == "medball" else E("plate_held", c, frame3(lat, fwd), eid="mb", dyn=True, r=k.get("r", 0.17)))
             ex["load"] = c
         elif name in ("db_side", "kb_side", "trap", "suitcase"):
             for sd in "LR":
@@ -863,7 +884,7 @@ class Ctx:
                 if name.endswith("1") and sd == "L":
                     arms[sd] = dict(ua=self.arm_dir(D, (0.9, 0.1, 0.1), sd), elbow=10, bend=fwd, thumb="fwd", curl=0.1)
                     continue
-                p = sh[sd] + up * self.Lh * 0.97 + lat * s * 0.07
+                p = sh[sd] + up * self.out(0.07) + lat * s * 0.07
                 arms[sd] = dict(grip=p, thumb=-lat * s * 0.75 - fwd * 0.65, fing=up, pole=lat * s * 0.8 - fwd * 0.3, curl=0.85)      # palms half forward, half in
                 kind = "dumbbell" if name.startswith("db") else "kettlebell"
                 eq.append(H(kind, sd, "db" if kind == "dumbbell" else "kb_up"))
@@ -886,14 +907,22 @@ class Ctx:
     def stand(self, legs, pz=None, py=0.0, px=0.0, pel=(0, 0, 0), spine=(0, 0, 0), neck=(0, 0, 0),
               hold="none", hold2=None, mix=0.0, hk=None, arms=None, clav=None, balance="com", load=0.0,
               bar_z=None, shoulder_y=None, equip=(), planted=("L", "R"), reach=True, settle=(), wsupport=None,
-              free_legs=None, post=None):
+              free_legs=None, post=None, level=False):
         """Generic standing family.  legs: per-side foot specs (planted) or
         FK leg specs.  pz: pelvis height (default from hk*standing).
         hold/hold2/mix: arm holds blended in hand space.  balance: 'com' keeps
         the centre of mass (with load) over the feet, 'shoulder' puts the
         shoulders over mid-foot (bar path for pulls)."""
         hk = 0.995 if hk is None and pz is None else hk
-        z = pz if pz is not None else self.pz * hk
+        z = pz if pz is not None else self._upright(legs, hk, pel, px, planted)
+        if level and pz is not None and all(sd in legs and "ball" in legs[sd] and "ankle" not in legs[sd] for sd in "LR"):
+            # a given height over both feet side by side (standing, landing, in the air) follows the same law, seen from the feet
+            f = [np.asarray(legs[sd]["ball"], float) for sd in "LR"]
+            w = _fall(abs(f[0][2] - f[1][2]), 0.0, 0.24) * _fall(abs(f[0][1] - f[1][1]), 0.03, 0.34) * _fall(abs(float(pel[0])), 25.0, 50.0) * _fall(max(abs(float(legs[sd].get("heel", 0.0))) for sd in "LR"), 4.0, 24.0)
+            if w > 0:
+                h0 = min(f[0][2], f[1][2]) - SOLE                        # seen from the foot that carries
+                up = self._upright(legs, (z - h0) / self.pz, pel, px, ("L", "R"), z=z) - z
+                z = z + up * w * (1.0 if up > 0 else _fall(abs(f[0][2] - f[1][2]), 0.0, 0.05))
 
         def build():
             spec = dict(pelvis=self.P(px, py, z), pel=pel, spine=spine, neck=neck,
@@ -930,6 +959,43 @@ class Ctx:
             cons.append(("joint", "upperarm01.R", 1, mf[1] + (shoulder_y or 0.0)))
         return Frame(build, cons, settle=list(settle), planted=planted_sides)
 
+    def _upright(self, legs, hk, pel, px, planted, z=None):
+        """Height of the pelvis for a share hk of the standing height.  The height of standing on legs that are straight but not locked is what
+        these legs, feet and shoes make of it, whatever the width of the stance is; the drawing's own height (0.985 stands for that) is moved by
+        the difference, all of it from 0.95 on, none below 0.80.  So 0.97 are soft knees."""
+        given = z is not None
+        z = z if given else self.pz * hk
+        q = min(1.0, max(0.0, (hk - 0.80) / 0.15))
+        on = [sd for sd in legs if "ball" in legs[sd] and "ankle" not in legs[sd]]
+        if q <= 0 or not on or any(callable(legs[sd]) for sd in legs if sd in planted):
+            return z
+        from .fam import planted_ankle
+        r = self.r
+        R0 = body_rot(*[float(v) for v in pel])
+        an = {sd: planted_ankle(self, legs[sd], sd)[0] for sd in on}
+        # the lowest part of each foot: the ball, or the heel when the toes are up
+        bz = {sd: min(float(np.asarray(legs[sd]["ball"], float)[2]), float(an[sd][2]) - float(r.foot_rest[sd]["ankle"][2]) + SOLE) for sd in on}
+        low = min(bz.values())
+        # a foot counts as long as it is on the ground of the other one; while it is lifted it counts less and less (no sudden change)
+        on_ = {sd: _fall(bz[sd] - low, 0.0, 0.07) for sd in on}
+        ym = sum(on_[sd] * float(an[sd][1]) for sd in on) / sum(on_.values())
+        best = None
+        for sd in on:
+            if on_[sd] <= 0:
+                continue
+            off = R0 @ (r.joint(f"upperleg01.{sd}") - r.pc_rest)
+            d = r.dims[sd]
+            both = min([on_[o] for o in on if o != sd], default=0.0)
+            dx = (px + float(off[0]) - float(an[sd][0])) * both
+            h = float(an[sd][2]) + math.sqrt(max((STAND * (d["T1"] + d["T2"])) ** 2 - dx ** 2 - (ym - float(an[sd][1])) ** 2, 0.05)) - float(off[2])
+            h += 0.30 * (1.0 - on_[sd])
+            best = h if best is None else min(best, h)
+        e = best - z - max(0.0, 0.985 - hk) * self.pz
+        # a foot on a step, a long split, a jump: the drawing knows better, the more the two differ
+        # (the height of a low plate under both feet is not part of a height given as a share)
+        w = _fall(abs(e - (0.0 if given or low - SOLE > 0.125 else low - SOLE)), 0.075, 0.13)
+        return z + e * w * q * q * (3 - 2 * q)
+
     def _holds(self, h1, h2, mix, D, Hp):
         def one(h):
             if isinstance(h, tuple):
@@ -953,7 +1019,7 @@ class Ctx:
             g = pa[0] * (1 - mix) + pb[0] * mix
             sh = self.J(D, Hp, f"upperarm01.{sd}")
             dg = g - sh
-            g = sh + unit(dg) * min(np.linalg.norm(dg), self.Lh * 0.96)   # blended paths stay within reach
+            g = sh + unit(dg) * min(np.linalg.norm(dg), self.Lh * 0.985)   # blended paths stay within reach
             o = dict(grip=g)
             o["thumb"] = unit(ta * (1 - mix) + tb * mix + 1e-6 * Y)
             o["pole"] = unit(np.asarray(A.get("pole", pa[1])) * (1 - mix) + np.asarray(B.get("pole", pb[1])) * mix)

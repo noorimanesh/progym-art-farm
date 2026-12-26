@@ -754,7 +754,7 @@ def mountain_climber(c, t, L, row):
 
 
 @tpl("pike", (75, 10))
-def pike(c, t, L, row, press=False, walk=False, dist=None, hip_h=None, heel=None):
+def pike(c, t, L, row, press=False, walk=False, dist=None, hip_h=None, heel=None, _up=None):
     """Inverted-V: hands and feet on the floor, hips high.  press: pike
     push-up; walk: inchworm/walkout (hands walk forward to a plank)."""
     n = eqw(row)
@@ -762,6 +762,11 @@ def pike(c, t, L, row, press=False, walk=False, dist=None, hip_h=None, heel=None
         return ball_pike(c, t, L, row)
     if "trx" in n:
         return trx_plank(c, t, L, row)
+    if _up is None:                     # straight arms (at the top of a pike push-up)
+        hold = (lambda a, b: a) if press else L
+        q = lambda v: None if v is None else round(float(v), 3)
+        _up = fam.tune(c, ("pike", press, walk, q(dist), q(hip_h), q(heel), 0.0 if press else round(float(L(0.0, 1.0)), 3)),
+                       lambda x: pike(c, t, hold, row, press=press, walk=walk, dist=dist, hip_h=hip_h, heel=heel, _up=x), -0.02, 0.16, target=0.98)
     feet_y = 0.0
     if dist is None:
         dist = 1.36 * c.S if not walk else L(0.96, 1.55) * c.S
@@ -792,7 +797,7 @@ def pike(c, t, L, row, press=False, walk=False, dist=None, hip_h=None, heel=None
         pz_of[pitch] = pel[2]
         S = pel + R @ (sh_r - c.r.pc_rest)
         to = np.array([0.0, hand_y - S[1], -S[2]])
-        want = c.straight(R, 0.98, to) if not press else L(c.straight(R, 0.98, to), c.Lpf * 0.55)
+        want = c.straight(R, 0.98, to) + _up if not press else L(c.straight(R, 0.98, to) + _up, c.Lpf * 0.55)
         d = np.linalg.norm((S - np.array([S[0], hand_y, 0.0]))[[1, 2]])
         # small pull toward a pitch that falls as the hands walk out: picks the
         # same branch from frame to frame when two pitches reach equally well
@@ -920,12 +925,15 @@ def reverse_plank(c, t, L, row):
 
 # ================================================================ quadruped
 def quadruped(c, t, L, row, legs_over=None, arms_over=None, spine=(0, 0, 0), hover=False, sit_back=0.0,
-              equip=(), neck=(-5, 0, 0), drop=0.0):
+              equip=(), neck=(-5, 0, 0), drop=0.0, _up=None):
+    if _up is None:                     # straight arms: the shoulders are as high as the arms are long
+        key = ("quad", bool(hover), round(sit_back, 2)) + tuple(round(float(x), 2) for x in spine)
+        _up = fam.tune(c, key, lambda x: quadruped(c, t, L, row, spine=spine, hover=hover, sit_back=sit_back, neck=neck, _up=x), -0.04, 0.16, target=0.976)
     T1 = c.r.dims["R"]["T1"]
     pz = T1 + 0.06 + (0.08 if hover else 0)
     sh_r = c.r.joint("upperarm01.R")
     d = np.linalg.norm((sh_r - c.r.pc_rest)[[1, 2]])
-    sz = c.straight(k=0.96) - drop
+    sz = c.straight(k=0.96) - drop + _up
     pitch = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (sz - pz) / d))))
     R = body_rot(pitch, 0, 0)
     S = R @ (sh_r - c.r.pc_rest)
@@ -1013,7 +1021,7 @@ def cat_cow(c, t, L, row):
         return thread_needle(c, t, L, row)
     sp = L(-22, 28)
     # the pelvis tilts against the spine so the shoulders stay over the hands
-    return quadruped(c, t, L, row, spine=(sp, 0, 0), neck=(L(-30, 30), 0, 0), sit_back=0.8 * sp, drop=0.015)
+    return quadruped(c, t, L, row, spine=(sp, 0, 0), neck=(L(-30, 30), 0, 0), sit_back=0.8 * sp)
 
 
 def thread_needle(c, t, L, row):
@@ -1045,11 +1053,13 @@ def thread_needle(c, t, L, row):
     return fr
 
 
-def adductor_rockback(c, t, L, row):
+def adductor_rockback(c, t, L, row, _up=None):
     """All fours with the right leg straight out to the side, foot flat; the
     hips rock back toward the left heel and return (hands stay planted)."""
     T1 = c.r.dims["R"]["T1"]
     u = L(0.0, 1.0)
+    if _up is None:                     # straight arms all the way
+        _up = fam.tune(c, ("rockback", round(float(u), 3)), lambda x: adductor_rockback(c, t, L, row, _up=x), -0.10, 0.16, target=0.976)
     th = unit(np.array([-0.12, 0.55 * u, -1.0 + 0.35 * u]))
     legs = {"L": dict(thigh=th, knee=92 + 45 * u, kbend=np.array([0, -1, 0.0]), fdir=np.array([0, -1, -0.1]),
                       fup=np.array([0, 0.1, 1])),
@@ -1057,8 +1067,8 @@ def adductor_rockback(c, t, L, row):
     sh_r = c.r.joint("upperarm01.R")
     d = np.linalg.norm((sh_r - c.r.pc_rest)[[1, 2]])
     pz0 = T1 + 0.06
-    pitch0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=0.96) - pz0) / d))))
-    S0 = body_rot(pitch0, 0, 0) @ (sh_r - c.r.pc_rest)
+    pitch0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=0.96) + _up - pz0) / d))))
+    S0 = body_rot(90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=0.99) - pz0) / d)))), 0, 0) @ (sh_r - c.r.pc_rest)
     hand_y = S0[1] + 0.03
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * c.sw * 0.55, hand_y, 0.004]), (-1, 0.2, 0),
                   (0.2, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0))
@@ -1088,12 +1098,12 @@ def child_pose(c, t, L, row):
         # shins stay flat on the floor: the knee angle follows the thigh
         return dict(thigh=v, knee=ang, kbend=np.array([0, -1, 0.0]), fdir=np.array([0, -1, -0.1]), fup=np.array([0, 0.1, 1]))
     legs = {sd: kn(sd) for sd in "LR"}
-    hy = (0.5 + 0.20 * k) * c.S                      # the hands slide forward until the arms are long
-    arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.5, hy),
+    hy = (0.54 + 0.36 * k) * c.S                     # the hands slide forward until the arms are long
+    arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.5, hy, k=0.985 * c.straight(k=1.0) / c.Lpf),
                   (-1, 0, 0), (0.6, -0.3, 1), key="palm", curl=0.0, fing=(0, 1, 0))
     sh_r = c.r.joint("upperarm01.R")
     d = np.linalg.norm((sh_r - c.r.pc_rest)[[1, 2]])
-    p0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=0.95) - T1 - 0.06) / d))))   # all-fours start
+    p0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=1.08) - T1 - 0.06) / d))))   # all-fours start
     return c.stand(legs, pz=0.065 + T1 * math.cos(a), py=-T1 * math.sin(a), pel=(L(p0, 82), 0, 0), spine=(24 * k, 0, 0),
                    neck=(6 * k, 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.1)],
                    settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)], planted=())
@@ -1282,8 +1292,7 @@ def back_extension(c, t, L, row):
     hold = "cross"
     eq = [E("roman_chair", hip, eid="rc")]
     if "dumbbell" in n or "weighted" in n or "plate" in n:
-        hold = "medball" if "medicine" in n else "plate_chest"
-        eq.append(H("plate_held", "C", "ball", eid="pl"))
+        hold = "medball" if "medicine" in n else "plate_chest"      # (the hold draws the plate itself)
     sup = [("plane", hip, np.array([0, -0.7, 0.7]), X, 0.2, np.array([0, 0.7, 0.7]), 0.14, PAD_SINK, "hips")]
     pc = hip + np.array([0, -0.7, 0.7]) * 0.11
     return c.stand(legs, pz=pc[2], py=pc[1], pel=(L(110, 46), 0, 0), spine=(L(15, -4), 0, 0),
@@ -1396,8 +1405,8 @@ def ball_bridge(c, t, L, row, thrust=False):
         return fr
     # supine, heels on the ball (ball leg curl / ball hip bridge)
     curl = "curl" in n or "pull in" in n
-    roll = L(0.0, 0.32) if curl else 0.0
-    ball_y = 0.98 * c.S - roll
+    roll = L(0.0, 0.40) if curl else 0.0
+    ball_y = (1.050 if curl else 0.98) * c.S - (0.028 if curl and c.g == "f" else 0.0) - roll
     legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.08, ball_y - 0.12, 0.62]), fdir=np.array([0, 0.3, 1]),
                      fup=np.array([0, -1, 0.1]), pole=np.array([0, 0.2, 1])) for sd in "LR"}
     return fam.floor_body(c, pitch=-90 - (28 if curl else L(0, 28)), legs=legs, arms=palms_floor(c, -0.35, w=0.3),
@@ -1513,7 +1522,6 @@ def ball_back_ext(c, t, L, row):
     hold, eq = "head", [E("stability_ball", (0, 0.0, 0), eid="sb")]
     if "plate" in n or "weighted" in n:
         hold = "plate_chest"
-        eq.append(H("plate_held", "C", "ball", eid="pl"))
     return c.stand(legs, pz=pel[2], py=pel[1], pel=(pitch, 0, 0), spine=(L(22, -10), 0, 0), hold=hold,
                    balance=None, reach=False, equip=eq, planted=("L", "R"))
 

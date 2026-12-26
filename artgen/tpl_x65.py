@@ -237,7 +237,7 @@ def tate_press(c, t, L, row):
         def f(D, Hp, c_):
             sh, m = fam.shoulder(D, Hp, c, sd), fam.sh_mid(D, Hp, c)
             ch = c.lmk(D, Hp, "chest")
-            hi = m + np.array([s * 0.172, 0.02, 0.0]) + Z * c.Lh * 0.945
+            hi = m + np.array([s * 0.172, 0.02, 0.0]) + Z * c.out(abs(0.172 - 0.5 * c.sw), (0, 1, 0), k=0.975)
             lo = np.array([s * 0.078, ch[1] - 0.02, ch[2] + 0.170])
             p = lo * d + hi * (1 - d) + X * s * 0.03 * math.sin(math.pi * d)
             po = np.array([s, 0.10, 0.15])
@@ -468,7 +468,7 @@ def cable_shrug(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, sd)
         d = np.array([SIDES[sd] * 0.02, 0.215 * c.S, 0.0])
-        return sh + d - Z * math.sqrt((c.Lh * 0.985) ** 2 - float(d @ d))
+        return sh + d - Z * math.sqrt((c.Lh * 0.993) ** 2 - float(d @ d))
     arms = arm_ik(tgt, (-1, 0, 0), (0.9, -0.8, 0), curl=0.9)
     fr = c.stand(c.feet(w=c.hw * 1.1, toe=8), hk=0.985, pel=(2, 0, 0), arms=arms, clav={"L": (e, -3), "R": (e, -3)}, balance="com")
     return _with_eq(fr, kit.cable_kit(np.array([0, 0.80 * c.S, 0.16]), "bar", eid="c"))
@@ -488,8 +488,8 @@ def machine_dip(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         s = SIDES[sd]
         sh = fam.shoulder(D, Hp, c, sd)
-        a = np.array([s * 0.075, 0.155, -0.415]) * c.S
-        b = unit(np.array([s * 0.13, 0.11, -0.95])) * c.Lh * 0.962
+        a = np.array([s * 0.075, 0.135, -0.352]) * c.S                  # a right angle at the elbow
+        b = unit(np.array([s * 0.13, 0.11, -0.95])) * c.Lh * 0.984
         return sh + a + (b - a) * k
     arms = arm_ik(tgt, (0, 1, 0.05), (0.30, -1.0, 0.1), curl=0.9, fing=lambda D, Hp, c_, sd: unit(np.array([0.0, 0.55 * (1 - k), -1.0])))
     fr = _seat(c, arms)
@@ -511,7 +511,7 @@ def machine_tri(c, t, L, row):
     """The backs of the upper arms on the pad, elbows in line with the pivot: the handles go forward and down until the arms are
     nearly straight."""
     fr = _run("preacher_curl", c, t, L, row, equipment="triceps machine ; preacher bench ; seated", name_en="Machine Preacher Curl")
-    a = L(112, 10)
+    a = L(112, 1)
     u0 = np.array([0.07, 0.70, -0.71])
 
     def mk(sd):
@@ -573,7 +573,7 @@ def ab_machine(c, t, L, row):
 
     def tgt(D, Hp, c_, sd):
         R0 = D[c.r.bi("spine01")]
-        return fam.shoulder(D, Hp, c, sd) + R0 @ (np.array([SIDES[sd] * 0.02, 0.155, 0.225]) * c.S)
+        return fam.shoulder(D, Hp, c, sd) + R0 @ (np.array([SIDES[sd] * 0.02, 0.235, 0.300]) * c.S)
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([-SIDES[sd], 0.0, 0.0]), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.5, 0.8, -0.8]), curl=0.9)
     fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=-5 + 9 * k, spine=(46 * k, 0, 0), neck=(4 + 8 * k, 0, 0), arms=arms, legs=legs, equip=[E("seat_machine", (0, 0, 0), eid="mach", back=True)])
 
@@ -835,7 +835,7 @@ def get_up(c, t, L, row):
     S = c.S
     T = (0.0, 0.15, 0.27, 0.38, 0.60, 0.745, 0.96)
     hand = np.array([-0.585, -0.115, 0.004]) * np.array([S, S, 1.0])
-    P = [(0.0, 0.0, 0.060), (0.0, 0.0, 0.085), (0.0, 0.0, 0.070), (-0.10, 0.01, 0.37), (-0.12, 0.02, 0.525), (-0.10, 0.04, 0.490), (0.02, 0.50, c.pz * 0.985 / S)]
+    P = [(0.0, 0.0, 0.060), (0.0, 0.0, 0.085), (0.0, 0.0, 0.070), (-0.10, 0.01, 0.37), (-0.12, 0.02, 0.525), (-0.10, 0.04, 0.490), (0.02, 0.50, c.pz * 1.004 / S)]
     A = [_axes((0, -1, 0.0), (1, 0, 0)), _axes((-0.45, -0.60, 0.64), (0.80, 0.05, 0.60)), _axes((-0.12, -0.42, 0.90), (0.92, 0.05, 0.38)), _axes((-0.42, -0.55, 0.72), (0.80, -0.05, 0.60)),
          _axes((-0.62, -0.42, 0.62), (0.35, -0.15, 0.92)), _axes((0, 0.02, 1), (1, 0, 0)), _axes((0, 0.02, 1), (1, 0, 0))]
     i = max(0, min(5, next((j for j in range(6) if u <= T[j + 1]), 5)))

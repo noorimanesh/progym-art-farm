@@ -15,7 +15,7 @@ from .rig import slerp_rot
 HANDS = {
     "one-arm-seated-cable-row": "L", "seated-hamstring-stretch": "LR", "side-lying-groin-stretch": "R", "kneeling-hip-flexor-stretch": "LR",
     "curtsy-lunge": "LR", "dumbbell-side-bend": "L", "cross-body-shoulder-stretch": "L", "standing-hip-circles": "LR",
-    "leg-swings": "LR", "sissy-squat": "L", "single-arm-push-up": "L", "couch-stretch": "LR",
+    "leg-swings": "LR", "sissy-squat": "R", "single-arm-push-up": "L", "couch-stretch": "LR",
         "seated-forward-bend": "LR", "kneeling-hamstring-stretch": "LR", "knee-across-the-body-stretch": "L",
     "windmill": "L", "kettlebell-windmill": "L", "dowel-windmill": "L", "foam-roll-hip-abductors": "L", "seated-figure-four": "LR",
     "one-arm-lat-pulldown": "L", "single-arm-landmine-row": "L", "seated-back-extension": "LR", "standing-side-leg-raise": "LR",

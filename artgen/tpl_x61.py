@@ -59,7 +59,8 @@ def susp_squat(c, t, L, row):
 def susp_cossack(c, t, L, row):
     """Very wide stance facing the anchor, hands on the handles: the weight shifts over one bent leg, the other stays
     straight with the toes up."""
-    return on_straps(c, REG["cossack_squat"].fn(c, t, L, _bare(row, "Cossack Squat")), reach=0.86)
+    from .tpl_x69 import cossack
+    return on_straps(c, cossack(c, t, L, _bare(row, "Cossack Squat")), reach=0.97)
 
 
 @x("suspension-lateral-lunge")
@@ -318,7 +319,7 @@ def hack_squat_bar(c, t, L, row):
         d = p - sh
         return sh + d * min(1.0, c.Lh * 0.985 / np.linalg.norm(d))
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: SIDES[sd] * X * -1.0, (0.6, -1, 0.1), curl=0.9)
-    return c.stand(legs, pz=c.pz * (0.52 + 0.465 * k), py=-0.03 * (1 - k), pel=(24 * (1 - k) - 2 * k, 0, 0), neck=(-14 * (1 - k), 0, 0), arms=arms,
+    return c.stand(legs, pz=c.pz * (0.52 + 0.465 * k), level=True, py=-0.03 * (1 - k), pel=(24 * (1 - k) - 2 * k, 0, 0), neck=(-14 * (1 - k), 0, 0), arms=arms,
                    equip=[H("barbell", "C", "bar", eid="bar")], balance=None, load=0.4)
 
 

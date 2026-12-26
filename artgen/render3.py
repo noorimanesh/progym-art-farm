@@ -258,6 +258,20 @@ def camera_points(poses, rig=None, gender="m", fit_equip=()):
 
 
 GROUND_MAX = 1.30
+SUPPORT_MAX = 1.16      # so much further away may the camera go to show a small support whole
+SUPPORTS = ("plyo_box", "step", "calf_block", "foam_roller", "stability_ball", "bosu", "bosu_dn", "dip_station", "hurdle", "cone", "parallettes",
+            "knee_pad", "ghd", "roman_chair", "bench", "preacher", "ab_wheel", "tire")
+
+
+def support_points(poses):
+    """The small things the athlete stands, sits, lies or leans on, each as the points of its whole shape over the loop."""
+    from .render import equip_points
+    out = {}
+    for p in poses[:: max(1, len(poses) // 8)]:
+        for e in p.equip:
+            if e["kind"] in SUPPORTS and not (e.get("hand") or e.get("bone") or e.get("fit") is False):
+                out.setdefault(str(e.get("id")) + e["kind"], []).append(equip_points(e))
+    return [np.concatenate(v) for v in out.values()]
 
 
 def ground_points(poses, body):
@@ -372,6 +386,13 @@ def fit_view(poses, row, tpl, rig=None, gender="m"):
     lens = float(row.get("lens") or tpl.lens)
     m_row = float((row.get("_p") or {}).get("fit_margin") or 0.0)      # a row may ask for a wider free border
     cam, tgt = fit_camera(pts, *view, lens=lens, margin=max(FIT_MARGIN_H, m_row), margin_v=max(FIT_MARGIN, m_row))
+    if not foc:
+        far = SUPPORT_MAX * float(np.linalg.norm(cam - tgt))
+        for q in sorted(support_points(poses), key=len):
+            more = np.concatenate([pts, q])
+            c2, t2 = fit_camera(more, *view, lens=lens, margin=max(FIT_MARGIN_H, m_row), margin_v=max(FIT_MARGIN, m_row))
+            if float(np.linalg.norm(c2 - t2)) <= far:
+                pts, cam, tgt = more, c2, t2
     if len(ground) and not foc:
         # an athlete who is on a machine or a bench all the time: the picture goes down to where it stands on the floor, as long as
         # the athlete does not get much smaller by that

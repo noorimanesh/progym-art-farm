@@ -316,7 +316,7 @@ def devil_press(c, t, L, row):
     fb = hy - 1.38 * S
     dbp = {sd: _db_floor(c, hy, sd) for sd in "LR"}
     on = dict(pL=dbp["L"], pR=dbp["R"], mL=1.0, mR=1.0)
-    plank = dict(neck=-15, **on, **_plank_key(c, hy, 0.0, 0.11, c.sw * 1.24, 1.4 * w))
+    plank = dict(neck=-15, **on, **_plank_key(c, hy, 0.0, 0.15, c.sw * 1.24, 1.4 * w))
     bottom = dict(plank, **_plank_key(c, hy, 1.0, 0.03, c.sw * 1.24, 1.4 * w))
     fb = plank["fR"][1]
     squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), neck=-25, hL=20, hR=20, **on, **_over(c, hy, 62, 0.11 + c.straight(k=0.91)))
@@ -349,7 +349,7 @@ def man_maker(c, t, L, row):
     fb = hy - 1.38 * S
     dbp = {sd: _db_floor(c, hy, sd) for sd in "LR"}
     on = dict(pL=dbp["L"], pR=dbp["R"], mL=1.0, mR=1.0)
-    plank = dict(neck=-15, **on, **_plank_key(c, hy, 0.0, 0.11, c.sw * 1.24, 1.8 * w))
+    plank = dict(neck=-15, **on, **_plank_key(c, hy, 0.0, 0.15, c.sw * 1.24, 1.8 * w))
     bottom = dict(plank, **_plank_key(c, hy, 0.75, 0.11, c.sw * 1.24, 1.8 * w))
     fb = plank["fR"][1]
     rowR = dict(plank, pR=(dbp["R"][0] + 0.03, hy - 0.22, 0.42), mR=1.0)
@@ -809,7 +809,7 @@ def partner_pallof(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         Rt = D[c.r.bi("spine01")]
         a = c.lmk(D, Hp, "chest") + Rt @ Y * 0.1
-        b = fam.within(c, fam.sh_mid(D, Hp, c), Rt @ Y * c.Lh * 0.95 - Rt @ Z * 0.12, 0.9)
+        b = fam.out_front(c, D, Hp)
         return a * (1 - L(0, 1)) + b * L(0, 1) + Rt @ X * SIDES[sd] * 0.03
     arms = fam.stacked(arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ Z, (1, -0.5, -0.4), curl=0.9), np.array([1.55, 0.25, 1.15 * c.S]))
     legs = c.feet(w=c.hw * 1.5, toe=8)

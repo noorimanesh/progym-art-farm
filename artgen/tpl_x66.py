@@ -74,7 +74,7 @@ def boxing(c, t, L, row):
                 guard = sh + Rt @ (np.array([-s * 0.030, 0.235, -0.030]) * S)
             g = guard * (1 - k) + far * k
             th = _turn(Rt @ np.array([-s * 0.10, -0.25, 1.0]) if bells else (0.0, -0.95, 0.30), (-s, 0.0, 0.12), min(1.0, k * 1.15))
-            return dict(grip=g, thumb=th, pole=np.array([s * (0.30 + 0.35 * k), -0.30, -1.0]), curl=1.02, thumb_curl=1.15)
+            return dict(grip=g, thumb=th, pole=np.array([s * (0.30 + 0.35 * k), -0.30, -1.0]), curl=1.02, thumb_curl=1.15, free=1.0)
         return f
     bells = row["key"] == "dumbbell-punches"
     return c.stand(legs, hk=0.925 - 0.018 * b - 0.012 * cross, pel=(7 + 3 * cross, 0, yaw), spine=(6, 0, turn), neck=(-2, 0, -(yaw + turn) * 0.86), arms={"L": fist("L"), "R": fist("R")},

@@ -94,7 +94,7 @@ def l_sit(c, t, L, row):
                   curl=0.9, fing=(0, 0, -1))
     fr = c.stand(legs, pz=h - 0.35 * c.S, py=-0.06, pel=(-8, 0, 0), arms=arms, balance=None, reach=False,
                  planted=(), equip=[E("dip_station", (0, 0, 0), eid="dip", height=h, gap=gap)])
-    fr.cons += [("joint", "upperarm01.R", 2, h + c.Lh * 0.965), ("joint", "upperarm01.R", 1, -0.02)]      # on straight arms
+    fr.cons += [("joint", "upperarm01.R", 2, h + c.Lh * (0.975 if c.g == "m" else 0.965)), ("joint", "upperarm01.R", 1, -0.02)]      # on straight arms
     return fr
 
 
@@ -129,7 +129,7 @@ def dip(c, t, L, row):
                  reach=False, planted=(), equip=eq)
     # shoulders sit sh_drop above the bars at the top, just above at the bottom
     bot = (0.25 if "chest" in n else 0.28) * c.S          # down to level upper arms, no further
-    fr.cons.append(("joint", "upperarm01.R", 2, h + c.Lh * 0.965 * (1 - down) + bot * down))
+    fr.cons.append(("joint", "upperarm01.R", 2, h + c.Lh * (0.975 if c.g == "m" else 0.965) * (1 - down) + bot * down))
     return fr
 
 
@@ -148,7 +148,7 @@ def bench_dip(c, t, L, row):
     fr = c.stand(legs, pz=BENCH_H - 0.05 - 0.25 * down, py=edge + 0.10, pel=(-6, 0, 0), arms=arms, balance=None,
                  reach=False, planted=(), equip=[E("bench", (0, front - 0.14, 0), R=fam.rz(90), eid="bench")])
     # straight arms at the top; level upper arms at the bottom
-    top = math.sqrt((c.Lpf * 0.985) ** 2 - (0.10 + 0.045 + 0.05 * c.S) ** 2)      # (the shoulders are in front of the hands)
+    top = math.sqrt((c.Lpf * 0.985) ** 2 - (0.10 + 0.045 + 0.05 * c.S) ** 2) + 0.017 * c.S      # (the shoulders are in front of the hands)
     fr.cons.append(("joint", "upperarm01.R", 2, BENCH_H + top * (1 - down) + 0.31 * c.S * down))
     return fr
 

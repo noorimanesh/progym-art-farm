@@ -90,6 +90,9 @@ SEG_MASS = {  # fraction of body mass, approximate
 }
 
 
+ARM_OUT = 0.982         # what counts as a straight arm that holds something (share of its full length)
+
+
 class Rig:
     def __init__(self, gender):
         d = body_model.load(gender)
@@ -278,13 +281,25 @@ class Rig:
 
     def _lockout(self, sd, A, S0, S1, e, info):
         """A straight arm overhead stays straight: raising the arm lifts the shoulder by some centimetres, and a grip that was
-        meant at arm's length goes up with it (instead of leaving the elbow bent)."""
+        meant at arm's length goes up with it (instead of leaving the elbow bent).  A hand that is only held out from the body
+        ("free", see fam.arm_ik) and is nearly at arm's length goes out until the arm is straight."""
+        ss = lambda x, a, b: (lambda q: q * q * (3 - 2 * q))(min(1.0, max(0.0, (x - a) / (b - a))))
+        hr, dm = self.hand_rest[sd], self.dims[sd]
+        key = "grip" if "grip" in A else "palm"
+        if A.get("free") and key in A and "ua" not in A:
+            full = dm["L1"] + dm["L2"] + float(hr[key] @ hr["F"][:, 0])
+            T = np.asarray(A[key], float)
+            v = T - S0
+            d = float(np.linalg.norm(v))
+            w = ss(d / full, 0.70, 0.93) * float(A["free"])
+            if w > 0:
+                go = (S1 + v / d * min(max(d, ARM_OUT * full), 0.99 * full) - T) * w
+                info.setdefault("arm_shift", {})[sd] = go
+                return dict(A, **{key: T + go})
         if "grip" not in A or "ua" in A or e < 9:
             return A
-        hr, dm = self.hand_rest[sd], self.dims[sd]
         full = dm["L1"] + dm["L2"] + float(hr["grip"] @ hr["F"][:, 0])
         T = np.asarray(A["grip"], float)
-        ss = lambda x, a, b: (lambda q: q * q * (3 - 2 * q))(min(1.0, max(0.0, (x - a) / (b - a))))
         w = ss(np.linalg.norm(T - S0) / full, 0.86, 0.94) * ss(e, 9, 17)
         if w <= 0:
             return A
@@ -347,6 +362,10 @@ class Rig:
                             Fh = self._wrist(Fh, fa_guess, key, sd, A.get("wrist_to", 60.0), A.get("wrist_max", WRIST + 6))
                     Rh = Fh @ hr["F"].T
                     Wt = target - (Rh @ hr[key] if key != "wrist" else 0) - (Rh @ (hr["palm"] - hr["grip"]) * A["flat"] if "flat" in A else 0)     # flat: a fist that opens to a palm
+                    if A.get("free", 0.0) > 0.5:         # held out from the body: straight, but the elbow is not locked
+                        dw = float(np.linalg.norm(Wt - S))
+                        if dw > 0.990 * (dm["L1"] + dm["L2"]):
+                            Wt = S + (Wt - S) * (0.990 * (dm["L1"] + dm["L2"]) / dw)
                     E, Wc, err = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
                     fa_new = unit(Wc - E)
                     off = float(fa_new @ fa_guess)
