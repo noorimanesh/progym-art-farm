@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": -2.609729290008578,
+   "gap_max": -2.609729290008578
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": -2.609729290008578,
+   "gap_max": -2.609729290008578
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.56,
+ "thumb": "0.96@0.96",
+ "pose_hash": "ad343fd3a61fc0fe",
+ "view": [
+  255.0,
+  8.0
+ ],
+ "key": "partner-wheelbarrow-walk",
+ "name_en": "Partner Wheelbarrow Walk",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 259.6,
+ "pose_seconds": 10.1,
+ "quality": 27,
+ "bytes": 87904,
+ "frames": 48,
+ "unique": 48
+}
