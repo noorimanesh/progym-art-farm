@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:53mm"
+ ],
+ "grip_mm": 52.5,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "d59e46a1b191e92f",
+ "view": [
+  228.0,
+  8.0
+ ],
+ "key": "lat-pulldown",
+ "name_en": "Lat Pulldown",
+ "template": "lat_pulldown",
+ "gender": "f",
+ "seconds": 223.5,
+ "pose_seconds": 4.0,
+ "quality": 27,
+ "bytes": 82338,
+ "frames": 48,
+ "unique": 25
+}

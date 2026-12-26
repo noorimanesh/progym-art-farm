@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:65mm"
+ ],
+ "grip_mm": 65.3,
+ "feet": {
+  "L": {
+   "slide": 2.3754946299780604e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.3754946299780604e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "1dad99afad267bf0",
+ "view": [
+  -56.0,
+  8.0
+ ],
+ "key": "landmine-squat-to-press",
+ "name_en": "Landmine Squat to Press",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 238.6,
+ "pose_seconds": 5.1,
+ "quality": 27,
+ "bytes": 124701,
+ "frames": 48,
+ "unique": 25
+}

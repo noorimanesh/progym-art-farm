@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 2.7,
+ "floor_mm": -1.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "7399fe795e484ee9",
+ "view": [
+  -122.0,
+  8.0
+ ],
+ "key": "kneeling-squat",
+ "name_en": "Kneeling Squat",
+ "template": "squat",
+ "gender": "m",
+ "seconds": 324.8,
+ "pose_seconds": 16.1,
+ "quality": 27,
+ "bytes": 123356,
+ "frames": 48,
+ "unique": 25
+}

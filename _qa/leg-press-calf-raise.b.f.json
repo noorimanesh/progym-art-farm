@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": 454.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.72,
+ "thumb": "end@1.00",
+ "pose_hash": "58dc8ffa05709620",
+ "view": [
+  276.0,
+  22.0
+ ],
+ "key": "leg-press-calf-raise",
+ "name_en": "Leg Press Calf Raise",
+ "template": "leg_press",
+ "gender": "f",
+ "seconds": 350.9,
+ "pose_seconds": 2.6,
+ "quality": 27,
+ "bytes": 68864,
+ "frames": 48,
+ "unique": 25
+}
