@@ -522,7 +522,7 @@ def band_y(c, t, L, row):
                   lambda D, Hp, c_, sd: unit(np.array([-SIDES[sd] * 0.6, math.cos(a) * 0.9 + 0.2, math.sin(a) + 0.4])), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.5, -0.2]), curl=0.9)
     an = np.array([0.0, 1.15 * c.S, 0.10])
     return c.stand(c.feet(w=c.hw * 1.25, toe=8), hk=0.985, pel=(3, 0, 0), arms=arms, balance="com",
-                   equip=[E("band_anchor", an * np.array([1, 1, 0]) + np.array([0, 0.04, 0]), eid="post", h=0.35), seg("bandL", an, "gripL", 0.008, "band"), seg("bandR", an, "gripR", 0.008, "band")])
+                   equip=[E("band_anchor", an * np.array([1, 1, 0]) + np.array([0, 0.04, 0]), eid="post", h=float(an[2])), seg("bandL", an, "gripL", 0.008, "band"), seg("bandR", an, "gripR", 0.008, "band")])
 
 
 @x("jefferson-curl")
@@ -611,7 +611,7 @@ def banded_drive(c, t, L, row):
 
     def ank(p, D, Hp, cx):
         return Hp[c.r.bi("foot.L")] + D[c.r.bi("foot.L")] @ np.array([0, -0.03, 0.05])
-    return _with_eq(fr, [E("band_anchor", an * np.array([1, 1, 0]) - np.array([0, 0.04, 0]), eid="post", h=0.35), seg("bandA", an, ank, 0.009, "band")])
+    return _with_eq(fr, [E("band_anchor", an * np.array([1, 1, 0]) - np.array([0, 0.04, 0]), eid="post", h=float(an[2])), seg("bandA", an, ank, 0.009, "band")])
 
 
 @x("reverse-lunge-with-half-kneeling-pallof-press")

@@ -905,7 +905,7 @@ def band_ham_curl(c, t, L, row):
             sh = unit(Hp[c.r.bi("lowerleg01.R")] - Hp[i])
             return Hp[i] + sh * 0.055 + X * dx
         return f
-    return _with_eq(fr, [E("band_anchor", an * np.array([1, 1, 0]) + np.array([0, 0.04, 0]), eid="post", h=0.35), seg("bandA", an, ank(0.045), 0.007, "band"), seg("bandB", an, ank(-0.045), 0.007, "band"), seg("bandC", ank(-0.045), ank(0.045), 0.007, "band")])
+    return _with_eq(fr, [E("band_anchor", an * np.array([1, 1, 0]) + np.array([0, 0.04, 0]), eid="post", h=float(an[2])), seg("bandA", an, ank(0.045), 0.007, "band"), seg("bandB", an, ank(-0.045), 0.007, "band"), seg("bandC", ank(-0.045), ank(0.045), 0.007, "band")])
 
 
 @x("standing-leg-curl")

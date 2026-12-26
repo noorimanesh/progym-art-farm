@@ -298,7 +298,7 @@ def _band_press(c, t, L, zpost, up, one=False):
     if one:
         arms.update(fam.hand_on_hip(c, sides="L"))
     an = np.array([0.0, -1.30 * c.S, zpost])
-    eq = [E("band_anchor", an * np.array([1, 1, 0]) - np.array([0, 0.04, 0]), eid="post", h=max(0.35, float(an[2])))]
+    eq = [E("band_anchor", an * np.array([1, 1, 0]) - np.array([0, 0.04, 0]), eid="post", h=float(an[2]))]
     for sd in ("R" if one else "LR"):
         w = _around(c, an, sd, out=0.135, down=-0.09)
         eq += [seg(f"band{sd}a", an, w, 0.008, "band"), seg(f"band{sd}b", w, f"grip{sd}", 0.008, "band")]

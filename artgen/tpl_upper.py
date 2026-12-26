@@ -87,7 +87,7 @@ def db_fly(c, t, L, row):
         eq = []
         for sd in "LR":
             p = np.array([SIDES[sd] * 0.95, 0.15, 0.12])
-            extra.append(E("cable_tower", p + np.array([0, 0, -0.12]) * 0 - np.array([0, 0.12, 0]), R=fam.rz(-90 * SIDES[sd]),
+            extra.append(E("cable_tower", p * np.array([1, 1, 0]) + np.array([SIDES[sd] * 0.12, 0, 0]), R=fam.rz(90 * SIDES[sd]),
                            eid=f"tower{sd}", pulley_h=0.12))
             extra.append(seg(f"cable{sd}", p, f"grip{sd}", 0.006, "darksteel"))
     if "band" in n:
@@ -420,7 +420,7 @@ def shrug(c, t, L, row):
         eq = [H("d_handle", sd, "db") for sd in "LR"]
         for sd in "LR":
             pul = np.array([SIDES[sd] * 0.75, 0.0, 0.15])
-            eq.append(E("cable_tower", pul * [1, 1, 0] + np.array([SIDES[sd] * 0.12, 0, 0]), R=fam.rz(-90 * SIDES[sd]),
+            eq.append(E("cable_tower", pul * [1, 1, 0] + np.array([SIDES[sd] * 0.12, 0, 0]), R=fam.rz(90 * SIDES[sd]),
                         eid=f"tower{sd}", pulley_h=0.15))
             eq.append(seg(f"cable{sd}", pul, f"grip{sd}", 0.0045, "darksteel"))
     fr = c.stand(legs, pel=(2, 0, 0), arms=arms, clav=clav, equip=eq + peq, load=0.3)

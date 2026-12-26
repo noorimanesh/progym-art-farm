@@ -716,7 +716,7 @@ def supine_pallof(c, t, L, row):
     def rig(spec, eq, ex):
         D, Hp = c.torso(spec)
         a = np.array([an[0], fam.sh_mid(D, Hp, c)[1] + 0.10, an[2]])
-        return [E("band_anchor", a * np.array([1, 1, 0]), eid="post", h=0.34), seg("bandA", a + Y * 0.012, "gripC", 0.007, "band"), seg("bandB", a - Y * 0.012, "gripC", 0.007, "band")]
+        return [E("band_anchor", a * np.array([1, 1, 0]), eid="post", h=float(an[2])), seg("bandA", a + Y * 0.012, "gripC", 0.007, "band"), seg("bandB", a - Y * 0.012, "gripC", 0.007, "band")]
     return _with_eq(fr, rig)
 
 

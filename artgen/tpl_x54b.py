@@ -126,7 +126,7 @@ def cable_shoulder_press(c, t, L, row):
     eq = [H("d_handle", sd, "db") for sd in "LR"]
     for sd in "LR":
         pul = np.array([SIDES[sd] * 0.85, 0.1, 0.15])
-        eq.append(E("cable_tower", pul * [1, 1, 0] + np.array([SIDES[sd] * 0.12, 0, 0]), R=fam.rz(-90 * SIDES[sd]),
+        eq.append(E("cable_tower", pul * [1, 1, 0] + np.array([SIDES[sd] * 0.12, 0, 0]), R=fam.rz(90 * SIDES[sd]),
                     eid=f"tower{sd}", pulley_h=0.15))
         eq.append(seg(f"cable{sd}", pul, f"grip{sd}", 0.0045, "darksteel"))
     return seat_bench_upright(c, arms=arms, equip=eq)
