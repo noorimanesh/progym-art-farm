@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 28.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "3db33072ee4a8b52",
+ "bar_moved_mm": 47.0,
+ "view": [
+  72,
+  8
+ ],
+ "key": "leg-extension",
+ "name_en": "Leg Extension",
+ "template": "leg_extension",
+ "gender": "m",
+ "seconds": 200.2,
+ "pose_seconds": 3.5,
+ "quality": 27,
+ "bytes": 82499,
+ "frames": 48,
+ "unique": 25
+}

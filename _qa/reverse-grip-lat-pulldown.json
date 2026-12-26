@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:115mm"
+ ],
+ "grip_mm": 115.4,
+ "feet": {
+  "L": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.3,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.94,
+ "thumb": "end@1.00",
+ "pose_hash": "1d170b17c6029f7a",
+ "view": [
+  84.0,
+  8.0
+ ],
+ "key": "reverse-grip-lat-pulldown",
+ "name_en": "Reverse-Grip Lat Pulldown",
+ "template": "lat_pulldown",
+ "gender": "m",
+ "seconds": 156.1,
+ "pose_seconds": 9.2,
+ "quality": 27,
+ "bytes": 70471,
+ "frames": 48,
+ "unique": 25
+}
