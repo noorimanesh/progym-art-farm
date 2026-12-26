@@ -602,6 +602,12 @@ class Ctx:
                     if np.linalg.norm(ya) < 1e-6:
                         ya = orth(Y, xa)
                     R = np.stack([xa, ya, np.cross(xa, ya)], axis=1)
+                elif loc == "away":   # something wide held by its edges: its flat side faces the shoulders, its -Z points away from them (and down, as far as e["down"])
+                    xa = unit(pts["gripR"] - pts["gripL"])
+                    d = unit(g - 0.5 * (Hp[self.r.bi("upperarm01.L")] + Hp[self.r.bi("upperarm01.R")]))
+                    q = float(e.get("down", 0.0))
+                    za = -unit(orth(unit(d * (1 - q) - Z * q), xa))
+                    R = np.stack([xa, np.cross(za, xa), za], axis=1)
                 elif loc == "vert":   # one implement held upright by both hands
                     za = unit(grips["R"][1][:, 0] + grips["L"][1][:, 0]) * -1
                     xa = orth(X, za)
@@ -827,8 +833,8 @@ class Ctx:
             c = self.lmk(D, Hp, "goblet") + fwd * (0.04 if name == "medball" else -0.05) + up * k.get("u", 0.0) * self.S
             for sd in "LR":
                 s = SIDES[sd]
-                arms[sd] = dict(palm=c + lat * s * (0.11 if name == "medball" else k.get("r", 0.17) + 0.002), thumb=up, fing=fwd,     # palms on the sides of the ball (on the rim of the plate)
-                                pole=-up + lat * s * 0.5, curl=0.25)
+                arms[sd] = dict(palm=c + lat * s * (0.114 if name == "medball" else k.get("r", 0.17) + 0.002), thumb=up, fing=fwd,     # palms on the sides of the ball (on the rim of the plate)
+                                pole=-up + lat * s * 0.5, curl=0.25 if name != "medball" else 0.17)
             eq.append(E("medball", c, frame3(lat, fwd), eid="mb", dyn=True) if name == "medball" else E("plate_held", c, frame3(lat, fwd), eid="mb", dyn=True, r=k.get("r", 0.17)))
             ex["load"] = c
         elif name in ("db_side", "kb_side", "trap", "suitcase"):

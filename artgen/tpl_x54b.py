@@ -259,11 +259,11 @@ def _bt_burpee(c, t, L, row, push):
     """Balance trainer burpee: the trainer held by its edges overhead (dome down), set on the floor in a squat,
     feet jumped back to a plank with the hands on its edges (a push-up), feet jumped in, stand and lift it."""
     S, w, H0 = c.S, c.hw * 0.6, 0.222
-    hy = 0.44 * S
+    hy = 0.55 * S
     fb = hy - 1.38 * S
     edge = {sd: (SIDES[sd] * 0.29, hy, H0 + 0.004) for sd in "LR"}
     up = dict(uL=(0.25, 0.05, 1.0), uR=(0.25, 0.05, 1.0), mL=0.0, mR=0.0, el=8)
-    floor = dict(pL=edge["L"], pR=edge["R"], mL=1.0, mR=1.0)
+    floor = dict(pL=edge["L"], pR=edge["R"], mL=1.0, mR=1.0, uL=(0.2, 1.0, -0.12), uR=(0.2, 1.0, -0.12))
     stand = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.97, py=0.0, pitch=3, **up)
     squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), neck=-25, hL=30, hR=30, **floor, **_over(c, hy, 70, H0 + c.straight(k=0.96)))
     plank = dict(neck=-15, **floor, **_plank_key(c, hy, 0.0, H0, 0.58, 1.6 * w))
@@ -273,7 +273,7 @@ def _bt_burpee(c, t, L, row, push):
                **dict(_over(c, hy, 72, H0 + c.straight(k=0.97))))
     mid["pz"] += 0.12
     lift = dict(stand, pz=c.pz * 0.8, pitch=30, uL=(0.2, 0.8, 0.0), uR=(0.2, 0.8, 0.0), el=10)
-    reach = dict(stand, pz=c.pz * 0.69, py=-0.10 * S, pitch=54, neck=-26, hL=6, hR=6, uL=(0.2, 1.0, -0.40), uR=(0.2, 1.0, -0.40), el=6)       # the trainer passes in front of the knees
+    reach = dict(stand, pz=c.pz * 0.69, py=-0.10 * S, pitch=54, neck=-26, hL=6, hR=6, uL=(0.2, 1.0, -0.12), uR=(0.2, 1.0, -0.12), el=6)       # the trainer passes in front of the knees
     K = [(0.0, stand), (0.09, lift), (0.150, reach), (0.225, squat), (0.27, squat), (0.33, mid), (0.40, plank)]
     if push:
         K += [(0.50, bottom), (0.60, plank)]
@@ -284,7 +284,7 @@ def _bt_burpee(c, t, L, row, push):
     kv = _interp(K, t)
     held = not (kv["mL"] > 0.98 and t > 0.2 and t < t_in + 0.06)
     if held:
-        eq = [H("bosu_dn", "C", "bar", eid="bt")]
+        eq = [dict(H("bosu_dn", "C", "away", eid="bt"), down=min(1.0, max(0.0, kv["mL"])))]                    # the platform faces the athlete all the way: dome up overhead, dome down on the floor
     else:
         eq = [E("bosu_dn", (0, hy, H0), eid="bt")]
     fr = keyed_stand(c, kv, arms=_seq_arms(c, kv, sides=True), equip=eq + [E("mat", (0, -0.25, 0), eid="mat")])

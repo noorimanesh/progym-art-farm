@@ -524,9 +524,10 @@ def bt_rear_kick(c, t, L, row):
     p0 = np.array([-c.hw * 0.5, -0.02, DOME + 0.10])
     p1 = np.array([-c.hw * 0.55, -0.66 * c.S, 0.082 + c.ankle_rise(56)])
     p2 = np.array([-c.hw * 0.35, 0.74 * c.S, DOME + 0.60 * c.S])
-    p = p0 * (1 - k) + p1 * k + Z * 0.07 * math.sin(math.pi * k) * (1 if t < 0.36 else 0.6)
+    p = p0 * (1 - k) + p1 * k + Z * math.sin(math.pi * k) * (0.07 if t < 0.36 else 0.13)              # (over the edge of the dome on the way back to it)
     p = p * (1 - kick) + p2 * kick
-    f1 = unit(np.array([0, math.cos(math.radians(56 * k)), -math.sin(math.radians(56 * k))])) if kick < 1e-3 else unit(np.array([0, 1 - 0.55 * kick, 0.85 * kick]))
+    ft = 56 * (k if t < 0.40 else k ** 2.5)
+    f1 = unit(np.array([0, math.cos(math.radians(ft)), -math.sin(math.radians(ft))])) if kick < 1e-3 else unit(np.array([0, 1 - 0.55 * kick, 0.85 * kick]))
     legs = {"R": R_, "L": dict(ankle=p, fdir=f1, pole=np.array([-0.05, 1.0, 0.15 + 0.4 * kick]))}
     arms = dict(arm_fk((0.16, 0.10 + 0.55 * kick, -1), elbow=30, curl=0.5, sides="R"), **arm_fk((0.16, 0.10 - 0.4 * kick, -1), elbow=30, curl=0.5, sides="L"))
     return c.stand(legs, pz=c.pz * (0.985 - 0.35 * k) + DOME, py=-0.19 * k * c.S, px=w * 0.5 * (1 - k), pel=(3 + 10 * k - 8 * kick, 0, 0), arms=arms, balance=None, reach=False, planted=(), equip=[E("bosu", (w * 0.4, 0, 0), eid="bosu")])

@@ -871,7 +871,7 @@ def good_morning(c, t, L, row, prev):
     # both legs are rigid (the knee stays on the dome, the other leg is straight to its heel), so the trunk hinges about the hip joints
     pitch = L(4, 54)
     off = body_rot(pitch, 0, 0) @ (c.r.joint("upperleg01.R") - c.r.pc_rest)
-    hip = np.array([0.0, -0.02, dome + T1 + 0.012 + float((c.r.joint("upperleg01.R") - c.r.pc_rest)[2])])
+    hip = np.array([0.0, -0.02, dome + T1 + 0.044 + float((c.r.joint("upperleg01.R") - c.r.pc_rest)[2])])
     f0 = c.r.foot_rest["R"]
     v = rot(X, 30) @ (f0["ankle"] - f0["ball"])                          # toes up, the heel on the floor
     leg = 0.992 * (T1 + c.r.dims["R"]["T2"])

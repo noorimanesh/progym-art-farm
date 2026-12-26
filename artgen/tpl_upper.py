@@ -1122,6 +1122,15 @@ def woodchop(c, t, L, row):
           seg("cable", pul, "gripC", 0.006, "darksteel")]
     if "medicine" in n or "dumbbell" in n or "balance" in n:
         eq = [H("medball", "C", "ball", eid="mb")]
+
+        def way(D, Hp):                                              # the ball between the palms, the fingers point where the arms point
+            p = a * (1 - L(0, 1)) + b * L(0, 1)
+            m = fam.within(c, fam.sh_mid(D, Hp, c), p * c.S * 0.82, 0.86)
+            d = unit(m - fam.sh_mid(D, Hp, c))
+            th = unit(orth(Z, d))
+            return m, d, th, np.cross(d, th)
+        arms = arm_ik(lambda D, Hp, c_, sd: way(D, Hp)[0] + way(D, Hp)[3] * SIDES[sd] * 0.116, lambda D, Hp, c_, sd: way(D, Hp)[2],
+                      lambda D, Hp, c_, sd: way(D, Hp)[3] * SIDES[sd] - Z * 0.7, curl=0.20, key="palm", fing=lambda D, Hp, c_, sd: way(D, Hp)[1])
     return c.stand(legs, hk=L(0.98, 0.86), pel=(L(5, 18), 0, tw * 0.3), spine=(L(4, 10), L(-6, 6), tw * 0.7),
                    arms=arms, equip=eq + peq, balance="com")
 
