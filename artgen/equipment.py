@@ -585,9 +585,10 @@ def lying_curl(**_):
     g.box(FRAME, (0, 0.15, 0.03), (0.6, 1.4, 0.06))
     for y in (-0.3, 0.6):
         g.cyl(FRAME, (0, y, 0.56), (0, y, 0.06), 0.04)
-    for x in (-0.12, 0.12):
-        g.cyl(STEEL, (x, 0.65, 0.66), (x, 0.65, 0.8), 0.014)
-    upright(g, -0.33, -0.48, 0.8, 0.07)
+    g.cyl(FRAME, (0, 0.58, 0.50), (0, 0.70, 0.50), 0.022)                   # the grips stick out on both sides under the head of the pad
+    g.cyl(FRAME, (-0.21, 0.70, 0.50), (0.21, 0.70, 0.50), 0.016)
+    for s in (-1, 1):
+        g.cyl(RUBBER, (s * 0.21, 0.70, 0.50), (s * 0.355, 0.70, 0.50), 0.0175)
     return g
 
 
@@ -909,14 +910,16 @@ def press_machine(seat_h=0.46, back_angle=10, **_):
     return g
 
 
-def assist_frame(height=2.3, dip_h=0.0, dip_gap=0.52, **_):
+def assist_frame(height=2.3, dip_h=0.0, dip_gap=0.52, bar_y=-0.05, half=0.45, grips=0.0, **_):
     """Assisted pull-up / dip machine: tall frame with handles at `height`, the weight stack behind, steps; dip handles at dip_h when given.
     The moving knee pad is a separate dynamic part."""
     g = Geo()
-    for x in (-0.45, 0.45):
+    g.cyl(STEEL, (-half, bar_y, height), (half, bar_y, height), 0.0165, n=16)          # the bar; grips: two handles come out of it towards the athlete
+    for s in ((-1, 1) if grips else ()):
+        g.cyl(RUBBER, (s * grips, bar_y, height), (s * grips, bar_y - 0.20, height), 0.0170)
+    for x in (-half, half):
         upright(g, x, -0.3, height + 0.1, 0.08)
-        g.cyl(FRAME, (x, -0.3, height), (x * 0.95, 0.12, height), 0.03)
-        g.cyl(RUBBER, (x * 0.95, 0.12, height), (x * 0.95, 0.12 + 0.02, height - 0.14), 0.018)
+        g.cyl(FRAME, (x, -0.3, height), (x, bar_y + 0.015, height), 0.03)
         g.box(FRAME, (x, -0.28, 0.03), (0.09, 1.26, 0.06))                          # floor beams
         if dip_h:
             s = 1 if x > 0 else -1
@@ -924,14 +927,14 @@ def assist_frame(height=2.3, dip_h=0.0, dip_gap=0.52, **_):
             g.cyl(FRAME, (x, -0.3, dip_h - 0.14), a, 0.026)
             g.cyl(FRAME, a, (s * dip_gap / 2, -0.12, dip_h), 0.022)
             g.cyl(RUBBER, (s * dip_gap / 2, -0.13, dip_h), (s * dip_gap / 2, 0.10, dip_h), 0.0175)
-    g.box(FRAME, (0, -0.3, height + 0.1), (0.98, 0.08, 0.08))
-    g.box(FRAME, (0, -0.86, 0.03), (0.98, 0.10, 0.06))
+    g.box(FRAME, (0, -0.3, height + 0.1), (2 * half + 0.08, 0.08, 0.08))
+    g.box(FRAME, (0, -0.86, 0.03), (2 * half + 0.08, 0.10, 0.06))
     g.box(FRAME, (0, -0.58, height + 0.1), (0.08, 0.56, 0.08))
     g.box(FRAME, (0, -0.76, (height + 0.1) / 2), (0.06, 0.06, height + 0.1))        # the column on which the pad's arms run, behind the feet
     g.box(DARKSTEEL, (0, -0.87, 0.62), (0.26, 0.12, 1.1))                           # the weight stack
     for x in (-0.33, 0.33):
         g.box(DARKSTEEL, (x, 0.05, 0.42), (0.17, 0.26, 0.04))                       # steps, beside the pad's way
-        g.cyl(FRAME, (x, -0.04, 0.40), (0.45 if x > 0 else -0.45, -0.3, 0.30), 0.022)
+        g.cyl(FRAME, (x, -0.04, 0.40), (half if x > 0 else -half, -0.3, 0.30), 0.022)
     return g
 
 
@@ -1029,14 +1032,15 @@ def parallettes(**_):
     return g
 
 
-def captain_station(height=1.45, **_):
+def captain_station(height=1.45, peg=0.22, **_):
     """Vertical knee raise station: back pad, forearm pads with handles at
     `height` (forearm top), foot steps; user faces +Y, back pad at -Y."""
     g = Geo()
     for x in (-0.3, 0.3):
         upright(g, x, -0.25, height + 0.35, 0.07)
         g.box(PAD, (x * 0.95, 0.0, height - 0.02), (0.11, 0.42, 0.06))
-        g.cyl(RUBBER, (x * 0.95, 0.22, height + 0.0), (x * 0.95, 0.22, height + 0.13), 0.017)
+        g.cyl(FRAME, (x * 0.95, 0.15, height - 0.03), (x * 0.95, peg, height - 0.03), 0.018)
+        g.cyl(RUBBER, (x * 0.95, peg, height - 0.045), (x * 0.95, peg, height + 0.125), 0.0175)
         g.box(DARKSTEEL, (x * 1.1, -0.05, 0.3), (0.14, 0.22, 0.04))     # foot steps beside the legs
         g.cyl(FRAME, (x, -0.25, height - 0.02), (x * 0.95, 0.15, height - 0.02), 0.022)   # pad arms
     g.box(PAD, (0, -0.2, height - 0.05), (0.36, 0.07, 0.62))
@@ -1122,15 +1126,16 @@ def kick_base(col=0.62, piv_x=0.34, piv=(0.0, 0.95), **_):
     return g
 
 
-def stair_frame(**_):
+def stair_frame(rail=1.05, **_):
     """Stair climber without its treads: base, side cheeks, rails, the housing into which the treads run at the top."""
     g = Geo()
     g.box(FRAME, (0, 0.0, 0.05), (0.75, 1.3, 0.1))
     for x in (-0.36, 0.36):
         g.cyl(FRAME, (x, -0.55, 0.1), (x, 0.55, 1.2), 0.03)
         g.box(FRAME, (x, 0.42, 0.55), (0.05, 0.34, 0.95))
-        g.cyl(FRAME, (x, 0.3, 1.05), (x, -0.25, 1.05), 0.022)
-        g.cyl(FRAME, (x, -0.25, 1.05), (x, -0.25, 0.45), 0.018)
+        g.cyl(FRAME, (x, 0.50, rail), (x, -0.22, rail), 0.022)
+        g.cyl(FRAME, (x, 0.50, rail), (x, 0.50, 1.0), 0.022)
+        g.cyl(FRAME, (x, -0.22, rail), (x, -0.22, 0.45), 0.018)
     g.box(FRAME, (0, 0.63, 0.64), (0.70, 0.36, 1.20))
     g.box(SCREEN, (0, 0.62, 1.40), (0.5, 0.1, 0.24), rx(25))
     g.cyl(FRAME, (0, 0.62, 1.22), (0, 0.63, 1.34), 0.04)

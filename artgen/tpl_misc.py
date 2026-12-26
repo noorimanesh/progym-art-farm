@@ -76,11 +76,11 @@ def captain_chair(c, t, L, row):
     a = math.radians(L(5, 112 if knee else 92))
     legs = legs_fk((0.06, math.sin(a), -math.cos(a)), knee=L(10, 110) if knee else 6,
                    kbend=(0, -math.cos(a), -math.sin(a)))     # shin folds under the thigh at every angle
-    arms = {sd: (lambda D, Hp, c_, sd=sd: dict(ua=-Z * 1 + Y * 0.05, elbow=90, bend=Y, thumb=Z, curl=0.85))
-            for sd in "LR"}
     h = 1.62 * c.S           # forearm pads: the legs hang clearly above the floor and the foot steps
+    peg = {sd: np.array([SIDES[sd] * 0.285, 0.275 * c.S, h + 0.052]) for sd in "LR"}
+    arms = arm_ik(lambda D, Hp, c_, sd: peg[sd], (0, 0, 1), (0.05, -0.25, -1), curl=0.88, fing=(0, 1, 0))
     fr = c.stand(legs, pz=h - 0.22 * c.S, py=-0.05, arms=arms, balance=None, reach=False, planted=(),
-                 equip=[dict(E("captain_station", (0, 0.0, 0), eid="cc", height=h), fit=True)], spine=(L(0, 10), 0, 0),
+                 equip=[dict(E("captain_station", (0, 0.0, 0), eid="cc", height=h, peg=float(peg["R"][1])), fit=True)], spine=(L(0, 10), 0, 0),
                  settle=[("plane", np.array([0, -0.165, h - 0.1]), Y, X, 0.15, Z, 0.25, -0.004)])
     return fr
 
@@ -134,19 +134,19 @@ def dip(c, t, L, row):
 
 
 def bench_dip(c, t, L, row):
-    by = -0.12
     down = L(0, 1)
-    edge = by + 0.58
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2 * c.S, by + 0.5, BENCH_H + 0.03]), (0, 1, 0),
-                  (0, -1, 0.1), curl=0.9, fing=(0, 1, -0.5))
+    edge = 0.46                                                           # the seat passes just in front of the bench
+    front = edge - 0.055                                                  # the front edge of the pad (0.28 deep, across)
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.215 * c.S, front - 0.050, BENCH_H + 0.004]), (-1, 0.05, 0),
+                  (0.12, -1, 0.1), key="palm", curl=0.42, fing=(0.05, 1, -0.10))
     legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.12, edge + 0.80 * c.S, 0.075]), fdir=np.array([0, 0.3, 1]),
                      fup=np.array([0, -1, 0.1]), pole=np.array([0, 0.3, 1])) for sd in "LR"}
     if "wall sit" in eqw(row):
         pass
     fr = c.stand(legs, pz=BENCH_H - 0.05 - 0.25 * down, py=edge + 0.12, pel=(-6, 0, 0), arms=arms, balance=None,
-                 reach=False, planted=(), equip=[E("bench", (0, by, 0), R=fam.rz(90), eid="bench")])
+                 reach=False, planted=(), equip=[E("bench", (0, front - 0.14, 0), R=fam.rz(90), eid="bench")])
     # straight arms at the top; level upper arms at the bottom
-    fr.cons.append(("joint", "upperarm01.R", 2, BENCH_H + 0.03 + c.Lh * 0.96 * (1 - down) + 0.31 * c.S * down))
+    fr.cons.append(("joint", "upperarm01.R", 2, BENCH_H + (c.Lh * 0.985 - 0.03) * (1 - down) + 0.31 * c.S * down))
     return fr
 
 

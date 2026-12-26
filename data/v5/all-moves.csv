@@ -625,7 +625,7 @@ assisted-chin-up,Assisted Chin-up,assisted_pull_up,assisted_pullup machine ; mac
 band-chin-up,Band Chin-up,pull_up,pull-up bar ; band ; hanging ; hanging ; supinated shoulder,"{""grip"": ""sup""}",rep,con,,,end,lats;biceps,upper_back,wrong_implement,high
 band-negative-chin-up,Band Negative Chin-up,pull_up,pull-up bar ; band ; hanging ; hanging ; supinated,"{""grip"": ""sup""}",rep,con,,,end,lats;biceps,upper_back,wrong_implement,high
 australian-chin-up,Australian Chin-up,inverted_row,barbell in rack ; floor (heels) ; supine (inverted) ; supinated shoulder,"{""grip"": ""sup""}",rep,con,"-40,20",,end,upper_back;lats;biceps,rear_delts,ok,medium
-rope-climb,Rope Climb,pull_up,climbing_rope ; hanging ; hanging ; neutral (hand over hand),"{""attach"": ""rope"", ""grip"": ""neutral""}",rep,con,"90,8",,end,lats;biceps;forearms,upper_back;abs,stiff,medium
+rope-climb,Rope Climb,x54,climbing_rope ; hanging ; hanging ; neutral (hand over hand),"{""attach"": ""rope"", ""grip"": ""neutral"", ""slow"": 1.7}",cycle,even,"60,6",,0.12,lats;biceps;forearms,upper_back;abs,stiff,medium
 ez-bar-pjr-pull-over,EZ Bar PJR Pull Over,x54,ez bar ; flat bench ; supine ; pronated close,"{""grip"": ""pro"", ""width"": ""close"", ""slow"": 1.4}",cycle,ecc,"46,24",,0.56,triceps,lats;front_delts,wrong_motion,high
 ez-bar-pull-over,EZ-Bar Pull Over,pullover,ez bar ; flat bench ; supine ; pronated shoulder,"{""grip"": ""pro""}",rep,ecc,,,end,lats,mid_chest;triceps,ok,high
 band-straight-arm-pulldown,Band Straight-Arm Pulldown,straight_arm_pulldown,band_high ; standing (slight hinge) ; pronated,"{""grip"": ""pro""}",rep,con,,,end,lats,triceps;abs,ok,high

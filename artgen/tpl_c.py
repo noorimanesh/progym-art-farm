@@ -135,6 +135,38 @@ def _mx(p, R):
     return M
 
 
+def arm_levers(c, two, xl=0.325):
+    """The moving part of an arm machine: two levers turn on axles beside the elbows, on their own posts, and carry the grip: one bar for
+    both hands (curls), or a grip for each hand in line with the fist (two: triceps)."""
+    def axle(s, dx=0.0, dz=None):
+        def f(pts, D, Hp, c_):
+            e = 0.5 * (Hp[c.r.bi("lowerarm01.L")] + Hp[c.r.bi("lowerarm01.R")])
+            return np.array([s * (xl + dx), e[1], e[2] if dz is None else dz])
+        return f
+
+    def tip(s):
+        def f(pts, D, Hp, c_):
+            g = 0.5 * (pts["gripL"] + pts["gripR"])
+            return np.array([s * xl, g[1], g[2]])
+        return f
+
+    def fist(sd, w):
+        def f(pts, D, Hp, c_):
+            g, F = c.grip_frame(D, Hp, sd)
+            return g + F[:, 1] * w
+        return f
+    out = []
+    for sd in "LR":
+        s = SIDES[sd]
+        out += [seg(f"pl{sd}", axle(s), tip(s), 0.021, "frame"), seg(f"ax{sd}", axle(s, -0.035), axle(s, 0.055), 0.048, "darksteel"),
+                seg(f"po{sd}", axle(s, 0.04, 0.03), axle(s, 0.04), 0.03, "frame")]
+        if two:
+            out += [seg(f"ph{sd}", fist(sd, -0.062), fist(sd, 0.062), 0.017, "rubber"), seg(f"pj{sd}", tip(s), fist(sd, -0.055), 0.016, "frame")]
+    if not two:
+        out.append(seg("phC", tip(-1), tip(1), 0.0165, "rubber"))
+    return out + [seg("pfoot", axle(-1, 0.04, 0.03), axle(1, 0.04, 0.03), 0.03, "frame")]
+
+
 @override("preacher_curl")
 def preacher_curl(c, t, L, row, prev):
     """Seated behind the pad: the pad lies under the upper arms with its top
@@ -154,7 +186,7 @@ def preacher_curl(c, t, L, row, prev):
     if "cable" in n:
         eq = kit.cable_kit(np.array([0, 1.05, 0.3]), "bar", face=np.array([0, -1, 0]))
     if machine:
-        eq = [H("machine_handles", "C", "ball", eid="hnd", width=0.0)]
+        eq = []
     if single or P(row, "freeze") == "L":
         # the free hand rests on its own thigh, the arm passes the pad on the outside
         def lap(D, Hp, c_, sd):
@@ -177,17 +209,7 @@ def preacher_curl(c, t, L, row, prev):
         eqs = list(eqs) + pad + [E("preacher_base", (0, 0, 0), eid="pb", height=0.55, foot=0.13, foot_y=0.36,
                                    pad_y=float(py))]
         if machine:
-            for sd in "LR":
-                s = SIDES[sd]
-
-                def piv(pts, D, Hp, c_, sd=sd, s=s):
-                    e = Hp[c.r.bi(f"lowerarm01.{sd}")]
-                    return np.array([s * 0.3, e[1], e[2]])
-
-                def tip(pts, D, Hp, c_, sd=sd, s=s):
-                    g = pts[f"grip{sd}"]
-                    return np.array([s * 0.3, g[1], g[2]])
-                eqs += [seg(f"pl{sd}", piv, tip, 0.022, "frame"), seg(f"ph{sd}", tip, f"grip{sd}", 0.016, "rubber")]
+            eqs += arm_levers(c, "triceps" in n)
         return spec, eqs, ex
     fr.build = build
     return fr
@@ -616,7 +638,8 @@ def elliptical(c, t, L, row, prev):
         eq += [seg(f"elr{sd}a", pin, ped - np.array([0, 0.12, 0.02]), 0.022, "frame"),
                seg(f"elr{sd}b", ped - np.array([0, 0.12, 0.02]), roller, 0.022, "frame"),
                E("pedal", ped, eid=f"elp{sd}", w=0.13, length=0.36),
-               seg(f"elh{sd}", np.array([sg * 0.12, 0.74, 0.62]), f"grip{sd}", 0.02, "frame")]
+               seg(f"elh{sd}", np.array([sg * 0.12, 0.74, 0.62]), f"grip{sd}", 0.02, "frame"),
+               seg(f"elx{sd}", np.array([sg * 0.02, 0.74, 0.62]), np.array([sg * 0.145, 0.74, 0.62]), 0.030, "darksteel")]
     return c.stand(legs, hk=None, pz=c.pz * 0.97 + 0.36, pel=(6, 0, 0), arms=arms, balance=None,
                    equip=eq, planted=())
 

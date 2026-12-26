@@ -144,7 +144,7 @@ def cable_row(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         m = fam.sh_mid(D, Hp, c)
         sh = fam.shoulder(D, Hp, c, sd)
-        lat = X * SIDES[sd] * (gw / 2 if not single else 0.1)
+        lat = X * SIDES[sd] * ((gw / 2 if attach != "v" else 0.053) if not single else 0.1)
         # arms long in front (within reach of the shoulder), handle pulled to the stomach
         far = fam.within(c, sh, (m + lat + unit(np.array([0, 1, -0.32])) * c.Lh * 0.97) - sh, 0.93)
         near = c.lmk(D, Hp, "chest") - Z * (0.13 if attach != "bar" else 0.07) + Y * 0.07 + lat
@@ -154,7 +154,7 @@ def cable_row(c, t, L, row):
     arms = arm_ik(tgt, thumb if thumb else (lambda D, Hp, c_, sd: -SIDES[sd] * X),
                   lambda D, Hp, c_, sd: X * SIDES[sd] * (0.35 if attach != "bar" else 1.0) - Z * (0.9 if attach != "bar" else 0.45) - Y * 0.2,
                   curl=0.9, fing=lambda D, Hp, c_, sd: -Z * 0.2 + Y * 0.3 - X * SIDES[sd] * 0.1 if attach in ("v", "d")
-                  else -Z, sides=sides)
+                  else Y - Z * 0.30, sides=sides)
     if single:
         arms.update(arm_ik(lambda D, Hp, c_, sd: 0.4 * c.J(D, Hp, "upperleg02.L") + 0.6 * c.J(D, Hp, "lowerleg01.L")
                            + Z * 0.075,
@@ -165,7 +165,7 @@ def cable_row(c, t, L, row):
         lg[sd] = dict(ankle=np.array([s * 0.13, 0.7, 0.24]), fdir=np.array([0, 0.42, 0.9]),
                       fup=np.array([0, -0.9, 0.42]), pole=np.array([s * 0.15, 0.3, 1.0]))
     eq = [E("row_station", (0, 0, 0), eid="rs", pulley_h=pul[2], seat_h=seat_h)]
-    eq += kit.cable_kit(pul, attach, sides="R" if single else "C", tower=False)
+    eq += kit.cable_kit(pul, attach, sides="R" if single else "C", tower=False, length=gw + 0.17 if attach == "bar" else None)
     fr = fam.seated(c, seat_h=seat_h, seat_y=-0.15, pitch=L(14, -4), arms=arms, legs=lg, equip=eq, planted=(),
                     spine=(L(6, -4), 0, 0), neck=(L(-6, 2), 0, 0))
     return fr
@@ -243,15 +243,35 @@ def machine_chest_press(c, t, L, row):
     def post(spec, eq, ex):
         eq = [e for e in eq if e["kind"] not in ("seat_machine",)]
         eq.append(E("press_machine", (0, 0, 0), eid="pm", seat_h=0.47 * c.S))
+        eq = [e for e in eq if e["id"] not in ("hL", "hR")]
+        if not shoulder:                                                  # the way of the hands: from the chest to long arms
+            D, Hp = c.torso(spec)
+            up = 0.35 if "incline" in n else (-0.25 if "decline" in n else 0.0)
+            a_ = c.lmk(D, Hp, "chest") + Y * 0.06
+            w_ = fam.sh_mid(D, Hp, c) + unit(np.array([0, 1, up])) * c.Lh * 0.95 - a_
+            ph_ = math.atan2(float(w_[2]), float(w_[1]))
+            m_ = a_ + 0.5 * w_
+            low = np.round([m_[1] + 0.84 * c.S * math.sin(ph_), max(0.12, m_[2] - 0.84 * c.S * math.cos(ph_))], 3)
         for sd in "LR":
             s = SIDES[sd]
+            # a stiff lever: it turns on an axle behind the shoulders (shoulder press) or low beside the knees, square to the way of the
+            # hands (chest press), so its length hardly changes; at its end the grip that lies in the fist
+            piv = np.array([s * 0.50, -0.66, 1.52 * c.S]) if shoulder else np.array([s * 0.50, *low])
+            top = np.array([s * 0.46, -0.38, 1.52 * c.S]) if shoulder else np.array([s * 0.50, low[0], 0.04])
+
+            def tip(pts, D, Hp, c_, sd=sd, s=s):
+                g, F = c.grip_frame(D, Hp, sd)
+                return np.array([s * 0.50, g[1], g[2]]) if shoulder else g + F[:, 1] * 0.085 + X * (s * 0.50 - g[0])
+
+            def end(pts, D, Hp, c_, sd=sd, w=0.0):
+                g, F = c.grip_frame(D, Hp, sd)
+                return g + F[:, 1] * w
+            eq += [seg(f"bm{sd}", top, piv, 0.032, "frame"), seg(f"ax{sd}", piv - X * 0.045, piv + X * 0.045, 0.044, "darksteel"), seg(f"arm{sd}", piv, tip, 0.024, "frame")]
             if shoulder:
-                piv = np.array([s * 0.42, -0.3, 1.75])
-                elbow = None
+                eq += [seg(f"ph{sd}", tip, lambda *q, e=end, s=s: e(*q) - X * s * 0.075, 0.0175, "rubber")]
             else:
-                piv = np.array([s * 0.46, -0.38, 1.55])
-                elbow = np.array([s * 0.5, 0.05, 1.2])
-            eq += kit.lever(piv, sd, eid="arm", elbow=elbow)
+                eq += [seg(f"pj{sd}", tip, lambda *q, e=end: e(*q, w=0.085), 0.019, "frame"),
+                       seg(f"ph{sd}", lambda *q, e=end: e(*q, w=0.088), lambda *q, e=end: e(*q, w=-0.080), 0.0175, "rubber")]
         return eq
     return _wrap_build(fr, post)
 
@@ -292,7 +312,7 @@ def _lever_parts(pad_fn, pivot, eid="lev", half=0.19):
         return np.array([piv[0], p[1], p[2]])
     return [seg(f"{eid}pad", pad_a, pad_b, 0.05, "pad"),
             seg(f"{eid}arm", piv, arm_end, 0.022, "darksteel"),
-            seg(f"{eid}stub", arm_end, pad_b, 0.018, "darksteel")]
+            seg(f"{eid}stub", arm_end, pad_b if piv[0] > 0 else pad_a, 0.018, "darksteel")]
 
 
 def _leg_machine(c, t, L, row, curl=False):
@@ -313,7 +333,7 @@ def _leg_machine(c, t, L, row, curl=False):
 
     def post(spec, eqs, ex):
         r = c.r
-        pivot = np.array([0.33, 0.0, 0.5])
+        pivot = np.array([-0.30, 0.0, 0.5])                                # on the axle of the machine, beside the left knee
         return eqs + _lever_parts(_shin_pad(front=not curl, up=0.08, side="R" if single else None), pivot)
     return _wrap_build(fr, post)
 
@@ -750,12 +770,13 @@ def depth_jump(c, t, L, row):
 def assisted_pull_up(c, t, L, row):
     """Kneeling on the counterweighted pad, pulling from the machine handles."""
     n = words(row)
-    grip = "sup" if "chin" in n else ("neutral" if "neutral" in n else "pro")
+    grip = "sup" if " chin" in n.replace("-", " ") else ("neutral" if "neutral" in n else "pro")
     gw = c.sw * (1.0 if grip == "sup" else (0.9 if grip == "neutral" else (1.9 if "wide" in n else 1.55)))
     legs = legs_fk((0.06, -0.05, -1), knee=92, kbend=(0, -1, 0), fdir=(0, -1, -0.2))
     fr = fam.hang(c, pull=L(0, 1), gw=gw, grip=grip, legs=legs, eq=False, bar_h=2.35 * c.S, spine=(L(0, -5), 0, 0),
                   neck=(L(0, -12), 0, 0),
-                  extra_eq=[dict(E("assist_frame", (0, 0.05, 0), eid="af", height=2.35 * c.S), fit=True)])
+                  extra_eq=[dict(E("assist_frame", (0, 0.05, 0), eid="af", height=2.35 * c.S, half=round(max(0.45, gw / 2 + 0.11), 3),
+                                   bar_y=0.065 if grip == "neutral" else -0.05, grips=round(gw / 2, 3) if grip == "neutral" else 0.0), fit=True)])
 
     def post(spec, eq, ex):
         return eq + [fam.shin_rest(c)]
@@ -994,7 +1015,8 @@ def battle_ropes(c, t, L, row):
         for sd in "LR":
             def pt(k, sd=sd):
                 def f(pts, D, Hp, c_):
-                    g = pts[f"grip{sd}"] + np.array([0, 0.06, -0.02])
+                    g_, F_ = c.grip_frame(D, Hp, sd)
+                    g = g_ - F_[:, 1] * 0.058                             # out of the fist on the side of the little finger
                     a = anchor + np.array([SIDES[sd] * 0.06, 0, 0])
                     w = k / 30.0
                     base = g * (1 - w) + a * w
@@ -1006,8 +1028,13 @@ def battle_ropes(c, t, L, row):
                     wave = math.sin(ph + kk - w * 3 * 2 * math.pi)
                     return base + np.array([lat * wave, 0, amp * wave * (1 if base[2] > 0.05 else 0.3)])
                 return f
+            def fist(pts, D, Hp, c_, sd=sd, w=0.0):
+                g_, F_ = c.grip_frame(D, Hp, sd)
+                return g_ + F_[:, 1] * w
+            out.append(seg(f"bh{sd}", lambda *q, f=fist: f(*q, w=0.075), lambda *q, f=fist: f(*q, w=-0.058), 0.0185, "rope"))
             for k in range(30):
                 out.append(seg(f"br{sd}{k}", pt(k), pt(k + 1), 0.018, "rope"))
+        out.append(seg("apost", np.array([0, 3.06, 0.0]), np.array([0, 3.06, 0.24]), 0.045, "frame"))
         return out
     return _wrap_build(fr, post)
 
@@ -1161,7 +1188,12 @@ def pec_deck(c, t, L, row):
 
             def piv(pts, D, Hp, c_, s=s, sd=sd):
                 sh = Hp[c.r.bi(f"upperarm01.{sd}")]
-                return np.array([s * 0.13, sh[1] - 0.02, sh[2] + 0.32])
+                return np.array([s * 0.15, sh[1] - 0.02, sh[2] + 0.34])
+
+            def hub(pts, D, Hp, c_, piv=piv, dz=0.0):
+                return piv(pts, D, Hp, c_) + Z * dz
+            out += [seg(f"pc{sd}", lambda pts, D, Hp, c_, h=hub, s=s: np.array([s * 0.02, -0.40, h(pts, D, Hp, c_, dz=0.055)[2]]), lambda *q, h=hub: h(*q, dz=0.055), 0.026, "frame"),
+                    seg(f"pu{sd}", lambda *q, h=hub: h(*q, dz=-0.035), lambda *q, h=hub: h(*q, dz=0.085), 0.034, "darksteel")]
 
             def top(pts, D, Hp, c_, sd=sd):
                 return pts[f"grip{sd}"] + np.array([0, 0, 0.09])
@@ -1191,10 +1223,9 @@ def lying_leg_curl(c, t, L, row):
 
     def piv(pts, D, Hp, c_):
         k = 0.5 * (Hp[c.r.bi("lowerleg01.L")] + Hp[c.r.bi("lowerleg01.R")])
-        return np.array([0.33, k[1], k[2]])
+        return np.array([-0.33, k[1], k[2]])
 
     def post(spec, eq, ex):
-        pad = _shin_pad(front=False, up=0.06)
 
         def pad_back(pts, D, Hp, c_):
             # behind the heels: opposite side of the shin from the front
@@ -1213,9 +1244,12 @@ def lying_leg_curl(c, t, L, row):
         out = list(eq)
         a = lambda pts, D, Hp, c_: pad_back(pts, D, Hp, c_) - X * 0.19
         b = lambda pts, D, Hp, c_: pad_back(pts, D, Hp, c_) + X * 0.19
-        e = lambda pts, D, Hp, c_: np.array([0.33] + list(pad_back(pts, D, Hp, c_)[1:]))
+        e = lambda pts, D, Hp, c_: np.array([-0.33] + list(pad_back(pts, D, Hp, c_)[1:]))
         out += [seg("lcpad", a, b, 0.05, "pad"), seg("lcarm", piv, e, 0.022, "darksteel"),
-                seg("lcstub", e, b, 0.018, "darksteel")]
+                seg("lcstub", e, a, 0.018, "darksteel"),
+                seg("lchub", lambda *q: piv(*q) - X * 0.035, lambda *q: piv(*q) + X * 0.075, 0.06, "darksteel"),       # the axle beside the knees, on its post
+                seg("lcpost", lambda *q: piv(*q) * np.array([1, 1, 0]) - X * 0.05 + Z * 0.02, lambda *q: piv(*q) - X * 0.05 + Z * 0.10, 0.04, "frame"),
+                seg("lcfoot", lambda *q: piv(*q) * np.array([1, 1, 0]) - X * 0.05 + Z * 0.035, lambda *q: piv(*q) * np.array([0, 1, 0]) + Z * 0.035, 0.03, "frame")]
         return out
     return _wrap_build(fr, post)
 
@@ -1272,9 +1306,13 @@ def glute_ham_raise(c, t, L, row):
             return m + np.array([0.0, 0.0, 0.07])
         a_ = lambda pts, D, Hp, c_: heel_bar(pts, D, Hp, c_) - X * 0.2
         b_ = lambda pts, D, Hp, c_: heel_bar(pts, D, Hp, c_) + X * 0.2
-        post_ = lambda pts, D, Hp, c_: heel_bar(pts, D, Hp, c_) * np.array([1, 1, 0]) + np.array([0, -0.12, 0])
-        top_ = lambda pts, D, Hp, c_: heel_bar(pts, D, Hp, c_) + np.array([0, -0.12, 0])
-        return list(eq) + [seg("nbar", a_, b_, 0.045, "pad"), seg("npost", post_, top_, 0.03, "frame")]
+        out = list(eq) + [seg("nbar", a_, b_, 0.045, "pad")]
+        for sd in "LR":                                                   # it stands on the floor on both sides, on one base
+            s_ = SIDES[sd]
+            out += [seg(f"nend{sd}", lambda *q, s_=s_: heel_bar(*q) + X * s_ * 0.19, lambda *q, s_=s_: heel_bar(*q) + X * s_ * 0.255, 0.018, "frame"),
+                    seg(f"npost{sd}", lambda *q, s_=s_: heel_bar(*q) + X * s_ * 0.255, lambda *q, s_=s_: heel_bar(*q) * np.array([1, 1, 0]) + X * s_ * 0.255 + Z * 0.02, 0.022, "frame"),
+                    seg(f"nfoot{sd}", lambda *q, s_=s_: heel_bar(*q) * np.array([1, 1, 0]) + np.array([s_ * 0.255, -0.16, 0.02]), lambda *q, s_=s_: heel_bar(*q) * np.array([1, 1, 0]) + np.array([s_ * 0.255, 0.16, 0.02]), 0.02, "frame")]
+        return out
     return _wrap_build(fr, post)
 
 
@@ -1414,11 +1452,11 @@ def _dip_belt(c):
     ring = [np.array([xr * math.cos(a), yc + yr * math.sin(a), zb]) for a in np.linspace(0, 2 * math.pi, 13)]
     out = []
     for i in range(12):
-        out.append(seg(f"belt{i}", _bone_pt(c, "root", ring[i]), _bone_pt(c, "root", ring[i + 1]), 0.022, "strap"))
+        out.append(dict(seg(f"belt{i}", _bone_pt(c, "root", ring[i]), _bone_pt(c, "root", ring[i + 1]), 0.022, "strap"), lay=True))
     hook = np.array([0.0, y1 + 0.1, c.z_hip - 0.2 * c.S])
     for s_ in (-1, 1):
         a = np.array([s_ * xr * 0.55, yc + yr * 0.85, zb - 0.01])
-        out.append(seg(f"chain{s_}", _bone_pt(c, "root", a), _bone_pt(c, "root", hook), 0.007, "darksteel"))
+        out.append(dict(seg(f"chain{s_}", _bone_pt(c, "root", a), _bone_pt(c, "root", hook), 0.007, "darksteel"), lay="p0"))
     out.append(dict(kind="plate_held", M=np.eye(4), id="beltplate", shape={}, bone="root",
                     bone_pt=hook + np.array([0, 0, -0.15]), bone_R=np.eye(3)))
     return out
@@ -1508,17 +1546,20 @@ def pull_up(c, t, L, row):
         return fr
 
     def post(spec, eq, ex):
-        out = list(eq)
+        """The bar is in front of the athlete, two parallel handles come out of it towards him."""
+        out = []
+        for e in eq:
+            if e["id"] == "station":
+                e = dict(e, M=np.asarray(e["M"], float).copy())
+                e["M"][1, 3] += 0.115
+            out.append(e)
         for sd in "LR":
             def a(pts, D, Hp, c_, sd=sd):
-                return pts[f"grip{sd}"] + np.array([0, -0.1, 0])
+                return pts[f"grip{sd}"] + np.array([0, -0.085, 0])
 
             def b(pts, D, Hp, c_, sd=sd):
-                return pts[f"grip{sd}"] + np.array([0, 0.1, 0])
-
-            def up(pts, D, Hp, c_, sd=sd):
-                return pts[f"grip{sd}"] + np.array([0, -0.1, 0.12])
-            out += [seg(f"nh{sd}", a, b, 0.016, "rubber"), seg(f"nhp{sd}", a, up, 0.014, "frame")]
+                return pts[f"grip{sd}"] + np.array([0, 0.115, 0])
+            out.append(seg(f"nh{sd}", a, b, 0.0165, "rubber"))
         return out
     return _wrap_build(fr, post)
 

@@ -5,7 +5,7 @@ from .templates import tpl, E, H, seg, X, Y, Z, np, math, SIDES, rz, REG
 from .equipment import rx, ry
 from .poses import SOLE
 from .rig import unit
-from . import fam
+from . import fam, kit
 from .fam import arm_fk, arm_ik
 from .tpl_v3 import keyed_stand, _interp
 
@@ -174,8 +174,8 @@ def dowel_helicopter(c, t, L, row):
     def bar(D, Hp, c_, sd):
         Rb = D[c.r.bi("spine01")]
         return c.lmk(D, Hp, "back_bar") + Rb @ (X * SIDES[sd] * gw - Y * 0.01)
-    arms = arm_ik(bar, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ (Y * -0.2 + Z), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.2, -0.3, -1]),
-                  curl=0.85, fing=(0, 0, 1))
+    arms = arm_ik(bar, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([-SIDES[sd], 0.0, 0.0]), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.2, -0.3, -1]),
+                  curl=0.9, fing=lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.35, 0.0, 1.0]))
     return c.stand(legs, hk=0.99, pel=(4, 0, yaw * 0.2), spine=(0, 0, yaw * 0.8), neck=(0, 0, yaw * 0.1), arms=arms,
                    balance="com", equip=[_dowel(da=0.12, db=0.12)])
 
@@ -385,9 +385,11 @@ def susp_hip_drop(c, t, L, row):
     ank = _sp_ankle(c, fr0.sp_R, fr0.sp_S, "L")
     anchor = np.array([ank[0] - 0.35, 0.0, 2.4])
     fr = side_plank_x(c, t, L, feet_h=fh, drop=L(0.0, 14.0), elev=L(0.05, 0.0))
+
+    def foot(sd):
+        return lambda pts, D, Hp, cx: np.asarray(Hp[c.r.bi(f"foot.{sd}")], float)
     return _with_eq(fr, lambda spec, eq, ex: [dict(E("trx_anchor", anchor * np.array([1, 1, 0]), eid="trx", h=2.4), fit=False),
-                                              seg("strapL", anchor, ank + np.array([0, 0.0, 0.06]), 0.012, "strap"),
-                                              seg("strapR", anchor, ank + np.array([0, -0.05, 0.02]), 0.012, "strap")])
+                                              seg("strapL", anchor, foot("L"), 0.012, "strap"), seg("strapR", anchor, foot("R"), 0.012, "strap")])
 
 
 @x("band-side-plank-row")
@@ -658,25 +660,43 @@ def machine_squat(c, t, L, row):
 
 @x("belt-squat")
 def belt_squat(c, t, L, row):
-    """Belt round the hips clipped to a chain that hangs to the loaded lever between the feet; standing on the
-    raised platform, hands on the rails in front: an upright squat."""
-    ph = 0.22
-    w = c.hw * 1.2
-    legs = {sd: dict(ball=np.array([SIDES[sd] * w, c.ball_y, ph + SOLE]), yaw=14, heel=0, surf=ph) for sd in "LR"}
-    rail_h = 1.02
+    """Belt round the hips, the plates hang from it on a chain between two platforms and go down and up with the hips; one foot on each
+    platform, hands on the handles in front all the way: an upright squat."""
+    from .tpl_v3 import _bone_pt
+    S, r = c.S, c.r
+    ph = 0.30
+    w = max(c.hw * 1.35, 0.285)
+    legs = {sd: dict(ball=np.array([SIDES[sd] * w, c.ball_y, ph + SOLE]), yaw=16, heel=0, surf=ph) for sd in "LR"}
+    rail_h, ry = ph + 0.99 * S, 0.40 * S
 
     def rail(D, Hp, c_, sd):
-        return np.array([SIDES[sd] * 0.32, 0.5, rail_h])
-    arms = arm_ik(rail, (0, 0, 1), (0.6, -0.2, -1), curl=0.9, fing=(0, 1, -0.2))
-    fr = c.stand(legs, pz=L(c.pz * 0.98, c.pz * 0.64) + ph, py=L(0.0, -0.04), pel=(L(3, 16), 0, 0), arms=arms,
-                 balance=None, reach=True, equip=[E("step", (0, 0.0, 0), eid="plat", height=ph),
-                                                 E("rail", (-0.32, 0.5, 0), eid="railL", h=rail_h),
-                                                 E("rail", (0.32, 0.5, 0), eid="railR", h=rail_h)])
+        return np.array([SIDES[sd] * 0.30 * S, ry, rail_h + 0.012])
+    arms = arm_ik(rail, lambda D, Hp, c_, sd: -SIDES[sd] * X, (0.55, -0.55, -1), curl=0.9, fing=(0, 1, 0.1))
+    fr = c.stand(legs, pz=L(c.pz * 0.985, c.pz * 0.62) + ph, py=L(-0.01, -0.10 * S), pel=(L(3, 20), 0, 0), neck=(L(0, -8), 0, 0), arms=arms,
+                 balance=None, reach=True, equip=[E("plyo_box", (SIDES[sd] * (0.17 + 0.15), 0.03, 0), eid=f"plat{sd}", size=(0.30, 0.46, ph)) for sd in "LR"] +
+                 [seg(f"post{sd}", np.array([SIDES[sd] * 0.50 * S, ry, 0.03]), np.array([SIDES[sd] * 0.50 * S, ry, rail_h]), 0.024, "frame") for sd in "LR"] +
+                 [seg(f"rail{sd}", np.array([SIDES[sd] * 0.515 * S, ry, rail_h]), np.array([SIDES[sd] * 0.20 * S, ry, rail_h]), 0.016, "rubber") for sd in "LR"] +
+                 [seg("foot0", np.array([-0.55 * S, ry, 0.03]), np.array([0.55 * S, ry, 0.03]), 0.03, "frame")])
+    zb = c.z_hip + 0.075 * S                                              # the belt lies round the hips, low in front
+    v = r.verts
+    m = (np.abs(v[:, 2] - zb) < 0.015) & (np.abs(v[:, 0]) < 0.25)
+    xr = float(np.abs(v[m, 0]).max()) + 0.014
+    y0, y1 = float(v[m, 1].min()) - 0.014, float(v[m, 1].max()) + 0.014
+    yc, yr = 0.5 * (y0 + y1), 0.5 * (y1 - y0)
+    ring = [np.array([xr * math.cos(a), yc + yr * math.sin(a), zb]) for a in np.linspace(math.radians(140), math.radians(400), 15)]      # open in front
+
+    def hang(pts, D, Hp, cx):                                             # the ring under the front of the belt: the load hangs straight down
+        a = 0.5 * (_bone_pt(c, "root", ring[0])(pts, D, Hp, cx) + _bone_pt(c, "root", ring[-1])(pts, D, Hp, cx))
+        return a + np.array([0.0, 0.055, -0.15 * S])
+    drop = (c.pz * 0.985 + 0.075 * S - 0.15 * S + ph) - 0.44               # at the top the plates hang between the ankles
 
     def chain(spec, eq, ex):
-        hip = lambda pts, D, Hp, cx: np.asarray(c.lmk(D, Hp, "hip_front"), float) + np.array([0, 0.02, -0.06])
-        low = lambda pts, D, Hp, cx: np.array([0.0, 0.08, ph + 0.05])
-        return [seg("chain", hip, low, 0.016, "darksteel"), E("kettlebell", (0.0, 0.1, ph), eid="wt")]
+        at = lambda z: (lambda pts, D, Hp, cx: hang(pts, D, Hp, cx) - Z * z)      # noqa: E731
+        out = [dict(seg(f"belt{i}", _bone_pt(c, "root", ring[i]), _bone_pt(c, "root", ring[i + 1]), 0.024, "strap"), lay=True) for i in range(14)]
+        out += [dict(seg(f"chain{sd}", _bone_pt(c, "root", ring[j]), hang, 0.007, "darksteel"), lay="p0") for sd, j in (("L", 0), ("R", -1))]
+        out += [dict(seg("chain", hang, at(drop - 0.05), 0.008, "darksteel"), stiff=True), dict(seg("pin", at(drop - 0.06), at(drop + 0.085), 0.013, "steel"), stiff=True),
+                seg("disc1", at(drop - 0.012), at(drop + 0.026), 0.150, "rubber"), seg("disc2", at(drop + 0.030), at(drop + 0.068), 0.150, "rubber")]
+        return out
     return _with_eq(fr, chain)
 
 
@@ -1262,10 +1282,16 @@ def kneeling_banded_dl(c, t, L, row):
                  reach=False, planted=(), equip=[MAT(0.0), E("band_anchor", anchor * np.array([1, 1, 0]), eid="post", h=anchor[2])])
     fr.settle = [("floor", SKIN_FLOOR)]
 
-    def band(spec, eq, ex):
-        hip = lambda pts, D, Hp, cx: np.asarray(c.lmk(D, Hp, "hip_front"), float) + np.array([0, 0.03, 0])
-        return [seg("band", anchor, hip, 0.012, "band")]
-    return _with_eq(fr, band)
+    from .tpl_v3 import _bone_pt
+    zb = c.z_hip + 0.02 * c.S                                             # low on the hips, over the seat
+    v = c.r.verts
+    m = (np.abs(v[:, 2] - zb) < 0.015) & (np.abs(v[:, 0]) < 0.25)
+    xr = float(np.abs(v[m, 0]).max()) + 0.012
+    y0, y1 = float(v[m, 1].min()) - 0.012, float(v[m, 1].max()) + 0.012
+    yc, yr = 0.5 * (y0 + y1), 0.5 * (y1 - y0)
+    ring = [_bone_pt(c, "root", np.array([xr * math.cos(a), yc + yr * math.sin(a), zb])) for a in np.linspace(math.radians(180), math.radians(360), 11)]
+    return _with_eq(fr, lambda spec, eq, ex: [dict(seg("bandL", ring[0], anchor, 0.0115, "band"), lay="p0"), dict(seg("bandR", ring[-1], anchor, 0.0115, "band"), lay="p0")] +
+                    [dict(seg(f"band{i}", ring[i], ring[i + 1], 0.0115, "band"), lay=True) for i in range(10)])
 
 
 # ================================================================== lunges, standing legs (keyframes)
@@ -1498,7 +1524,9 @@ def bikes(c, t, L, row):
             D, Hp = c.torso(spec)
             for sd in "LR":
                 spec["arm"][sd] = arms[sd](D, Hp, c)
-            eq = list(eq) + [seg(f"lever{sd}", np.array([SIDES[sd] * 0.22, 0.32, 0.42]), hands[sd] + np.array([0, 0, -0.03]), 0.02, "frame") for sd in "LR"]
+            eq = list(eq) + [seg(f"lever{sd}", np.array([SIDES[sd] * 0.22, 0.32, 0.42]), hands[sd] + np.array([0, 0, -0.075]), 0.02, "frame") for sd in "LR"]
+            eq += [seg("laxle", np.array([-0.245, 0.32, 0.42]), np.array([0.245, 0.32, 0.42]), 0.022, "darksteel")]
+            eq += [seg(f"ph{sd}", hands[sd] - Z * 0.085, hands[sd] + Z * 0.075, 0.0185, "rubber") for sd in "LR"]
             return spec, eq, ex
         fr.build = build
         return fr
@@ -1571,14 +1599,20 @@ def cable_kickback(c, t, L, row):
     """Facing the cable machine holding its frame with both hands, an ankle strap on the right ankle from the low
     pulley: hinged slightly forward, the right leg drives back and up."""
     u = L(0.0, 1.0)
-    tower_y = 0.75 * c.S
+    tower_y = 0.72 * c.S
     leg = dict(thigh=unit(np.array([0.05, -0.75 * u + 0.05, -1])), knee=8 + 6 * u, kbend=np.array([0, -1, 0]), fdir=np.array([0, 0.3, -1]))
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.18, tower_y - 0.12, 1.15]), (0, 0, 1), (0.5, -0.4, -1), curl=0.9)
+    gy, gz = tower_y - 0.10, 1.13 * c.S                                   # two upright grips on the uprights of the column
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.16, gy, gz]), (0, 0, 1), (0.5, -0.4, -1), curl=0.9)
     legs = {"L": c.foot(-c.hw * 0.3, 0, 6), "R": leg}
+    pul = np.array([0.0, tower_y - 0.02, 0.12])
     fr = c.stand(legs, hk=0.97, pel=(L(14, 22), 0, 0), arms=arms, planted=("L",), balance="com",
                  equip=[E("cable_tower", np.array([0.0, tower_y + 0.1, 0.0]), R=rz(180), eid="tower", pulley_h=0.12)])
-    ank = lambda pts, D, Hp, cx: np.asarray(Hp[c.r.bi("foot.R")], float) + np.array([0, 0.02, 0.05])
-    return _with_eq(fr, [seg("cable", np.array([0.0, tower_y - 0.02, 0.12]), ank, 0.005, "darksteel")])
+    more = kit.ankle_cable(pul, "R", "k")
+    for sd in "LR":
+        x_ = SIDES[sd] * 0.16
+        more += [seg(f"tg{sd}", np.array([x_, gy, gz - 0.11]), np.array([x_, gy, gz + 0.11]), 0.0165, "rubber")]
+        more += [seg(f"tb{sd}{q}", np.array([x_, gy, gz + z_]), np.array([x_, tower_y + 0.12, gz + z_]), 0.013, "frame") for q, z_ in enumerate((-0.10, 0.10))]
+    return _with_eq(fr, more)
 
 
 # ================================================================== small implements, machines

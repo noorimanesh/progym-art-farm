@@ -150,7 +150,13 @@ def cs_tbar_row(c, t, L, row):
     def lever(spec, eq, ex):
         def mid(pts, D, Hp, cx):
             return 0.5 * (np.asarray(pts["gripL"], float) + np.asarray(pts["gripR"], float))
-        return [seg("lever", piv, mid, 0.025, "frame"), seg("hbar", ("gripL", (0, 0, 0)), ("gripR", (0, 0, 0)), 0.016, "steel")]
+        def on(sd, w):
+            def f(pts, D, Hp, cx):
+                g, F = c.grip_frame(D, Hp, sd)
+                return g + F[:, 1] * w
+            return f
+        out = [seg("lever", piv, lambda *q: 0.5 * (on("L", 0.07)(*q) + on("R", 0.07)(*q)), 0.025, "frame"), seg("hbar", on("L", 0.07), on("R", 0.07), 0.018, "frame")]
+        return out + [seg(f"ph{sd}", on(sd, 0.072), on(sd, -0.075), 0.0175, "rubber") for sd in "LR"]
     fr = c.stand(legs, pz=0.92, py=-0.4, pel=(90 - ang, 0, 0), neck=(-12, 0, 0), arms=arms, balance=None, reach=True,
                  planted=("L", "R"), equip=[E("tbar_chest", (0, 0, 0), eid="tbc")],
                  settle=[("plane", pad_c + n_pad * 0.04, n_pad, X, 0.16, Rb @ Y, 0.25, 0.01)])
@@ -206,7 +212,8 @@ def _seq_arms(c, kv, dbs=False, sides=False):
         def f(D, Hp, c_):
             sh = fam.shoulder(D, Hp, c, sd)
             v = np.array(kv["u" + sd], float)
-            air = sh + unit(D[c.r.bi("spine01")] @ v) * c.Lh * 0.96
+            r = float(kv.get("r", 0.96))                      # how far the hand is from the shoulder: 0.96 a long arm, 0.25 at the shoulder
+            air = sh + unit(D[c.r.bi("spine01")] @ v) * c.Lh * r
             pt = np.asarray(kv["p" + sd], float)
             m = float(kv["m" + sd])
             q = min(1.0, max(0.0, float(kv["palm"])))
@@ -218,8 +225,9 @@ def _seq_arms(c, kv, dbs=False, sides=False):
             d = p - sh
             p = sh + unit(d) * min(np.linalg.norm(d), c.Lh * 0.97)
             if dbs or sides:
-                v = unit(p - sh)
-                return dict(grip=p, thumb=unit(np.array([0.0, -v[2], v[1]])), pole=np.array([s * 0.5, -1, 0.1]), curl=0.9 if dbs else 0.7)
+                w = min(1.0, max(0.0, (0.96 - r) / 0.6)) * (1 - m)      # at the shoulder the forearm stands upright, the elbow below the hand
+                v = unit(unit(p - sh) * (1 - w) + Z * w)
+                return dict(grip=p, thumb=unit(np.array([0.0, -v[2], v[1]])), pole=np.array([s * 0.5, -1, 0.1]) * (1 - w) + np.array([s * 0.3, 0.3, -1]) * w, curl=0.9 if dbs else 0.7)
             return dict(grip=p, thumb=unit(Y * (1 - m) - X * s * m + Z * 1e-3), pole=np.array([s * 0.4, -1, 0.2]),
                         curl=0.4 * (1 - m) + 0.5)
         return f
@@ -349,12 +357,15 @@ def man_maker(c, t, L, row):
     squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), neck=-25, hL=20, hR=20, **on, **_over(c, hy, 62, 0.11 + c.straight(k=0.91)))
     mid = dict(plank, fL=(-w * 0.9, fb * 0.5, 0.12), fR=(w * 0.9, fb * 0.5, 0.12), gL=0, gR=0, hL=50, hR=50)
     mid["pz"] += 0.12
-    rack = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.97, py=0.0, pitch=3, uL=(0.35, 0.55, 0.1), uR=(0.35, 0.55, 0.1),
-                mL=0.0, mR=0.0, el=140)
+    rack = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.97, py=0.0, pitch=3, uL=(0.30, 0.95, 0.40), uR=(0.30, 0.95, 0.40),
+                mL=0.0, mR=0.0, r=0.27)
     deep = dict(rack, pz=c.pz * 0.6, pitch=28, neck=-10)
-    press = dict(rack, uL=(0.12, 0.05, 1.0), uR=(0.12, 0.05, 1.0), el=6)
+    half = dict(rack, uL=(0.28, 0.40, 1.0), uR=(0.28, 0.40, 1.0), r=0.50)
+    press = dict(rack, uL=(0.12, 0.05, 1.0), uR=(0.12, 0.05, 1.0), r=0.96)
     K = [(0.0, plank), (0.08, bottom), (0.16, plank), (0.22, rowR), (0.28, plank), (0.34, rowL), (0.40, plank), (0.46, mid),
-         (0.52, squat), (0.60, rack), (0.68, deep), (0.78, press), (0.86, rack), (0.93, squat), (1.0, plank)]
+         (0.52, squat), (0.60, rack), (0.68, deep), (0.735, half), (0.78, press), (0.80, press), (0.835, half), (0.87, rack), (0.93, squat), (1.0, plank)]
+    for _, d in K:
+        d.setdefault("r", 0.96)
     K = _mirror_u(_seq_defaults(K, c))
     kv = _interp(K, t)
     fr = keyed_stand(c, kv, arms=_seq_arms(c, kv, dbs=True), equip=[H("dumbbell", "L"), H("dumbbell", "R"),

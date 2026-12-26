@@ -586,7 +586,7 @@ def sled_drag(c, t, L, row):
     S = c.S
     sled = np.array([0, 1.55, 0])
     arms = arm_fk((0.1, 0.55, -0.85), elbow=5, thumb="in", world=True)
-    eq = [E("sled", sled, eid="sled", dyn=True), seg("ropeL", "gripL", sled + np.array([-0.08, -0.47, 0.1]), 0.012, "rope"), seg("ropeR", "gripR", sled + np.array([0.08, -0.47, 0.1]), 0.012, "rope")]
+    eq = [E("sled", sled, eid="sled", dyn=True), seg("ropeL", "gripL", sled + np.array([-0.25, -0.49, 0.075]), 0.012, "rope"), seg("ropeR", "gripR", sled + np.array([0.25, -0.49, 0.075]), 0.012, "rope")]
     return _walk(c, t, step=0.36, duty=0.62, z=0.80, bob=0.006, sway=0.012, pel=(-12, 0, 0), neck=(10, 0, 0), arms=arms, equip=eq, yaw=3.0, roll=1.0, back=True, lead=0.17, strike=10.0, push=30.0, lift=0.05)
 
 
@@ -611,7 +611,7 @@ def sled_pull(c, t, L, row):
             i = r.bi("root")
             return Hp[i] + D[i] @ (r.joint("root") + np.array([SIDES[sd] * 0.15, -0.1, 0.05]) - r.H[i])
         return f
-    eq = [E("sled", sled, eid="sled", dyn=True)] + [seg(f"hs{sd}", belt(sd), sled + np.array([SIDES[sd] * 0.08, 0.45, 0.1]), 0.014, "strap") for sd in "LR"] + [seg("hbelt", belt("L"), belt("R"), 0.02, "strap")]
+    eq = [E("sled", sled, R=rz(180), eid="sled", dyn=True)] + [seg(f"hs{sd}", belt(sd), sled + np.array([SIDES[sd] * 0.25, 0.49, 0.075]), 0.014, "strap") for sd in "LR"] + [seg("hbelt", belt("L"), belt("R"), 0.02, "strap")]
     return c.stand(legs, pz=c.pz * 0.845 + 0.012 * S * math.cos(2 * a), px=0.012 * S * math.cos(a), pel=(26, 0, -5 * sw), spine=(0, 0, 9 * sw), neck=(-17, 0, -4 * sw), arms=arms, equip=eq, planted=pl, reach=False, balance=None)
 
 
@@ -1705,7 +1705,7 @@ def kickback_machine(c, t, L, row):
         q = lambda pts, D, Hp, cx: roller(Hp)[0]
         out = [E("kick_base", (0, 0, 0), eid="kb", col=round(col, 3), piv_x=px + 0.03, piv=(round(float(H_[1]), 3), round(float(H_[2]), 3))),
                dict(kind="chest_pad", M=np.eye(4), id="cpad", shape=dict(h=0.34), bone=bone, bone_pt=pt + np.array([0, 0.006, -0.05])),
-               seg("cstem", lambda pts, D, Hp, cx: c.lmk(D, Hp, "chest") + D[r.bi(bone)] @ np.array([0, 0.13, -0.06]), np.array([0, col, 0.92]), 0.030, "frame"),
+               seg("cstem", lambda pts, D, Hp, cx: c.lmk(D, Hp, "chest") + D[r.bi(bone)] @ np.array([0, 0.075, -0.06]), np.array([0, col, 0.92]), 0.030, "frame"),
                seg("arm", lambda pts, D, Hp, cx: np.array([px, *roller(Hp)[1][1:]]), lambda pts, D, Hp, cx: np.array([px, *roller(Hp)[0][1:]]), 0.022, "frame"),
                seg("axle", lambda pts, D, Hp, cx: np.array([px, *roller(Hp)[0][1:]]), lambda pts, D, Hp, cx: q(pts, D, Hp, cx) - X * 0.09, 0.013, "steel"),
                seg("roll", lambda pts, D, Hp, cx: q(pts, D, Hp, cx) + X * 0.10, lambda pts, D, Hp, cx: q(pts, D, Hp, cx) - X * 0.09, 0.045, "pad")]
@@ -1741,8 +1741,9 @@ def stair_climber(c, t, L, row):
         kv["f" + sd], kv["g" + sd], kv["s" + sd], kv["h" + sd] = foot(sd)
     y1, z1 = at(1.0)
     kv.update(pz=c.pz * 0.955 + z1 + 0.018 * math.cos(4 * math.pi * t), py=y1 + 0.075, px=0.020 * math.cos(2 * math.pi * (t - 0.22)), pitch=9.0, neck=-6.0, ua=(0.1, 0.1, -1), el=20)
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.36, 0.06, 1.068]), (0, 0.9, 0.3), (0.7, -0.6, -0.4), curl=0.62)
-    eq = [E("stair_frame", (0, 0, 0), eid="sc")]
+    rail = round(kv["pz"] - 0.018 * math.cos(4 * math.pi * t) - 0.02 * c.S, 3)       # at the hips of somebody who stands on the second step
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.36, 0.12, rail + 0.004]), (0, 1, 0), (0.7, -0.8, -0.3), curl=0.86, fing=(0.15, 0.2, -1))
+    eq = [E("stair_frame", (0, 0, 0), eid="sc", rail=rail)]
     ph = (2.0 * t) % 1.0
     for i in range(6):
         y, z = at(i - ph)

@@ -12,6 +12,7 @@ import numpy as np
 
 from .rig import unit
 from .equipment import Mx, rz
+from .poses import tie_rings
 
 
 def _seg(eid, p0, p1, r, mat):
@@ -91,6 +92,160 @@ def mini_band(ctx, p, where):
         loop.append(loop[0])
         out += [_seg(f"mb{m}_{i}", loop[i], loop[i + 1], 0.0068, "band") for i in range(len(loop) - 1)]
     return out
+
+
+def _cradle(ctx, p, sd, anchor, q, k):
+    """A foot in a suspension strap: the strap ends in a grip, and the webbing below the grip goes round the foot.  Gives the end
+    of the strap and the parts of the cradle."""
+    u = unit(np.asarray(anchor, float) - q)
+    A, T, K = (_J(ctx, p, f"{b}.{sd}") for b in ("foot", "toe3-1", "lowerleg01"))
+    f, s = unit(T - A), unit(A - K)
+    n = _orth(s, u)
+    if np.linalg.norm(n) < 0.35:
+        n = _orth(f, u)
+    n = unit(n)
+    m = np.cross(u, n)
+    up = float(f @ u)
+    c = A if up > 0.5 else (0.45 * A + 0.55 * T if up < -0.5 else A + s * 0.012)       # under the heel, under the instep, or round the ankle
+    V = np.asarray(p.verts)[_limb(ctx, sd, False)] - c
+    h = V @ n
+    P = V[(np.abs(h) < 0.022) & (np.linalg.norm(V, axis=1) < 0.20)]
+    if len(P) < 8:
+        return None, []
+    P = P - np.outer(P @ n, n)
+    line = []
+    for th in np.radians(np.arange(-90, 91, 15)):
+        d = -u * np.cos(th) + m * np.sin(th)
+        line.append(P[np.argmax(P @ d)] + d * 0.015)
+    line = np.array(line)
+    line[1:-1] = 0.25 * line[:-2] + 0.5 * line[1:-1] + 0.25 * line[2:]
+    mid = 0.5 * float(line[0] @ m + line[-1] @ m)
+    half = max(0.058, 0.5 * abs(float((line[-1] - line[0]) @ m)) - 0.004)
+    G = m * mid + u * max(float((P @ u).max()) + 0.045, 0.10)
+    ends = [G - m * half, G + m * half]
+    out = []
+    for j, w in enumerate((-0.0085, 0.0085)):                                     # two cords side by side: a flat web
+        loop = [ends[0]] + list(line) + [ends[1]]
+        loop = [c + x + n * w for x in loop]
+        out += [_seg(f"cr{k}{j}_{i}", loop[i], loop[i + 1], 0.0085, "strap") for i in range(len(loop) - 1)]
+    top = c + G + u * 0.085
+    out += [_seg(f"crg{k}", c + G - m * (half + 0.012), c + G + m * (half + 0.012), 0.0165, "rubber")]
+    out += [_seg(f"crw{k}{j}", c + e, top, 0.0085, "strap") for j, e in enumerate(ends)]
+    return top, out
+
+
+def cradles(ctx, pose):
+    """Every suspension strap that ends at a foot gets a real cradle."""
+    eq = list(pose.equip)
+    hung = []
+    for i, e in enumerate(eq):
+        if e["kind"] != "_seg" or e.get("mat") != "strap":
+            continue
+        a, b = np.asarray(e["p0"], float), np.asarray(e["p1"], float)
+        lo, hi, key = (b, a, "p1") if b[2] < a[2] else (a, b, "p0")
+        if hi[2] < 1.7 or np.linalg.norm(a - b) < 0.8:
+            continue
+        best = None
+        for sd in "LR":
+            A, T = _J(ctx, pose, f"foot.{sd}"), _J(ctx, pose, f"toe3-1.{sd}")
+            t = float(np.clip((lo - A) @ (T - A) / max(float((T - A) @ (T - A)), 1e-9), 0, 1))
+            d = float(np.linalg.norm(lo - A - (T - A) * t))
+            if d < 0.13 and (best is None or d < best[0]):
+                best = (d, sd)
+        if best:
+            hung.append((i, key, best[1], hi, lo))
+    if not hung:
+        return pose
+    drop, add = {i for i, e in enumerate(eq) if e["kind"] == "_seg" and e["id"].startswith("cradle")}, []
+    for k, (i, key, sd, hi, lo) in enumerate(hung):
+        top, parts = _cradle(ctx, pose, sd, hi, lo, k)
+        if top is None:
+            continue
+        eq[i] = dict(eq[i], **{key: top})
+        add += parts
+    pose.equip = [e for i, e in enumerate(eq) if i not in drop] + add
+    return pose
+
+
+ROPE_SIDE = {"face-pull": -1.0, "cable-rope-hammer-curl": -1.0}      # the rope comes in at the little finger (else at the thumb)
+
+
+def _closed(ctx, p, sd):
+    """The hand is a fist (it holds something)."""
+    R = p.D[ctx.r.bi(f"wrist.{sd}")].T @ p.D[ctx.r.bi(f"finger3-2.{sd}")]
+    return (np.trace(R) - 1) / 2 < 0.05
+
+
+def in_fists(ctx, pose, row):
+    """Nothing goes into a fist as a bare line: straps end in a handle, cables in a stirrup, bands in a loop round the hand, ropes run
+    along the fist to their knob, and the lever of a machine carries a grip that lies in the hand."""
+    eq = list(pose.equip)
+    G, T, shut = {}, {}, {}
+    for sd in "LR":
+        g, F = ctx.grip_frame(pose.D, pose.Hp, sd)
+        G[sd], T[sd], shut[sd] = g, F[:, 1], _closed(ctx, pose, sd)
+    if not any(shut.values()):
+        return pose
+    add, drop = [], set()
+    has = {sd for e in eq if e.get("kind") in ("d_handle", "v_handle") for sd in ("LR" if e.get("hand") == "C" else e.get("hand") or "")}
+    tube = lambda e, sd: e["kind"] == "_seg" and e.get("mat") in ("rubber", "pad") and 0.008 < e["r"] < 0.03 and \
+        np.linalg.norm(0.5 * (np.asarray(e["p0"]) + np.asarray(e["p1"])) - G[sd]) < 0.12      # noqa: E731
+    held = {sd for sd in "LR" if any(tube(e, sd) for e in eq)}
+    for i, e in enumerate(eq):
+        if e["kind"] != "_seg" or e["id"].startswith(("mb", "jr", "nh", "ph", "cr")):
+            continue
+        ends = {k: np.asarray(e[k], float) for k in ("p0", "p1")}
+        at = [(k, sd) for k in ends for sd in "LR" if shut[sd] and np.linalg.norm(ends[k] - G[sd]) < 0.022]
+        if len(at) != 1:                                                  # not in a hand, or from one hand to the other
+            continue
+        (k, sd), o = at[0], None
+        o = ends["p1" if k == "p0" else "p0"]
+        g, t, mat = G[sd], T[sd], e.get("mat")
+        u = unit(o - g)
+        out = unit(u - 0.5 * t * float(u @ t))                            # where the triangle over the handle points: along the line, off the fist
+        ln = float(np.linalg.norm(o - g))
+        if mat == "strap" and ln > 0.12:
+            top = g + out * min(0.125, 0.6 * ln)
+            add += [_seg(f"hg{sd}", g - t * 0.066, g + t * 0.066, 0.0165, "rubber")]
+            add += [_seg(f"hw{sd}{j}", g + t * w, top, 0.0075, "strap") for j, w in enumerate((-0.060, 0.060))]
+            eq[i] = dict(e, **{k: top})
+        elif mat == "band" and ln > 0.08:
+            top = g + out * min(0.115, 0.6 * ln)
+            r = float(e["r"])
+            add += [_seg(f"bg{sd}{i}", g - t * 0.047, g + t * 0.047, r, "band")]
+            add += [_seg(f"bw{sd}{i}{j}", g + t * w, top, 0.8 * r, "band") for j, w in enumerate((-0.047, 0.047))]
+            eq[i] = dict(e, **{k: top})
+        elif mat == "darksteel" and e["r"] < 0.01 and sd not in has:
+            y = _orth(u, t)
+            y = unit(y) if np.linalg.norm(y) > 0.05 else unit(np.cross(t, np.array([1.0, 0, 0])))
+            add += [dict(kind="d_handle", M=Mx(g, np.stack([t, y, np.cross(t, y)], axis=1)), id=f"gd{sd}", shape={}, hand=sd)]
+            eq[i] = dict(e, **{k: g + y * 0.135})
+        elif mat in ("rope", "ropew") and e["r"] < 0.02:
+            s = ROPE_SIDE.get(row.get("key"), 1.0)
+            eq[i] = dict(e, **{k: g + t * s * 0.05})
+            add += [_seg(f"rg{sd}{i}", g + t * s * 0.05, g - t * s * 0.060, float(e["r"]), mat)]
+            knob = [j for j, x in enumerate(eq) if x["kind"] == "rope_knob" and x.get("hand") == sd]
+            for j in knob:
+                eq[j] = dict(eq[j], M=Mx(g - t * s * 0.068))
+        elif mat in ("frame", "darksteel", "steel") and 0.012 < e["r"] < 0.035 and sd not in held:
+            add += [_seg(f"hg{sd}", g - t * 0.066, g + t * 0.066, 0.0175, "rubber")]
+            held.add(sd)
+    # both hands on one cable: a stirrup across both fists
+    if shut["L"] and shut["R"] and not has and 0.03 < np.linalg.norm(G["R"] - G["L"]) < 0.17:
+        c = 0.5 * (G["L"] + G["R"])
+        for i, e in enumerate(eq):
+            if e["kind"] != "_seg" or e.get("mat") != "darksteel" or e["r"] >= 0.01 or any(x["kind"] in ("cable_bar", "lat_bar") for x in eq):
+                continue
+            for k, q in (("p0", "p1"), ("p1", "p0")):
+                if np.linalg.norm(np.asarray(e[k], float) - c) < 0.03:
+                    x = unit(G["R"] - G["L"])
+                    y = _orth(np.asarray(e[q], float) - c, x)
+                    if np.linalg.norm(y) > 0.05:
+                        y = unit(y)
+                        add += [dict(kind="d_handle", M=Mx(c, np.stack([x, y, np.cross(x, y)], axis=1)), id="gdC", shape={}, hand="C")]
+                        eq[i] = dict(e, **{k: c + y * 0.135})
+    pose.equip = [e for i, e in enumerate(eq) if i not in drop] + add
+    return pose
 
 
 def apply(ctx, pose, row):
@@ -223,5 +378,7 @@ def apply(ctx, pose, row):
         held = [e for e in eq if e.get("hand") in ("L", "R") and e["kind"] in ("dumbbell", "kettlebell")]
         if len(held) == 2:
             pose.equip = [e for e in eq if not (e.get("hand") == "L" and e["kind"] in ("dumbbell", "kettlebell"))]
-    pose.equip = pose.equip + add
-    return pose
+    pose.equip = tie_rings(pose.equip + add) if add else pose.equip
+    if "suspension" in w or "trx" in w:
+        pose = cradles(ctx, pose)
+    return in_fists(ctx, pose, row)

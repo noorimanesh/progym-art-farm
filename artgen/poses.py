@@ -45,6 +45,31 @@ def seg(eid, p0, p1, r, mat="rope"):
     return d
 
 
+RING = {"d_handle": 0.135, "v_handle": 0.165}      # handle: from the grip to the ring the cable hangs on
+
+
+def tie_rings(equip):
+    """The ring of a stirrup handle looks along its cable, and the cable ends in the ring."""
+    out = list(equip)
+    for i, e in enumerate(out):
+        if e["kind"] not in RING:
+            continue
+        o, x, n = e["M"][:3, 3], e["M"][:3, 0], RING[e["kind"]]
+        near = [(float(np.linalg.norm(s[a] - o)), j, a, b) for j, s in enumerate(out)
+                if s["kind"] == "_seg" and s.get("mat") == "darksteel" and s["r"] < 0.01
+                for a, b in (("p0", "p1"), ("p1", "p0"))]
+        near = min(near, default=None)
+        if near is None or near[0] > n + 0.05:
+            continue
+        _, j, a, b = near
+        y = orth(out[j][b] - o, x)
+        if np.linalg.norm(y) < 1e-6:
+            continue
+        out[i] = dict(e, M=Mx(o, np.stack([x, y, np.cross(x, y)], axis=1)))
+        out[j] = dict(out[j], **{a: o + y * n})
+    return out
+
+
 def H(kind, sd, R="db", eid=None, off=(0, 0, 0), **shape):
     """Implement held in a hand (sd = 'L', 'R' or 'C' for both)."""
     return dict(kind=kind, M=np.eye(4), id=eid or f"{kind}{sd}", shape=shape, hand=sd, hand_R=R, off=off)
@@ -546,7 +571,7 @@ class Ctx:
                 e = dict(e)
                 e["M"] = Mx(g + R @ np.asarray(e.get("off", (0, 0, 0))), R)
             out.append(e)
-        return out
+        return tie_rings(out)
 
     def _cons(self, c, spec, D, Hp, info, extra):
         kind = c[0]

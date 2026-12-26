@@ -160,27 +160,37 @@ def jump_rope(c, t, L, row):
     arms = arm_ik(grip, (1.0, 0.45, -0.10), (0.35, -1.0, -0.25), curl=0.95)
     fr = c.stand(legs, pz=c.pz * (0.992 - 0.020 * soft) + hop + 0.92 * c.ankle_rise(legs["R"]["heel"]), pel=(3, 0, 0), spine=(2, 0, 0), arms=arms, planted=(), balance=None, reach=False)
     b0 = fr.build
+    n, memo = 26, {}
+
+    def rope(D, Hp):
+        """The points of the rope between the tips of both handles, where the hands really are."""
+        ends = {}
+        for sd in "LR":
+            g, F = c.grip_frame(D, Hp, sd)
+            ends[sd] = g + F[:, 1] * 0.105
+        k_ = tuple(np.round(np.concatenate([ends["L"], ends["R"]]), 5))
+        if memo.get("k") != k_:
+            R = axis[2] + 0.004
+            pts = []
+            for k in range(n + 1):
+                q = k / n
+                p = ends["L"] * (1 - q) + ends["R"] * q
+                r = R * math.sin(math.pi * q) ** 0.62
+                lag = -0.16 * math.sin(math.pi * q)                      # the middle of the rope trails a little
+                p = p + np.array([(q - 0.5) * 0.34 * math.sin(math.pi * q), r * math.sin(ph - lag), -r * math.cos(ph - lag)])
+                p[2] = max(p[2], 0.007)
+                pts.append(p)
+            memo.update(k=k_, pts=pts)
+        return memo["pts"]
 
     def build():
         spec, eq, ex = b0()
-        ends = {}
-        for sd in "LR":
-            A = spec["arm"][sd]
-            ends[sd] = np.asarray(A["grip"], float) + unit(np.asarray(A["thumb"], float)) * 0.105
-        R = axis[2] + 0.004
-        n = 26
-        pts = []
-        for k in range(n + 1):
-            q = k / n
-            p = ends["L"] * (1 - q) + ends["R"] * q
-            r = R * math.sin(math.pi * q) ** 0.62
-            lag = -0.16 * math.sin(math.pi * q)                          # the middle of the rope trails a little
-            p = p + np.array([(q - 0.5) * 0.34 * math.sin(math.pi * q), r * math.sin(ph - lag), -r * math.cos(ph - lag)])
-            p[2] = max(p[2], 0.007)
-            pts.append(p)
-        out = list(eq) + [seg(f"jr{k}", pts[k], pts[k + 1], 0.0055, "strap") for k in range(n)]
-        for sd in "LR":
-            out.append(H("rope_knob", sd, "db", eid=f"jh{sd}", off=(0, 0, 0)))
+        out = list(eq) + [seg(f"jr{k}", lambda p_, D, Hp, cx, k=k: rope(D, Hp)[k], lambda p_, D, Hp, cx, k=k: rope(D, Hp)[k + 1], 0.0055, "strap") for k in range(n)]
+        for sd in "LR":                                                  # the handle: from the heel of the fist to where the rope comes out
+            def at(p_, D, Hp, cx, sd=sd, w=0.0):
+                g, F = c.grip_frame(D, Hp, sd)
+                return g + F[:, 1] * w
+            out.append(seg(f"jh{sd}", lambda p_, D, Hp, cx, at=at: at(p_, D, Hp, cx, w=-0.05), lambda p_, D, Hp, cx, at=at: at(p_, D, Hp, cx, w=0.107), 0.0115, "rubber"))
         return spec, out, ex
     fr.build = build
     return fr

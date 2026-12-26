@@ -28,7 +28,7 @@ def tower_at(pulley, face):
     return base, rz(ang)
 
 
-def cable_kit(pulley, attach="bar", sides="C", face=None, eid="c", tower=True, pulleys=None):
+def cable_kit(pulley, attach="bar", sides="C", face=None, eid="c", tower=True, pulleys=None, length=None):
     """pulley: xyz of the pulley wheel (or pulleys={'L': xyz, 'R': xyz} for
     two columns); face: direction from the column toward the user."""
     out = []
@@ -43,7 +43,7 @@ def cable_kit(pulley, attach="bar", sides="C", face=None, eid="c", tower=True, p
     if attach in ("bar", "lat"):
         p = pul.get("C", next(iter(pul.values())))
         kind = "cable_bar" if attach == "bar" else "lat_bar"
-        out.append(H(kind, "C", "bar", eid=f"{eid}bar"))
+        out.append(H(kind, "C", "bar", eid=f"{eid}bar", **({"length": round(float(length), 3)} if length else {})))
         out.append(seg(f"{eid}cable", p, "gripC", CABLE_R, "darksteel"))
     elif attach == "rope":
         p = pul.get("C", next(iter(pul.values())))

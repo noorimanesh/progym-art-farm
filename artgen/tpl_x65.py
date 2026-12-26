@@ -558,7 +558,8 @@ def machine_lateral(c, t, L, row):
             o = np.array([s * math.cos(a), 0.0, math.sin(a)])            # outside of the arm
             tip = piv + u * 0.275 * c.S + o * 0.075
             out += [seg(f"lv{sd}", piv, tip, 0.021, "frame"), seg(f"pd{sd}", tip - Y * 0.10, tip - Y * 0.40 * c.S, 0.040, "pad"), seg(f"pr{sd}", tip, tip - Y * 0.12, 0.018, "frame"), seg(f"ax{sd}", piv - Y * 0.03, piv + Y * 0.06, 0.034, "darksteel"),
-                    seg(f"hs{sd}", lambda p, D, Hp, cx, sd=sd: p[f"grip{sd}"] + np.array([0, 0, -0.06]), lambda p, D, Hp, cx, sd=sd: p[f"grip{sd}"] + np.array([0, 0, 0.06]), 0.015, "pad")]
+                    seg(f"hs{sd}", lambda p, D, Hp, cx, sd=sd, u=u: p[f"grip{sd}"] + u * 0.075, lambda p, D, Hp, cx, sd=sd, u=u: p[f"grip{sd}"] - u * 0.065, 0.0165, "rubber"),      # the grip turns with the lever, in line with the upper arm
+                    seg(f"hl{sd}", tip, lambda p, D, Hp, cx, sd=sd, u=u: p[f"grip{sd}"] + u * 0.07, 0.013, "frame")]
         return out
     return _with_eq(fr, rig)
 
@@ -584,6 +585,7 @@ def ab_machine(c, t, L, row):
         for sd in "LR":
             s = SIDES[sd]
             piv = np.array([s * 0.40, -0.02, 0.70 * c.S])
+            out.append(seg(f"br{sd}", piv + X * s * 0.02, np.array([s * 0.42, -0.30, 0.70 * c.S]), 0.026, "frame"))
             tip = lambda p, D, Hp, cx, sd=sd, s=s: np.array([s * 0.40, p[f"grip{sd}"][1] + 0.02, p[f"grip{sd}"][2]])
             out += [seg(f"lv{sd}", piv, tip, 0.022, "frame"), seg(f"hd{sd}", tip, lambda p, D, Hp, cx, sd=sd, s=s: p[f"grip{sd}"] - X * s * 0.06, 0.016, "pad"), seg(f"ax{sd}", piv - X * s * 0.06, piv + X * s * 0.04, 0.036, "darksteel")]
         return out
@@ -644,6 +646,7 @@ def back_machine(c, t, L, row):
         out = [seg("bpad", m - X * 0.19 * c.S, m + X * 0.19 * c.S, 0.055, "pad"), seg("bbar", m - X * 0.40, m + X * 0.40, 0.018, "frame")]
         for s in (-1, 1):
             piv = np.array([s * 0.40, -0.02, 0.56 * c.S])
+            out.append(seg(f"br{s}", piv + X * s * 0.02, np.array([s * 0.42, -0.30, 0.56 * c.S]), 0.026, "frame"))
             out += [seg(f"lv{s}", piv, m + X * s * 0.40, 0.024, "frame"), seg(f"ax{s}", piv - X * s * 0.05, piv + X * s * 0.04, 0.036, "darksteel")]
         return out
     return _with_eq(fr, rig)

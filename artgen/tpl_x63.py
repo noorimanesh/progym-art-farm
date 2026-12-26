@@ -426,12 +426,14 @@ def cable_abduct(c, t, L, row):
     away from the machine."""
     k = L(0.0, 1.0)
     a = math.radians(-3 + 33 * k)
-    pul = np.array([-0.92 * c.S, 0.10, 0.16])
+    pul = np.array([-0.74 * c.S, 0.10, 0.16])
     legs = {"L": c.foot(-c.hw * 0.55, 0.0, 8), "R": dict(thigh=np.array([math.sin(a), 0.10 - 0.06 * k, -math.cos(a)]), knee=3, kbend=np.array([0, -1, 0]), fdir=np.array([0.15, 0.9, -0.25]))}
-    hold = arm_ik(lambda D, Hp, c_, sd: np.array([-0.98 * c.S, 0.10, 1.12 * c.S]), (0, 0, 1), (-0.4, -1.0, -0.6), curl=0.8, sides="L")
+    gp = np.array([-0.70 * c.S, 0.10, 1.10 * c.S])                        # an upright grip on the column
+    hold = arm_ik(lambda D, Hp, c_, sd: gp, (0, 0, 1), (-0.4, -1.0, -0.6), curl=0.9, sides="L")
     arms = dict(hold, **fam.hand_on_hip(c, sides="R"))
     base, R = kit.tower_at(pul, np.array([1.0, 0.0, 0.0]))
-    return c.stand(legs, hk=0.99, px=-0.05, pel=(2, 2 * k, 0), arms=arms, balance=None, planted=("L",), equip=[E("cable_tower", base, R=R, eid="tower", pulley_h=float(pul[2]))] + kit.ankle_cable(pul, "R"))
+    grab = [seg("tg", gp - Z * 0.11, gp + Z * 0.11, 0.0165, "rubber")] + [seg(f"tb{q}", gp + Z * z_, gp + Z * z_ - X * 0.13 * c.S, 0.013, "frame") for q, z_ in enumerate((-0.10, 0.10))]
+    return c.stand(legs, hk=0.99, px=-0.05, pel=(2, 2 * k, 0), arms=arms, balance=None, planted=("L",), equip=grab + [E("cable_tower", base, R=R, eid="tower", pulley_h=float(pul[2]))] + kit.ankle_cable(pul, "R"))
 
 
 # ================================================================== on the floor
@@ -1315,10 +1317,9 @@ def susp_glute_bridge(c, t, L, row):
     for sd in "LR":
         s = SIDES[sd]
 
-        def heel(p, D, Hp, cx, sd=sd, dx=0.0):
-            return Hp[c.r.bi(f"foot.{sd}")] + np.array([dx, -0.03, -0.055])
-        st += [seg(f"strap{sd}a", a, lambda p, D, Hp, cx, h=heel: h(p, D, Hp, cx, dx=-0.055), 0.010, "strap"), seg(f"strap{sd}b", a, lambda p, D, Hp, cx, h=heel: h(p, D, Hp, cx, dx=0.055), 0.010, "strap"),
-               seg(f"cradle{sd}", lambda p, D, Hp, cx, h=heel: h(p, D, Hp, cx, dx=-0.055), lambda p, D, Hp, cx, h=heel: h(p, D, Hp, cx, dx=0.055), 0.018, "strap")]
+        def heel(p, D, Hp, cx, sd=sd):
+            return Hp[c.r.bi(f"foot.{sd}")] + np.array([0.0, -0.03, -0.055])
+        st.append(seg(f"strap{sd}", a, heel, 0.012, "strap"))
     return fam.floor_body(c, pitch=-90 - 32 * k, legs=legs, arms=palms_floor(c, -0.3), equip=[MAT(0.1), E("trx_anchor", a * [1, 1, 0], eid="trx", h=a[2])] + st,
                           cons=[("joint", "upperarm01.R", 1, -0.36 * c.S)])
 

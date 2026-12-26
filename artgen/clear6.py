@@ -352,6 +352,24 @@ class Taut:
         near = d[:, 0] < 0.16
         return np.where(near, np.maximum(0.0, m - s), 0.0), n
 
+    def _over(self, V, p, q, m, most=0.045):
+        """A point of a belt, moved out from the middle of the body until it lies m over everything that is worn there."""
+        if m is None:
+            return q
+        i = self.c.rg.bi("root")
+        C, ax = np.asarray(p.Hp[i], float), np.asarray(p.D[i], float) @ np.array([0.0, 0.0, 1.0])
+        d = q - C
+        h = float(d @ ax)
+        d = d - ax * h
+        l = max(float(np.linalg.norm(d)), 1e-6)
+        d = d / l
+        R = V - C
+        z = R @ ax
+        R = R - np.outer(z, ax)
+        n = np.linalg.norm(R, axis=1)
+        near = (np.abs(z - h) < 0.028) & (R @ d > 0.984 * n) & (n < l + most)
+        return q + d * max(0.0, min(most, float(n[near].max()) + m - l)) if near.any() else q
+
     def tight(self, e, tree, V, N, start):
         a, b = np.asarray(e["p0"], float), np.asarray(e["p1"], float)
         ln = float(np.linalg.norm(b - a))
@@ -434,7 +452,7 @@ class Taut:
         from scipy.spatial import cKDTree
         want = lambda e: e["kind"] == "_seg" and e.get("mat") in SOFT and float(e["r"]) <= 0.0142 and not e.get("stiff") and \
             float(np.linalg.norm(np.asarray(e["p1"], float) - np.asarray(e["p0"], float))) > (0.09 if e["id"].startswith("mb") else 0.18)
-        if not any(want(e) for p in poses for e in p.equip):
+        if not any(want(e) or e.get("lay") for p in poses for e in p.equip):
             return 0.0
         last, big = {}, 0.0
         for p in poses:
@@ -442,6 +460,10 @@ class Taut:
             tree = cKDTree(V)
             out = []
             for e in p.equip:
+                if e.get("lay"):                                  # a piece of a belt: its ends ("p0": only this one) come out to the cloth
+                    q = [self._over(V, p, np.asarray(e[k], float), (0.35 * float(e["r"]) if e["lay"] is True else 0.005) if k == "p0" or e["lay"] is True else None) for k in ("p0", "p1")]
+                    out.append(dict(e, p0=q[0], p1=q[1]))
+                    continue
                 if not want(e):
                     out.append(e)
                     continue

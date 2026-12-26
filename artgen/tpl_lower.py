@@ -1032,6 +1032,7 @@ def lying_leg_curl(c, t, L, row):
         from .tpl_floor import MAT
         return c.stand({sd: lg(sd) for sd in "LR"}, pz=0.15, pel=(90, 0, 0), arms=fam.arm_fk((0.4, 0.8, -0.3), elbow=100),
                        balance=None, reach=False, equip=[MAT(0.2)], settle=[("floor", -0.002)], planted=())
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.285, 0.70, 0.50]), (-1, 0, 0), (1, -0.35, 0.1), curl=0.9)
     eq = [E("lying_curl", (0, 0, 0), eid="lc")]
     sup = [("plane", np.array([0, 0.15, pad_z]), Z, X, 0.16, Y, 0.55, PAD_SINK)]
     return c.stand({sd: lg(sd) for sd in "LR"}, pz=pad_z + 0.12, py=-0.05, pel=(88, 0, 0), spine=(-6, 0, 0),

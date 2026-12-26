@@ -43,7 +43,8 @@ class Tpl:
             fr = _freeze_side(fr, fr0, hold)
         if row.get("key") in BACK_DOWN:                      # the trunk lies on the floor, the arms beside it carry nothing
             fr.settle = [("floor_part", ctx._region("noarms"), s_[1]) if s_[0] == "floor" else s_ for s_ in fr.settle]
-        from . import overlay, rails6, face6
+        from . import overlay, rails6, face6, hold6
+        fr = hold6.hold_bar(ctx, fr, row)
         fr = face6.round_the_face(ctx, rails6.on_rails(ctx, self, fr, row, t), row)
         pose = ctx.run(fr, warm=warm)
         pose = overlay.apply(ctx, pose, row)
@@ -192,6 +193,7 @@ from . import tpl_x64  # noqa: E402,F401  (6.0: standing moves, third look)
 from . import tpl_x65  # noqa: E402,F401  (6.0: bells on the way up, arms)
 from . import tpl_x66  # noqa: E402,F401  (6.0: whole movements)
 from . import tpl_x67  # noqa: E402,F401  (6.0: the picture says what the text says)
+from . import tpl_x68  # noqa: E402,F401  (6.0: every cable, strap and rope is fastened)
 
 # explosive / ballistic archetypes: fast limb whips are part of the movement
 for _n in ("leg_swing", "jump_squat", "high_knees", "mountain_climber", "burpee", "broad_jump", "skater_jump", "jumping_jack",

@@ -106,8 +106,7 @@ def rear_foot_cradle(c, t, L, row):
             m = 0.45 * Hp[i] + 0.55 * Hp[c.r.bi("toe3-1.L")]
             return m + X * dx - Z * 0.02
         return f
-    return _with_eq(fr, [E("trx_anchor", anchor * np.array([1, 1, 0]), eid="trx", h=float(anchor[2])), seg("strapA", anchor, toe(-0.065), 0.011, "strap"),
-                         seg("strapB", anchor, toe(0.065), 0.011, "strap"), seg("cradle", toe(-0.065), toe(0.065), 0.02, "strap")])
+    return _with_eq(fr, [E("trx_anchor", anchor * np.array([1, 1, 0]), eid="trx", h=float(anchor[2])), seg("strapL", anchor, toe(0.0), 0.012, "strap")])
 
 
 @x("suspension-forward-lunge-with-chest-stretch")
