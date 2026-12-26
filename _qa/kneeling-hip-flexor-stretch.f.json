@@ -1,0 +1,36 @@
+{
+ "issues": [
+  "grip:palmR:11mm"
+ ],
+ "grip_mm": 10.6,
+ "feet": {
+  "R": {
+   "slide": 1.1188630228279524e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "a51ba23df786659f",
+ "bar_moved_mm": 10.6,
+ "view": [
+  85,
+  8
+ ],
+ "key": "kneeling-hip-flexor-stretch",
+ "name_en": "Kneeling Hip Flexor Stretch",
+ "template": "hip_flexor_stretch",
+ "gender": "f",
+ "seconds": 305.8,
+ "pose_seconds": 6.8,
+ "quality": 27,
+ "bytes": 63982,
+ "frames": 48,
+ "unique": 25
+}

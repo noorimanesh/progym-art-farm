@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 4.4603650439756773e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 4.4603650439756773e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "7dbce51d7f99de90",
+ "view": [
+  70,
+  10
+ ],
+ "key": "balance-trainer-incline-push-up",
+ "name_en": "Balance Trainer Incline Push-up",
+ "template": "push_up",
+ "gender": "m",
+ "seconds": 329.8,
+ "pose_seconds": 5.3,
+ "quality": 27,
+ "bytes": 117537,
+ "frames": 48,
+ "unique": 25
+}
