@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 8.777083671441753e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0771631929562281,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.32569133490324
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "df4b5c7d14f8684c",
+ "view": [
+  24,
+  12
+ ],
+ "key": "cable-crossover",
+ "name_en": "Cable Crossover",
+ "template": "cable_crossover",
+ "gender": "m",
+ "seconds": 327.7,
+ "pose_seconds": 4.9,
+ "quality": 27,
+ "bytes": 109973,
+ "frames": 48,
+ "unique": 25
+}
