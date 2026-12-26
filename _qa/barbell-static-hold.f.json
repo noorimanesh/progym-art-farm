@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:144mm"
+ ],
+ "grip_mm": 143.9,
+ "feet": {
+  "L": {
+   "slide": 5.721958498152797e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.721958498152797e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "c4a895f8f394523e",
+ "bar_moved_mm": 144.3,
+ "view": [
+  25.0,
+  8.0
+ ],
+ "key": "barbell-static-hold",
+ "name_en": "Barbell Static Hold",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 303.0,
+ "pose_seconds": 5.0,
+ "quality": 27,
+ "bytes": 60990,
+ "frames": 48,
+ "unique": 25
+}

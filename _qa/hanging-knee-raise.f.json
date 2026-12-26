@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 458.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.68,
+ "thumb": "end@1.00",
+ "pose_hash": "ef8a7ffa4ef44fed",
+ "view": [
+  60,
+  8
+ ],
+ "key": "hanging-knee-raise",
+ "name_en": "Hanging Knee Raise",
+ "template": "hanging_leg_raise",
+ "gender": "f",
+ "seconds": 176.1,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 56953,
+ "frames": 48,
+ "unique": 25
+}

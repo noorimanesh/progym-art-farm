@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmR:37mm"
+ ],
+ "grip_mm": 37.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "db5a5c655e217748",
+ "view": [
+  70,
+  12
+ ],
+ "key": "cross-body-mountain-climber",
+ "name_en": "Cross Body Mountain Climber",
+ "template": "mountain_climber",
+ "gender": "f",
+ "seconds": 334.4,
+ "pose_seconds": 11.8,
+ "quality": 27,
+ "bytes": 169988,
+ "frames": 48,
+ "unique": 25
+}
