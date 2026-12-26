@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 2.7,
+ "feet": {
+  "L": {
+   "slide": 4.449557262054371e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.79,
+ "thumb": "end@1.00",
+ "pose_hash": "aaf4fdd8fb5ebf27",
+ "view": [
+  48.0,
+  12.0
+ ],
+ "key": "balance-trainer-dome-push-up",
+ "name_en": "Balance Trainer Dome Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 357.5,
+ "pose_seconds": 5.9,
+ "quality": 27,
+ "bytes": 121380,
+ "frames": 48,
+ "unique": 25
+}

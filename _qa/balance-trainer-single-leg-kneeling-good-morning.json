@@ -1,0 +1,35 @@
+{
+ "issues": [
+  "foot_floatL:49mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.7755575615628914e-14,
+   "gap_min": 48.541109293699265,
+   "gap_max": 48.541109293699265
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "f719d5be6776d6b6",
+ "view": [
+  62,
+  8
+ ],
+ "key": "balance-trainer-single-leg-kneeling-good-morning",
+ "name_en": "Balance Trainer Single-Leg Kneeling Good Morning",
+ "template": "good_morning",
+ "gender": "m",
+ "seconds": 294.0,
+ "pose_seconds": 2.2,
+ "quality": 27,
+ "bytes": 85061,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": -7.550929605960849,
+   "gap_max": 1.781503736972806
+  },
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": -7.550929605960849,
+   "gap_max": 1.781503736972806
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 68.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "end@1.00",
+ "pose_hash": "494e770e876aed9f",
+ "view": [
+  90,
+  7
+ ],
+ "key": "single-leg-dumbbell-calf-raise",
+ "name_en": "Single-Leg Dumbbell Calf Raise",
+ "template": "seated_calf_raise",
+ "gender": "m",
+ "seconds": 226.1,
+ "pose_seconds": 4.7,
+ "quality": 27,
+ "bytes": 71851,
+ "frames": 48,
+ "unique": 25
+}
