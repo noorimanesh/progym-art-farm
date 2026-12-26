@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmL:11mm"
+ ],
+ "grip_mm": 11.1,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "19e59b9bfe94a78a",
+ "view": [
+  -25.0,
+  8.0
+ ],
+ "key": "suspension-pike",
+ "name_en": "Suspension Pike",
+ "template": "pike",
+ "gender": "m",
+ "seconds": 264.6,
+ "pose_seconds": 5.2,
+ "quality": 27,
+ "bytes": 128202,
+ "frames": 48,
+ "unique": 25
+}

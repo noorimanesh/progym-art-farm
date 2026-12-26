@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -0.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "afc51b5619ee33e3",
+ "view": [
+  -10.0,
+  8.0
+ ],
+ "key": "high-knees",
+ "name_en": "High Knees",
+ "template": "high_knees",
+ "gender": "f",
+ "seconds": 111.3,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 93483,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:gripL:12mm",
+  "frame:0.45"
+ ],
+ "grip_mm": 12.2,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.45,
+ "thumb": "start@0.00",
+ "pose_hash": "405d03db3b51c484",
+ "bar_moved_mm": 12.2,
+ "view": [
+  188.0,
+  22.0
+ ],
+ "key": "smith-machine-close-grip-bench-press",
+ "name_en": "Smith Machine Close-Grip Bench Press",
+ "template": "bench_press",
+ "gender": "f",
+ "seconds": 277.5,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 101351,
+ "frames": 48,
+ "unique": 25
+}
