@@ -1,0 +1,35 @@
+{
+ "issues": [
+  "grip:gripL:58mm"
+ ],
+ "grip_mm": 58.4,
+ "feet": {
+  "R": {
+   "slide": 1.942890293094024e-13,
+   "gap_min": 0.9999947547912613,
+   "gap_max": 0.9999947547912613
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 45.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.59,
+ "thumb": "end@1.00",
+ "pose_hash": "5b45a5a82a955fde",
+ "view": [
+  70,
+  8
+ ],
+ "key": "balance-trainer-suspension-pistol-squat",
+ "name_en": "Balance Trainer Suspension Pistol Squat",
+ "template": "pistol_squat",
+ "gender": "f",
+ "seconds": 116.3,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 79446,
+ "frames": 48,
+ "unique": 25
+}

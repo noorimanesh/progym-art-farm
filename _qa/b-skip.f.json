@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": ".22@0.23",
+ "pose_hash": "e974acd25dd57e53",
+ "view": [
+  78.0,
+  6.0
+ ],
+ "key": "b-skip",
+ "name_en": "B-Skip",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 225.4,
+ "pose_seconds": 2.2,
+ "quality": 27,
+ "bytes": 112775,
+ "frames": 48,
+ "unique": 48
+}

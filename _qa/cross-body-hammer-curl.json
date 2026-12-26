@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "b453a677dd9d1d53",
+ "bar_moved_mm": 170.8,
+ "view": [
+  53.0,
+  8.0
+ ],
+ "key": "cross-body-hammer-curl",
+ "name_en": "Cross-Body Hammer Curl",
+ "template": "db_curl",
+ "gender": "m",
+ "seconds": 113.0,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 79352,
+ "frames": 48,
+ "unique": 25
+}
