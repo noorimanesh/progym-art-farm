@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 7.1,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 81.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "6cf4c7d9aa137354",
+ "view": [
+  -28.0,
+  8.0
+ ],
+ "key": "seated-leg-curl",
+ "name_en": "Seated Leg Curl",
+ "template": "seated_leg_curl",
+ "gender": "f",
+ "seconds": 103.4,
+ "pose_seconds": 0.9,
+ "quality": 27,
+ "bytes": 79305,
+ "frames": 48,
+ "unique": 25
+}

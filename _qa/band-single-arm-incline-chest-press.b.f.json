@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:33mm"
+ ],
+ "grip_mm": 32.8,
+ "feet": {
+  "L": {
+   "slide": 8.441528768080325e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1188630228279524e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "start@0.00",
+ "pose_hash": "656796cc0532a106",
+ "view": [
+  -38.0,
+  8.0
+ ],
+ "key": "band-single-arm-incline-chest-press",
+ "name_en": "Band Single-Arm Incline Chest Press",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 116.4,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 71989,
+ "frames": 48,
+ "unique": 25
+}
