@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 7.47341745035227e-14,
+   "gap_min": -9.652052938938144,
+   "gap_max": 1.7841561436653108
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 62.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "39f80427bf16b2a3",
+ "view": [
+  130.0,
+  8.0
+ ],
+ "key": "single-leg-standing-calf-raise",
+ "name_en": "Single-Leg Standing Calf Raise",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 154.9,
+ "pose_seconds": 2.2,
+ "quality": 27,
+ "bytes": 71654,
+ "frames": 48,
+ "unique": 25
+}

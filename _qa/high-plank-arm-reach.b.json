@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:palmR:95mm"
+ ],
+ "grip_mm": 95.1,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "850ce62010e389c4",
+ "view": [
+  -15.0,
+  8.0
+ ],
+ "key": "high-plank-arm-reach",
+ "name_en": "High Plank Arm Reach",
+ "template": "plank",
+ "gender": "m",
+ "seconds": 283.0,
+ "pose_seconds": 6.1,
+ "quality": 27,
+ "bytes": 130691,
+ "frames": 48,
+ "unique": 25
+}

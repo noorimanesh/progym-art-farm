@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:gripL:66mm",
+  "frame:0.42"
+ ],
+ "grip_mm": 65.7,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.42,
+ "thumb": "start@0.00",
+ "pose_hash": "712169ed3159136c",
+ "bar_moved_mm": 2.4,
+ "view": [
+  188.0,
+  22.0
+ ],
+ "key": "barbell-bench-press",
+ "name_en": "Barbell Bench Press",
+ "template": "bench_press",
+ "gender": "f",
+ "seconds": 272.9,
+ "pose_seconds": 3.1,
+ "quality": 27,
+ "bytes": 103355,
+ "frames": 48,
+ "unique": 25
+}
