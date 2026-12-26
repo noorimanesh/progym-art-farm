@@ -967,7 +967,7 @@ def _wheelbarrow(c, t, L, row, walk):
 
         def palm(D, Hp, c_, sd):
             return np.array([SIDES[sd] * hw / 2, way[sd][0], 0.004 + way[sd][1]])
-        arms_over = arm_ik(palm, (-1, 0.15, 0), (0.25, -1.0, 0.25), curl=0.05, key="palm", fing=(0, 1, 0))
+        arms_over = fam.palm_stays(arm_ik(palm, (-1, 0.15, 0), (0.25, -1.0, 0.25), curl=0.05, key="palm", fing=(0, 1, 0)))
         fr = fam.plank(c, down=0.0, hand_w=hw, feet_h=fh, feet_w=0.32 * c.S, arms_over=arms_over, hands_on=True,
                        neck=(-14, 0, 0))
         fr.cons = [cn if cn[0] != "reach_arms" else (cn[0], cn[1], [sd for sd in "LR" if way[sd][1] == 0.0]) for cn in fr.cons]

@@ -938,8 +938,8 @@ def quadruped(c, t, L, row, legs_over=None, arms_over=None, spine=(0, 0, 0), hov
     R = body_rot(pitch, 0, 0)
     S = R @ (sh_r - c.r.pc_rest)
     hand_y = S[1] + 0.03
-    arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.55, hand_y, k=0.99 * c.straight(k=1.0) / c.Lpf), (-1, 0.2, 0),
-                  (0.2, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0))
+    arms = fam.palm_stays(arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.55, hand_y, k=c.straight(k=1.0) / c.Lpf), (-1, 0.2, 0),
+                  (0.2, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0)), 110.0)
     if arms_over:
         arms.update(arms_over)
 
@@ -1070,8 +1070,8 @@ def adductor_rockback(c, t, L, row, _up=None):
     pitch0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=0.96) + _up - pz0) / d))))
     S0 = body_rot(90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=0.99) - pz0) / d)))), 0, 0) @ (sh_r - c.r.pc_rest)
     hand_y = S0[1] + 0.03
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * c.sw * 0.55, hand_y, 0.004]), (-1, 0.2, 0),
-                  (0.2, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0))
+    arms = fam.palm_stays(arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * c.sw * 0.55, hand_y, 0.004]), (-1, 0.2, 0),
+                  (0.2, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0)), 110.0)
     r = c.r
     cols = [i for i, nm in enumerate(r.names) if nm.endswith(".R") and nm.startswith(("upperleg", "lowerleg", "foot", "toe"))]
     mask = r.W[:, cols].sum(1) < 0.5
@@ -1099,8 +1099,8 @@ def child_pose(c, t, L, row):
         return dict(thigh=v, knee=ang, kbend=np.array([0, -1, 0.0]), fdir=np.array([0, -1, -0.1]), fup=np.array([0, 0.1, 1]))
     legs = {sd: kn(sd) for sd in "LR"}
     hy = (0.54 + 0.36 * k) * c.S                     # the hands slide forward until the arms are long
-    arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.5, hy, k=0.985 * c.straight(k=1.0) / c.Lpf),
-                  (-1, 0, 0), (0.6, -0.3, 1), key="palm", curl=0.0, fing=(0, 1, 0))
+    arms = fam.palm_stays(arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.5, hy, k=0.985 * c.straight(k=1.0) / c.Lpf),
+                  (-1, 0, 0), (0.6, -0.3, 1), key="palm", curl=0.0, fing=(0, 1, 0)), 112.0, swing=0.0)
     sh_r = c.r.joint("upperarm01.R")
     d = np.linalg.norm((sh_r - c.r.pc_rest)[[1, 2]])
     p0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=1.08) - T1 - 0.06) / d))))   # all-fours start

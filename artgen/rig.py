@@ -291,7 +291,8 @@ class Rig:
             T = np.asarray(A[key], float)
             v = T - S0
             d = float(np.linalg.norm(v))
-            w = ss(d / full, 0.70, 0.93) * float(A["free"])
+            # (a flat hand at three quarters of the arm lies on the body: crossed arms, a hand on the other shoulder)
+            w = (ss(d / full, 0.70, 0.93) if key == "grip" else ss(d / full, 0.79, 0.96)) * float(A["free"])
             if w > 0:
                 go = (S1 + v / d * min(max(d, ARM_OUT * full), 0.99 * full) - T) * w
                 info.setdefault("arm_shift", {})[sd] = go

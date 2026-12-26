@@ -400,16 +400,16 @@ def cuban_rotation(c, t, L, row):
 
 
 # ================================================================== a hand on a support
-def _hold_rail(c, fr, sd="R", x_=0.45, y=0.13, h=1.0):
+def _hold_rail(c, fr, sd="R", x_=0.45, y=0.13, h=1.0, pole=(1.0, -0.6, -0.5)):
     """The hand on the side of the standing leg holds a rail beside the body."""
     h = h * c.S
-    A = arm_ik(lambda D, Hp, c_, s: np.array([SIDES[sd] * x_, y, h]), (0, 1, 0), (SIDES[sd] * SIDES[sd] * 1.0, -0.6, -0.5), curl=0.9, fing=(-0.75, 0, -0.65), sides=sd)[sd]
+    A = arm_ik(lambda D, Hp, c_, s: np.array([SIDES[sd] * x_, y, h]), (0, 1, 0), pole, curl=0.9, fing=(-0.75, 0, -0.65), sides=sd)[sd]
     b0 = fr.build
 
     def build():
         spec, eq, ex = b0()
         D, Hp = c.torso(spec)
-        spec["arm"][sd] = A(D, Hp, c)
+        spec["arm"][sd] = dict(A(D, Hp, c), wrist_to=28.0)               # the fist turns round the rail with the forearm
         return spec, list(eq) + [E("rail", (SIDES[sd] * (x_ + 0.01), y + 0.04, 0), eid="rail", h=h)], ex
     fr.build = build
     return fr
@@ -538,7 +538,7 @@ def bear_crawl(c, t, L, row):
     for sd in "LR":
         arms.update(arm_ik(lambda D, Hp, c_, s, o=H_[sd]: np.array([SIDES[s] * c.sw * 0.55, hy + o[0], 0.004 + 0.055 * S * o[1]]), (-1, 0.2, 0), (0.25, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0), sides=sd))
     legs = {sd: dict(ball=np.array([SIDES[sd] * 0.105 * S, -0.42 * S + F_[sd][0], SOLE + 0.060 * S * F_[sd][1]]), yaw=0, heel=70 + 8 * F_[sd][1], pole=np.array([SIDES[sd] * 0.05, 1, -0.2])) for sd in "LR"}
-    fr = quadruped(c, t, L, row, hover=True, arms_over=arms, legs_over=legs)
+    fr = quadruped(c, t, L, row, hover=True, arms_over=fam.palm_stays(arms), legs_over=legs, drop=0.017 * S)      # (a little lower: the hands also reach in front and behind)
     fr.planted = [sd for sd in "LR" if F_[sd][1] == 0.0]
     b0 = fr.build
     a = 2 * math.pi * (t - 0.02)
@@ -1580,9 +1580,9 @@ def wrist_roller(c, t, L, row):
 
     def g(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, sd)
-        return sh + np.array([-SIDES[sd] * 0.05, c.Lh * 0.955, -0.035])
+        return sh + np.array([-SIDES[sd] * 0.05, c.Lh * 0.950, -0.035])
     arms = arm_ik(g, lambda D, Hp, c_, sd: -SIDES[sd] * X, lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.4, -0.2, -1]), curl=0.88,
-                  fing=lambda D, Hp, c_, sd: np.array([0, 1, 0.1 + 0.55 * math.cos(a + (0 if sd == "R" else math.pi))]))
+                  fing=lambda D, Hp, c_, sd: np.array([0, 1, 0.1 + 0.55 * math.cos(a + (0 if sd == "R" else math.pi))]), free=False)      # only the wrists work, the arms are still
     fr = _stand(c, t, L, arms=arms)
     drop = 0.62 - 0.44 * s_
     mid = lambda pts: 0.5 * (np.asarray(pts["gripL"], float) + np.asarray(pts["gripR"], float))

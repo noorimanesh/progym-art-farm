@@ -682,17 +682,17 @@ def greatest(c, t, L, row):
     legs["R"]["pole"] = np.array([0.42, 1.0, 0.35])
 
     def left(D, Hp, c_, sd):
-        return fam.floor_palm(c, D, Hp, "L", -0.19 * c.S, 0.46 * c.S)
+        return np.array([-0.19 * c.S, 0.44 * c.S, 0.004])                 # it stands there all the time
 
     def right(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, "R")
-        base = fam.floor_palm(c, D, Hp, "R", 0.045 * c.S, 0.48 * c.S)
+        base = np.array([0.045 * c.S, 0.46 * c.S, 0.004])
         d0, l0 = unit(base - sh), float(np.linalg.norm(base - sh))
         d1 = unit(np.array([0.28, -0.05, 1.0]))
         a = math.pi * k
         d = unit(d0 * (0.5 + 0.5 * math.cos(a)) + d1 * (0.5 - 0.5 * math.cos(a)) + np.array([0.75, 0.55, 0.0]) * math.sin(a))
-        return sh + d * (l0 * (1 - k) + c.Lpf * 0.93 * k)
-    arms = arm_ik(left, (-1, 0.2, 0), (0.3, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0), sides="L")
+        return sh + d * (l0 * (1 - k) + c.Lpf * 0.985 * k)
+    arms = fam.palm_stays(arm_ik(left, (-1, 0.2, 0), (0.3, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0), sides="L"))
     fg, th = unit(np.array([0.0, 1.0, 0.0]) * (1 - k) + np.array([0.25, 0.0, 1.0]) * k), unit(np.array([-1.0, 0.2, 0.0]) * (1 - k) + np.array([0.0, 1.0, 0.0]) * k)
     arms.update(arm_ik(right, tuple(th), (0.6, -1, 0.1), key="palm", curl=0.05 + 0.1 * k, fing=tuple(fg), sides="R"))
     fr = c.stand(legs, pz=0.50 * c.S, py=-0.05 * c.S, px=-0.08 * c.S, pel=(68, 0, 14 * k), spine=(10, 0, 50 * k), neck=(-14, 0, 30 * k), arms=arms, balance=None, reach=False)

@@ -301,7 +301,7 @@ flutter-kicks,Flutter Kicks,x54,mat ; supine ; hands by sides or under hips,{},c
 dead-bug,Dead Bug,dead_bug,mat ; supine,"{""mirror"": true}",rep,even,,,end,abs,,ok,high
 rowing-machine,Rowing Machine,x54,rower ; machine seat (sliding) ; seated ; pronated on handle,"{""grip"": ""pro"", ""slow"": 1.25}",cycle,even,"60,9",,0.44,lats;upper_back;quads,,ok,high
 elliptical-trainer,Elliptical Trainer,elliptical,elliptical ; elliptical pedals ; standing ; hands on moving handles,{},rep,even,,,end,quads;glutes;calves,,ok,medium
-stair-climber,Stair Climber,x54,stair_climber ; stair_climber ; standing ; light hold on rails,"{""slow"": 1.2}",cycle,con,"70,16",,0.0,quads;glutes;calves,,wrong_implement,high
+stair-climber,Stair Climber,x54,stair_climber ; stair_climber ; standing ; light hold on rails,"{""slow"": 1.2}",cycle,con,"110,12",,0.0,quads;glutes;calves,,wrong_implement,high
 box-jump,Box Jump,x54,box ; standing,"{""slow"": 1.5}",cycle,even,"80,8",,0.29,quads,,ok,high
 farmers-walk,Farmer's Walk,x54,dumbbell pair ; standing ; neutral at sides,"{""grip"": ""neutral""}",cycle,even,"48,8",,0.30,quads;glutes;upper_back,,ok,high
 bayesian-cable-curl,Bayesian Cable Curl,x54,cable low pulley + d-handle ; split_stance ; supinated,"{""attach"": ""d"", ""freeze"": ""L"", ""grip"": ""sup"", ""pulley"": ""low""}",rep,con,"62,8",,end,biceps,forearms;front_delts,wrong_exercise,high
@@ -960,7 +960,7 @@ broad-depth-jump,Broad Depth Jump,x54,box ; box ; standing,{},cycle,even,"82,8",
 lateral-box-shuffle,Lateral Box Shuffle,x54f,box ; standing,"{""slow"": 1.15}",cycle,even,"8,6",,0.0,quads;glutes;calves,adductors,wrong_implement,high
 box-shuffle,Box Shuffle,x54f,box ; standing,"{""slow"": 1.6}",cycle,even,"48,8",,0.0,quads;glutes;calves,,wrong_implement,high
 bulgarian-split-jump,Bulgarian Split Jump,bulgarian_split_squat,bench ; flat bench ; split_stance,{},rep,ecc,,,end,quads;glutes,calves;hamstrings;abs,wrong_motion,high
-dumbbell-bulgarian-split-jump,Dumbbell Bulgarian Split Jump,bulgarian_split_squat,dumbbell pair;bench ; flat bench ; split_stance ; neutral at sides,"{""grip"": ""neutral""}",rep,ecc,"112,16",,end,quads;glutes,calves;hamstrings;abs,wrong_motion,high
+dumbbell-bulgarian-split-jump,Dumbbell Bulgarian Split Jump,bulgarian_split_squat,dumbbell pair;bench ; flat bench ; split_stance ; neutral at sides,"{""grip"": ""neutral""}",rep,ecc,"94,16",,end,quads;glutes,calves;hamstrings;abs,wrong_motion,high
 barbell-bulgarian-split-jump,Barbell Bulgarian Split Jump,bulgarian_split_squat,"barbell;bench ; flat bench ; split_stance ; pronated, bar on back","{""grip"": ""pro""}",rep,ecc,"35,10",,end,quads;glutes,calves;hamstrings;abs,wrong_motion,high
 burpee-high-jump,Burpee High Jump,burpee,mat ; standing,"{""slow"": 1.7}",cycle,even,,,0.33,quads;glutes;mid_chest,triceps;front_delts;calves;abs,wrong_motion,high
 burpee-broad-jump,Burpee Broad Jump,burpee,mat ; standing,"{""slow"": 1.8}",cycle,even,,,0.33,quads;glutes;mid_chest,triceps;hamstrings;abs,wrong_motion,high

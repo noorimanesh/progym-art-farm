@@ -258,7 +258,7 @@ def camera_points(poses, rig=None, gender="m", fit_equip=()):
 
 
 GROUND_MAX = 1.30
-SUPPORT_MAX = 1.16      # so much further away may the camera go to show a small support whole
+SUPPORT_MAX = 1.22      # so much further away may the camera go to show a small support whole
 SUPPORTS = ("plyo_box", "step", "calf_block", "foam_roller", "stability_ball", "bosu", "bosu_dn", "dip_station", "hurdle", "cone", "parallettes",
             "knee_pad", "ghd", "roman_chair", "bench", "preacher", "ab_wheel", "tire")
 

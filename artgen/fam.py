@@ -76,7 +76,11 @@ def _with_the_shoulders(c, fn, p, D, Hp, sd):
     m = q - np.asarray(p, float)
     f = float(m @ _STEP) / float(_STEP @ _STEP)
     off = float(np.linalg.norm(m - _STEP * f)) / float(np.linalg.norm(_STEP))
-    return float(np.clip(f - off, 0.0, 1.0)) if f < 1.5 else 0.0
+    if f >= 1.5:
+        return 0.0
+    # a hand on the floor or on a wall stays at that height, or in that plane, whatever the body does: it is not free
+    q = float(np.clip((min(m[1] / _STEP[1], m[2] / _STEP[2]) - 0.25) / 0.5, 0.0, 1.0))
+    return float(np.clip(f - off, 0.0, 1.0)) * q * q * (3 - 2 * q)
 
 
 def arm_ik(target_fn, thumb, pole, curl=0.85, key="grip", fing=None, sides="LR", free=None):
@@ -344,48 +348,64 @@ def reach_by(c, body, target, lo, hi, sides="LR", k=0.985):
     return hi
 
 
+def palm_stays(arms, most=114.0, **kw):
+    """Hands that stay as they lie on the floor: the wrist bends up to `most` degrees before the hand would turn on the floor.
+    swing=0: the elbows stay where they are asked to be as well."""
+    return {sd: (lambda f: lambda D, Hp, c: dict(f(D, Hp, c), wrist_max=most, **kw))(f) for sd, f in arms.items()}
+
+
 def arm_share(p, c, sd="L"):
     """How long an arm of a solved pose is: shoulder to wrist as a share of the straight arm (0.985: the elbow at about 160 degrees)."""
     b = c.r.bi
     return float(np.linalg.norm(p.Hp[b(f"wrist.{sd}")] - p.Hp[b(f"upperarm01.{sd}")])) / c.arm
 
 
-def tune(c, key, make, lo, hi, target=0.985, measure=None, n=9):
+def tune(c, key, make, lo, hi, target=0.985, measure=None, n=16):
     """The number x between lo and hi with which the pose of make(x) has the wanted measure (it grows with x), found by solving the pose a
-    few times; kept for the same key."""
+    few times; kept for the same key.  What the solver remembers of the move it is in the middle of is put aside meanwhile, so that the number
+    does not depend on where it is asked for."""
     cache = c.__dict__.setdefault("_tuned", {})
     ck = (c.g,) + tuple(key)
     if ck in cache:
         return cache[ck]
     r = c.r
-    keep = {k: dict(r.__dict__.get(k) or {}) for k in ("_twist", "_swing", "_laid")}
-    adj = np.array(c.adj, float, copy=True)
+    MR = ("_twist", "_swing", "_laid", "_phase_el", "_held_el", "_phase_lim", "_force_el", "_force_hand", "_force_foot", "_last", "sec_offsets")
+    MC = ("_cache", "adj", "_settle_w", "_hold_spec")
+    kr, kc = {k: r.__dict__[k] for k in MR if k in r.__dict__}, {k: c.__dict__[k] for k in MC if k in c.__dict__}
     measure = measure or (lambda p: arm_share(p, c))
 
     def f(x):
-        for k in keep:
-            r.__dict__[k] = {}
+        for k in MR:
+            r.__dict__.pop(k, None)
+        r.sec_offsets = None
+        c._cache = {}
+        c.adj = np.zeros(3)
         return measure(c.run(make(x))) - target
-    a, b = lo, hi
-    fa, fb = f(a), f(b)
-    if fa >= 0:
-        x = a
-    elif fb <= 0:
-        x = b
-    else:
-        for i in range(n):
-            x = a - fa * (b - a) / (fb - fa) if i % 3 < 2 else 0.5 * (a + b)
-            x = min(max(x, a + 0.02 * (b - a)), b - 0.02 * (b - a))
-            v = f(x)
-            if abs(v) < 0.0012:
-                break
-            if v < 0:
-                a, fa = x, v
-            else:
-                b, fb = x, v
-    for k, v in keep.items():
-        r.__dict__[k] = v
-    c.adj = adj
+    try:
+        a, b = lo, hi
+        fa, fb = f(a), f(b)
+        if fa >= 0:
+            x = a
+        elif fb <= 0:
+            x = b
+        else:
+            for i in range(n):
+                x = a - fa * (b - a) / (fb - fa) if i % 3 < 2 else 0.5 * (a + b)
+                x = min(max(x, a + 0.02 * (b - a)), b - 0.02 * (b - a))
+                v = f(x)
+                if abs(v) < 2e-4:
+                    break
+                if v < 0:
+                    a, fa = x, v
+                else:
+                    b, fb = x, v
+    finally:
+        for k in MR:
+            r.__dict__.pop(k, None)
+        for k in MC:
+            c.__dict__.pop(k, None)
+        r.__dict__.update(kr)
+        c.__dict__.update(kc)
     cache[ck] = float(x)
     return cache[ck]
 
@@ -778,7 +798,7 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
             arms[sd] = f
     else:
         fing_v = (0, 1, 0) if fingers == "fwd" else (-0.6, 0.6, 0)
-        arms = arm_ik(hand_tgt, (-1, 0.15, 0), (0.25, -1.0, 0.25), curl=0.05, key="palm", fing=fing_v)
+        arms = palm_stays(arm_ik(hand_tgt, (-1, 0.15, 0), (0.25, -1.0, 0.25), curl=0.05, key="palm", fing=fing_v), 110.0)
     if arms_over:
         arms.update(arms_over)
     lg = {}

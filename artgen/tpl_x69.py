@@ -27,7 +27,7 @@ def sissy_squat(c, t, L, row):
     for sd in "LR":
         legs[sd]["pole"] = np.array([SIDES[sd] * 0.05, 1.0, 0.2])
     fr = c.stand(legs, pz=hip[2] - off[2], py=hip[1] - off[1], pel=(p, 0, 0), arms=fam.hand_on_hip(c, sides="LR"), balance=None, reach=False)
-    return _hold_rail(c, fr, sd="L", x_=0.40 if c.g == "f" else 0.45, y=0.06, h=1.04)
+    return _hold_rail(c, fr, sd="L", x_=0.42 if c.g == "f" else 0.48, y=0.10, h=0.94, pole=(0.25, -0.7, -1.0))
 
 
 @x("stability-ball-back-extension", "weighted-ball-hyperextension")

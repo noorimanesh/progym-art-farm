@@ -1831,10 +1831,11 @@ def shin_box_quad(c, t, L, row):
     """Sitting in a 90/90, hands on the floor behind: the hips push forward and the torso leans back a little so the
     front of the back hip stretches."""
     k = L(0.0, 1.0)
-    a0, ys = fam.lean_on_hands(c, back=0.13)
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * c.sw * 0.56, ys - 0.13, 0.012]), (1, 0.4, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.6, 0.2]),
-                  key="palm", curl=0.05, fing=(0.4, -1, 0))
-    return fam.floor_body(c, pitch=-a0 - 15 * k, legs=_ninety("R"), arms=arms, spine=(-5 * k, 0, 0), neck=(6 * k, 0, 0), py=0.0, pz=0.12, equip=[MAT(0.1)])
+    a0, ys = fam.lean_on_hands(c, back=0.17)
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * c.sw * 0.56, ys - 0.17, 0.012]), (0.55, 1, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.6, 0.2]),
+                  key="palm", curl=0.05, fing=(1, -0.55, 0))          # fingers out and back: as far as a straight arm can turn them
+    arms = fam.palm_stays(arms)
+    return fam.floor_body(c, pitch=-a0 - 5 * k, legs=_ninety("R"), arms=arms, spine=(-11 * k, 0, 0), neck=(6 * k, 0, 0), py=0.0, pz=0.12, equip=[MAT(0.1)])
 
 
 @x("hip-flow")
@@ -1889,9 +1890,10 @@ def hip_flow(c, t, L, row):
             p2 = knee["R"] + (an - knee["R"]) * (0.10 if sd == "R" else 0.72) + Z * 0.066
             p1 = np.array([0.52, -0.28, 0.34]) * S if sd == "R" else np.array([-0.56, 0.26, 0.50]) * S
             q = p0 * (1 - v) ** 2 + p1 * 2 * v * (1 - v) + p2 * v * v
-            fg = turn @ np.array([s * math.sin(math.pi * v), -math.cos(math.pi * v), 0.10 * math.sin(math.pi * v) - 0.12 * v])
+            a = 1.07 + (math.pi - 1.07) * v                              # the fingers point out and back at first
+            fg = turn @ np.array([s * math.sin(a), -math.cos(a), 0.10 * math.sin(math.pi * v) - 0.12 * v])
             tb, fg = fam.lay(Z, fg, sd)
-            return dict(palm=q, thumb=tb, fing=fg, pole=turn @ np.array([s, -0.6, 0.2 + 0.2 * v]), curl=0.05 + 0.18 * v)
+            return dict(palm=q, thumb=tb, fing=fg, pole=turn @ np.array([s, -0.6, 0.2 + 0.2 * v]), curl=0.05 + 0.18 * v, wrist_max=114.0)
         return f
     return c.stand(legs, pz=float(p[2]), pel=pel, spine=(4 * v, 0, -22 * u * (1 - v)), neck=(-4 * v, 0, 12 * u * (1 - v)), arms={sd: hand(sd) for sd in "LR"},
                    balance=None, reach=False, planted=(), equip=[MAT(0.1)], settle=[("floor_part", c._region("hips"), SKIN_FLOOR)])
