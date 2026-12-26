@@ -1,0 +1,29 @@
+[f] dowel-lateral-bend 4.2s  {"pop": [1, 0.309, "root", 1], "amp": 0.688, "rot": 0, "lost": [], "ej": 0}
+[f] partner-sit-up-toss 24.5s  {"pop": [0, 0.451, "toe1-1.L", 0], "amp": 0.873, "rot": 0, "lost": [["medball", "mb", 0.5], ["medball", "p_mb", 0.5]], "ej": 0}
+[f] partner-sit-up-hi-five 8.6s  {"pop": [0, 0.854, "foot.L", 0], "amp": 1.027, "rot": [1, 0.996, "lowerarm02.L", 2], "lost": [], "ej": 0}
+[f] medicine-ball-overhead-sit-up 3.4s  {"pop": [0, 0.804, "foot.L", 0], "amp": 1.439, "rot": 0, "lost": [], "ej": 0}
+[f] overhead-weighted-sit-up 4.9s  {"pop": [0, 0.629, "foot.L", 0], "amp": 1.269, "rot": 0, "lost": [], "ej": 0}
+[f] decline-overhead-weighted-sit-up 4.0s  {"pop": 0, "amp": 1.207, "rot": 0, "lost": [], "ej": 0}
+[f] glute-ham-raise-sit-up 10.5s  {"pop": [1, 0.933, "lowerleg01.L", 1], "amp": 0.848, "rot": 0, "lost": [], "ej": 0}
+[f] decline-sit-up-with-medicine-ball-toss 3.3s  {"pop": 0, "amp": 0.86, "rot": 0, "lost": [], "ej": 0}
+[f] kettlebell-sit-up-and-press 16.3s  {"pop": [0, 0.085, "toe1-1.L", 0], "amp": 0.895, "rot": 0, "lost": [], "ej": 0}
+[f] crab-reach 2.8s  {"pop": [0, 0.309, "foot.L", 0], "amp": 1.158, "rot": 0, "lost": [], "ej": 0}
+[f] stability-ball-roll-out 3.2s  {"pop": [0, 0.996, "foot.L", 1], "amp": 0.498, "rot": 0, "lost": [], "ej": 0}
+[f] barbell-ab-rollout 7.6s  {"pop": 0, "amp": 0.547, "rot": 0, "lost": [], "ej": 0}
+[f] suspension-fallout 22.2s  {"pop": [0, 0.038, "foot.L", 0], "amp": 1.029, "rot": 0, "lost": [], "ej": [24, 0.371, "_seg:strap", "strapL", 154]}
+[f] suspension-ab-rollout 5.2s  {"pop": 0, "amp": 0.814, "rot": 0, "lost": [], "ej": 0}
+[f] suspension-kneeling-oblique-rollout 4.7s  {"pop": [0, 0.067, "foot.L", 0], "amp": 0.439, "rot": 0, "lost": [], "ej": 0}
+[f] up-dog 2.8s  {"pop": [0, 0.691, "finger3-3.L", 0], "amp": 0.689, "rot": 0, "lost": [], "ej": 0}
+[f] suspension-scapular-push-up 3.8s  {"pop": [2, 0.897, "wrist.L", 3], "amp": 0.103, "rot": [1, 0.897, "wrist.L", 2], "lost": [], "ej": 0}
+[f] balance-trainer-braced-bicycle-kick 18.5s  {"pop": [1, 0.375, "root", 1], "amp": 0.368, "rot": [0, 0.625, "upperarm01.R", 0], "lost": [], "ej": 0}
+[f] balance-trainer-braced-frog-kick 11.1s  {"pop": [1, 0.933, "root", 1], "amp": 0.374, "rot": [0, 0.017, "upperarm01.L", 0], "lost": [], "ej": 0}
+[f] dumbbell-v-sit-cross-jab 5.9s  {"pop": [0, 0.017, "lowerarm01.R", 12], "amp": 0.531, "rot": [0, 0.017, "upperarm01.R", 3], "lost": [], "ej": 0}
+[f] mini-band-scissor-kick 9.2s  {"pop": [0, 0.371, "root", 0], "amp": 0.646, "rot": [4, 0.017, "foot.R", 4], "lost": [], "ej": [14, 0.017, "_seg:band", "mb0_15", 29]}
+[f] scissor-crossover-kick 6.6s  {"pop": [0, 0.583, "wrist.L", 0], "amp": 0.564, "rot": 0, "lost": [], "ej": 0}
+[f] elbow-to-knee-crunch 3.8s  {"pop": [0, 0.25, "toe1-1.L", 0], "amp": 0.462, "rot": 0, "lost": [], "ej": 0}
+[f] standing-elbow-to-knee-crunch 0.8s  {"pop": 0, "amp": 0.593, "rot": [5, 0.017, "foot.R", 5], "lost": [], "ej": 0}
+[f] standing-oblique-crunch 0.8s  {"pop": 0, "amp": 0.481, "rot": [4, 0.017, "foot.R", 5], "lost": [], "ej": 0}
+[f] balance-trainer-cable-crunch-with-side-bends 2.0s  {"pop": [0, 0.933, "lowerleg01.L", 0], "amp": 0.482, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] band-crunch 2.8s  {"pop": 0, "amp": 0.571, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-crunch 1.3s  {"pop": [0, 0.435, "lowerleg01.L", 0], "amp": 0.461, "rot": [0, 0.435, "upperleg01.L", 0], "lost": [], "ej": 0}
+done 28 in 195s
