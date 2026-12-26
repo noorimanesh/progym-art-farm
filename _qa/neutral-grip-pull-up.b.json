@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 348.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.78,
+ "thumb": "end@1.00",
+ "pose_hash": "2b6fd7b9f5f3ad7c",
+ "view": [
+  -135.0,
+  8.0
+ ],
+ "key": "neutral-grip-pull-up",
+ "name_en": "Neutral-Grip Pull-up",
+ "template": "pull_up",
+ "gender": "m",
+ "seconds": 177.7,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 60886,
+ "frames": 48,
+ "unique": 25
+}
