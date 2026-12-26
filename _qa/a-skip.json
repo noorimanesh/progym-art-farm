@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 7.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.24@0.25",
+ "pose_hash": "73c24f82da6b1d62",
+ "view": [
+  70.0,
+  8.0
+ ],
+ "key": "a-skip",
+ "name_en": "A-Skip",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 293.4,
+ "pose_seconds": 3.9,
+ "quality": 27,
+ "bytes": 114935,
+ "frames": 48,
+ "unique": 48
+}
