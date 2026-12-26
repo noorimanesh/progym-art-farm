@@ -1,0 +1,59 @@
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[f] ez-bar-reverse-grip-curl 7.2s  {"pop": [1, 0.962, "root", 1], "amp": 0.494, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> ez-bar-reverse-grip-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] ez-bar-reverse-close-grip-curl 6.8s  {"pop": [1, 0.962, "root", 1], "amp": 0.495, "rot": [2, 0.017, "upperarm01.L", 10], "lost": [], "ej": 0}
+<f> ez-bar-reverse-close-grip-curl {"arm": {"L": [0.004, 8, 0.0], "R": [0.004, 8, 0.0]}, "line": [], "bar": [], "solid": []}
+[f] reverse-dumbbell-curl 5.3s  {"pop": [1, 0.962, "root", 1], "amp": 0.484, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> reverse-dumbbell-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] band-hammer-curl 5.5s  {"pop": [1, 0.962, "root", 1], "amp": 0.537, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> band-hammer-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] mini-band-kneeling-biceps-curl 8.1s  {"pop": 0, "amp": 0.543, "rot": 0, "lost": [], "ej": 0}
+<f> mini-band-kneeling-biceps-curl {"arm": {"L": [0.219, 31, 0.0], "R": [0.184, 24, 0.5]}, "line": [[20, 19, 0.0, "band"]], "bar": [], "solid": []}
+[f] single-arm-cable-biceps-curl 6.7s  {"pop": [1, 0.933, "root", 1], "amp": 0.533, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> single-arm-cable-biceps-curl {"arm": {"L": [0.223, 33, 0.0]}, "line": [], "bar": [], "solid": []}
+[f] zottman-preacher-curl 15.8s  {"pop": [0, 0.851, "wrist.L", 0], "amp": 0.396, "rot": 0, "lost": [], "ej": 0}
+<f> zottman-preacher-curl {"arm": {"L": [0.31, 40, 0.0]}, "line": [], "bar": [], "solid": [[34, 38, 0.63, "preacher_pad", "spine02"], [30, 35, 0.0, "preacher_pad", "upperarm02.R"], [29, 22, 0.0, "preacher_pad", "lowerarm01.R"], [26, 9, 0.58, "preacher_pad", "upperarm02.L"], [16, 5, 0.06, "preacher_pad", "spine03"], [14, 2, 0.1, "preacher_pad", "breast.R"], [11, 3, 0.12, "preacher_pad", "breast.L"], [10, 8, 0.0, "preacher_base", "toe1-2.L"], [9, 16, 0.0, "preacher_base", "foot.R"], [9, 6, 0.0, "preacher_base", "toe3-1.R"]]}
+[f] biceps-curl-to-shoulder-press 7.8s  {"pop": [0, 0.629, "head", 5], "amp": 1.042, "rot": 0, "lost": [], "ej": 0}
+<f> biceps-curl-to-shoulder-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-hammer-curl-to-front-press 6.2s  {"pop": [1, 0.067, "lowerarm01.R", 8], "amp": 1.123, "rot": [5, 0.933, "lowerarm02.L", 13], "lost": [], "ej": 0}
+<f> dumbbell-hammer-curl-to-front-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-no-money-curl 4.6s  {"pop": [1, 0.962, "root", 1], "amp": 0.325, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> dumbbell-no-money-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] isometric-biceps-hold 4.7s  {"pop": [1, 0.103, "root", 1], "amp": 0.067, "rot": [0, 0.103, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> isometric-biceps-hold {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] wide-grip-pull-up 2.3s  {"pop": [0, 0.067, "finger3-3.L", 0], "amp": 0.481, "rot": 0, "lost": [], "ej": 0}
+<f> wide-grip-pull-up {"arm": {}, "line": [], "bar": [], "solid": [[11, 19, 0.85, "pullup_station", "head"], [11, 27, 0.85, "pullup_station", "levator06.L"], [10, 22, 0.85, "pullup_station", "levator06.R"], [7, 20, 0.9, "pullup_station", "oris05"]]}
+[f] v-bar-pull-up 4.5s  {"pop": [0, 0.691, "wrist.R", 0], "amp": 0.487, "rot": 0, "lost": [], "ej": 0}
+<f> v-bar-pull-up {"arm": {"R": [0.616, 51, 0.75]}, "line": [], "bar": [], "solid": [[16, 124, 0.93, "v_handle", "head"]]}
+[f] mixed-grip-pull-up 2.4s  {"pop": [0, 0.75, "wrist.L", 0], "amp": 0.491, "rot": 0, "lost": [], "ej": 0}
+<f> mixed-grip-pull-up {"arm": {}, "line": [], "bar": [], "solid": [[8, 10, 0.85, "pullup_station", "head"], [7, 4, 0.9, "pullup_station", "levator06.L"]]}
+[f] archer-pull-up 1.7s  {"pop": [0, 0.5, "wrist.R", 0], "amp": 0.43, "rot": 0, "lost": [], "ej": 0}
+<f> archer-pull-up {"arm": {}, "line": [], "bar": [], "solid": [[9, 2, 1.0, "pullup_station", "levator06.L"], [6, 7, 1.0, "pullup_station", "head"]]}
+[f] butterfly-pull-up 4.5s  {"pop": [0, 0.5, "finger3-3.R", 0], "amp": 0.425, "rot": 0, "lost": [], "ej": 0}
+<f> butterfly-pull-up {"arm": {}, "line": [], "bar": [], "solid": [[16, 40, 0.48, "pullup_station", "oris01"], [15, 14, 0.52, "pullup_station", "head"], [14, 9, 0.48, "pullup_station", "oris07.L"], [14, 9, 0.48, "pullup_station", "oris07.R"], [13, 40, 0.48, "pullup_station", "levator05.L"], [12, 15, 0.48, "pullup_station", "jaw"], [12, 35, 0.48, "pullup_station", "levator05.R"], [10, 16, 0.48, "pullup_station", "oris05"], [9, 29, 0.48, "pullup_station", "oris03.L"], [9, 31, 0.48, "pullup_station", "oris03.R"]]}
+[f] band-wide-grip-pull-up 6.4s  {"pop": [0, 0.067, "finger3-3.L", 0], "amp": 0.41, "rot": 0, "lost": [], "ej": [8, 0.067, "_seg:band", "ov_bandB", 32]}
+<f> band-wide-grip-pull-up {"arm": {}, "line": [], "bar": [], "solid": [[11, 19, 0.85, "pullup_station", "head"], [11, 27, 0.85, "pullup_station", "levator06.L"], [10, 22, 0.85, "pullup_station", "levator06.R"], [7, 20, 0.9, "pullup_station", "oris05"]]}
+[f] band-negative-pull-up 6.3s  {"pop": [0, 0.962, "wrist.L", 0], "amp": 0.397, "rot": 0, "lost": [], "ej": 0}
+<f> band-negative-pull-up {"arm": {}, "line": [[39, 13, 0.04, "band"]], "bar": [], "solid": [[15, 20, 0.0, "pullup_station", "head"], [15, 5, 0.02, "pullup_station", "risorius03.R"], [14, 5, 0.02, "pullup_station", "risorius03.L"], [7, 1, 0.07, "pullup_station", "orbicularis04.R"]]}
+[f] assisted-wide-grip-pull-up 2.4s  {"pop": [0, 0.103, "finger3-3.L", 0], "amp": 0.387, "rot": 0, "lost": [], "ej": 0}
+<f> assisted-wide-grip-pull-up {"arm": {}, "line": [], "bar": [], "solid": [[15, 12, 0.75, "assist_frame", "head"], [15, 3, 0.93, "assist_frame", "risorius03.L"], [14, 3, 0.96, "assist_frame", "risorius03.R"], [12, 5, 1.0, "assist_frame", "jaw"]]}
+[f] assisted-neutral-grip-pull-up 4.0s  {"pop": [0, 0.629, "wrist.L", 0], "amp": 0.396, "rot": 0, "lost": [], "ej": 0}
+<f> assisted-neutral-grip-pull-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] assisted-chin-up 6.4s  {"pop": [0, 0.435, "finger3-3.L", 0], "amp": 0.406, "rot": 0, "lost": [], "ej": 0}
+<f> assisted-chin-up {"arm": {}, "line": [], "bar": [], "solid": [[16, 224, 0.85, "assist_frame", "head"], [13, 2, 0.98, "assist_frame", "risorius03.L"], [13, 4, 0.96, "assist_frame", "risorius03.R"], [10, 3, 1.0, "assist_frame", "jaw"]]}
+[f] band-chin-up 8.5s  {"pop": 0, "amp": 0.432, "rot": 0, "lost": [], "ej": 0}
+<f> band-chin-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] band-negative-chin-up 7.9s  {"pop": [0, 0.691, "wrist.L", 0], "amp": 0.412, "rot": 0, "lost": [], "ej": 0}
+<f> band-negative-chin-up {"arm": {}, "line": [], "bar": [], "solid": [[15, 33, 0.02, "pullup_station", "head"], [15, 43, 0.02, "pullup_station", "levator06.L"], [14, 44, 0.02, "pullup_station", "levator06.R"], [14, 47, 0.0, "pullup_station", "oris03.L"], [14, 48, 0.0, "pullup_station", "oris03.R"], [14, 34, 0.0, "pullup_station", "oris05"], [14, 11, 0.2, "pullup_station", "oculi01.R"], [13, 10, 0.2, "pullup_station", "oculi01.L"], [12, 5, 0.04, "pullup_station", "risorius03.R"], [12, 25, 0.15, "pullup_station", "orbicularis03.L"]]}
+[f] australian-chin-up 2.5s  {"pop": [0, 0.933, "wrist.L", 0], "amp": 0.464, "rot": 0, "lost": [], "ej": 0}
+<f> australian-chin-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] rope-climb 12.6s  {"pop": 0, "amp": 0.486, "rot": [21, 0.927, "lowerarm02.R", 43], "lost": [], "ej": 0}
+<f> rope-climb {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] ez-bar-pjr-pull-over 8.9s  {"pop": [1, 0.463, "lowerarm01.R", 18], "amp": 0.661, "rot": 0, "lost": [], "ej": 0}
+<f> ez-bar-pjr-pull-over {"arm": {}, "line": [], "bar": [], "solid": [[9, 1, 0.0, "bench", "foot.L"], [8, 2, 0.0, "bench", "pelvis.L"], [7, 3, 0.0, "bench", "pelvis.R"]]}
+[f] ez-bar-pull-over 2.6s  {"pop": 0, "amp": 0.862, "rot": 0, "lost": [], "ej": 0}
+<f> ez-bar-pull-over {"arm": {}, "line": [], "bar": [], "solid": [[9, 1, 0.0, "bench", "foot.L"], [8, 2, 0.0, "bench", "pelvis.L"], [7, 3, 0.0, "bench", "pelvis.R"]]}
+[f] band-straight-arm-pulldown 2.2s  {"pop": [0, 0.983, "foot.L", 0], "amp": 0.925, "rot": 0, "lost": [], "ej": 0}
+<f> band-straight-arm-pulldown {"arm": {}, "line": [], "bar": [], "solid": []}
+done 28 in 165s
