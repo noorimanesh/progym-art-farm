@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:81mm"
+ ],
+ "grip_mm": 81.3,
+ "feet": {
+  "L": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "start@0.00",
+ "pose_hash": "4b9728e46e789030",
+ "bar_moved_mm": 60.8,
+ "view": [
+  60.0,
+  28.0
+ ],
+ "key": "around-the-worlds",
+ "name_en": "Around the Worlds",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 367.1,
+ "pose_seconds": 6.0,
+ "quality": 27,
+ "bytes": 122464,
+ "frames": 48,
+ "unique": 25
+}

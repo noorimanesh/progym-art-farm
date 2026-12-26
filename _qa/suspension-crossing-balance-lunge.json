@@ -1,0 +1,37 @@
+{
+ "issues": [
+  "pop:lowerleg01.R@0.28:61mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -4.0,
+ "pops": [
+  "lowerleg01.R@0.28:61mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": ".38@0.38",
+ "pose_hash": "911226a250a857c0",
+ "view": [
+  30.0,
+  8.0
+ ],
+ "key": "suspension-crossing-balance-lunge",
+ "name_en": "Suspension Crossing Balance Lunge",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 558.4,
+ "pose_seconds": 10.9,
+ "quality": 27,
+ "bytes": 129423,
+ "frames": 60,
+ "unique": 60
+}
