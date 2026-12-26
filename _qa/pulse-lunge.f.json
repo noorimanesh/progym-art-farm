@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:palmR:8mm"
+ ],
+ "grip_mm": 8.3,
+ "feet": {
+  "R": {
+   "slide": 0.15623435529836238,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.2451775670051572
+  },
+  "L": {
+   "slide": 2.2591401799415136e-13,
+   "gap_min": -1.881570339202881,
+   "gap_max": -1.881570339202881
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.66@0.66",
+ "pose_hash": "53d943a047fe48c9",
+ "bar_moved_mm": 8.3,
+ "view": [
+  88.0,
+  6.0
+ ],
+ "key": "pulse-lunge",
+ "name_en": "Pulse Lunge",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 367.1,
+ "pose_seconds": 14.7,
+ "quality": 27,
+ "bytes": 95069,
+ "frames": 70,
+ "unique": 70
+}

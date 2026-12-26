@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:53mm"
+ ],
+ "grip_mm": 53.4,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "9686cde1ca5dcda6",
+ "view": [
+  150.0,
+  14.0
+ ],
+ "key": "reverse-machine-fly",
+ "name_en": "Reverse Machine Fly",
+ "template": "pec_deck",
+ "gender": "f",
+ "seconds": 222.4,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 95968,
+ "frames": 48,
+ "unique": 25
+}
