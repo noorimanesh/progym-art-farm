@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:88mm"
+ ],
+ "grip_mm": 88.5,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "6024d65334d5868f",
+ "view": [
+  25,
+  10
+ ],
+ "key": "full-kneeling-pallof-press",
+ "name_en": "Full Kneeling Pallof Press",
+ "template": "pallof_press",
+ "gender": "m",
+ "seconds": 251.8,
+ "pose_seconds": 3.9,
+ "quality": 27,
+ "bytes": 105180,
+ "frames": 48,
+ "unique": 25
+}
