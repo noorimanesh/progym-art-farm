@@ -1,0 +1,59 @@
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[m] suspension-push-up-plus 7.4s  {"pop": [2, 0.309, "wrist.L", 6], "amp": 0.466, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-push-up-plus {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-push-up 4.3s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.309, "rot": 0, "lost": [], "ej": 0}
+<m> balance-trainer-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-wide-push-up 4.7s  {"pop": [0, 0.017, "finger3-3.L", 3], "amp": 0.309, "rot": [0, 0.017, "wrist.L", 1], "lost": [], "ej": 0}
+<m> balance-trainer-wide-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-narrow-push-up 4.7s  {"pop": [0, 0.371, "foot.L", 0], "amp": 0.291, "rot": 0, "lost": [], "ej": 0}
+<m> balance-trainer-narrow-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-dome-push-up 4.9s  {"pop": [0, 0.038, "foot.R", 0], "amp": 0.331, "rot": 0, "lost": [], "ej": 0}
+<m> balance-trainer-dome-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-incline-push-up 4.5s  {"pop": [0, 0.038, "finger3-3.L", 0], "amp": 0.303, "rot": 0, "lost": [], "ej": 0}
+<m> balance-trainer-incline-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-spiderman-push-up 2.8s  {"pop": [0, 0.933, "foot.L", 0], "amp": 1.115, "rot": 0, "lost": [], "ej": 0}
+<m> balance-trainer-spiderman-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-stability-ball-push-up 11.0s  {"pop": [0, 0.196, "finger3-3.L", 0], "amp": 0.37, "rot": 0, "lost": [], "ej": 0}
+<m> balance-trainer-stability-ball-push-up {"arm": {}, "line": [], "bar": [], "solid": [[22, 8, 0.98, "stability_ball", "upperleg02.L"], [22, 8, 0.98, "stability_ball", "upperleg02.R"], [18, 8, 0.98, "stability_ball", "lowerleg01.L"], [18, 8, 0.98, "stability_ball", "lowerleg01.R"], [8, 2, 0.0, "stability_ball", "lowerleg02.L"], [8, 2, 0.0, "stability_ball", "lowerleg02.R"]]}
+[m] around-the-worlds 3.5s  {"pop": [1, 0.983, "root", 1], "amp": 1.241, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> around-the-worlds {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] leg-raise-with-dumbbell-pull-over 5.6s  {"pop": 0, "amp": 1.075, "rot": 0, "lost": [], "ej": 0}
+<m> leg-raise-with-dumbbell-pull-over {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] hug-a-ball 2.0s  {"pop": [1, 0.196, "root", 1], "amp": 0.037, "rot": [0, 0.196, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> hug-a-ball {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] crab-pose 1.7s  {"pop": [0, 0.962, "wrist.L", 0], "amp": 0.315, "rot": 0, "lost": [], "ej": 0}
+<m> crab-pose {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] foam-roll-chest 2.4s  {"pop": [1, 0.067, "root", 1], "amp": 0.171, "rot": [1, 0.897, "upperarm01.L", 3], "lost": [], "ej": 0}
+<m> foam-roll-chest {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] partner-medicine-ball-chest-pass 10.1s  {"pop": [1, 0.033, "head", 3], "amp": 0.328, "rot": [0, 0.717, "upperleg01.L", 0], "lost": [["medball", "mb", 0.5], ["medball", "p_mb", 0.5]], "ej": 0}
+<m> partner-medicine-ball-chest-pass {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] partner-standing-chest-press 17.8s  {"pop": [0, 0.629, "foot.R", 0], "amp": 0.46, "rot": 0, "lost": [], "ej": 0}
+<m> partner-standing-chest-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] partner-rolling-ball-push-up 22.9s  {"pop": [15, 0.021, "lowerarm01.R", 69], "amp": 0.381, "rot": [3, 0.021, "lowerarm02.R", 14], "lost": [], "ej": 0}
+<m> partner-rolling-ball-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] partner-push-up-reach 40.1s  {"pop": [3, 0.768, "lowerarm01.L", 47], "amp": 0.652, "rot": [1, 0.768, "upperarm01.L", 11], "lost": [], "ej": 0}
+<m> partner-push-up-reach {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] partner-wheelbarrow-push-up 5.0s  {"pop": [0, 0.5, "foot.L", 0], "amp": 0.387, "rot": 0, "lost": [], "ej": 0}
+<m> partner-wheelbarrow-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] step-up 3.0s  {"pop": [0, 0.017, "lowerarm01.L", 2], "amp": 1.006, "rot": [1, 0.25, "upperleg01.L", 4], "lost": [], "ej": 0}
+<m> step-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kneeling-squat 11.5s  {"pop": [0, 0.854, "foot.L", 0], "amp": 0.358, "rot": 0, "lost": [], "ej": 0}
+<m> kneeling-squat {"arm": {"L": [0.002, 1, 0.0, "lowerarm01.L", "spine02"], "R": [0.002, 1, 0.0, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-rear-glute-raise 6.8s  {"pop": [0, 0.962, "wrist.L", 0], "amp": 0.452, "rot": 0, "lost": [], "ej": 0}
+<m> balance-trainer-rear-glute-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] partner-banded-reverse-leg-raise 9.8s  {"pop": 0, "amp": 0.24, "rot": 0, "lost": [], "ej": 0}
+<m> partner-banded-reverse-leg-raise {"arm": {"L": [0.011, 6, 0.5, "finger1-3.L", "head"], "R": [0.056, 14, 0.0, "finger1-3.R", "head"]}, "line": [], "bar": [], "solid": []}
+[m] box-drop 5.9s  {"pop": 0, "amp": 1.381, "rot": [0, 0.985, "upperarm01.L", 1], "lost": [], "ej": 0}
+<m> box-drop {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mini-band-standing-hip-extension 9.2s  {"pop": [0, 0.75, "lowerleg01.R", 0], "amp": 0.333, "rot": [0, 0.25, "upperleg01.R", 0], "lost": [], "ej": 0}
+<m> mini-band-standing-hip-extension {"arm": {}, "line": [[46, 21, 0.43, "band"]], "bar": [], "solid": []}
+[m] straight-leg-kickback 12.5s  {"pop": 0, "amp": 0.419, "rot": 0, "lost": [], "ej": 0}
+<m> straight-leg-kickback {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-glute-bridge 6.6s  {"pop": [0, 0.017, "wrist.L", 0], "amp": 0.371, "rot": 0, "lost": [], "ej": [31, 0.25, "_seg:strap", "cr01_12", 32]}
+<m> suspension-glute-bridge {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-glute-bridge 3.8s  {"pop": [0, 0.933, "toe1-1.L", 0], "amp": 0.315, "rot": 0, "lost": [], "ej": 0}
+<m> smith-machine-glute-bridge {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 225s
