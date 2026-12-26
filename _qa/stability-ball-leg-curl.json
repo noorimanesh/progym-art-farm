@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.74,
+ "thumb": "end@1.00",
+ "pose_hash": "b664a523efe6e50b",
+ "view": [
+  90,
+  7
+ ],
+ "key": "stability-ball-leg-curl",
+ "name_en": "Stability Ball Leg Curl",
+ "template": "glute_bridge",
+ "gender": "m",
+ "seconds": 262.4,
+ "pose_seconds": 10.0,
+ "quality": 27,
+ "bytes": 96061,
+ "frames": 48,
+ "unique": 25
+}

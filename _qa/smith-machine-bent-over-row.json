@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:54mm"
+ ],
+ "grip_mm": 54.1,
+ "feet": {
+  "L": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "57bd865b3743920a",
+ "bar_moved_mm": 14.1,
+ "view": [
+  50.0,
+  9.0
+ ],
+ "key": "smith-machine-bent-over-row",
+ "name_en": "Smith Machine Bent-Over Row",
+ "template": "barbell_row",
+ "gender": "m",
+ "seconds": 326.4,
+ "pose_seconds": 5.2,
+ "quality": 27,
+ "bytes": 133285,
+ "frames": 48,
+ "unique": 25
+}

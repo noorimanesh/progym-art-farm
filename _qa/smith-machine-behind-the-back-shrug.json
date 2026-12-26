@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:25mm"
+ ],
+ "grip_mm": 25.2,
+ "feet": {
+  "L": {
+   "slide": 3.925231146709438e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 3.925231146709438e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "a357feb00b4aa30b",
+ "bar_moved_mm": 25.2,
+ "view": [
+  30.0,
+  8.0
+ ],
+ "key": "smith-machine-behind-the-back-shrug",
+ "name_en": "Smith Machine Behind the Back Shrug",
+ "template": "shrug",
+ "gender": "m",
+ "seconds": 292.2,
+ "pose_seconds": 6.2,
+ "quality": 27,
+ "bytes": 77172,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:palmR:141mm",
+  "floor:-33mm"
+ ],
+ "grip_mm": 141.4,
+ "feet": {
+  "L": {
+   "slide": 4.449557262054371e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -32.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": ".365@0.37",
+ "pose_hash": "280a8e83da5a39f7",
+ "view": [
+  15.0,
+  8.0
+ ],
+ "key": "rotation-push-up",
+ "name_en": "Rotation Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 1020.3,
+ "pose_seconds": 31.3,
+ "quality": 27,
+ "bytes": 235292,
+ "frames": 82,
+ "unique": 82
+}
