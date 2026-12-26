@@ -1,0 +1,2 @@
+[m] cable-upright-row 5.9s  {"pop": [1, 0.309, "root", 1], "amp": 0.471, "rot": [0, 0.017, "upperleg01.L", 0], "lost": [], "ej": 0}
+done 1 in 6s

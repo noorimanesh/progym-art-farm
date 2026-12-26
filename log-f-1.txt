@@ -1,0 +1,2 @@
+[f] partner-wheelbarrow-walk 10.7s  {"pop": [2, 0.458, "lowerarm01.R", 10], "amp": 0.15, "rot": [1, 0.312, "upperarm01.R", 3], "lost": [], "ej": 0}
+done 1 in 11s
