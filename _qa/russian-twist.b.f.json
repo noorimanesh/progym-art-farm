@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.2,
+ "floor_mm": -1.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "1a18da8e6108872f",
+ "view": [
+  170.0,
+  8.0
+ ],
+ "key": "russian-twist",
+ "name_en": "Russian Twist",
+ "template": "russian_twist",
+ "gender": "f",
+ "seconds": 184.6,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 167756,
+ "frames": 48,
+ "unique": 25
+}

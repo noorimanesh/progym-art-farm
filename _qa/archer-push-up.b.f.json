@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 5.4,
+ "feet": {
+  "L": {
+   "slide": 0.42402340622829093,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7299483940005302
+  },
+  "R": {
+   "slide": 4.4754520913118095e-13,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7853113301098347
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "5916c2399198fa73",
+ "view": [
+  -45.0,
+  8.0
+ ],
+ "key": "archer-push-up",
+ "name_en": "Archer Push-up",
+ "template": "push_up",
+ "gender": "f",
+ "seconds": 185.9,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 129414,
+ "frames": 48,
+ "unique": 25
+}
