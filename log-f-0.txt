@@ -1,0 +1,7 @@
+[f] spiderman-plank-crunch 61.8s  {"pop": [0, 0.038, "wrist.L", 0], "amp": 0.781, "rot": [0, 0.565, "upperarm01.L", 2], "lost": [], "ej": 0}
+[f] balance-trainer-slow-climber 35.0s  {"pop": [16, 0.565, "lowerleg01.L", 31], "amp": 0.739, "rot": [3, 0.565, "upperleg01.L", 4], "lost": [], "ej": 0}
+[f] balance-trainer-speed-climber 7.0s  {"pop": [16, 0.565, "lowerleg01.L", 31], "amp": 0.739, "rot": [3, 0.565, "upperleg01.L", 4], "lost": [], "ej": 0}
+[f] mini-band-mountain-climber 45.4s  {"pop": [18, 0.565, "lowerleg01.L", 33], "amp": 0.662, "rot": [3, 0.565, "upperleg01.R", 6], "lost": [], "ej": [14, 0.196, "_seg:band", "mb0_16", 24]}
+[f] cross-body-mountain-climber 66.3s  {"pop": [21, 0.629, "lowerleg01.L", 34], "amp": 0.569, "rot": [3, 0.435, "lowerarm02.R", 6], "lost": [], "ej": 0}
+[f] dowel-helicopter 4.1s  {"pop": [0, 0.986, "foot.L", 0], "amp": 0.276, "rot": 0, "lost": [], "ej": 0}
+done 6 in 220s
