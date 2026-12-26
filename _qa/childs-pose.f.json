@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "pop:wrist.L@0.07:70mm,wrist.R@0.07:70mm"
+ ],
+ "grip_mm": 3.9,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [
+  "wrist.L@0.07:70mm",
+  "wrist.R@0.07:70mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "aaba2ed84e899a4e",
+ "view": [
+  80,
+  8
+ ],
+ "key": "childs-pose",
+ "name_en": "Child's Pose",
+ "template": "child_pose",
+ "gender": "f",
+ "seconds": 248.6,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 147138,
+ "frames": 48,
+ "unique": 25
+}

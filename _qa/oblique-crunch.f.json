@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.3,
+ "floor_mm": -2.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.82,
+ "thumb": "end@1.00",
+ "pose_hash": "1c0c5a2f8a28d777",
+ "view": [
+  58.0,
+  24.0
+ ],
+ "key": "oblique-crunch",
+ "name_en": "Oblique Crunch",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 278.5,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 87689,
+ "frames": 48,
+ "unique": 25
+}
