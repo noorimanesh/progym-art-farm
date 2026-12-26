@@ -3,6 +3,7 @@
 Every loop is solved exactly as render3 does it (body, clothes, partner, both cameras) and one line per exercise is written:
   * how smoothly everything moves: jumps of the joints and of the implements from picture to picture, sudden turns of hands, arms,
     feet and head, implements that vanish on the way;
+  * hands and feet that do not reach their place;
   * what is inside what (inside6): bars, bells, cables and arms in the body, the body in benches and machines;
   * a compact record of the loop (joints, implements, cameras, timing), so that two versions of the drawings can be compared and
     only the clips in which something visibly changed are rendered again.
@@ -229,6 +230,13 @@ def main():
             rec["E"] = [implements(both[i].equip) for i in sub]
             rec["mo"] = motion_of(both, tl, bi, names)
             rec["in"] = within.loop(poses, tl)
+            far = {}                                                              # hands and feet that do not come to where they are meant to be (mm, when)
+            for i, p in enumerate(poses):
+                for what, q in (("hand", p.info.get("arm_err") or {}), ("foot", p.info.get("leg_err") or {})):
+                    for sd, e in q.items():
+                        if float(e) >= 0.012 and float(e) * 1000 > far.get(what + sd, (0,))[0]:
+                            far[what + sd] = [round(1000 * float(e)), round(float(tl.unique[i][1]), 3)]
+            rec["mo"]["far"] = far
         except Exception as e:                      # one bad drawing never stops the rest
             import traceback
             traceback.print_exc()

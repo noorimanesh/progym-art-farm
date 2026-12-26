@@ -239,13 +239,14 @@ def pvc(length=1.5, **_):
 
 
 def trapbar(grip=0.29, **_):
+    """The six-sided frame a person stands in: 60 cm from the front rail to the rear one, so that neither thighs nor buttocks touch it."""
     g = Geo()
-    hexr = 0.42
-    pts = [np.array([hexr * math.cos(math.radians(a)), hexr * 0.62 * math.sin(math.radians(a)), 0])
-           for a in range(0, 361, 60)]
+    hexr, deep = 0.42, 0.30
+    pts = [np.array(p) for p in ((hexr, 0, 0), (hexr / 2, deep, 0), (-hexr / 2, deep, 0), (-hexr, 0, 0), (-hexr / 2, -deep, 0), (hexr / 2, -deep, 0), (hexr, 0, 0))]
     g.tube(STEEL, pts, 0.016)
+    e = deep * (hexr - grip) / (hexr / 2)
     for s in (-1, 1):
-        g.cyl(STEEL, (s * grip, -0.18, 0), (s * grip, 0.18, 0), 0.017, n=12)  # handles along Y, from edge to edge of the frame
+        g.cyl(STEEL, (s * grip, -e, 0), (s * grip, e, 0), 0.017, n=12)  # handles along Y, from edge to edge of the frame
         g.cyl(STEEL, (s * hexr, 0, 0), (s * 0.85, 0, 0), 0.025, n=14)
         g.cyl(RUBBER, (s * 0.5, 0, 0), (s * 0.56, 0, 0), PLATE_R, n=40)
     return g

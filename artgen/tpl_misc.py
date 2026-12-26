@@ -361,6 +361,10 @@ def kb_windmill(c, t, L, row):
 def kb_halo(c, t, L, row):
     """The bell upside down by its horns goes once round the head: in front of the face with the bell up and the elbows down, past one ear,
     behind the neck with the bell hanging down and the elbows up, and past the other ear back to the front."""
+    if "plate" not in eqw(row):                        # (a bell or a dumbbell: a way on which the far forearm slides over the crown)
+        from .halo6 import halo
+        h = halo(c, t, "db" if "dumbbell" in eqw(row) else "kb")
+        return c.stand(c.feet(w=c.hw * 1.3), **h)
     a = 2 * math.pi * t
     legs = c.feet(w=c.hw * 1.3)
     sa, ca = math.sin(a), math.cos(a)

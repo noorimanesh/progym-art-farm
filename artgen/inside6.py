@@ -15,7 +15,7 @@ import tempfile
 import numpy as np
 from scipy.spatial import cKDTree
 
-BARS = ("barbell", "ezbar", "pvc", "cable_bar", "smith_bar", "lat_bar", "trapbar", "landmine_bar")
+BARS = ("barbell", "ezbar", "pvc", "cable_bar", "smith_bar", "lat_bar", "landmine_bar")          # (the trap bar is a frame: open in the middle)
 SOFT = ("mat",)
 _C = r"""
 #include <math.h>

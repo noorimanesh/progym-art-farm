@@ -548,18 +548,9 @@ def db_halo_oblique(c, t, L, row):
     v = (t - 0.6) / 0.4
     k = 0.5 - 0.5 * math.cos(math.pi * min(1.0, v / 0.45, (1.0 - v) / 0.45))
 
-    def tgt(D, Hp, c_, sd):         # the halo ends in front of the face; it stays there while the body bends
-        return D[c.r.bi("spine01")] @ (np.array([SIDES[sd] * 0.042, 0.255 * c.S, -0.125 * c.S])) + c.lmk(D, Hp, "head_top")
-    up_ = lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.0, -math.sin(math.radians(26)), math.cos(math.radians(26))])
-    th_ = lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([0.0, -0.80, 0.60]))
-    arms = arm_ik(tgt, th_, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([SIDES[sd] * 0.60, 0.20, -1.0])), curl=0.9)
-    arms = {sd: (lambda D, Hp, c_, f=f: dict(f(D, Hp, c_), swing=0.0)) for sd, f in arms.items()}
-
-    def bell(D, Hp, c_, ex):
-        m = 0.5 * (tgt(D, Hp, c, "L") + tgt(D, Hp, c, "R"))
-        d, ax = up_(D, Hp, c, "R"), D[c.r.bi("spine01")] @ X
-        return E("dumbbell", m + d * 0.02, np.stack([d, -np.cross(ax, d), ax], axis=1), eid="db", dyn=True)
-    fr = c.stand(c.feet(w=c.hw * 1.3), arms=arms, spine=(10 * k, -28 * k, 0), equip=[bell], planted=("L",))
+    from .halo6 import halo                                             # the halo ends in front of the face; it stays there while the body bends
+    h0 = halo(c, 0.0, "db")
+    fr = c.stand(c.feet(w=c.hw * 1.3), arms=h0["arms"], neck=h0["neck"], clav=h0["clav"], spine=(10 * k, -28 * k, 0), equip=h0["equip"], planted=("L",))
     return fam.leaving(c, fr, k, lambda R0, q: dict(thigh=unit(np.array([0.7 * q + 0.05, 0.1 + 0.4 * q, -1 + 1.0 * q])), knee=10 + 80 * q, kbend=unit(np.array([0, -1 + q, -q])),
                                                     fdir=np.array([0.2, 0.7, -0.6])), over=0.4)
 

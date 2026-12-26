@@ -1212,9 +1212,9 @@ def side_arms(c, D, Hp, top="floor"):
     R0 = D[c.r.bi("root")]
     hd = c.bp(D, Hp, "head", np.array([-0.086 * c.S, c.r.joint("head")[1] - 0.01, c.z_head + 0.055 * c.S]))
     sh = c.J(D, Hp, "upperarm01.R")
-    a = {"L": dict(palm=hd, thumb=R0 @ np.array([0.0, 1.0, 0.2]), fing=R0 @ np.array([0.0, -1.0, 0.15]), pole=R0 @ np.array([-0.15, 0.7, 1.0]), curl=0.18)}
+    a = {"L": dict(palm=hd, thumb=R0 @ np.array([0.0, 0.0, -1.0]), fing=R0 @ np.array([0.0, -1.0, 0.15]), pole=R0 @ np.array([-0.15, 0.7, 1.0]), curl=0.18)}
     if top == "floor":
-        a["R"] = dict(palm=np.array([sh[0], sh[1], 0.0]) + R0 @ np.array([0.0, 0.31 * c.S, -0.10 * c.S]) + Z * 0.004, thumb=R0 @ Z, fing=R0 @ np.array([0, 1.0, 0.45]),
+        a["R"] = dict(palm=np.array([sh[0], sh[1], 0.0]) + R0 @ (np.array([0.0, 0.31, -0.10]) if c.g == "f" else np.array([0.0, 0.28, 0.0])) * c.S + Z * 0.004, thumb=R0 @ Z, fing=R0 @ np.array([0, 1.0, 0.45]),
                       pole=R0 @ np.array([0.55, 1.0, -0.25]), curl=0.06)
     return a
 
@@ -1261,6 +1261,8 @@ def clam(c, t, L, row):
         legs["R"] = dict(ankle=tgt, fdir=toes, fup=-shL, pole=pole)
         spec["leg"] = legs
         spec["arm"] = side_arms(c, D, Hp)
+        if c.g == "m":                                                      # his shoulders are wide: the upper one comes forward, or the hand would not reach the mat
+            spec["clav"] = {"R": (0, 16)}
         return spec, eq, ex
     fr.build = build
     return fr
@@ -1287,6 +1289,8 @@ def side_leg_raise(c, t, L, row):
         spec["leg"] = fam.legs_rel(c, D, lr)
         R0 = D[c.r.bi("root")]
         spec["arm"] = side_arms(c, D, Hp)
+        if c.g == "m":                                                      # his shoulders are wide: the upper one comes forward, or the hand would not reach the mat
+            spec["clav"] = {"R": (0, 16)}
         return spec, eq, ex
     fr.build = build
     return fr
