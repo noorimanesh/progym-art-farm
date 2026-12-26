@@ -1,0 +1,38 @@
+{
+ "issues": [
+  "foot_slideL:75mm",
+  "pop:lowerleg01.R@0.63:22mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 74.60195762149269,
+   "gap_min": -1.702208321541548,
+   "gap_max": 0.48376920819282515
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -6.1,
+ "pops": [
+  "lowerleg01.R@0.63:22mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "a1b3df6cbe6d3118",
+ "view": [
+  258.0,
+  22.0
+ ],
+ "key": "prone-calf-stretch",
+ "name_en": "Prone Calf Stretch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 412.7,
+ "pose_seconds": 96.6,
+ "quality": 27,
+ "bytes": 102465,
+ "frames": 48,
+ "unique": 25
+}

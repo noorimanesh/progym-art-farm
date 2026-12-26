@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 85.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.71,
+ "thumb": "end@1.00",
+ "pose_hash": "1f0bd73e47b9b563",
+ "view": [
+  -62.0,
+  22.0
+ ],
+ "key": "single-leg-leg-press",
+ "name_en": "Single-Leg Leg Press",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 347.1,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 104586,
+ "frames": 48,
+ "unique": 25
+}

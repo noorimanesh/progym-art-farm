@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "floor:-40mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -40.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "6397302026877f1d",
+ "view": [
+  232.0,
+  8.0
+ ],
+ "key": "reverse-plank-on-elbows",
+ "name_en": "Reverse Plank on Elbows",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 306.3,
+ "pose_seconds": 2.2,
+ "quality": 27,
+ "bytes": 125419,
+ "frames": 48,
+ "unique": 25
+}
