@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:palmR:50mm"
+ ],
+ "grip_mm": 49.6,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "99dbbcf289aacaa9",
+ "bar_moved_mm": 49.6,
+ "view": [
+  90,
+  7
+ ],
+ "key": "seated-forward-bend",
+ "name_en": "Seated Forward Bend",
+ "template": "seated_forward_bend",
+ "gender": "m",
+ "seconds": 320.9,
+ "pose_seconds": 7.5,
+ "quality": 27,
+ "bytes": 162677,
+ "frames": 48,
+ "unique": 25
+}

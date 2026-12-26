@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "d29f764394d411e0",
+ "view": [
+  70,
+  12
+ ],
+ "key": "mountain-climber",
+ "name_en": "Mountain Climber",
+ "template": "mountain_climber",
+ "gender": "m",
+ "seconds": 352.7,
+ "pose_seconds": 38.3,
+ "quality": 27,
+ "bytes": 166552,
+ "frames": 48,
+ "unique": 25
+}
