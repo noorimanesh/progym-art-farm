@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.0014830212433604e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.7554167342883506e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "95562bee535dd264",
+ "view": [
+  38.0,
+  8.0
+ ],
+ "key": "suspension-lateral-lunge",
+ "name_en": "Suspension Lateral Lunge",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 160.1,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 117709,
+ "frames": 48,
+ "unique": 25
+}

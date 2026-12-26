@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 1.494683490070454e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "b27d5a40948f8226",
+ "view": [
+  50.0,
+  8.0
+ ],
+ "key": "smith-machine-reverse-lunge",
+ "name_en": "Smith Machine Reverse Lunge",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 166.9,
+ "pose_seconds": 5.5,
+ "quality": 27,
+ "bytes": 118050,
+ "frames": 48,
+ "unique": 25
+}
