@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 1.9,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 7.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.30@0.29",
+ "pose_hash": "69fb0a6382fe5108",
+ "view": [
+  48.0,
+  8.0
+ ],
+ "key": "farmers-walk",
+ "name_en": "Farmer's Walk",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 180.5,
+ "pose_seconds": 5.6,
+ "quality": 27,
+ "bytes": 104063,
+ "frames": 48,
+ "unique": 48
+}

@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:70mm"
+ ],
+ "grip_mm": 70.4,
+ "feet": {
+  "L": {
+   "slide": 1.5218182408308986e-13,
+   "gap_min": -0.25700476765632646,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 9.71445146547012e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "112f983f8beeffc1",
+ "view": [
+  20.0,
+  10.0
+ ],
+ "key": "standing-cable-core-twist",
+ "name_en": "Standing Cable Core Twist",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 158.3,
+ "pose_seconds": 2.1,
+ "quality": 27,
+ "bytes": 98748,
+ "frames": 48,
+ "unique": 25
+}

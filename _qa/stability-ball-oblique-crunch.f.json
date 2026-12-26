@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "foot_floatL:36mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 36.18743944168091,
+   "gap_max": 36.18743944168091
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 8.252994373440742,
+   "gap_max": 8.252994373440742
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 15.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "end@1.00",
+ "pose_hash": "f3a9db6be5d560e2",
+ "view": [
+  8.0,
+  10.0
+ ],
+ "key": "stability-ball-oblique-crunch",
+ "name_en": "Stability Ball Oblique Crunch",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 142.3,
+ "pose_seconds": 0.9,
+ "quality": 27,
+ "bytes": 91738,
+ "frames": 48,
+ "unique": 25
+}
