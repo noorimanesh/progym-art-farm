@@ -1,0 +1,59 @@
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[m] alternating-dumbbell-bench-press 5.3s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.546, "rot": [5, 0.75, "wrist.R", 12], "lost": [], "ej": 0}
+<m> alternating-dumbbell-bench-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] single-arm-floor-press 4.1s  {"pop": [0, 0.629, "root", 0], "amp": 0.465, "rot": [0, 0.933, "upperarm01.R", 3], "lost": [], "ej": 0}
+<m> single-arm-floor-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-larson-press 3.1s  {"pop": [7, 0.933, "lowerarm01.L", 22], "amp": 0.54, "rot": [2, 0.933, "upperarm01.L", 4], "lost": [], "ej": 0}
+<m> dumbbell-larson-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] incline-dumbbell-squeeze-press 4.2s  {"pop": [14, 0.897, "lowerarm01.L", 24], "amp": 0.484, "rot": [2, 0.897, "upperarm01.L", 4], "lost": [], "ej": 0}
+<m> incline-dumbbell-squeeze-press {"arm": {"L": [0.002, 1, 0.1, "lowerarm01.L", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] incline-svend-press 2.2s  {"pop": [3, 0.962, "lowerarm01.L", 14], "amp": 0.36, "rot": [1, 0.962, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> incline-svend-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-decline-press 4.5s  {"pop": [2, 0.983, "lowerarm01.L", 12], "amp": 0.436, "rot": [0, 0.983, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> smith-machine-decline-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] single-arm-cable-press 3.3s  {"pop": [1, 0.897, "lowerleg01.R", 1], "amp": 0.48, "rot": [0, 0.897, "upperleg01.R", 0], "lost": [], "ej": 0}
+<m> single-arm-cable-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] incline-cable-chest-press 3.6s  {"pop": [9, 0.933, "lowerarm01.L", 22], "amp": 0.541, "rot": [2, 0.933, "upperarm01.L", 4], "lost": [], "ej": 0}
+<m> incline-cable-chest-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-crossover-flat-bench-fly 3.4s  {"pop": [1, 0.983, "root", 1], "amp": 0.701, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> cable-crossover-flat-bench-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mid-cable-crossover-fly 3.8s  {"pop": [0, 0.5, "foot.R", 0], "amp": 0.935, "rot": 0, "lost": [], "ej": 0}
+<m> mid-cable-crossover-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] single-arm-low-cable-crossover-fly 3.6s  {"pop": [1, 0.996, "lowerleg01.R", 1], "amp": 1.103, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> single-arm-low-cable-crossover-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-pec-fly 3.7s  {"pop": [1, 0.996, "lowerleg01.R", 1], "amp": 0.946, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> band-pec-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-single-arm-fly 7.0s  {"pop": [1, 0.983, "root", 1], "amp": 0.974, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> band-single-arm-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-chest-fly 23.7s  {"pop": [0, 0.897, "foot.L", 0], "amp": 0.564, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-chest-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-standing-decline-chest-press 4.1s  {"pop": [0, 0.017, "toe1-1.R", 0], "amp": 0.534, "rot": 0, "lost": [], "ej": 0}
+<m> band-standing-decline-chest-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-standing-incline-chest-press 4.4s  {"pop": [0, 0.897, "toe1-1.R", 0], "amp": 0.685, "rot": 0, "lost": [], "ej": 0}
+<m> band-standing-incline-chest-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-single-arm-incline-chest-press 6.8s  {"pop": [1, 0.038, "root", 1], "amp": 0.697, "rot": [0, 0.038, "upperleg01.R", 0], "lost": [], "ej": 0}
+<m> band-single-arm-incline-chest-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-push-up 5.9s  {"pop": [0, 0.897, "wrist.L", 0], "amp": 0.418, "rot": 0, "lost": [], "ej": 0}
+<m> band-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] medicine-ball-push-up 5.1s  {"pop": [0, 0.017, "wrist.L", 2], "amp": 0.299, "rot": 0, "lost": [], "ej": 0}
+<m> medicine-ball-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] alternating-medicine-ball-push-up 3.6s  {"pop": [0, 0.017, "wrist.L", 2], "amp": 0.299, "rot": 0, "lost": [], "ej": 0}
+<m> alternating-medicine-ball-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] exercise-ball-push-up 10.8s  {"pop": [0, 0.933, "finger3-3.L", 0], "amp": 0.424, "rot": 0, "lost": [], "ej": 0}
+<m> exercise-ball-push-up {"arm": {}, "line": [], "bar": [], "solid": [[16, 7, 0.0, "stability_ball", "lowerleg01.L"], [16, 7, 0.0, "stability_ball", "lowerleg01.R"], [12, 3, 1.0, "stability_ball", "upperleg02.L"], [12, 3, 1.0, "stability_ball", "upperleg02.R"], [7, 2, 0.0, "stability_ball", "lowerleg02.L"], [7, 2, 0.0, "stability_ball", "lowerleg02.R"]]}
+[m] hand-release-push-up 12.2s  {"pop": [0, 0.217, "foot.L", 0], "amp": 0.491, "rot": 0, "lost": [], "ej": 0}
+<m> hand-release-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] triceps-push-up 4.6s  {"pop": [0, 0.962, "foot.L", 0], "amp": 0.419, "rot": 0, "lost": [], "ej": 0}
+<m> triceps-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] single-arm-push-up 17.1s  {"pop": [0, 0.75, "finger3-3.R", 0], "amp": 0.292, "rot": [1, 0.196, "lowerarm02.L", 1], "lost": [], "ej": 0}
+<m> single-arm-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] rotation-push-up 23.4s  {"pop": [0, 0.134, "lowerarm01.R", 1], "amp": 0.827, "rot": [5, 0.976, "wrist.R", 59], "lost": [], "ej": 0}
+<m> rotation-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] walkout-to-push-up 64.3s  {"pop": [44, 0.292, "lowerarm01.L", 67], "amp": 2.074, "rot": [27, 0.16, "wrist.L", 34], "lost": [], "ej": 0}
+<m> walkout-to-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-push-up 4.0s  {"pop": [0, 0.983, "foot.L", 0], "amp": 0.418, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 242s
