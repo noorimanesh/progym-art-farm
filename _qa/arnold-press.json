@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:81mm"
+ ],
+ "grip_mm": 80.8,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "start@0.00",
+ "pose_hash": "3653cf772aff78b1",
+ "bar_moved_mm": 41.1,
+ "view": [
+  20,
+  8
+ ],
+ "key": "arnold-press",
+ "name_en": "Arnold Press",
+ "template": "arnold_press",
+ "gender": "m",
+ "seconds": 149.8,
+ "pose_seconds": 5.9,
+ "quality": 27,
+ "bytes": 84338,
+ "frames": 48,
+ "unique": 25
+}
