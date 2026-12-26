@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:81mm"
+ ],
+ "grip_mm": 80.9,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.84,
+ "thumb": "start@0.00",
+ "pose_hash": "f589f56540c24ee1",
+ "bar_moved_mm": 1.7,
+ "view": [
+  40.0,
+  8.0
+ ],
+ "key": "seated-barbell-press",
+ "name_en": "Seated Barbell Press",
+ "template": "overhead_press",
+ "gender": "m",
+ "seconds": 171.0,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 88113,
+ "frames": 48,
+ "unique": 25
+}
