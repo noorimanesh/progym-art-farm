@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmR:56mm"
+ ],
+ "grip_mm": 56.1,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": 28.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "0c21cab6f0813bce",
+ "view": [
+  20,
+  8
+ ],
+ "key": "balance-trainer-russian-twist",
+ "name_en": "Balance Trainer Russian Twist",
+ "template": "russian_twist",
+ "gender": "m",
+ "seconds": 230.7,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 128363,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripR:53mm"
+ ],
+ "grip_mm": 53.1,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -4.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.56@0.56",
+ "pose_hash": "8d07597545f40203",
+ "view": [
+  58.0,
+  8.0
+ ],
+ "key": "dumbbell-overhead-kneel-to-stand",
+ "name_en": "Dumbbell Overhead Kneel to Stand",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 611.5,
+ "pose_seconds": 8.6,
+ "quality": 27,
+ "bytes": 135380,
+ "frames": 86,
+ "unique": 86
+}
