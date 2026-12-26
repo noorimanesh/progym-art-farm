@@ -1,0 +1,29 @@
+[m] suspension-bridge 5.3s  {"pop": [0, 0.691, "toe1-1.L", 0], "amp": 0.245, "rot": [0, 0.017, "upperarm01.L", 1], "lost": [], "ej": 0}
+[m] suspension-hamstring-runner 8.1s  {"pop": 0, "amp": 0.489, "rot": 0, "lost": [], "ej": 0}
+[m] airplane 1.9s  {"pop": 0, "amp": 0.399, "rot": 0, "lost": [], "ej": 0}
+[m] reverse-bear-crawl 4.3s  {"pop": 0, "amp": 0.192, "rot": 0, "lost": [], "ej": 0}
+[m] single-leg-cycles 17.4s  {"pop": [0, 0.688, "foot.L", 0], "amp": 1.046, "rot": 0, "lost": [], "ej": 0}
+[m] walking-front-kick 0.9s  {"pop": [0, 0.067, "foot.R", 0], "amp": 1.302, "rot": [4, 0.017, "foot.R", 4], "lost": [], "ej": 0}
+[m] foam-roll-hamstrings 8.7s  {"pop": 0, "amp": 0.24, "rot": [6, 0.435, "upperarm01.L", 7], "lost": [], "ej": 0}
+[m] partner-hamstring-stretch 7.0s  {"pop": [0, 0.103, "wrist.L", 0], "amp": 0.425, "rot": 0, "lost": [], "ej": 0}
+[m] kneeling-hamstring-stretch 7.9s  {"pop": 0, "amp": 0.43, "rot": [1, 0.146, "wrist.L", 23], "lost": [], "ej": 0}
+[m] seated-forward-bend 7.2s  {"pop": 0, "amp": 0.784, "rot": 0, "lost": [], "ej": 0}
+[m] crossover-standing-forward-bend 1.7s  {"pop": [0, 0.146, "lowerleg01.L", 7], "amp": 1.036, "rot": [0, 0.629, "upperleg01.R", 1], "lost": [], "ej": 0}
+[m] single-leg-straight-forward-bend 6.1s  {"pop": [0, 0.196, "lowerleg01.R", 12], "amp": 0.466, "rot": 0, "lost": [], "ej": 0}
+[m] standing-splits 13.7s  {"pop": [0, 0.804, "foot.R", 0], "amp": 1.832, "rot": [0, 0.371, "upperarm01.L", 0], "lost": [], "ej": 0}
+[m] pancake 25.0s  {"pop": [0, 0.75, "lowerleg01.L", 0], "amp": 0.65, "rot": 0, "lost": [], "ej": 0}
+[m] lunge-to-hamstring-stretch 15.3s  {"pop": [0, 0.634, "wrist.R", 0], "amp": 0.307, "rot": [3, 0.585, "upperarm01.L", 8], "lost": [], "ej": 0}
+[m] lunge-to-lateral-reach 16.6s  {"pop": [1, 0.427, "lowerleg01.R", 1], "amp": 1.231, "rot": [0, 0.427, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] mini-band-single-leg-romanian-deadlift-with-row 15.4s  {"pop": [0, 0.727, "lowerleg01.R", 1], "amp": 0.984, "rot": [1, 0.078, "wrist.L", 2], "lost": [], "ej": 0}
+[m] standing-hip-adduction 8.1s  {"pop": [1, 0.309, "root", 1], "amp": 0.414, "rot": [0, 0.933, "upperarm01.R", 0], "lost": [], "ej": 0}
+[m] band-standing-hip-adduction 9.5s  {"pop": [1, 0.309, "root", 1], "amp": 0.462, "rot": [0, 0.933, "upperarm01.R", 0], "lost": [], "ej": 0}
+[m] cable-hip-adduction 9.0s  {"pop": [1, 0.371, "root", 1], "amp": 0.462, "rot": [0, 0.038, "upperarm01.L", 0], "lost": [], "ej": 0}
+[m] lateral-lunge-stretch 2.2s  {"pop": [0, 0.067, "foot.R", 0], "amp": 0.559, "rot": 0, "lost": [], "ej": 0}
+[m] fan-stretch 2.7s  {"pop": 0, "amp": 0.91, "rot": [30, 0.629, "wrist.L", 37], "lost": [], "ej": 0}
+[m] foam-roll-hip-flexors 1.9s  {"pop": 0, "amp": 0.1, "rot": 0, "lost": [], "ej": 0}
+[m] foam-roll-hip-adductors 2.0s  {"pop": 0, "amp": 0.18, "rot": 0, "lost": [], "ej": 0}
+[m] foam-roll-hip-abductors 4.9s  {"pop": [0, 0.996, "foot.L", 0], "amp": 0.1, "rot": [0, 0.017, "upperleg01.R", 0], "lost": [], "ej": 0}
+[m] side-leg-raise 8.1s  {"pop": 0, "amp": 0.632, "rot": 0, "lost": [], "ej": 0}
+[m] mini-band-side-lying-hip-abduction 8.8s  {"pop": 0, "amp": 0.632, "rot": 0, "lost": [], "ej": 0}
+[m] mini-band-side-lying-clam 7.9s  {"pop": [0, 0.565, "foot.R", 0], "amp": 0.203, "rot": 0, "lost": [], "ej": [72, 0.996, "_seg:band", "mb1_12", 77]}
+done 28 in 227s
