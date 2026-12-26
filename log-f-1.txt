@@ -1,0 +1,59 @@
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[f] kettlebell-snatch 6.4s  {"pop": [8, 0.565, "lowerleg01.L", 33], "amp": 1.385, "rot": [6, 0.5, "lowerarm02.R", 21], "lost": [], "ej": 0}
+<f> kettlebell-snatch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] hang-power-clean 10.9s  {"pop": 0, "amp": 0.751, "rot": [10, 0.772, "wrist.L", 20], "lost": [], "ej": 0}
+<f> hang-power-clean {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] clean-and-jerk 12.1s  {"pop": [31, 0.339, "finger3-3.R", 115], "amp": 1.555, "rot": [1, 0.83, "wrist.R", 8], "lost": [], "ej": [23, 0.339, "barbell", "bar", 117]}
+<f> clean-and-jerk {"arm": {}, "line": [], "bar": [], "solid": [[9, 3, 0.53, "barbell", "upperarm02.L"], [9, 2, 0.53, "barbell", "upperarm02.R"]]}
+[f] barbell-snatch 7.6s  {"pop": [5, 0.405, "lowerleg01.L", 45], "amp": 1.653, "rot": [3, 0.481, "wrist.R", 14], "lost": [], "ej": 0}
+<f> barbell-snatch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] sled-drag 12.5s  {"pop": [1, 0.521, "lowerleg01.R", 10], "amp": 0.339, "rot": [1, 0.042, "foot.L", 6], "lost": [], "ej": 0}
+<f> sled-drag {"arm": {"L": [0.039, 11, 0.62, "finger1-3.L", "upperleg02.L"], "R": [0.037, 10, 0.85, "finger1-3.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[f] hanging-knee-raise 2.0s  {"pop": [0, 0.854, "lowerarm01.L", 3], "amp": 0.716, "rot": [5, 0.804, "foot.L", 6], "lost": [], "ej": 0}
+<f> hanging-knee-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] captains-chair-knee-raise 2.2s  {"pop": [0, 0.309, "wrist.L", 0], "amp": 0.637, "rot": 0, "lost": [], "ej": 0}
+<f> captains-chair-knee-raise {"arm": {}, "line": [], "bar": [], "solid": [[13, 8, 0.9, "captain_station", "lowerarm01.L"], [13, 8, 0.9, "captain_station", "lowerarm01.R"]]}
+[f] toes-to-bar 3.3s  {"pop": [0, 0.435, "wrist.L", 0], "amp": 1.916, "rot": 0, "lost": [], "ej": 0}
+<f> toes-to-bar {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dragon-flag 4.6s  {"pop": [5, 0.897, "head", 9], "amp": 1.628, "rot": 0, "lost": [], "ej": 0}
+<f> dragon-flag {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] l-sit 3.8s  {"pop": [0, 0.629, "head", 1], "amp": 0.298, "rot": [1, 0.897, "foot.L", 6], "lost": [], "ej": 0}
+<f> l-sit {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] windshield-wipers 2.0s  {"pop": 0, "amp": 0.858, "rot": 0, "lost": [], "ej": 0}
+<f> windshield-wipers {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] plank-up-down 3.8s  {"pop": [0, 0.804, "foot.L", 0], "amp": 0.219, "rot": 0, "lost": [], "ej": 0}
+<f> plank-up-down {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] side-plank-hip-dip 6.0s  {"pop": 0, "amp": 0.246, "rot": 0, "lost": [], "ej": 0}
+<f> side-plank-hip-dip {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] stir-the-pot 5.5s  {"pop": 0, "amp": 0.145, "rot": [0, 0.387, "upperarm01.L", 0], "lost": [], "ej": 0}
+<f> stir-the-pot {"arm": {}, "line": [], "bar": [], "solid": [[22, 21, 0.31, "stability_ball", "lowerarm01.L"], [17, 17, 0.61, "stability_ball", "lowerarm01.R"], [8, 3, 0.0, "stability_ball", "spine05"]]}
+[f] suitcase-carry 15.6s  {"pop": [3, 0.812, "lowerleg01.R", 17], "amp": 0.395, "rot": [1, 0.062, "upperleg01.L", 3], "lost": [], "ej": 0}
+<f> suitcase-carry {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] decline-sit-up 13.6s  {"pop": 0, "amp": 0.86, "rot": 0, "lost": [], "ej": 0}
+<f> decline-sit-up {"arm": {}, "line": [], "bar": [], "solid": [[7, 1, 0.96, "bench", "upperleg02.L"], [7, 1, 0.96, "bench", "upperleg02.R"]]}
+[f] toe-touch-crunch 8.9s  {"pop": 0, "amp": 0.365, "rot": 0, "lost": [], "ej": 0}
+<f> toe-touch-crunch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] bear-plank-hold 6.1s  {"pop": [5, 0.309, "wrist.L", 24], "amp": 0.034, "rot": [1, 0.309, "upperarm01.L", 3], "lost": [], "ej": 0}
+<f> bear-plank-hold {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-atomic-push-up 41.3s  {"pop": [10, 0.958, "lowerarm01.R", 23], "amp": 0.793, "rot": [3, 0.958, "lowerarm02.R", 6], "lost": [], "ej": [0, 0.542, "_seg:strap", "cr01_13", 33]}
+<f> suspension-atomic-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] cable-oblique-crunch 5.3s  {"pop": [0, 0.017, "foot.L", 0], "amp": 0.307, "rot": 0, "lost": [], "ej": 0}
+<f> cable-oblique-crunch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] plate-pinch-hold 5.6s  {"pop": [1, 0.309, "root", 1], "amp": 0.012, "rot": [0, 0.309, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> plate-pinch-hold {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] hand-gripper 5.6s  {"pop": [1, 0.371, "root", 1], "amp": 0.044, "rot": [0, 0.371, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> hand-gripper {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-wrist-rotation 2.9s  {"pop": 0, "amp": 0.075, "rot": 0, "lost": [], "ej": 0}
+<f> dumbbell-wrist-rotation {"arm": {"L": [0.007, 3, 0.25, "lowerarm01.L", "upperleg02.L"], "R": [0.009, 6, 0.31, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[f] neck-isometric-hold 11.0s  {"pop": [1, 0.25, "root", 1], "amp": 0.028, "rot": [1, 0.146, "wrist.R", 1], "lost": [], "ej": 0}
+<f> neck-isometric-hold {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] lying-neck-flexion 11.4s  {"pop": 0, "amp": 0.067, "rot": 0, "lost": [], "ej": 0}
+<f> lying-neck-flexion {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] lying-neck-extension 2.8s  {"pop": [27, 0.854, "finger3-3.L", 28], "amp": 0.052, "rot": [3, 0.196, "wrist.L", 3], "lost": [], "ej": 0}
+<f> lying-neck-extension {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] pendulum-squat 1.6s  {"pop": [1, 0.017, "toe1-1.L", 5], "amp": 0.39, "rot": 0, "lost": [], "ej": 0}
+<f> pendulum-squat {"arm": {}, "line": [], "bar": [], "solid": [[7, 2, 0.0, "hack_sled", "neck01"]]}
+done 27 in 214s
