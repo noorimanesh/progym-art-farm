@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": 51.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "21097b303f4df051",
+ "view": [
+  -46.0,
+  22.0
+ ],
+ "key": "hip-adduction-machine",
+ "name_en": "Hip Adduction Machine",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 221.8,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 89272,
+ "frames": 48,
+ "unique": 25
+}
