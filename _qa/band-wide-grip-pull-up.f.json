@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 571.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.67,
+ "thumb": "end@1.00",
+ "pose_hash": "e9976fbf322d2b8e",
+ "line_moved_mm": 65.8,
+ "view": [
+  140,
+  10
+ ],
+ "key": "band-wide-grip-pull-up",
+ "name_en": "Band Wide Grip Pull-up",
+ "template": "pull_up",
+ "gender": "f",
+ "seconds": 195.9,
+ "pose_seconds": 6.8,
+ "quality": 27,
+ "bytes": 62710,
+ "frames": 48,
+ "unique": 25
+}

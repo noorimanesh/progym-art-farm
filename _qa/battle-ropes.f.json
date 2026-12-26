@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 8.441528768080325e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 8.441528768080325e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.25@0.25",
+ "pose_hash": "02509940ccf9b1ef",
+ "view": [
+  40,
+  12
+ ],
+ "key": "battle-ropes",
+ "name_en": "Battle Ropes",
+ "template": "battle_ropes",
+ "gender": "f",
+ "seconds": 479.1,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 110667,
+ "frames": 48,
+ "unique": 48
+}

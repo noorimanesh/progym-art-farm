@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.688305753616065e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.688305753616065e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "e450c80c9ac35a58",
+ "view": [
+  105.0,
+  8.0
+ ],
+ "key": "tire-flip",
+ "name_en": "Tire Flip",
+ "template": "tire_flip",
+ "gender": "f",
+ "seconds": 310.1,
+ "pose_seconds": 6.8,
+ "quality": 27,
+ "bytes": 145909,
+ "frames": 48,
+ "unique": 25
+}
