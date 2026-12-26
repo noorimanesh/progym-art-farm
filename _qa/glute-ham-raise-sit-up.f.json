@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 804.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.73,
+ "thumb": "end@1.00",
+ "pose_hash": "03b71d354e80e3e5",
+ "view": [
+  80.0,
+  8.0
+ ],
+ "key": "glute-ham-raise-sit-up",
+ "name_en": "Glute Ham Raise Sit-up",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 294.6,
+ "pose_seconds": 10.5,
+ "quality": 27,
+ "bytes": 87948,
+ "frames": 48,
+ "unique": 25
+}

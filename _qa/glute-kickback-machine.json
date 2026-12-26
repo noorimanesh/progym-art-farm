@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 0.999998211860656,
+   "gap_max": 0.999998211860656
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "589210f8d8572fb1",
+ "view": [
+  80.0,
+  8.0
+ ],
+ "key": "glute-kickback-machine",
+ "name_en": "Glute Kickback Machine",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 281.8,
+ "pose_seconds": 7.4,
+ "quality": 27,
+ "bytes": 89477,
+ "frames": 48,
+ "unique": 25
+}
