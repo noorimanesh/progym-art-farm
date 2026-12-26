@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:gripR:79mm"
+ ],
+ "grip_mm": 79.5,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 319.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "8d1bc49eaec427f4",
+ "bar_moved_mm": 82.9,
+ "view": [
+  90.0,
+  24.0
+ ],
+ "key": "bird-dog-row",
+ "name_en": "Bird Dog Row",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 184.3,
+ "pose_seconds": 4.4,
+ "quality": 27,
+ "bytes": 88911,
+ "frames": 48,
+ "unique": 25
+}

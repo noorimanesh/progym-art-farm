@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.3987538903465882,
+   "gap_min": -2.647954940795949,
+   "gap_max": -2.514857769012502
+  },
+  "R": {
+   "slide": 0.3987538903465882,
+   "gap_min": -2.647954940795949,
+   "gap_max": -2.514857769012502
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "44127376d59d38ce",
+ "view": [
+  70,
+  10
+ ],
+ "key": "exercise-ball-push-up",
+ "name_en": "Exercise Ball Push-up",
+ "template": "push_up",
+ "gender": "m",
+ "seconds": 176.9,
+ "pose_seconds": 4.6,
+ "quality": 27,
+ "bytes": 132409,
+ "frames": 48,
+ "unique": 25
+}

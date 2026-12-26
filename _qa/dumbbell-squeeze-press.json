@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:90mm"
+ ],
+ "grip_mm": 90.0,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "start@0.00",
+ "pose_hash": "e394ca0042ce3ca5",
+ "bar_moved_mm": 14.2,
+ "view": [
+  84.0,
+  16.0
+ ],
+ "key": "dumbbell-squeeze-press",
+ "name_en": "Dumbbell Squeeze Press",
+ "template": "db_bench_press",
+ "gender": "m",
+ "seconds": 165.0,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 85940,
+ "frames": 48,
+ "unique": 25
+}

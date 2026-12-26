@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "grip:gripL:87mm",
+  "pop:lowerarm01.L@0.90:17mm,lowerarm01.R@0.90:17mm"
+ ],
+ "grip_mm": 87.5,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.L@0.90:17mm",
+  "lowerarm01.R@0.90:17mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "start@0.00",
+ "pose_hash": "da91735741078c39",
+ "view": [
+  84.0,
+  20.0
+ ],
+ "key": "dumbbell-bench-press",
+ "name_en": "Dumbbell Bench Press",
+ "template": "db_bench_press",
+ "gender": "m",
+ "seconds": 155.4,
+ "pose_seconds": 3.1,
+ "quality": 27,
+ "bytes": 82561,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 0.035016027880459995,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.2870582118630407
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 7.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.32@0.32",
+ "pose_hash": "8708f4593f4e5147",
+ "view": [
+  -28.0,
+  8.0
+ ],
+ "key": "hip-cars",
+ "name_en": "Hip CARs",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 295.6,
+ "pose_seconds": 6.9,
+ "quality": 27,
+ "bytes": 121841,
+ "frames": 72,
+ "unique": 72
+}
