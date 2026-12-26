@@ -1,0 +1,57 @@
+[m] double-dumbbell-hang-snatch 8.9s  {"pop": [11, 0.565, "root", 54], "amp": 1.573, "rot": [1, 0.565, "upperleg01.L", 10], "lost": [], "ej": 0}
+<m> double-dumbbell-hang-snatch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-hang-snatch 10.0s  {"pop": [10, 0.565, "root", 53], "amp": 1.552, "rot": [1, 0.565, "upperleg01.L", 9], "lost": [], "ej": 0}
+<m> dumbbell-hang-snatch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-clean-and-jerk 9.8s  {"pop": [51, 0.435, "finger3-3.L", 77], "amp": 1.597, "rot": [20, 0.691, "lowerarm02.R", 57], "lost": [], "ej": 0}
+<m> kettlebell-clean-and-jerk {"arm": {"R": [0.009, 19, 0.0, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-jerk 15.6s  {"pop": [19, 0.726, "wrist.R", 111], "amp": 0.735, "rot": [11, 0.435, "lowerarm02.R", 23], "lost": [], "ej": [1, 0.726, "kettlebell", "kettlebellR", 115]}
+<m> kettlebell-jerk {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] behind-the-neck-push-press 21.8s  {"pop": [6, 0.331, "root", 43], "amp": 0.654, "rot": [0, 0.331, "upperleg01.L", 4], "lost": [], "ej": [5, 0.331, "barbell", "bar", 40]}
+<m> behind-the-neck-push-press {"arm": {"L": [0.002, 2, 0.0, "lowerarm01.L", "spine02"], "R": [0.002, 1, 0.0, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] single-arm-bottoms-up-kettlebell-clean 11.9s  {"pop": [20, 0.565, "lowerleg01.L", 42], "amp": 1.007, "rot": [4, 0.565, "upperleg01.L", 9], "lost": [], "ej": 0}
+<m> single-arm-bottoms-up-kettlebell-clean {"arm": {"R": [0.009, 19, 0.0, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] sumo-deadlift-high-pull 28.8s  {"pop": [0, 0.987, "root", 1], "amp": 1.162, "rot": 0, "lost": [], "ej": 0}
+<m> sumo-deadlift-high-pull {"arm": {"L": [0.028, 34, 0.0, "lowerarm01.L", "upperleg02.L"], "R": [0.03, 36, 0.0, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] tire-flip 14.2s  {"pop": 0, "amp": 1.087, "rot": 0, "lost": [], "ej": 0}
+<m> tire-flip {"arm": {"L": [0.004, 2, 0.0, "lowerarm01.L", "lowerleg01.L"], "R": [0.004, 2, 0.0, "lowerarm01.R", "lowerleg01.R"]}, "line": [], "bar": [], "solid": [[8, 2, 0.0, "tire", "upperleg02.L"], [8, 3, 0.0, "tire", "upperleg02.R"], [8, 12, 0.2, "tire", "spine02"]]}
+[m] power-skip 8.9s  {"pop": 0, "amp": 0.807, "rot": [3, 0.0, "foot.L", 4], "lost": [], "ej": 0}
+<m> power-skip {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] a-skip 6.2s  {"pop": [4, 0.083, "lowerleg01.L", 64], "amp": 0.593, "rot": [1, 0.083, "upperleg01.L", 8], "lost": [], "ej": 0}
+<m> a-skip {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] b-skip 8.0s  {"pop": [5, 0.083, "lowerleg01.L", 64], "amp": 0.974, "rot": [1, 0.083, "upperleg01.L", 8], "lost": [], "ej": 0}
+<m> b-skip {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] carioca 5.1s  {"pop": 0, "amp": 0.3, "rot": 0, "lost": [], "ej": 0}
+<m> carioca {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] high-knee-carioca 4.7s  {"pop": [0, 0.188, "foot.R", 0], "amp": 0.71, "rot": [16, 0.5, "upperleg01.R", 27], "lost": [], "ej": 0}
+<m> high-knee-carioca {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] single-leg-butt-kick 6.9s  {"pop": 0, "amp": 0.961, "rot": 0, "lost": [], "ej": 0}
+<m> single-leg-butt-kick {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] runners-butt-kick 6.0s  {"pop": 0, "amp": 0.957, "rot": 0, "lost": [], "ej": 0}
+<m> runners-butt-kick {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] bounds 7.3s  {"pop": 0, "amp": 1.288, "rot": [0, 0.5, "upperleg01.L", 3], "lost": [], "ej": 0}
+<m> bounds {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] forward-line-hop 4.7s  {"pop": 0, "amp": 0.447, "rot": [1, 0.792, "upperleg01.L", 2], "lost": [], "ej": 0}
+<m> forward-line-hop {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] forward-1-foot-line-hop 5.5s  {"pop": [0, 0.229, "toe1-1.R", 0], "amp": 0.447, "rot": [1, 0.292, "upperleg01.R", 2], "lost": [], "ej": 0}
+<m> forward-1-foot-line-hop {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lateral-line-hop 5.0s  {"pop": 0, "amp": 0.378, "rot": [0, 0.292, "upperleg01.R", 3], "lost": [], "ej": 0}
+<m> lateral-line-hop {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lateral-1-foot-line-hop 5.5s  {"pop": 0, "amp": 0.378, "rot": [0, 0.292, "upperleg01.R", 3], "lost": [], "ej": 0}
+<m> lateral-1-foot-line-hop {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lateral-cone-hop 5.1s  {"pop": 0, "amp": 1.368, "rot": [1, 0.375, "upperleg01.L", 8], "lost": [], "ej": 0}
+<m> lateral-cone-hop {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lateral-box-jump 9.9s  {"pop": [18, 0.583, "lowerleg01.L", 57], "amp": 1.228, "rot": [2, 0.583, "upperleg01.L", 7], "lost": [], "ej": 0}
+<m> lateral-box-jump {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] 1-step-box-jump 12.3s  {"pop": [9, 0.583, "lowerleg01.L", 45], "amp": 1.89, "rot": [4, 0.698, "upperleg01.R", 9], "lost": [], "ej": 0}
+<m> 1-step-box-jump {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] reverse-box-jump 10.7s  {"pop": [17, 0.583, "lowerleg01.L", 59], "amp": 1.124, "rot": [3, 0.583, "upperleg01.L", 7], "lost": [], "ej": 0}
+<m> reverse-box-jump {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] high-depth-jump 10.5s  {"pop": [14, 0.744, "lowerleg01.L", 31], "amp": 1.484, "rot": [24, 0.293, "lowerarm02.L", 92], "lost": [], "ej": 0}
+<m> high-depth-jump {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] 2-box-depth-jump 12.3s  {"pop": [34, 0.709, "lowerleg01.L", 95], "amp": 1.958, "rot": [6, 0.709, "upperleg01.L", 11], "lost": [], "ej": 0}
+<m> 2-box-depth-jump {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] broad-depth-jump 8.2s  {"pop": [53, 0.188, "toe1-1.L", 356], "amp": 2.328, "rot": [24, 0.896, "upperleg01.L", 25], "lost": [], "ej": 0}
+<m> broad-depth-jump {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lateral-box-shuffle 5.3s  {"pop": [11, 0.073, "lowerleg01.L", 65], "amp": 0.591, "rot": [10, 0.218, "foot.L", 18], "lost": [], "ej": 0}
+<m> lateral-box-shuffle {"arm": {}, "line": [], "bar": [], "solid": []}
+done 28 in 269s
