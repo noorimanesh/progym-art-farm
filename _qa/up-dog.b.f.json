@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmL:37mm"
+ ],
+ "grip_mm": 36.6,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -1.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "end@1.00",
+ "pose_hash": "8f3853f2a85fe6ca",
+ "view": [
+  -25.0,
+  8.0
+ ],
+ "key": "up-dog",
+ "name_en": "Up Dog",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 323.6,
+ "pose_seconds": 2.6,
+ "quality": 27,
+ "bytes": 134217,
+ "frames": 48,
+ "unique": 25
+}

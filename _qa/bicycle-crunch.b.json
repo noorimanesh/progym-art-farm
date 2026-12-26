@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "48f4fccc558a5ed1",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "bicycle-crunch",
+ "name_en": "Bicycle Crunch",
+ "template": "bicycle_crunch",
+ "gender": "m",
+ "seconds": 307.6,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 157108,
+ "frames": 48,
+ "unique": 25
+}

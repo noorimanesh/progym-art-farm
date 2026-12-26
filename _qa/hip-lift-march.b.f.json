@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 1.1188630228279524e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "d4c027b4344d1d6e",
+ "view": [
+  270.0,
+  8.0
+ ],
+ "key": "hip-lift-march",
+ "name_en": "Hip Lift March",
+ "template": "glute_bridge",
+ "gender": "f",
+ "seconds": 312.0,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 127182,
+ "frames": 48,
+ "unique": 25
+}
