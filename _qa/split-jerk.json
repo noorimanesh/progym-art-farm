@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "grip:gripL:81mm"
+ ],
+ "grip_mm": 81.4,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.6,
+ "pops": [
+  "root@0.30:43mm",
+  "lowerleg01.L@0.44:84mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.85,
+ "thumb": "0.74@0.74",
+ "pose_hash": "411e07d6955f3d59",
+ "view": [
+  62,
+  8
+ ],
+ "key": "split-jerk",
+ "name_en": "Split Jerk",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 312.2,
+ "pose_seconds": 8.9,
+ "quality": 27,
+ "bytes": 116167,
+ "frames": 82,
+ "unique": 42
+}
