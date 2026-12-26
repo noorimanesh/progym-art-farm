@@ -47,7 +47,7 @@ def pull_up(c, t, L, row):
         from .tpl_upper import inverted_row
         return inverted_row(c, t, L, row)
     return fam.hang(c, pull=pull, gw=gw, grip=grip, legs=legs, extra_eq=eq,
-                    spine=(L(0, -6), 0, 0), neck=(L(0, -15), 0, 0))
+                    spine=(-6 * min(1.0, pull), 0, 0), neck=(-15 * min(1.0, pull), 0, 0))                    # (by the height, also when the way goes down)
 
 
 @tpl("hanging_leg_raise", (65, 6))

@@ -779,7 +779,7 @@ def assisted_pull_up(c, t, L, row):
     gw = c.sw * (1.0 if grip == "sup" else (0.9 if grip == "neutral" else (1.9 if "wide" in n else 1.40)))
     legs = legs_fk((0.06, -0.05, -1), knee=92, kbend=(0, -1, 0), fdir=(0, -1, -0.2))
     fr = fam.hang(c, pull=L(0, 1), gw=gw, grip=grip, legs=legs, eq=False, bar_h=2.35 * c.S, spine=(L(0, -5), 0, 0),
-                  neck=(L(0, -12), 0, 0),
+                  neck=(L(0, -12 if grip == "neutral" else -6), 0, 0), pel=(L(0, 0 if grip == "neutral" else -9 if c.g == "f" else -15), 0, 0),      # the knees stay on the pad, the trunk leans a little away from the bar
                   extra_eq=[dict(E("assist_frame", (0, 0.05, 0), eid="af", height=2.35 * c.S, half=round(max(0.45, gw / 2 + 0.11), 3),
                                    bar_y=0.065 if grip == "neutral" else -0.05, grips=round(gw / 2, 3) if grip == "neutral" else 0.0), fit=True)])
 
@@ -1492,7 +1492,7 @@ def _v_bar_pull_up(c, t, L, row):
     eq = [dict(E("pullup_station", (0, 0, 0), R=rz(90), eid="station", height=bar_h, width=1.3), fit=True),
           dict(H("v_handle", "C", "aim", eid="vbar"), aim=np.array([0, 0.0, bar_h + 1.0]))]
     fr = fam.hang(c, pull=pull, gw=gw, grip="neutral", bar_h=gh, legs=legs, eq=False, extra_eq=eq, arms=arms,
-                  spine=(L(0, -6), 0, 0), neck=(L(0, -10), 0, L(0, 14)), px=L(0.0, 0.13 * c.S))
+                  pel=(L(0, -15), 0, 0), spine=(L(0, -6), 0, 0), neck=(L(0, 2), 0, L(0, 6)), px=L(0.0, 0.12 * c.S), py=-0.03 - L(0.0, 0.15 * c.S))       # the chest goes to the handle, the face stays behind the hands
     return fr
 
 
@@ -1528,8 +1528,9 @@ def _butterfly_pull_up(c, t, L, row):
     hip = 25 * math.sin(a - 0.6)           # hips flex (knees up) on the way up, extend behind on the way down
     legs = legs_fk((0.06, 0.15 + 0.28 * (1 + math.sin(a - 0.6)), -1), knee=25 + 18 * (1 + math.sin(a - 0.3)),
                    kbend=(0, -1, 0), fdir=(0, 0.4, -1))
-    return fam.hang(c, pull=pull, gw=gw, grip="pro", legs=legs, d=d, py=-0.03 - 0.16 * c.S * sw_,
-                    pel=(-12 * sw_ + 0.3 * hip, 0, 0), spine=(-8 * sw_ - 4 * pull, 0, 0),
+    y = (-0.10 + 0.07 * math.cos(a) + (0.04 if sw_ > 0 else 0.10) * sw_ - (0.02 * pull if c.g == "m" else 0.0)) * c.S      # up close to the bar, the head behind it at the top, down further away from it
+    return fam.hang(c, pull=pull, gw=gw, grip="pro", legs=legs, d=d, py=y + 0.07 * c.S * pull,
+                    pel=((-12 if sw_ > 0 else -4) * sw_ + 0.3 * hip, 0, 0), spine=((-8 if sw_ > 0 else -3) * sw_ - 4 * pull, 0, 0),
                     neck=(-10 * pull, 0, 0))
 
 

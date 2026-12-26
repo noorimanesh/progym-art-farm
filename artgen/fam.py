@@ -1009,7 +1009,7 @@ def hang(c, pull=0.0, gw=None, grip="pro", bar_h=None, legs=None, eq=True, rings
         eqs.append(dict(E("pullup_station", (0, 0, 0), eid="station", height=bar_h, width=1.3), fit=fit))
     eqs += list(extra_eq)
     if eq:          # at the top the shoulders are a hand's breadth behind the bar, the elbows under it
-        py = py - (0.10 if grip != "pro" else 0.07) * c.S * pull
+        py = py - ((0.12 if grip != "pro" else 0.095) + (0.03 if c.g == "m" and grip == "pro" else 0.0)) * c.S * pull
     fr = c.stand(lg, pz=pz0, py=py, px=px, pel=pel, spine=spine, neck=neck, arms=arms, balance=None, reach=False,
                  equip=eqs, planted=())
     fr.cons.append(shoulder_level(c, lambda: bar_h - d))

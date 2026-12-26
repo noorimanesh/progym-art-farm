@@ -942,7 +942,7 @@ def assist_frame(height=2.3, dip_h=0.0, dip_gap=0.52, bar_y=-0.05, half=0.45, gr
     for s in ((-1, 1) if grips else ()):
         g.cyl(RUBBER, (s * grips, bar_y, height), (s * grips, bar_y - 0.20, height), 0.0170)
     for x in (-half, half):
-        upright(g, x, -0.3, height + 0.1, 0.08)
+        upright(g, x, -0.3, height + 0.26, 0.08)
         g.cyl(FRAME, (x, -0.3, height), (x, bar_y + 0.015, height), 0.03)
         g.box(FRAME, (x, -0.28, 0.03), (0.09, 1.26, 0.06))                          # floor beams
         if dip_h:
@@ -951,10 +951,10 @@ def assist_frame(height=2.3, dip_h=0.0, dip_gap=0.52, bar_y=-0.05, half=0.45, gr
             g.cyl(FRAME, (x, -0.3, dip_h - 0.14), a, 0.026)
             g.cyl(FRAME, a, (s * dip_gap / 2, -0.12, dip_h), 0.022)
             g.cyl(RUBBER, (s * dip_gap / 2, -0.13, dip_h), (s * dip_gap / 2, 0.10, dip_h), 0.0175)
-    g.box(FRAME, (0, -0.3, height + 0.1), (2 * half + 0.08, 0.08, 0.08))
+    g.box(FRAME, (0, -0.3, height + 0.26), (2 * half + 0.08, 0.08, 0.08))                 # over the head at the top
     g.box(FRAME, (0, -0.86, 0.03), (2 * half + 0.08, 0.10, 0.06))
-    g.box(FRAME, (0, -0.58, height + 0.1), (0.08, 0.56, 0.08))
-    g.box(FRAME, (0, -0.76, (height + 0.1) / 2), (0.06, 0.06, height + 0.1))        # the column on which the pad's arms run, behind the feet
+    g.box(FRAME, (0, -0.58, height + 0.26), (0.08, 0.56, 0.08))
+    g.box(FRAME, (0, -0.76, (height + 0.26) / 2), (0.06, 0.06, height + 0.26))        # the column on which the pad's arms run, behind the feet
     g.box(DARKSTEEL, (0, -0.87, 0.62), (0.26, 0.12, 1.1))                           # the weight stack
     for x in (-0.33, 0.33):
         g.box(DARKSTEEL, (x, 0.05, 0.42), (0.17, 0.26, 0.04))                       # steps, beside the pad's way
