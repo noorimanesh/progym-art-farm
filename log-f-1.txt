@@ -1,0 +1,2 @@
+[f] deep-squat-hold 6.4s  {"pop": [1, 0.067, "lowerleg01.L", 1], "amp": 0.015, "rot": [0, 0.038, "upperarm01.L", 0], "lost": [], "ej": 0}
+done 1 in 6s

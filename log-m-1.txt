@@ -1,0 +1,2 @@
+[m] deep-squat-hold 8.1s  {"pop": [1, 0.146, "lowerleg01.L", 1], "amp": 0.017, "rot": 0, "lost": [], "ej": 0}
+done 1 in 8s

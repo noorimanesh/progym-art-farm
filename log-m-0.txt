@@ -1,0 +1,4 @@
+[m] zercher-squat 2.2s  {"pop": [0, 0.146, "toe1-1.L", 0], "amp": 0.653, "rot": 0, "lost": [], "ej": 0}
+[m] b-stance-hip-thrust 4.7s  {"pop": [9, 0.038, "lowerarm01.L", 11], "amp": 0.233, "rot": [1, 0.25, "upperleg01.L", 4], "lost": [], "ej": 0}
+[m] kettlebell-sumo-deadlift 2.2s  {"pop": 0, "amp": 0.639, "rot": [0, 0.038, "wrist.L", 2], "lost": [], "ej": 0}
+done 3 in 9s
