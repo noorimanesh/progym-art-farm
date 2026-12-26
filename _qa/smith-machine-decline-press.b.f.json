@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "frame:0.50"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": 382.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.5,
+ "thumb": "start@0.00",
+ "pose_hash": "2fc7b07fc1dc80c9",
+ "view": [
+  162.0,
+  22.0
+ ],
+ "key": "smith-machine-decline-press",
+ "name_en": "Smith Machine Decline Press",
+ "template": "bench_press",
+ "gender": "f",
+ "seconds": 168.1,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 109275,
+ "frames": 48,
+ "unique": 25
+}

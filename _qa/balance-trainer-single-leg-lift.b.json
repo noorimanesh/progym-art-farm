@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmL:144mm"
+ ],
+ "grip_mm": 144.0,
+ "feet": {},
+ "support_mm": 6.2,
+ "floor_mm": -1.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "c2777bf6c6e2a35e",
+ "view": [
+  -20.0,
+  22.0
+ ],
+ "key": "balance-trainer-single-leg-lift",
+ "name_en": "Balance Trainer Single-Leg Lift",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 148.6,
+ "pose_seconds": 25.5,
+ "quality": 27,
+ "bytes": 73091,
+ "frames": 48,
+ "unique": 25
+}

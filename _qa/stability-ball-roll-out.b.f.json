@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:55mm"
+ ],
+ "grip_mm": 54.7,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "bdcbaaa9fde0121d",
+ "view": [
+  228.0,
+  22.0
+ ],
+ "key": "stability-ball-roll-out",
+ "name_en": "Stability Ball Roll Out",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 165.2,
+ "pose_seconds": 1.3,
+ "quality": 27,
+ "bytes": 103964,
+ "frames": 48,
+ "unique": 25
+}
