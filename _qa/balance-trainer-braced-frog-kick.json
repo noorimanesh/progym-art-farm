@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmL:138mm"
+ ],
+ "grip_mm": 138.5,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": 115.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.82,
+ "thumb": "end@1.00",
+ "pose_hash": "126053d25759f42f",
+ "view": [
+  70.0,
+  10.0
+ ],
+ "key": "balance-trainer-braced-frog-kick",
+ "name_en": "Balance Trainer Braced Frog Kick",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 270.9,
+ "pose_seconds": 7.7,
+ "quality": 27,
+ "bytes": 123983,
+ "frames": 48,
+ "unique": 25
+}

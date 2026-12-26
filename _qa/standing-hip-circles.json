@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:palmR:10mm"
+ ],
+ "grip_mm": 10.3,
+ "feet": {
+  "L": {
+   "slide": 1.4152622167509189e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.50@0.50",
+ "pose_hash": "1f3fa85d46e58c52",
+ "bar_moved_mm": 10.3,
+ "view": [
+  24.0,
+  10.0
+ ],
+ "key": "standing-hip-circles",
+ "name_en": "Standing Hip Circles",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 333.5,
+ "pose_seconds": 13.2,
+ "quality": 27,
+ "bytes": 107001,
+ "frames": 60,
+ "unique": 60
+}
