@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "9e9355b45c3bc943",
+ "view": [
+  90.0,
+  8.0
+ ],
+ "key": "band-shoulder-internal-rotation-at-90",
+ "name_en": "Band Shoulder Internal Rotation at 90\u00b0",
+ "template": "external_rotation",
+ "gender": "f",
+ "seconds": 217.9,
+ "pose_seconds": 4.0,
+ "quality": 27,
+ "bytes": 69783,
+ "frames": 48,
+ "unique": 25
+}

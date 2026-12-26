@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:22mm"
+ ],
+ "grip_mm": 22.3,
+ "feet": {
+  "L": {
+   "slide": 1.962615573354719e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.962615573354719e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.25@0.25",
+ "pose_hash": "3129888e83017974",
+ "view": [
+  40,
+  12
+ ],
+ "key": "battle-ropes-outside-spiral",
+ "name_en": "Battle Ropes Outside Spiral",
+ "template": "battle_ropes",
+ "gender": "m",
+ "seconds": 509.1,
+ "pose_seconds": 5.2,
+ "quality": 27,
+ "bytes": 122225,
+ "frames": 48,
+ "unique": 48
+}
