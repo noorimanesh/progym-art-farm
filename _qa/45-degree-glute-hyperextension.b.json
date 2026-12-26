@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 178.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.81,
+ "thumb": "end@1.00",
+ "pose_hash": "81eef468e186f4fb",
+ "view": [
+  264.0,
+  22.0
+ ],
+ "key": "45-degree-glute-hyperextension",
+ "name_en": "45-Degree Glute Hyperextension",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 314.1,
+ "pose_seconds": 5.6,
+ "quality": 27,
+ "bytes": 77807,
+ "frames": 48,
+ "unique": 25
+}

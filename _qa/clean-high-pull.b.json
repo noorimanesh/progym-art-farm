@@ -1,0 +1,45 @@
+{
+ "issues": [
+  "grip:gripR:118mm"
+ ],
+ "grip_mm": 118.1,
+ "feet": {
+  "L": {
+   "slide": 1.6653345369377348e-13,
+   "gap_min": 0.9699279740452765,
+   "gap_max": 1.7604345753788946
+  },
+  "R": {
+   "slide": 1.6653345369377348e-13,
+   "gap_min": 0.9699279740452765,
+   "gap_max": 1.7604345753788946
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerleg01.L@0.52:54mm",
+  "lowerleg01.R@0.52:54mm",
+  "root@0.52:78mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.8,
+ "thumb": "0.74@0.74",
+ "pose_hash": "5434807718ca7edf",
+ "bar_moved_mm": 122.0,
+ "view": [
+  242.0,
+  8.0
+ ],
+ "key": "clean-high-pull",
+ "name_en": "Clean High Pull",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 349.7,
+ "pose_seconds": 8.5,
+ "quality": 27,
+ "bytes": 144305,
+ "frames": 82,
+ "unique": 42
+}

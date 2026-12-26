@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 9.71445146547012e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 9.71445146547012e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "f09dda0ff2087254",
+ "view": [
+  140.0,
+  22.0
+ ],
+ "key": "cross-body-shoulder-stretch",
+ "name_en": "Cross-Body Shoulder Stretch",
+ "template": "arm_stretch",
+ "gender": "m",
+ "seconds": 210.7,
+ "pose_seconds": 5.6,
+ "quality": 27,
+ "bytes": 65857,
+ "frames": 48,
+ "unique": 25
+}
