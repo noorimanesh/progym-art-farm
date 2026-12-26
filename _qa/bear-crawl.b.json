@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.22@0.23",
+ "pose_hash": "85dfe7f28a87be1f",
+ "view": [
+  -92.0,
+  22.0
+ ],
+ "key": "bear-crawl",
+ "name_en": "Bear Crawl",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 343.9,
+ "pose_seconds": 5.3,
+ "quality": 27,
+ "bytes": 166631,
+ "frames": 48,
+ "unique": 48
+}
