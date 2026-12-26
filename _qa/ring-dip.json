@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 523.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.74,
+ "thumb": "end@1.00",
+ "pose_hash": "9932395018b89002",
+ "line_moved_mm": 77.9,
+ "view": [
+  75,
+  8
+ ],
+ "key": "ring-dip",
+ "name_en": "Ring Dip",
+ "template": "dip",
+ "gender": "m",
+ "seconds": 81.5,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 72111,
+ "frames": 48,
+ "unique": 25
+}

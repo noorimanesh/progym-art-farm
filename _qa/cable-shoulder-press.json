@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:124mm"
+ ],
+ "grip_mm": 124.2,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "start@0.00",
+ "pose_hash": "959f3da8435bb676",
+ "view": [
+  25.0,
+  8.0
+ ],
+ "key": "cable-shoulder-press",
+ "name_en": "Cable Shoulder Press",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 153.0,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 89247,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "pop:wrist.L@0.81:18mm,lowerarm01.L@0.81:36mm,lowerarm01.R@0.81:30mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.1544970839308614,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.459800586104393
+  },
+  "R": {
+   "slide": 0.1544970839308614,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.459800586104393
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [
+  "wrist.L@0.81:18mm",
+  "lowerarm01.L@0.81:36mm",
+  "lowerarm01.R@0.81:30mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.33@0.33",
+ "pose_hash": "554847408662ef40",
+ "view": [
+  74.0,
+  8.0
+ ],
+ "key": "plyo-push-up",
+ "name_en": "Plyo Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 290.8,
+ "pose_seconds": 5.5,
+ "quality": 27,
+ "bytes": 128334,
+ "frames": 48,
+ "unique": 48
+}
