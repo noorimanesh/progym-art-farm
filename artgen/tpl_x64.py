@@ -717,7 +717,7 @@ def heel_bend(c, t, L, row):
     fy = 0.30 * c.S
     legs = {"L": c.foot(-c.hw * 0.55, -0.12 * c.S, 8)}
     legs["R"] = dict(ankle=np.array([c.hw * 0.45, fy, 0.088]), fdir=unit(np.array([0.05, 0.75, 0.62])), fup=unit(np.array([0, -0.62, 0.75])), pole=np.array([0.05, 0.8, 0.8]))
-    fr = c.stand(legs, pz=c.pz * (0.94 - 0.16 * k), py=(-0.085 - 0.175 * k) * c.S, pel=(20 + 38 * k, 0, 0), neck=(-6 - 10 * k, 0, 0), balance=None, reach=False, planted=("L",))
+    fr = c.stand(legs, pz=c.pz * (0.94 - 0.16 * k), py=(-0.085 - 0.175 * k) * c.S, pel=(26 + 32 * k, 0, 0), neck=(-8 - 8 * k, 0, 0), balance=None, reach=False, planted=("L",))
     b0 = fr.build
 
     def build():
@@ -728,8 +728,15 @@ def heel_bend(c, t, L, row):
         kn = _knee(c, hip, f + np.array([0, -c.ball_y, 0.07]), np.array([-0.05, 1.0, 0.2]), "L")
         th = unit(kn - hip)
         up = unit(np.cross(X, th)) if np.cross(X, th)[1] > 0 or np.cross(X, th)[2] > 0 else -unit(np.cross(X, th))
-        m = hip + (kn - hip) * (0.70 - 0.10 * k) + up * 0.105 * c.S
-        spec["arm"] = {sd: dict(palm=m + X * SIDES[sd] * 0.050 + (th * 0.02 if sd == "R" else 0), thumb=unit(X * -SIDES[sd] + th * -0.2), fing=unit(th * 0.9 + X * -SIDES[sd] * 0.45), pole=np.array([SIDES[sd] * 0.9, -0.6 if sd == "L" else 0.25, 0.1]), curl=0.2) for sd in "LR"}
+        def at(w, sd):
+            return hip + (kn - hip) * w + up * 0.100 * c.S + X * SIDES[sd] * 0.050 + (th * 0.02 if sd == "R" else 0)
+        lo, hi = 0.25, 0.66                                              # the hands slide towards the knee as far as the arms reach
+        for _ in range(12):
+            w = 0.5 * (lo + hi)
+            far = max(float(np.linalg.norm(at(w, sd) - fam.shoulder(D, Hp, c, sd))) for sd in "LR") > c.Lpf * 0.985
+            lo, hi = (lo, w) if far else (w, hi)
+        spec["arm"] = {sd: dict(palm=at(lo, sd), thumb=unit(X * -SIDES[sd] + th * -0.2), fing=unit(th * 0.9 + X * -SIDES[sd] * 0.45),
+                                pole=np.array([SIDES[sd] * 0.9, -0.6 if sd == "L" else 0.25, 0.1]), curl=0.2) for sd in "LR"}
         return spec, eq, ex
     fr.build = build
     return fr
@@ -966,7 +973,7 @@ def leg_circle(c, t, L, row):
 
 def _wall_hand(c, legs, px=0.0, roll=0.0, hk=0.985):
     wx = -0.56 * c.S
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([wx + 0.018, fam.shoulder(D, Hp, c, "L")[1] + 0.13 * c.S, 1.22 * c.S]), (0, -0.1, 1), (-0.3, -1.0, -0.7), key="palm", curl=0.06, fing=(0, 1, 0.35), sides="L")
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([wx + 0.004, fam.shoulder(D, Hp, c, "L")[1] + 0.10 * c.S, 1.26 * c.S]), (0, 1, -0.25), (0.2, -0.6, -1.0), key="palm", curl=0.05, fing=(0, 0.25, 1), sides="L")
     arms.update(fam.hand_on_hip(c, sides="R"))
     return c.stand(legs, pz=c.pz * hk, px=px, pel=(2, roll, 0), arms=arms, balance=None, reach=False, planted=("L",), equip=[dict(E("wall", (wx, 0, 0), R=fam.rz(-90), eid="wall", shadow=False), fit=False)])
 
@@ -1047,7 +1054,7 @@ def step_down(c, t, L, row):
     """Standing on one leg at the edge of the box, the other foot beside it: the knee bends, the hips sit back and the free heel
     touches the floor; push back up."""
     k = L(0.0, 1.0)
-    h = 0.34 * c.S
+    h = 0.31 * c.S
     R_ = c.foot(c.hw * 0.15, 0.0, 6)
     R_["ball"] = R_["ball"] + np.array([0, 0, h])
     R_["surf"] = h
@@ -1055,7 +1062,7 @@ def step_down(c, t, L, row):
     a1 = np.array([-c.hw * 1.45, 0.16 * c.S, 0.098])
     legs = {"R": R_, "L": dict(ankle=a0 + (a1 - a0) * k, fdir=unit(np.array([0, 1.0, -0.12 + 0.40 * k])), fup=unit(np.array([0, 0.12 - 0.4 * k, 1.0])), pole=np.array([-0.1, 1.0, 0.2]))}
     arms = arm_ik(lambda D, Hp, c_, sd: fam.shoulder(D, Hp, c, sd) + unit(np.array([-SIDES[sd] * 0.08, 0.25 + 0.75 * k, -0.95 + 0.80 * k])) * c.Lp * 0.93, (0, 0.1, 1), (0.8, -0.6, -0.5), key="palm", curl=0.2, fing=(0, 1, -0.3))
-    fr = c.stand(legs, pz=c.pz * (0.985 - 0.355 * k) + h, px=c.hw * 0.05 - 0.02 * k, py=(-0.01 - 0.175 * k) * c.S, pel=(3 + 33 * k, 3 * k, 0), neck=(-14 * k, 0, 0), arms=arms, balance=None, reach=False, planted=("R",),
+    fr = c.stand(legs, pz=c.pz * (0.985 - 0.372 * k) + h, px=c.hw * 0.05 - 0.02 * k, py=(-0.01 - 0.175 * k) * c.S, pel=(3 + 33 * k, 3 * k, 0), neck=(-14 * k, 0, 0), arms=arms, balance=None, reach=False, planted=("R",),
                  equip=[E("plyo_box", (0.115 * c.S, 0.02, 0), eid="box", size=(0.36, 0.52, h))])
     return fr
 

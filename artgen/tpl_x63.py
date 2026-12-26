@@ -76,8 +76,8 @@ def cable_rear_fly(c, t, L, row):
     """Between two pulleys at shoulder height with the cables crossed (left cable in the right hand): the arms open out and
     back until they are in line with the body."""
     k = L(0.0, 1.0)
-    arms = _fly_arms(c, -22 + 112 * k, drop=0.02, reach=0.95, rise=0.055)
-    pul = {sd: np.array([-SIDES[sd] * 1.12 * c.S, 0.80 * c.S, c.z_sh + 0.10 + (0.03 if sd == "R" else -0.03)]) for sd in "LR"}
+    arms = _fly_arms(c, -22 + 112 * k, drop=0.03, reach=0.95, rise=0.075)
+    pul = {sd: np.array([-SIDES[sd] * 1.12 * c.S, 0.80 * c.S, c.z_sh + 0.09 + (0.06 if sd == "R" else -0.06)]) for sd in "LR"}
     eq = []
     for sd in "LR":
         eq += kit.cable_kit(None, "d", sides=sd, tower=True, pulleys={sd: pul[sd]}, eid=f"x{sd}", face=np.array([SIDES[sd], -0.35, 0.0]))
@@ -187,17 +187,16 @@ def _wrist_stretch(c, t, L, down):
     reach = (c.r.dims["R"]["L1"] + float(np.linalg.norm(c.r.joint("wrist.R") - c.r.joint("lowerarm01.R")))) * 0.985
 
     def wrist(D, Hp):
-        R0 = D[c.r.bi("spine01")]
-        return fam.shoulder(D, Hp, c, "R") + R0 @ unit(np.array([-0.16, 1.0, -0.04])) * reach
+        return fam.shoulder(D, Hp, c, "R") + unit(np.array([-0.24, 1.0, -0.05])) * reach
     s = -1.0 if down else 1.0
     f = np.array([0.0, math.cos(a), s * math.sin(a)])
     R = arm_ik(lambda D, Hp, c_, sd: wrist(D, Hp) + f * 0.085 * c.S, (-1, 0, 0), (0.5, -0.4, -1.0), key="palm", curl=0.06, fing=tuple(f), sides="R")
     n = np.array([0.0, s * math.sin(a), -math.cos(a)]) * (1.0 if not down else -1.0)      # out of the side the other hand lies on
 
     def press(D, Hp, c_, sd):
-        return wrist(D, Hp) + f * 0.115 * c.S + unit(n) * 0.030 * c.S + X * -0.012
+        return wrist(D, Hp) + f * 0.112 * c.S + unit(n) * 0.030 * c.S + X * -0.012
     Lh = arm_ik(press, (0, 0, 1), (0.9, 0.1, -0.7), key="palm", curl=0.35, fing=(-1, 0.1, 0.0), sides="L")
-    return _stand(c, t, L, arms=dict(R, **Lh))
+    return _stand(c, t, L, arms=dict(R, **Lh), pel=(2, 0, 5), spine=(0, 0, 20), neck=(0, 0, -14))
 
 
 @x("bayesian-cable-curl")
@@ -398,7 +397,7 @@ def cable_y(c, t, L, row):
         d = np.array([s * w, 0.18 + 0.75 * math.sin(a), -math.cos(a)])
         return fam.shoulder(D, Hp, c, sd) + unit(d) * c.Lh * 0.96 + Y * (0.05 if sd == "R" else 0.0) * (1 - k)
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: np.array([SIDES[sd] * (0.25 * k), math.cos(a) * 0.9 + 0.1, math.sin(a) + 0.35]), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.6, -0.15]), curl=0.9)
-    pul = {sd: np.array([-SIDES[sd] * 1.02 * c.S, 0.02, 0.15]) for sd in "LR"}
+    pul = {sd: np.array([-SIDES[sd] * 1.02 * c.S, (0.40 if sd == "R" else 0.34) * c.S, 0.15]) for sd in "LR"}
     eq = []
     for sd in "LR":
         eq += kit.cable_kit(None, "d", sides=sd, tower=True, pulleys={sd: pul[sd]}, eid=f"x{sd}", face=np.array([SIDES[sd], 0.0, 0.0]))
@@ -561,10 +560,13 @@ def up_dog(c, t, L, row):
     """Hands beside the lower ribs, tops of the feet on the floor: the arms straighten, the chest opens and the thighs leave the
     floor."""
     k = L(0.0, 1.0)
-    fy = -0.94 * c.S
+    fy = -0.055 - math.sqrt((c.r.dims["R"]["T1"] + c.r.dims["R"]["T2"]) ** 2 - (0.12 * c.S) ** 2) * 0.995
     legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.09 * c.S, fy, 0.055]), fdir=np.array([0, -1.0, -0.12]), fup=np.array([0, 0.12, -1.0]), pole=np.array([0, 0.2, -1.0])) for sd in "LR"}
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * c.sw * 0.58, 0.335 * c.S, 0.004]), (-1, 0, 0), (0.25, -1, 0.1), key="palm", curl=0.05, fing=(0, 1, 0))
-    fr = c.stand(legs, pz=(0.160 + 0.070 * k) * c.S, py=-0.055 * k, pel=(90 - 21 * k, 0, 0), spine=(-46 * k, 0, 0), neck=(-6 - 10 * k, 0, 0), arms=arms, balance=None, reach=False, planted=(),
+    spot = {sd: np.array([SIDES[sd] * c.sw * 0.58, 0.325 * c.S, 0.004]) for sd in "LR"}
+    arms = arm_ik(lambda D, Hp, c_, sd: spot[sd], (-1, 0, 0), (0.25, -1, 0.1), key="palm", curl=0.05, fing=(0, 1, 0))
+    up = lambda a: dict(pelvis=np.array([0.0, -0.055, (0.160 + 0.070 * k) * c.S - a]), pel=(90 - 21 * k, 0, 0), spine=(-46 * k, 0, 0), neck=(-6 - 10 * k, 0, 0))
+    low = fam.reach_by(c, up, lambda D, Hp, sd: spot[sd], 0.0, 0.07) if k > 0.5 else 0.0                # straight arms carry the chest: no higher than they are long
+    fr = c.stand(legs, pz=(0.160 + 0.070 * k) * c.S - low, py=-0.055, pel=(90 - 21 * k, 0, 0), spine=(-46 * k, 0, 0), neck=(-6 - 10 * k, 0, 0), arms=arms, balance=None, reach=False, planted=(),
                  equip=[MAT(0.0)])
     return fr
 
@@ -1034,22 +1036,24 @@ def hand_release(c, t, L, row):
     return fr
 
 
-@x("balance-trainer-dome-push-up")
+@x("balance-trainer-dome-push-up", "medicine-ball-push-up", "alternating-medicine-ball-push-up")
 def dome_one_push(c, t, L, row):
-    """The right hand on the dome, the left on the floor: the straight body lowers between them and presses up."""
-    fr = fam.plank(c, down=L(0, 0.92), hand_w=c.sw * 1.35, hands_h=0.11, equip=[MAT(-0.4), E("bosu", (c.sw * 0.68 + 0.05, 0.0, 0), eid="bosu")], neck=(-8, 0, 0), hands_on=True)
+    """The right hand on the dome (or on a medicine ball), the left on the floor: the straight body lowers between them and presses up."""
+    ball = "ball" in row["key"]
+    up = E("medball", (c.sw * 0.68, 0.0, 0.115), eid="mb") if ball else E("bosu", (c.sw * 0.68 + 0.05, 0.0, 0), eid="bosu")
+    fr = fam.plank(c, down=L(0, 0.72 if ball else 0.80), hand_w=c.sw * 1.35, hands_h=0.035, equip=[MAT(-0.4), up], neck=(-8, 0, 0), hands_on=True, feet_w=(0.30 if ball else 0.20) * c.S)
     b0 = fr.build
 
     def build():
         spec, eq, ex = b0()
-        for sd, h in (("R", 0.222), ("L", 0.004)):
+        for sd, h in (("R", 0.234 if ball else 0.222), ("L", 0.004)):
             A = dict(spec["arm"][sd])
             if "palm" in A:
                 p = np.asarray(A["palm"], float).copy()
                 p[2] = h
                 A["palm"] = p
                 spec["arm"][sd] = A
-        spec["pel"] = (spec["pel"][0], spec["pel"][1] - 3.0, spec["pel"][2])
+        spec["pel"] = (spec["pel"][0], spec["pel"][1] - 7.0, spec["pel"][2])
         return spec, eq, ex
     fr.build = build
     return fr
@@ -1130,6 +1134,19 @@ def seated_ham(c, t, L, row):
         D, Hp = c.torso(spec)
         hip = c.J(D, Hp, "upperleg01.L")
         spec["leg"]["L"] = dict(ankle=np.array([0.035 * c.S, hip[1] + 0.40 * c.S, 0.075]), fdir=unit(np.array([0.75, 0.65, 0.05])), fup=unit(np.array([-0.35, 0.3, 0.9])), pole=np.array([-1.0, 0.25, 0.12]))
+        h, a = c.J(D, Hp, "upperleg01.R"), c.J(D, Hp, "foot.R")
+        for sd in "LR":
+            s, sh = SIDES[sd], fam.shoulder(D, Hp, c, sd)
+
+            def on(w):                                                   # from the middle of the thigh to the foot, on top of the leg
+                up = 0.088 * (1 - w) + 0.052 * w
+                return h + (a - h) * (0.30 + 0.72 * w) + np.array([s * 0.034, 0.0, up * c.S])
+            lo, hi = 0.0, 0.10 + 0.90 * k
+            for _ in range(12):
+                m = 0.5 * (lo + hi)
+                lo, hi = (lo, m) if float(np.linalg.norm(on(m) - sh)) > c.Lpf * 0.985 else (m, hi)
+            tb, fg = fam.lay(np.array([s * 0.55, 0.0, 1.0]), np.array([-s * 0.10, 1.0, -0.10]), sd)
+            spec["arm"][sd] = dict(palm=on(lo), thumb=tb, fing=fg, pole=np.array([s, -0.4, 0.5]), curl=0.28)
         return spec, eq, ex
     fr.build = build
     return fr
@@ -1361,7 +1378,7 @@ def dome_one_thrust(c, t, L, row):
 def floor_press_one(c, t, L, row):
     """On the floor with knees bent: one hand presses the weight over the chest, the other arm rests on the floor."""
     fr = REG["db_bench_press"].fn(c, t, L, row)
-    free = arm_ik(lambda D, Hp, c_, sd: np.array([-0.50 * c.S, fam.shoulder(D, Hp, c, "L")[1] + 0.26 * c.S, 0.030]), (0, 1, 0), (0.2, -0.3, 1.0), key="palm", curl=0.02, fing=(0.85, 0.5, 0.02), sides="L")
+    free = arm_ik(lambda D, Hp, c_, sd: np.array([-0.50 * c.S, fam.shoulder(D, Hp, c, "L")[1] + 0.26 * c.S, 0.006]), (0, 1, 0), (0.2, -0.3, 1.0), key="palm", curl=0.02, fing=(0.85, 0.5, 0.02), sides="L")
     fr = _swap_arms(c, fr, free)
     fr.arms_rest = True          # the working elbow rests on the floor at the bottom
     return fr

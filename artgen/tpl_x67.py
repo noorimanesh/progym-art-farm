@@ -899,7 +899,7 @@ def wall_triple(c, t, L, row):
     up = {"R": k, "L": 1.0 - k}
     wall_y = 0.78 * S
     foot = lambda sd: c.foot(SIDES[sd] * c.hw * 0.40, -0.18 * S, 8, 35)
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.22, wall_y - 0.035, 1.3 * S]), (-1, 0, 0), (0.4, -1, -0.3), key="palm", curl=0.0, fing=(0, 0.1, 1))
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.22, wall_y - 0.004, 1.3 * S]), (-1, 0, 0), (0.4, -1, -0.3), key="palm", curl=0.0, fing=(0, 0.1, 1))
     hop = 0.030 * S * 4 * k * (1 - k)
     fr = c.stand({sd: foot(sd) for sd in "LR"}, pz=c.pz * 0.955 + hop, py=0.03 * S, pel=(22, 0, 0), arms=arms, balance=None, reach=False, planted=[sd for sd in "LR" if up[sd] < 1e-6],
                  equip=[E("wall", (0, wall_y, 0), R=_rz(180), eid="wall", shadow=False)])

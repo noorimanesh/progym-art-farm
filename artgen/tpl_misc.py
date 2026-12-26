@@ -148,7 +148,8 @@ def bench_dip(c, t, L, row):
     fr = c.stand(legs, pz=BENCH_H - 0.05 - 0.25 * down, py=edge + 0.10, pel=(-6, 0, 0), arms=arms, balance=None,
                  reach=False, planted=(), equip=[E("bench", (0, front - 0.14, 0), R=fam.rz(90), eid="bench")])
     # straight arms at the top; level upper arms at the bottom
-    fr.cons.append(("joint", "upperarm01.R", 2, BENCH_H + (c.Lh * 0.985 - 0.03) * (1 - down) + 0.31 * c.S * down))
+    top = math.sqrt((c.Lpf * 0.985) ** 2 - (0.10 + 0.045 + 0.05 * c.S) ** 2)      # (the shoulders are in front of the hands)
+    fr.cons.append(("joint", "upperarm01.R", 2, BENCH_H + top * (1 - down) + 0.31 * c.S * down))
     return fr
 
 
@@ -529,10 +530,12 @@ def standing_forward_bend(c, t, L, row):
                           kbend=np.array([0, 0, -1]),
                           fdir=np.array([0.0, math.cos(b + math.pi / 2), -math.sin(b + math.pi / 2)]))}   # foot turns with the leg
 
-        def palm(D, Hp, c_, sd):
-            return fam.floor_palm(c, D, Hp, sd, SIDES[sd] * 0.17 * c.S, 0.22 * c.S)
-        arms = arm_ik(palm, (-1, 0.2, 0), (0.2, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0))
-        return c.stand(legs, hk=0.99, pel=(L(100, 118), 0, 0), spine=(L(36, 26), 0, 0), neck=(L(10, -6), 0, 0),
+        spot = {sd: np.array([SIDES[sd] * 0.17 * c.S, 0.24 * c.S, 0.004]) for sd in "LR"}
+        arms = arm_ik(lambda D, Hp, c_, sd: spot[sd], (-1, 0.2, 0), (0.2, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0))
+        bend = L(40, 30)
+        fold = fam.reach_by(c, lambda a: dict(pelvis=np.array([0.0, 0.0, c.pz * 0.985]), pel=(a, 0, 0), spine=(bend, 0, 0), neck=(0, 0, 0)),      # as deep as the hands need to lie on the floor
+                            lambda D, Hp, sd: spot[sd], 100.0, 140.0)
+        return c.stand(legs, hk=0.985, pel=(max(fold, L(100, 118)), 0, 0), spine=(bend, 0, 0), neck=(L(6, -6), 0, 0),
                        arms=arms, balance=None, planted=("R",))
     legs = c.feet(w=c.hw * (1.0 if "cross" not in n else 0.3), toe=4)
     if "wide" in n or "pancake" in n:
@@ -557,16 +560,20 @@ def straddle_fold(c, t, L, row, side=None):
     u = L(0.0, 1.0)
     legs = legs_fk((0.72, 1.0, 0.0), knee=3, kbend=(0, 0, -1), fdir=(0, 0.1, 1))
     if side is None:
-        def tgt(D, Hp, c_, sd):
-            sh = fam.shoulder(D, Hp, c, sd)
-            p = np.array([SIDES[sd] * (0.075 + 0.125 * u) * c.S, (0.36 + 0.26 * u) * c.S, 0.006])      # between the legs
-            d = p - sh
-            R = c.Lpf * 0.96
-            if np.linalg.norm(d) > R:        # the hands stay where the arms reach
-                p = sh + d / np.linalg.norm(d) * R
-                p[2] = max(p[2], 0.006)
-            return p
-        arms = arm_ik(tgt, (0, 0, 1), (1, -0.4, 0.5), key="palm", curl=0.08, fing=(0, 1, 0))
+        def hand(sd):
+            s, e = SIDES[sd], math.radians(-70.0 + 66.0 * smooth(u))
+            fg = np.array([0.0, math.cos(e), math.sin(e)])
+
+            def f(D, Hp, c_):
+                sh, HL = fam.shoulder(D, Hp, c, sd), fam.hand_length(c, sd) * 0.985
+                at = lambda y: np.array([s * (0.10 + 0.10 * u) * c.S, y, 0.004]) - fg * HL * np.array([0.0, 1.0, 1.0])
+                lo, hi = 0.10 * c.S, (0.34 + 0.52 * u) * c.S + HL * math.cos(e)      # as far as the arms reach, between the legs
+                for _ in range(14):
+                    m = 0.5 * (lo + hi)
+                    lo, hi = (lo, m) if np.linalg.norm(at(m) - sh) > c.Lpf * 0.975 else (m, hi)
+                return dict(palm=at(lo), thumb=np.array([-s, 0.0, 0.0]), fing=fg, pole=np.array([s, -0.4, 0.5]), curl=0.08)
+            return f
+        arms = {sd: hand(sd) for sd in "LR"}
         return fam.floor_body(c, pitch=L(-6, 40), legs=legs, arms=arms, spine=(L(0, 16), 0, 0), neck=(L(0, 6), 0, 0),
                               equip=[MAT(0.2)])
     s = SIDES[side]
@@ -688,8 +695,11 @@ def side_lying_groin(c, t, L, row):
         legs["R"] = dict(ankle=ank, fdir=unit(fwd * 0.6 - head * 0.8), fup=unit(-up * 0.2 + fwd * 0.2 + head * 0.9), pole=pole)
         spec["leg"] = legs
         kR = _knee_of(hipR, ank, pole, dmR["T1"], dmR["T2"])
+        w, sh = L(0.72, 0.42), Hp[c.r.bi("upperarm01.R")]
+        while w > 0.1 and float(np.linalg.norm(hipR + w * (kR - hipR) + up * 0.07 - sh)) > c.Lpf * 0.98:
+            w -= 0.004
         spec["arm"] = {"L": side_arms(c, D, Hp, top=None)["L"],
-                       "R": dict(palm=hipR + L(0.72, 0.42) * (kR - hipR) + up * 0.07, thumb=head, fing=unit(fwd * 0.8 - head * 0.5),
+                       "R": dict(palm=hipR + w * (kR - hipR) + up * 0.07, thumb=head, fing=unit(fwd * 0.8 - head * 0.5),
                                  pole=unit(-fwd + up * 0.3), curl=0.6)}
         return spec, eq, ex
     fr.build = build
@@ -780,11 +790,19 @@ def ninety_ninety(c, t, L, row):
         dm = c.r.dims["R"]
         an = legs["R"]["ankle"]
         kn = _knee_of(c.J(D, Hp, "upperleg01.R"), an, legs["R"]["pole"], dm["T1"], dm["T2"])   # legs not solved yet
-        on = (kn if sd == "R" else an) + Z * 0.07
-        fwd = np.array([on[0] * 0.8, on[1] + 0.22 * c.S, 0.004])
+        on = (kn if sd == "R" else kn + (an - kn) * 0.58) + Z * 0.066
+        end = kn if sd == "R" else an
+        fwd = np.array([end[0] * 0.8, end[1] + 0.22 * c.S, 0.004])
         return on * (1 - u) + fwd * u
     arms = arm_ik(palm, (-1, 0, 0), (0.3, -1, 0.4), key="palm", curl=0.06, fing=(0, 1, 0.08))
-    return fam.floor_body(c, pitch=L(-4, 32), yaw=L(0, 12), legs=legs, arms=arms, spine=(L(0, 10), 0, L(0, 6)),
+    ch = c.__dict__.setdefault("_ninety_lean", {})
+    if c.g not in ch:                                                    # sitting tall, but near enough for the hands to lie on the shin
+        def first(D, Hp, sd):
+            an, dm = legs["R"]["ankle"], c.r.dims["R"]
+            kn = _knee_of(c.J(D, Hp, "upperleg01.R"), an, legs["R"]["pole"], dm["T1"], dm["T2"])
+            return (kn if sd == "R" else kn + (an - kn) * 0.58) + Z * 0.066
+        ch[c.g] = fam.reach_by(c, lambda a: dict(pelvis=np.array([0.0, 0.0, 0.125 * c.S]), pel=(a, 0, 0)), first, -4.0, 26.0)
+    return fam.floor_body(c, pitch=L(ch[c.g], 34), yaw=L(0, 12), legs=legs, arms=arms, spine=(L(0, 10), 0, L(0, 6)),
                           neck=(L(0, 8), 0, 0), equip=[MAT(0.2)],
                           settle=[("floor_part", c._region("hips"), SKIN_FLOOR)])   # sit on the mat; feet are IK-pinned
 
@@ -872,10 +890,16 @@ def arm_stretch(c, t, L, row):
         arms = arm_fk((0.3, 0.05, 1.0), elbow=8, thumb="in")
         return c.stand(c.feet(w=c.hw * 1.5), pel=(0, L(0, 18), 0), spine=(0, L(0, 22), 0), arms=arms, balance="com")
     else:  # cross-body
-        arms = arm_fk((L(0.3, -0.85), 1.0, 0.0), elbow=8, bend=(-0.4, 0, 1), thumb="up", sides="R")
+        a = math.radians(L(8.0, 64.0))                                   # from straight ahead to across the chest
+        d = np.array([-math.sin(a), math.cos(a), 0.0])
+        arms = arm_fk(tuple(d), elbow=8, bend=(-0.4, 0, 1), thumb="up", sides="R")
         el = fk_point(arms["R"], "elbow")
-        arms.update(arm_ik(lambda D, Hp, c_, sd: el(D, Hp) + Y * 0.03 - X * 0.02, (0, 0, 1),
-                           (-0.7, 0.35, -0.8), key="palm", curl=0.4, sides="L"))
+        o = np.array([math.cos(a), math.sin(a), 0.0])                    # the outer side of that arm
+
+        def holds(D, Hp, c_):
+            tb, fg = fam.lay(o, np.array([0.0, 0.0, 1.0]) - d * 0.35, "L")
+            return dict(palm=el(D, Hp) - d * 0.030 * c.S + o * 0.046 * c.S - Z * 0.012, thumb=tb, fing=fg, pole=np.array([-0.55, 0.15, -1.0]), curl=0.42)
+        arms["L"] = holds
     return c.stand(legs, arms=arms)
 
 
@@ -910,7 +934,7 @@ def calf_stretch(c, t, L, row):
     legs = c.feet(w=c.hw * 1.0, split=0.7 * c.S)
     legs["R"]["heel"] = 0
     wall_y = 0.76 * c.S
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.22, wall_y - 0.035, 1.3 * c.S]), (-1, 0, 0),
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.22, wall_y - 0.004, 1.3 * c.S]), (-1, 0, 0),
                   (0.4, -1, -0.3), key="palm", curl=0.0, fing=(0, 0.1, 1))
     fr = c.stand(legs, hk=L(0.98, 0.92), pel=(L(10, 20), 0, 0), arms=arms,
                  equip=[E("wall", (0, wall_y, 0), R=fam.rz(180), eid="wall")], balance=None)

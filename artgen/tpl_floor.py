@@ -749,6 +749,7 @@ def mountain_climber(c, t, L, row):
     fr.build = build
     # the supporting foot stays planted; the driving foot may only touch the floor, never sink into it
     fr.planted = ["L" if side == "R" else "R"]
+    fr.cons.append(("reach_arms", -Z, ["L", "R"]))           # (the turned trunk must not lift a hand off the floor)
     return fr
 
 

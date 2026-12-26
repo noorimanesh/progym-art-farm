@@ -702,7 +702,7 @@ band-standing-decline-chest-press,Band Standing Decline Chest Press,x54,band_hig
 band-standing-incline-chest-press,Band Standing Incline Chest Press,x54,band_low (behind) ; split_stance ; pronated,"{""grip"": ""pro""}",rep,con,"62,10",,start,upper_chest,front_delts;triceps,ok,high
 band-single-arm-incline-chest-press,Band Single-Arm Incline Chest Press,x54,band_low (behind) ; split_stance ; pronated,"{""freeze"": ""L"", ""grip"": ""pro""}",rep,con,"62,10",,start,upper_chest,triceps;obliques,ok,high
 band-push-up,Band Push-up,x54,band (across back) ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,ecc,"35,16",,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_implement,medium
-medicine-ball-push-up,Medicine Ball Push-up,push_up,medicine ball ; floor + ball ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,ecc,,,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_position,high
+medicine-ball-push-up,Medicine Ball Push-up,x54,medicine ball ; floor + ball ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,ecc,"-48,12",,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_position,high
 alternating-medicine-ball-push-up,Alternating Medicine Ball Push-up,x54,medicine ball ; floor + ball ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,ecc,"35,12",,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_position,high
 exercise-ball-push-up,Exercise Ball Push-up,push_up,stability ball ; floor (hands) + ball (shins) ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,ecc,,,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_implement,high
 hand-release-push-up,Hand Release Push-up,x54,plank_hands to prone ; pronated,"{""grip"": ""pro"", ""slow"": 1.25}",cycle,ecc,"74,10",,0.50,mid_chest;upper_chest;lower_chest,triceps;front_delts;upper_back,wrong_motion,medium
@@ -979,7 +979,7 @@ mini-band-standing-hip-flexion,Mini Band Standing Hip Flexion,x54,"mini band und
 mini-band-hip-flexor,Mini Band Hip Flexor,x54,mini band under feet;mat ; supine,{},alt,con,"80,14",,end,quads,abs,wrong_position,high
 suspension-mountain-climber,Suspension Mountain Climber,mountain_climber,suspension straps trx ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,even,,,end,abs,front_delts;quads,wrong_implement,high
 balance-trainer-mountain-climber,Balance Trainer Mountain Climber,mountain_climber,"balance trainer bosu ; plank_hands ; neutral, gripping the platform edges","{""grip"": ""neutral""}",rep,even,,,end,abs,front_delts;quads;mid_chest,wrong_implement,high
-hip-flow,Hip Flow,x54,mat ; seated ; hands behind on floor,{},alt,even,"20,18",,end,glutes;adductors,abductors;quads,wrong_exercise,high
+hip-flow,Hip Flow,x54,mat ; seated ; hands behind on floor,"{""slow"": 2}",alt,even,"20,18",,end,glutes;adductors,abductors;quads,wrong_exercise,high
 butt-scoot,Butt Scoot,butt_scoot,mat ; seated,{},rep,even,,,end,glutes;hamstrings,obliques;quads,ok,high
 shin-box-quad-stretch,Shin Box Quad Stretch,x54,mat ; seated ; hands behind on floor,{},rep,even,"20,18",,end,quads,glutes,wrong_position,high
 dumbbell-front-press,Dumbbell Front Press,db_shoulder_press,dumbbell pair;bench ; upright bench seated (or standing) ; seated ; neutral (palms facing),"{""bench"": ""upright"", ""bench_angle"": 82, ""grip"": ""neutral""}",rep,con,"90,8",,start,front_delts,triceps;side_delts,wrong_grip,high

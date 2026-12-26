@@ -500,10 +500,12 @@ def bt_rear_glute(c, t, L, row):
     """Hands on the dome, knees on the floor: the right leg, straight back, lifts to body level and lowers."""
     leg = dict(thigh=np.array([0.03, -1.0, L(-0.55, 0.12)]), knee=6, kbend=np.array([0, -1, 0.2]), fdir=np.array([0, -0.3, -1]))
 
-    def on_dome(D, Hp, c_, sd):
-        sh = fam.shoulder(D, Hp, c, sd)
-        return np.array([SIDES[sd] * 0.15, sh[1] + 0.02, _dome_z(0.15, 0.05) + 0.01])
-    arms = arm_ik(on_dome, (-1, 0.2, 0), (0.2, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0))
+    def on_dome(sd):
+        def f(D, Hp, c_):
+            p, tb, fg = fam.dome_palm(SIDES[sd] * 0.15, 0.62 * c.S * 0.9 - 0.03, sd, cy=0.62 * c.S * 0.9)
+            return dict(palm=p, thumb=tb, fing=fg, pole=np.array([SIDES[sd] * 0.2, -1.0, 0.3]), curl=0.05)
+        return f
+    arms = {sd: on_dome(sd) for sd in "LR"}
     fr = quadruped(c, t, L, row, legs_over={"R": leg}, arms_over=arms, drop=-0.17,
                    equip=[E("bosu", (0, 0.62 * c.S * 0.9, 0), eid="bosu")])
     return fr

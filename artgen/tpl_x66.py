@@ -121,8 +121,11 @@ def figure8(c, t, L, row):
             g = sh + v * min(1.0, c.Lh * 0.985 / max(float(np.linalg.norm(v)), 1e-6))
             return dict(grip=g, thumb=unit(np.array([thumb[0] * s, thumb[1], thumb[2]])), pole=np.array([ot[0] * s, ot[1], ot[2]]), curl=float(cl))
         return f
-    fr = c.stand(legs, hk=0.70, pel=(56, 0, 0), spine=(12, 0, 0), neck=(-26, 0, 0), arms={"L": hand("L"), "R": hand("R")}, balance="com", load=0.0, equip=[H("kettlebell", hold, "kb_hang", eid="kb")])
-    return fr
+    q = t if hold == "R" else t - 0.5                 # both hands take the handle the same way round when it goes from one to the other
+    w = max(0.0, 1.0 - min(q, 0.5 - q) / 0.13)
+    spin = math.degrees(math.atan2(0.35, 0.9)) * w * w * (3 - 2 * w)
+    return c.stand(legs, hk=0.70, pel=(56, 0, 0), spine=(12, 0, 0), neck=(-26, 0, 0), arms={"L": hand("L"), "R": hand("R")}, balance="com", load=0.0,
+                   equip=[dict(H("kettlebell", hold, "kb_hang", eid="kb"), spin=spin if hold == "R" else 180.0 - spin)])
 
 
 # ================================================================== leg swings
@@ -496,10 +499,11 @@ def sl_cycles(c, t, L, row):
     a = math.radians(float(th))
     sh = a - math.radians(float(kn))                                     # the way the shin points
     leg = dict(thigh=np.array([0.04, math.sin(a), -math.cos(a)]), knee=float(kn), kbend=np.array([0, -math.cos(a), -math.sin(a)]), fdir=np.array([0.0, math.cos(sh - 0.12), math.sin(sh - 0.12)]))
-    armL = arm_ik(lambda D, Hp, c_, sd: np.array([-0.55, 0.05, 1.15 * c.S]), (0, 1, 0), (1, -0.3, -0.4), key="palm", curl=0.1, fing=(0, 0, 1), sides="L")
+    wx = -0.56 * c.S
+    armL = arm_ik(lambda D, Hp, c_, sd: np.array([wx + 0.004, 0.09 * c.S, 1.24 * c.S]), (0, 1, -0.2), (0.2, -0.6, -1.0), key="palm", curl=0.05, fing=(0, 0.2, 1), sides="L")
     v = 0.5 - 0.5 * math.cos(2 * math.pi * (t + 0.08))                   # the free arm runs against the leg
     armR = arm_fk(tuple(_turn((0.14, -0.62, -0.80), (0.12, 0.42, -0.90), v)), elbow=82, thumb="neutral", curl=0.45, sides="R")
-    return c.stand({"L": c.foot(-c.hw * 0.3, 0, 6), "R": leg}, hk=0.99, pel=(4, 0, 0), arms=dict(armL, **armR), planted=("L",), balance="com", equip=[E("wall", (-0.80, 0, 0), R=rz(90), eid="wall")])
+    return c.stand({"L": c.foot(-c.hw * 0.3, 0, 6), "R": leg}, hk=0.99, pel=(4, 0, 0), arms=dict(armL, **armR), planted=("L",), balance="com", equip=[E("wall", (wx, 0, 0), R=rz(-90), eid="wall")])
 
 
 # ================================================================== skipping for height
@@ -827,10 +831,14 @@ def shin_box_hip(c, t, L, row):
 
         def f(D, Hp, c_):
             sh = fam.shoulder(D, Hp, c, sd)
-            flo = np.array([s * 0.33 * S, -0.10 * S, 0.004])
+            tip = np.array([s * 0.27 * S, -0.06 * S, 0.003])             # the fingertips on the floor beside the hips
+            f0 = unit(np.array([s * 0.10, -0.10, -1.0]))
+            flo = tip - f0 * (fam.hand_length(c, sd) * 0.985 - 0.004)
             top = sh + unit(np.array([s * 0.22, 0.10, -1.0])) * c.Lpf * 0.96
             v = _ez(0.0, 0.55, k)
-            return dict(palm=flo * (1 - v) + top * v + X * s * 0.05 * math.sin(math.pi * v), thumb=unit(np.array([-s * (1 - v) * 0.9, 0.35 + 0.65 * v, 0.0])), pole=np.array([s * 0.5, -1.0, 0.1]), fing=unit(np.array([s * 0.7 * (1 - v), 0.55 * (1 - v), -v])), curl=0.06 + 0.25 * v)
+            fg = unit(f0 * (1 - v) + np.array([0.0, 0.0, -1.0]) * v)
+            tb = np.array([-s * 0.35 * (1 - v), 1.0, 0.0])
+            return dict(palm=flo * (1 - v) + top * v + X * s * 0.05 * math.sin(math.pi * v), thumb=unit(tb - fg * float(tb @ fg)), pole=np.array([s * 0.5, -1.0, 0.1]), fing=fg, curl=0.10 + 0.21 * v)
         return f
     return c.stand(legs, pz=float(p[2]), px=float(p[0]), py=float(p[1]), pel=(pit, 0, 0), spine=(6 - 8 * k, 0, 0), neck=(-3, 0, 0), arms={"L": hand("L"), "R": hand("R")}, balance=None, reach=False, planted=(), equip=[MAT(0.0)])
 

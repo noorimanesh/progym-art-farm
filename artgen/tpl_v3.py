@@ -728,7 +728,7 @@ def handstand(c, t, L, row):
     legs = legs_fk((0.04, -0.06 if not wall else 0.15, 1), knee=4, kbend=(0, 1, 0), fdir=(0, -0.3, 1))   # legs straight up, heels against the wall
     eq = [E("mat", (0, -0.2, 0), eid="mat")]
     if wall:       # the back faces the wall, fingers point to it
-        eq.append(E("wall", (0, float(pel[1]) + 0.15 * c.leg + 0.075, 0), R=rz(180), eid="wall"))
+        eq.append(E("wall", (0, float(pel[1]) + 0.15 * c.leg + (0.098 if c.g == "f" else 0.110), 0), R=rz(180), eid="wall"))
     fr = c.stand(legs, pz=pel[2], py=pel[1], pel=(180, 0, 0), neck=(-25, 0, 0), arms=arms, balance=None,
                  reach=False, planted=(), equip=eq)
     fr.cons.append(("reach_arms", -Z, ["L", "R"]))
@@ -902,8 +902,18 @@ def push_up(c, t, L, row):
             return dict(thigh=unit(R0 @ np.array([0.45 * k, 0.3 * math.sin(a), -math.cos(a)])), knee=10 + 95 * k,
                         kbend=R0 @ np.array([0, -1, 0]), fdir=R0 @ np.array([0.3, 0.3, -1]))
         legs_over = {"R": knee}
+    arms_over = None
+    if any(e["kind"] == "bosu" and np.asarray(e["M"], float)[2, 2] > 0 for e in eq):       # the palms on the dome: close together on its top, or one on each side of it
+        x = 0.105 if "close" in n or "narrow" in nm else 0.195
+        hw = 2 * x
+
+        def on_dome(sd):
+            p, tb, fg = fam.dome_palm(SIDES[sd] * x, 0.0, sd)
+            return lambda D, Hp, c_: dict(palm=p, thumb=tb, fing=fg, pole=np.array([SIDES[sd] * (0.25 if x < 0.15 else 0.5), -1.0, 0.25]), curl=0.06)
+        arms_over = {sd: on_dome(sd) for sd in "LR"}
+        hh = float(fam.dome_palm(x, 0.0, "R")[0][2]) - 0.004
     fr = fam.plank(c, down=L(0, bot), hand_w=hw, hands_h=hh, feet_h=fh, equip=[E("mat", (0, -0.4, 0), eid="mat")] + extra,
-                   neck=(-10, 0, 0), hands_on=True, legs_over=legs_over)
+                   neck=(-10, 0, 0), hands_on=True, legs_over=legs_over, arms_over=arms_over)
     if legs_over:
         fr.planted = ["L"]
     return fr
@@ -1359,8 +1369,7 @@ def side_bend(c, t, L, row):
         arms = arm_fk((0.25, 0.0, 1.0), elbow=6, thumb="in", curl=0.8)
         eq = [H("pvc", "C", "bar", eid="bar")]
     else:
-        arms.update(fam.arm_ik(lambda D, Hp, c_, sd: c.bp(D, Hp, "root", np.array([-0.16 * c.S, 0.0, c.z_hip + 0.1])),
-                               (0, -1, 0), (-1, -0.3, 0.3), key="palm", curl=0.2, sides="L"))
+        arms.update(fam.hand_on_hip(c, sides="L"))
         eq = [H("dumbbell", "R")] if "dumbbell" in n or "kettlebell" in n else []
         if "kettlebell" in n:
             eq = [H("kettlebell", "R", "kb")]
@@ -1422,7 +1431,7 @@ def arm_stretch(c, t, L, row):
 
         def tgtL(D, Hp, c_):
             sh = fam.shoulder(D, Hp, c, "L")
-            return dict(palm=np.array([wall_x + 0.03, sh[1] - 0.02, sh[2] + 0.18]), thumb=-Y, fing=Z,
+            return dict(palm=np.array([wall_x - 0.046, sh[1] - 0.02, sh[2] + 0.18]), thumb=Y, fing=Z,
                         pole=-Z * 0.8 - X * 0.2, curl=0.0)
         arms = {"L": tgtL, "R": arm_fk((0.15, 0.1, -1), elbow=15, sides="R")["R"]}
         lg = c.feet(w=c.hw * 1.1, toe=8, split=-0.32 * c.S)
@@ -1718,7 +1727,7 @@ def arm_stretch_side(c, t, L, row):
         wall_y = 0.62 * c.S
 
         def hands(D, Hp, c_, sd):
-            return np.array([SIDES[sd] * 0.2, wall_y - 0.035, 1.78 * c.S])
+            return np.array([SIDES[sd] * 0.2, wall_y - 0.004, 1.78 * c.S])
         arms = arm_ik(hands, (-1, 0, 0), (0.3, -1, -0.3), key="palm", curl=0.05, fing=(0, 0.1, 1))
         fr = c.stand(legs, hk=0.97, pel=(L(10, 30), 0, 0), spine=(L(0, -14), 0, 0), neck=(-10, 0, 0), arms=arms,
                      balance=None, equip=[E("wall", (0, wall_y, 0), R=fam.rz(180), eid="wall")])
@@ -1973,12 +1982,13 @@ def calf_raise(c, t, L, row):
         # back against a wall, heels down, the toes and forefoot lift toward the shins
         a = L(0, 28)
         zb = (c.ball_y - c.heel_y) * math.sin(math.radians(a))    # the heel stays down: the ball rises
-        legs = c.feet(w=c.hw * 0.95, toe=6, y=0.22 * c.S, z=(zb, zb))
+        legs = c.feet(w=c.hw * 0.95, toe=6, y=0.24 * c.S, z=(zb, zb))
         for sd in legs:
             legs[sd]["heel"] = -a
             legs[sd]["surf"] = 0.0
-        fr = c.stand(legs, hk=0.985, pel=(-6, 0, 0), hold="none", balance=None,
-                     equip=[E("wall", (0, -0.2 * c.S, 0), eid="wall")])
+        wall = np.array([0.0, -0.19 * c.S, 0.0])
+        fr = c.stand(legs, hk=0.985, pel=(-3, 0, 0), neck=(-2, 0, 0), hold="none", balance=None, equip=[E("wall", wall, eid="wall")],
+                     settle=[("plane", wall + np.array([0, 0, 1.2]), Y, X, 0.25, Z, 0.45, -0.002)])      # hips and back lean on it
         fr.planted = []          # the forefoot lifts on purpose (heels stay on the floor)
         return fr
     k = _combo_kind(row)

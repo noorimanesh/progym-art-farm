@@ -762,7 +762,7 @@ def standing_knee_raise(c, t, L, row, prev):
     lean = dict(thigh=np.array([-0.05, L(-0.25, 0.85), L(-1, 0.1)]), knee=L(10, 100),
                 kbend=unit(np.array([0, -1, -1])), fdir=np.array([0, L(0.3, 0.2), -1]))
     legs = {"R": c.foot(c.hw * 0.4, -0.18 * c.S, 8, 35), "L": lean}
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.22, wall_y - 0.035, 1.3 * c.S]), (-1, 0, 0),
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.22, wall_y - 0.004, 1.3 * c.S]), (-1, 0, 0),
                   (0.4, -1, -0.3), key="palm", curl=0.0, fing=(0, 0.1, 1))
     fr = c.stand(legs, hk=0.97, pel=(22, 0, 0), arms=arms, balance=None, planted=["R"],
                  equip=[E("wall", (0, wall_y, 0), R=rz(180), eid="wall", shadow=False)])

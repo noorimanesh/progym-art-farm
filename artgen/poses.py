@@ -58,7 +58,8 @@ def tie_rings(equip):
         near = [(float(np.linalg.norm(s[a] - o)), j, a, b) for j, s in enumerate(out)
                 if s["kind"] == "_seg" and s.get("mat") == "darksteel" and s["r"] < 0.01
                 for a, b in (("p0", "p1"), ("p1", "p0"))]
-        near = min(near, default=None)
+        mine = [q for q in near if e.get("hand") and (out[q[1]].get(q[2] + "t") or ("",))[0] == f"grip{e['hand']}"]      # (crossed cables: its own one, not the nearest)
+        near = min(mine or near, default=None)
         if near is None or near[0] > n + 0.05:
             continue
         _, j, a, b = near
@@ -547,6 +548,9 @@ class Ctx:
                 elif loc == "kb_hang":  # the bell hangs straight down, whatever the slant of the hands
                     xa = t if h in "LR" else unit(pts["gripR"] - pts["gripL"])
                     xa = unit(xa - Z * float(xa @ Z))
+                    if e.get("spin"):        # (turned in the grip, degrees: when one hand hands it over to the other)
+                        a = math.radians(float(e["spin"]))
+                        xa = xa * math.cos(a) + np.cross(Z, xa) * math.sin(a)
                     R = np.stack([xa, np.cross(Z, xa), Z], axis=1)
                 elif loc == "ball":
                     R = np.eye(3)

@@ -213,7 +213,7 @@ def susp_fallout(c, t, L, row):
     """Back to the anchor, up on the toes, handles in straight arms in front of the thighs: the arms rise overhead and the
     straight body falls forward; the arms press down to come back."""
     k = L(0.0, 1.0)
-    arms = arm_ik(_reach(c, 42 + 118 * k), lambda D, Hp, c_, sd: -SIDES[sd] * X, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd], -0.3, -0.2]), curl=0.88)
+    arms = arm_ik(_reach(c, 62 + 98 * k), lambda D, Hp, c_, sd: -SIDES[sd] * X, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd], -0.3, -0.2]), curl=0.88)
     return lean_body(c, 12 + 38 * k, arms, np.array([0.0, -0.75 * c.S, 2.45]), neck=(-8, 0, 0))
 
 
@@ -222,7 +222,7 @@ def susp_rollout(c, t, L, row):
     """Kneeling with the back to the anchor, straight arms in front of the thighs: the arms reach forward and up while the body
     leans forward in one line from the knees to the head."""
     k = L(0.0, 1.0)
-    arms = arm_ik(_reach(c, 46 + 116 * k), lambda D, Hp, c_, sd: -SIDES[sd] * X, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd], -0.3, -0.2]), curl=0.88)
+    arms = arm_ik(_reach(c, 58 + 104 * k), lambda D, Hp, c_, sd: -SIDES[sd] * X, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd], -0.3, -0.2]), curl=0.88)
     return lean_body(c, 8 + 44 * k, arms, np.array([0.0, -0.8 * c.S, 2.3]), knees=True, neck=(-8, 0, 0))
 
 
@@ -776,8 +776,8 @@ def knee_across(c, t, L, row):
     """On the back, one leg straight; the opposite hand draws the bent knee across the body while both shoulders and the other arm stay
     on the floor."""
     k = L(0.0, 1.0)
-    a = math.radians(74 + 8 * k)
-    side = 0.12 - 0.95 * k                                      # the right knee goes over to the left
+    a = math.radians(116 - 14 * k)                              # the knee drawn to the chest ...
+    side = 0.02 - 0.85 * k                                      # ... goes over to the left
     legs = {"L": legs_fk((0.04, 1.0, 0.02), knee=4, kbend=(0, 0, -1), fdir=(0, -0.05, 1), sides="L")["L"],
             "R": dict(thigh=unit(np.array([side, math.cos(a), math.sin(a) * (1 - 0.25 * k)])), knee=96, kbend=np.array([-0.25 * k, 1.0, -0.35]), fdir=np.array([0, 0.9, 0.3]))}
     fr = fam.floor_body(c, pitch=-90, legs=legs, neck=(4, 0, 18 * k), equip=[dict(MAT(0.0), fixed=True)])

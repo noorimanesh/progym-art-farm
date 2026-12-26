@@ -194,6 +194,15 @@ def floor_palm(c, D, Hp, sd, x, y, z=0.004, k=0.97):
     return np.array([sh[0] + v[0], sh[1] + v[1], z])
 
 
+def dome_palm(x, y, sd, cy=0.0, f=(0.0, 1.0, 0.0)):
+    """A flat hand on the dome of a balance trainer whose middle is at (0, cy): where the palm lies, thumb and fingers."""
+    q = np.array([x, y - cy]) / 0.32
+    z = 0.03 + 0.192 * math.sqrt(max(0.05, 1.0 - float(q @ q)))
+    n = np.array([q[0] / 0.32, q[1] / 0.32, (z - 0.03) / 0.192 ** 2])
+    tb, fg = lay(n, np.asarray(f, float), sd)
+    return np.array([x, y, z]) + unit(n) * 0.004, tb, fg
+
+
 def hand_length(c, sd="R"):
     """From the middle of the palm to the tips of straight fingers."""
     ch = c.__dict__.setdefault("_hand_len", {})
@@ -238,6 +247,26 @@ def lean_on_hands(c, z0=0.105, back=0.10, spine=0.0):
     top = math.sqrt((c.Lpf * 0.985 + 0.012) ** 2 - back ** 2) + 0.004
     a = math.degrees(math.acos(max(-1.0, min(1.0, (top - z0) / d)))) - 0.45 * spine
     return a, -d * math.sin(math.radians(a + 0.45 * spine))
+
+
+def reach_by(c, body, target, lo, hi, sides="LR", k=0.985):
+    """The smallest a in lo..hi (a lean, a fold, a height) with which straight arms reach their places: body(a) is the spec of the
+    trunk, target(D, Hp, side) where the palm goes."""
+    def short(a):
+        D, Hp = c.torso(body(a))
+        R, e = D[c.r.bi("spine01")], []
+        for sd in sides:
+            d = np.asarray(target(D, Hp, sd), float) - shoulder(D, Hp, c, sd)
+            e.append(float(np.linalg.norm(d)) - c.straight(R, k, d if sd == "R" else d * np.array([-1.0, 1.0, 1.0])))
+        return max(e)
+    if short(lo) <= 0:
+        return lo
+    if short(hi) > 0:
+        return hi
+    for _ in range(14):
+        m = 0.5 * (lo + hi)
+        lo, hi = (m, hi) if short(m) > 0 else (lo, m)
+    return hi
 
 
 def sh_mid(D, Hp, c):

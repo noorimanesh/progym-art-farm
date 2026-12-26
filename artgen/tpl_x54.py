@@ -3,7 +3,7 @@ templates "x54" (ordinary) and "x54f" (explosive: fast limb whips are part of th
 the steps describe, with the equipment the earlier archetype left out.  Registered after tpl_v3."""
 from .templates import tpl, E, H, seg, X, Y, Z, np, math, SIDES, rz, REG
 from .equipment import rx, ry
-from .poses import SOLE
+from .poses import SOLE, SKIN_FLOOR
 from .rig import unit
 from . import fam, kit
 from .fam import arm_fk, arm_ik
@@ -11,6 +11,12 @@ from .tpl_v3 import keyed_stand, _interp
 
 X54 = {}
 DOME = 0.21          # top of a balance trainer (dome up) above the floor
+
+
+def smoother(q):
+    """0 before 0, 1 after 1, without a corner between them."""
+    q = min(1.0, max(0.0, q))
+    return q * q * (3.0 - 2.0 * q)
 
 
 def x(*keys):
@@ -892,14 +898,17 @@ def susp_rot(c, t, L, row):
 def lean_away_raise(c, t, L, row):
     """Standing beside a post, the left hand holding it and the body leaning away to the right; the right hand
     raises a dumbbell out to the side until the upper arm is level."""
-    post = np.array([-0.62 if c.g == "m" else -0.515, 0.04, 0.0])
-    lean = 14.0
+    lean = 13.0
+    D0, H0 = c.torso(dict(pelvis=np.array([0.06, 0.0, c.pz * 0.995]), pel=(1, lean, 0), spine=(0, -lean * 0.2, 0)))
+    sh0 = fam.shoulder(D0, H0, c, "L")                                   # the post stands where the straight arm holds it while the body leans away
+    post = np.array([0.0, 0.04, 0.0])
+    post[0] = sh0[0] - math.sqrt((c.Lh * 0.985) ** 2 - (sh0[2] - 1.05 * c.S) ** 2 - (sh0[1] - post[1]) ** 2)
 
     def hold_post(D, Hp, c_, sd):
         return post + np.array([0.0, 0.0, 1.05 * c.S])
     armL = arm_ik(hold_post, (0, 0, 1), (0.3, -0.8, -0.6), curl=0.9, sides="L")
     up = L(0.0, 1.0)
-    armR = arm_fk((math.cos(math.radians(80 * up)) * 0.15 + math.sin(math.radians(80 * up)), 0.12, -math.cos(math.radians(80 * up))),
+    armR = arm_fk((math.cos(math.radians(96 * up)) * 0.15 + math.sin(math.radians(96 * up)), 0.12, -math.cos(math.radians(96 * up))),
                   elbow=12, thumb="fwd", sides="R")
     legs = {sd: dict(c.foot(SIDES[sd] * c.hw * 0.4 - 0.08, 0, 8)) for sd in "LR"}
     return c.stand(legs, hk=0.995, px=0.06, pel=(1, lean, 0), spine=(0, -lean * 0.2, 0), arms=dict(armL, **armR), balance=None,
@@ -927,17 +936,26 @@ def band_calf_raise(c, t, L, row):
 
 @x("donkey-calf-raise")
 def donkey_calf(c, t, L, row):
-    """Balls of the feet on the edge of a step, hinged forward until the torso is nearly level with the hands on a
-    bench in front: the heels sink and rise (side view)."""
+    """Balls of the feet on the edge of a step, hinged forward until the torso is nearly level with the hands on a bench in front of the
+    step: the heels sink and rise with straight legs, the hands stay where they are (side view)."""
     sh = 0.12
     heel = L(-20.0, 45.0)
-    legs = {sd: dict(ball=np.array([SIDES[sd] * c.hw * 0.45, c.ball_y + 0.06, sh + SOLE]), yaw=4, heel=heel, surf=sh) for sd in "LR"}
+    y0 = 0.06
+    legs = {sd: dict(ball=np.array([SIDES[sd] * c.hw * 0.45, c.ball_y + y0, sh + SOLE]), yaw=4, heel=heel, surf=sh) for sd in "LR"}
+    edge = c.ball_y + y0 - 0.035                                          # the ball of the foot on the edge, the heel free
+    far = edge + 0.24
+    hy = far + 0.02 + 0.13
+    trunk = c.z_sh - c.pz
+    spot = {sd: np.array([SIDES[sd] * c.sw * 0.55, hy, 0.452]) for sd in "LR"}
+    pz = c.pz * 0.965 + sh + c.ankle_rise(heel)
 
-    def hand(D, Hp, c_, sd):
-        return np.array([SIDES[sd] * 0.2, 0.95 * c.S, 0.47])
-    arms = arm_ik(hand, (-1, 0.2, 0), (0.2, -1, 0.2), key="palm", curl=0.1, fing=(0, 1, 0))
-    return c.stand(legs, hk=0.97, pel=(78, 0, 0), neck=(-20, 0, 0), arms=arms, balance=None, reach=True,
-                   equip=[E("plyo_box", (0, 2 * c.ball_y + 0.06 + 0.080, 0), eid="step", size=(0.55, 0.30, sh)), E("bench", (0, 1.05 * c.S, 0), R=rz(90), eid="bench")])
+    def body(a):
+        return dict(pelvis=np.array([0.0, hy - 0.03 - trunk * math.sin(math.radians(a)), pz]), pel=(a, 0, 0), spine=(4, 0, 0), neck=(0, 0, 0))
+    a = fam.reach_by(c, body, lambda D, Hp, sd: spot[sd], 78.0, 118.0)
+    q = body(a)["pelvis"]
+    arms = arm_ik(lambda D, Hp, c_, sd: spot[sd], (-1, 0.1, 0), (0.3, -1, 0.2), key="palm", curl=0.08, fing=(0, 1, 0))
+    return c.stand(legs, pz=float(q[2]), py=float(q[1]), pel=(a, 0, 0), spine=(4, 0, 0), neck=(-22, 0, 0), arms=arms, balance=None, reach=True,
+                   equip=[E("plyo_box", (0, edge + 0.12, 0), eid="step", size=(0.55, 0.24, sh)), E("bench", (0, hy + 0.01, 0), R=rz(90), eid="bench")])
 
 
 @x("shoulder-dislocates")
@@ -977,17 +995,28 @@ def wall_angel(c, t, L, row):
     """Back, hips and head against a wall, arms on the wall in a 'hands up' position with the elbows at 90
     degrees: the arms slide up overhead and back down (front-quarter view)."""
     u = L(0.0, 1.0)
-    wy = -0.17
+    wall = np.array([0.0, -0.14 * c.S, 0.0])
 
-    def g(D, Hp, c_, sd):
+    def g(D, Hp, c_, sd):                                                # palms forward, the backs of the hands slide up the wall
         sh = fam.shoulder(D, Hp, c, sd)
-        lo = sh + np.array([SIDES[sd] * 0.3, -0.06, 0.28])
-        hi = sh + np.array([SIDES[sd] * 0.18, -0.06, c.Lh * 0.92])
-        return lo * (1 - u) + hi * u
-    arms = arm_ik(g, (0, -1, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.4, -0.3 + 0.0 * u]), curl=0.2, fing=(0, 0, 1))
-    legs = c.feet(w=c.hw * 0.9, toe=8, y=0.1)
-    return c.stand(legs, hk=0.99, py=0.0, pel=(-3, 0, 0), arms=arms, balance=None, reach=True,
-                   equip=[E("wall", (0, wy - 0.12, 0), eid="wall")])
+        lo = np.array([sh[0] + SIDES[sd] * 0.285 * c.S, 0.0, sh[2] + 0.27 * c.S])
+        hi = np.array([sh[0] + SIDES[sd] * 0.16 * c.S, 0.0, sh[2] + c.Lpf * 0.93])
+        q = lo * (1 - u) + hi * u + X * SIDES[sd] * 0.05 * c.S * math.sin(math.pi * u)
+        q[1] = wall[1] + 0.046
+        return q
+
+    def out(D, Hp, c_, sd):                                              # the elbows slide on the wall as well
+        sh, q, s = fam.shoulder(D, Hp, c, sd), g(D, Hp, c_, sd) - Z * 0.06, SIDES[sd]
+        lo, hi = -3.0, 0.5
+        for _ in range(16):
+            m = 0.5 * (lo + hi)
+            lo, hi = (m, hi) if fam.elbow_at(c, sh, q, np.array([s, m, -0.7]), sd)[1] < wall[1] + 0.068 else (lo, m)
+        return np.array([s, hi, -0.7])
+    arms = arm_ik(g, (-1, 0, 0), out, key="palm", curl=0.08, fing=(0, 0, 1))
+    arms = {sd: (lambda f, s: lambda D, Hp, c_: dict(f(D, Hp, c_), thumb=X * -s, fing=Z))(arms[sd], SIDES[sd]) for sd in "LR"}
+    legs = c.feet(w=c.hw * 0.9, toe=8, y=0.13)
+    return c.stand(legs, hk=0.985, py=0.0, pel=(-1, 0, 0), neck=(-2, 0, 0), arms=arms, balance=None, reach=True, equip=[E("wall", wall, eid="wall")],
+                   settle=[("plane", wall + np.array([0, 0, 1.2]), Y, X, 0.25, Z, 0.45, -0.002)])
 
 
 @x("mini-band-triceps-press")
@@ -1370,10 +1399,9 @@ def lunge_ham(c, t, L, row):
     flex = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(d, shin))))))
     legs = {"L": front, "R": dict(thigh=d, knee=flex, kbend=shin, fdir=np.array([0, -1, -0.2]), fup=np.array([0, 0.2, 1]))}
 
-    def palm(D, Hp, c_, sd):
-        return np.array([-c.hw * 0.45 + SIDES[sd] * 0.2, fy - 0.05, 0.004])
-    arms = arm_ik(palm, (-1, 0.2, 0), (0.2, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0))
-    return c.stand(legs, pz=pz, py=py, pel=(55 + 25 * back - 10 * fwd, 0, 0), neck=(-25, 0, 0), arms=arms, balance=None, reach=True,
+    arms = fam.tented(c, lambda D, Hp, c_, sd: np.array([-c.hw * 0.45 + SIDES[sd] * 0.20, fy - 0.02, 0.002]), None, to=(0.05, 0.42), pole=(0.5, -1.0, 0.2))
+    lean = fam.reach_by(c, lambda a: dict(pelvis=np.array([0.0, py, pz]), pel=(a, 0, 0)), lambda D, Hp, sd: arms[sd](D, Hp, c)["palm"], 30.0 + 26 * back, 95.0, k=0.97)
+    return c.stand(legs, pz=pz, py=py, pel=(lean, 0, 0), neck=(-25, 0, 0), arms=arms, balance=None, reach=True,
                    planted=("L",), equip=[MAT(0.2)])
 
 
@@ -1388,12 +1416,15 @@ def lunge_ankle(c, t, L, row):
     py = 0.1 * c.S + 0.06 * k
     pz = T1 * 0.95 + 0.05
     knee_r = np.array([c.hw * 0.4, py - 0.18, 0.07])
+    if couch:                                                            # the knee stays in the corner, the hip comes forward over it
+        knee_r[1] = 0.1 * c.S - 0.18
+        pz = knee_r[2] + math.sqrt(T1 ** 2 - (py - knee_r[1]) ** 2) - 0.004
     hipR = np.array([c.hw * 0.45, py, pz])
     d = unit(knee_r - hipR)
-    shin = unit(np.array([0.0, -0.25, 1.0]))        # the shin rises behind (foot toward the glutes)
+    shin = unit(np.array([0.0, -0.02 if couch else -0.25, 1.0]))        # the shin rises behind (foot toward the glutes); against a wall it stands upright
     flex = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(d, shin))))))
     legs = {"L": dict(ball=np.array([-c.hw * 0.45, fy + c.ball_y, SOLE]), yaw=4, heel=0, surf=0.0),
-            "R": dict(thigh=d, knee=flex, kbend=shin, fdir=np.array([0, -0.3, 1]), fup=np.array([0, -1, 0.2]))}
+            "R": dict(thigh=d, knee=flex, kbend=shin, fdir=np.array([0, 0.0 if couch else -0.3, 1]), fup=np.array([0, -1, 0.0 if couch else 0.2]))}
     # the hand takes the ankle from outside: the fingers go round behind it, the thumb round in front of it
     armR = arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "foot.R") - shin * 0.045 * c.S + np.array([0.050 * c.S, -0.012, 0.0]), (0.0, 0.62, -0.78), (0.8, -0.2, 0.3), key="palm", curl=0.72,
                   fing=(-0.10, -0.80, -0.60), sides="R")
@@ -1414,7 +1445,7 @@ def lunge_ankle(c, t, L, row):
     armL = arm_ik(on_thigh(0.16), (1, 0.2, 0), (-0.5, -1, 0.1), key="palm", curl=0.12, fing=(0, 1, -0.25), sides="L")
     eq = [MAT(0.1)]
     if couch:
-        eq.append(E("wall", (0, py - 0.36 - 0.12, 0), eid="wall"))
+        eq.append(E("wall", (0, 0.1 * c.S - 0.18 - 0.062, 0), eid="wall"))
         # both hands on the front knee: the left one a little higher on the thigh, the right one at the knee
         armL = arm_ik(on_thigh(0.33, -0.028), (1, 0.2, 0), (-0.5, -1, 0.1), key="palm", curl=0.12, fing=(0.1, 1, -0.25), sides="L")
         armR = arm_ik(on_thigh(0.06, 0.028), (-1, 0.1, 0), (0.7, -1, 0.1), key="palm", curl=0.14, fing=(-0.15, 1, -0.25), sides="R")
@@ -1425,26 +1456,33 @@ def lunge_ankle(c, t, L, row):
 
 @x("knee-to-wall-ankle-mobilization")
 def knee_wall(c, t, L, row):
-    """Half kneeling facing a wall with the front toes about 10 cm from it: the front knee drives forward to touch
-    the wall while the heel stays down (side view)."""
+    """Half kneeling facing a wall, the front toes about 10 cm from it and the hands on it: the front knee drives forward until it touches
+    the wall while the heel stays down; the back knee stays where it is (side view)."""
     k = L(0.0, 1.0)
-    T1 = c.r.dims["R"]["T1"]
+    dm = c.r.dims["R"]
+    T1, T2 = dm["T1"], dm["T2"]
     fy = 0.45 * c.S
-    py = 0.0 + 0.1 * k
-    pz = T1 * 0.95 + 0.04
-    knee_r = np.array([c.hw * 0.4, py - 0.2, 0.07])
-    hipR = np.array([c.hw * 0.45, py, pz])
-    d = unit(knee_r - hipR)
+    face = fy + c.ball_y + 0.155
+    kr = np.array([c.hw * 0.40, 0.0, 0.065])                             # the back knee on the mat
+    kf = face - 0.056                                                    # the front knee touches the wall
+    kz = 0.085 + math.sqrt(T2 ** 2 - (kf - fy) ** 2)
+    hz = lambda y: kr[2] + math.sqrt(T1 ** 2 - y * y) - 0.004
+    lo, hi = 0.0, 0.8 * T1
+    for _ in range(24):
+        m = 0.5 * (lo + hi)
+        lo, hi = (m, hi) if math.hypot(kf - m, kz - hz(m)) > T1 else (lo, m)
+    py = -0.02 + (lo + 0.02) * k
+    pz = hz(py)
+    d = unit(kr - np.array([c.hw * 0.45, py, pz]))
     shin = np.array([0.0, -1.0, -0.03])
     flex = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(d, shin))))))
-    legs = {"L": dict(ball=np.array([-c.hw * 0.45, fy + c.ball_y, SOLE]), yaw=0, heel=0, surf=0.0),
+    legs = {"L": dict(ball=np.array([-c.hw * 0.45, fy + c.ball_y, SOLE]), yaw=0, heel=0, surf=0.0, pole=np.array([0.0, 1.0, 0.4])),
             "R": dict(thigh=d, knee=flex, kbend=shin, fdir=np.array([0, -1, -0.2]), fup=np.array([0, 0.2, 1]))}
-
-    def wallhand(D, Hp, c_, sd):
-        return np.array([SIDES[sd] * 0.2, fy + 0.22, 0.95])
-    arms = arm_ik(wallhand, (0, -1, 0), (1, -0.3, -0.5), key="palm", curl=0.1, fing=(0, 0, 1))
-    return c.stand(legs, pz=pz, py=py, pel=(8, 0, 0), arms=arms, balance=None, reach=True, planted=("L",),
-                   equip=[MAT(0.0), E("wall", (0, fy + 0.25 + 0.12, 0), R=rz(180), eid="wall")])
+    hand = {sd: np.array([SIDES[sd] * c.sw * 0.56, face - 0.004, 1.0 * c.S]) for sd in "LR"}
+    arms = arm_ik(lambda D, Hp, c_, sd: hand[sd], (-1, 0, 0), (0.7, -0.5, -0.8), key="palm", curl=0.05, fing=(0, 0, 1))
+    lean = fam.reach_by(c, lambda a: dict(pelvis=np.array([0.0, py, pz]), pel=(a, 0, 0)), lambda D, Hp, sd: hand[sd], 4.0, 40.0, k=0.975)      # in the back position the chest leans to the wall
+    return c.stand(legs, pz=pz, py=py, pel=(lean, 0, 0), neck=(-0.5 * lean, 0, 0), arms=arms, balance=None, reach=False, planted=("L",),
+                   equip=[MAT(0.0), E("wall", (0, face, 0), R=rz(180), eid="wall")])
 
 
 @x("deficit-calf-stretch")
@@ -1799,21 +1837,62 @@ def shin_box_quad(c, t, L, row):
 
 @x("hip-flow")
 def hip_flow(c, t, L, row):
-    """Sitting with the hands on the floor behind, knees bent and up: both knees turn over to one side into a 90/90
-    and the torso leans over the front shin (alternating sides)."""
+    """The 90/90 switch: the feet stay wide on the floor and only turn on their heels.  With the hands on the floor behind both knees
+    tip over to one side; then the chest turns to the front shin and leans over it with a long back, the hands on that shin
+    (alternating sides)."""
+    from .rig import body_rot
     k = L(0.0, 1.0)
-    up = {sd: dict(thigh=unit(np.array([SIDES[sd] * 0.3, 0.75, 0.6])), knee=95, kbend=np.array([0, 0.2, -1]), fdir=np.array([0, 1, -0.3]),
-                   fup=np.array([0, 0, 1])) for sd in "LR"}
-    side = _ninety("R")
-    legs = {}
+    S, dm = c.S, c.r.dims["R"]
+    T1, T2 = dm["T1"], dm["T2"]
+    u, v = smoother(k / 0.60), smoother((k - 0.42) / 0.58)
+    a0, ys = fam.lean_on_hands(c, back=0.13)
+    yaw = 34.0 * u + 32.0 * v
+    y_ = math.radians(yaw)
+    pel = (-a0 * math.cos(y_) * (1 - v) + 27.0 * v, a0 * math.sin(y_) * (1 - v), yaw)
+    turn = np.array([[math.cos(y_), math.sin(y_), 0.0], [-math.sin(y_), math.cos(y_), 0.0], [0.0, 0.0, 1.0]])      # the frame that turns with the body
+    p = np.array([0.0, 0.0, 0.105 * S])
+    R0 = body_rot(*pel)
+    hipo = c.r.joint("upperleg01.R") - c.r.pc_rest
+    legs, knee = {}, {}
     for sd in "LR":
-        a, b = up[sd], side[sd]
-        legs[sd] = dict(thigh=unit(np.asarray(a["thigh"]) * (1 - k) + np.asarray(b["thigh"]) * k), knee=a["knee"] * (1 - k) + b["knee"] * k,
-                        kbend=unit(np.asarray(a["kbend"]) * (1 - k) + np.asarray(b["kbend"]) * k + 1e-6),
-                        fdir=unit(np.asarray(a["fdir"]) * (1 - k) + np.asarray(b["fdir"]) * k + 1e-6), fup=np.array([0, 0, 1]))
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.22, -0.34, 0.004]), (-1, 0, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.3, 0.3]),
-                  key="palm", curl=0.05, fing=(0, -1, 0))
-    return fam.floor_body(c, pitch=-20 + 12 * k, legs=legs, arms=arms, spine=(6 * k, 0, 12 * k), py=0.0, pz=0.12, equip=[MAT(0.1)])
+        s = SIDES[sd]
+        hip = p + R0 @ (hipo * np.array([s, 1.0, 1.0]))
+        an = np.array([s * 0.47 * S, 0.37 * S, 0.088 * (1 - u) + 0.062 * u])
+        d = an - hip
+        n = float(np.linalg.norm(d))
+        w = d / n
+        al = (T1 * T1 - T2 * T2 + n * n) / (2 * n)
+        rho = math.sqrt(max(T1 * T1 - al * al, 1e-6))
+        C = hip + w * al
+        e1 = unit(Z - w * float(w[2]))
+        e2 = np.cross(w, e1)
+        e2 = e2 if e2[0] > 0 else -e2
+        th = u * math.acos(float(np.clip((0.064 - C[2]) / (rho * e1[2]), -1.0, 1.0)))           # from knees up to the knee on the floor
+        out = e1 * math.cos(th) + e2 * math.sin(th)
+        kn = knee[sd] = C + out * rho
+        q = unit(an - kn)
+        front = kn - hip
+        front = unit(front - q * float(front @ q))
+        flat = unit(np.array([s * 0.55, 1.0, 0.0]))
+        fd = unit(flat * (1 - u) + (front * 0.86 + q * 0.5) * u)
+        up = Z * (1 - u) - q * u
+        legs[sd] = dict(ankle=an, pole=out, fdir=fd, fup=unit(up - fd * float(up @ fd)))
+    an = np.array([0.47 * S, 0.37 * S, 0.062])
+
+    def hand(sd):
+        s = SIDES[sd]
+
+        def f(D, Hp, c_):
+            p0 = np.array([s * c.sw * 0.56, ys - 0.13, 0.012])
+            p2 = knee["R"] + (an - knee["R"]) * (0.10 if sd == "R" else 0.72) + Z * 0.066
+            p1 = np.array([0.52, -0.28, 0.34]) * S if sd == "R" else np.array([-0.56, 0.26, 0.50]) * S
+            q = p0 * (1 - v) ** 2 + p1 * 2 * v * (1 - v) + p2 * v * v
+            fg = turn @ np.array([s * math.sin(math.pi * v), -math.cos(math.pi * v), 0.10 * math.sin(math.pi * v) - 0.12 * v])
+            tb, fg = fam.lay(Z, fg, sd)
+            return dict(palm=q, thumb=tb, fing=fg, pole=turn @ np.array([s, -0.6, 0.2 + 0.2 * v]), curl=0.05 + 0.18 * v)
+        return f
+    return c.stand(legs, pz=float(p[2]), pel=pel, spine=(4 * v, 0, -22 * u * (1 - v)), neck=(-4 * v, 0, 12 * u * (1 - v)), arms={sd: hand(sd) for sd in "LR"},
+                   balance=None, reach=False, planted=(), equip=[MAT(0.1)], settle=[("floor_part", c._region("hips"), SKIN_FLOOR)])
 
 
 # ================================================================== balance trainer seated, straps (part J)
