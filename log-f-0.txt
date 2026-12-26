@@ -1,0 +1,55 @@
+[f] suspension-push-up-plus 13.1s  {"pop": [2, 0.435, "wrist.L", 3], "amp": 0.422, "rot": 0, "lost": [], "ej": 0}
+<f> suspension-push-up-plus {"arm": {"L": [0.28, 29, 1.0], "R": [0.28, 29, 1.0]}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-push-up 9.1s  {"pop": [0, 0.629, "foot.L", 0], "amp": 0.257, "rot": 0, "lost": [], "ej": 0}
+<f> balance-trainer-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-wide-push-up 10.3s  {"pop": [0, 0.017, "finger3-3.L", 3], "amp": 0.255, "rot": [0, 0.017, "wrist.L", 2], "lost": [], "ej": 0}
+<f> balance-trainer-wide-push-up {"arm": {}, "line": [], "bar": [], "solid": [[10, 3, 0.02, "bosu", "lowerarm02.R"], [6, 1, 0.0, "bosu", "lowerarm02.L"]]}
+[f] balance-trainer-narrow-push-up 9.9s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.254, "rot": 0, "lost": [], "ej": 0}
+<f> balance-trainer-narrow-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-dome-push-up 11.5s  {"pop": [0, 0.854, "foot.L", 0], "amp": 0.278, "rot": 0, "lost": [], "ej": 0}
+<f> balance-trainer-dome-push-up {"arm": {}, "line": [], "bar": [], "solid": [[19, 34, 1.0, "bosu", "breast.R"]]}
+[f] balance-trainer-incline-push-up 10.0s  {"pop": [0, 0.067, "finger3-3.L", 0], "amp": 0.255, "rot": 0, "lost": [], "ej": 0}
+<f> balance-trainer-incline-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-spiderman-push-up 5.9s  {"pop": [0, 0.629, "foot.L", 0], "amp": 1.003, "rot": 0, "lost": [], "ej": 0}
+<f> balance-trainer-spiderman-push-up {"arm": {}, "line": [], "bar": [], "solid": [[8, 1, 0.93, "bosu", "upperleg02.R"]]}
+[f] balance-trainer-stability-ball-push-up 14.1s  {"pop": [0, 0.435, "wrist.L", 0], "amp": 0.303, "rot": [0, 0.629, "foot.L", 0], "lost": [], "ej": 0}
+<f> balance-trainer-stability-ball-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] around-the-worlds 7.7s  {"pop": 0, "amp": 1.033, "rot": 0, "lost": [], "ej": 0}
+<f> around-the-worlds {"arm": {}, "line": [], "bar": [], "solid": [[9, 1, 0.0, "bench", "foot.L"], [8, 2, 0.0, "bench", "pelvis.L"], [7, 3, 0.0, "bench", "pelvis.R"]]}
+[f] leg-raise-with-dumbbell-pull-over 12.0s  {"pop": 0, "amp": 0.969, "rot": 0, "lost": [], "ej": 0}
+<f> leg-raise-with-dumbbell-pull-over {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] hug-a-ball 3.5s  {"pop": [1, 0.371, "root", 1], "amp": 0.014, "rot": [0, 0.371, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> hug-a-ball {"arm": {}, "line": [], "bar": [], "solid": [[59, 51, 0.93, "stability_ball", "lowerarm01.L"], [59, 50, 0.96, "stability_ball", "lowerarm01.R"], [57, 29, 0.98, "stability_ball", "lowerarm02.L"], [56, 31, 0.93, "stability_ball", "lowerarm02.R"], [11, 3, 0.96, "stability_ball", "upperarm02.L"]]}
+[f] crab-pose 3.2s  {"pop": [0, 0.103, "foot.L", 0], "amp": 0.283, "rot": 0, "lost": [], "ej": 0}
+<f> crab-pose {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] foam-roll-chest 3.8s  {"pop": 0, "amp": 0.173, "rot": 0, "lost": [], "ej": 0}
+<f> foam-roll-chest {"arm": {}, "line": [], "bar": [], "solid": [[6, 1, 0.0, "foam_roller", "pelvis.R"]]}
+[f] partner-medicine-ball-chest-pass 19.5s  {"pop": [1, 0.033, "head", 3], "amp": 0.258, "rot": 0, "lost": [["medball", "mb", 0.5], ["medball", "p_mb", 0.5]], "ej": 0}
+<f> partner-medicine-ball-chest-pass {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-standing-chest-press 26.6s  {"pop": [0, 0.309, "foot.R", 0], "amp": 0.363, "rot": [0, 0.962, "upperleg01.R", 0], "lost": [], "ej": 0}
+<f> partner-standing-chest-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-rolling-ball-push-up 42.4s  {"pop": [9, 0.021, "lowerarm01.R", 61], "amp": 0.319, "rot": [2, 0.021, "lowerarm02.R", 16], "lost": [], "ej": 0}
+<f> partner-rolling-ball-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-push-up-reach 88.4s  {"pop": [0, 0.768, "lowerarm01.L", 41], "amp": 0.572, "rot": [9, 0.915, "wrist.L", 11], "lost": [], "ej": 0}
+<f> partner-push-up-reach {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-wheelbarrow-push-up 11.1s  {"pop": [0, 0.196, "wrist.L", 0], "amp": 0.333, "rot": 0, "lost": [], "ej": 0}
+<f> partner-wheelbarrow-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] step-up 6.8s  {"pop": [0, 0.017, "lowerarm01.L", 2], "amp": 0.862, "rot": [0, 0.25, "upperleg01.L", 5], "lost": [], "ej": 0}
+<f> step-up {"arm": {"R": [0.05, 23, 0.15], "L": [0.013, 11, 0.69]}, "line": [], "bar": [], "solid": []}
+[f] kneeling-squat 8.9s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.292, "rot": 0, "lost": [], "ej": 0}
+<f> kneeling-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-rear-glute-raise 15.9s  {"pop": 0, "amp": 0.407, "rot": 0, "lost": [], "ej": 0}
+<f> balance-trainer-rear-glute-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-banded-reverse-leg-raise 14.1s  {"pop": [0, 0.103, "root", 1], "amp": 0.22, "rot": 0, "lost": [], "ej": 0}
+<f> partner-banded-reverse-leg-raise {"arm": {"R": [0.002, 1, 0.31]}, "line": [], "bar": [], "solid": []}
+[f] box-drop 11.8s  {"pop": [0, 0.692, "foot.L", 0], "amp": 1.261, "rot": [0, 0.985, "upperarm01.L", 1], "lost": [], "ej": 0}
+<f> box-drop {"arm": {"R": [0.037, 17, 0.71], "L": [0.002, 7, 0.88]}, "line": [], "bar": [], "solid": []}
+[f] mini-band-standing-hip-extension 14.0s  {"pop": [0, 0.897, "lowerleg01.R", 0], "amp": 0.321, "rot": [0, 0.897, "upperleg01.R", 0], "lost": [], "ej": 0}
+<f> mini-band-standing-hip-extension {"arm": {"L": [0.226, 33, 0.8]}, "line": [], "bar": [], "solid": []}
+[f] straight-leg-kickback 18.6s  {"pop": 0, "amp": 0.377, "rot": 0, "lost": [], "ej": 0}
+<f> straight-leg-kickback {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-glute-bridge 6.5s  {"pop": [0, 0.103, "foot.L", 0], "amp": 0.345, "rot": 0, "lost": [], "ej": 0}
+<f> suspension-glute-bridge {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] smith-machine-glute-bridge 5.8s  {"pop": [0, 0.103, "toe1-1.L", 0], "amp": 0.298, "rot": 0, "lost": [], "ej": 0}
+<f> smith-machine-glute-bridge {"arm": {}, "line": [], "bar": [], "solid": [[27, 22, 0.15, "smith", "spine01"], [18, 15, 0.2, "smith", "neck01"]]}
+done 27 in 405s
