@@ -1,0 +1,28 @@
+[m] kettlebell-halo 6.5s  {"pop": [1, 0.675, "root", 1], "amp": 0.448, "rot": [8, 0.753, "wrist.L", 70], "lost": [], "ej": 0}
+[m] kettlebell-overhead-press 4.5s  {"pop": [1, 0.933, "root", 1], "amp": 0.735, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] handstand-push-up 2.8s  {"pop": 0, "amp": 0.251, "rot": 0, "lost": [], "ej": 0}
+[m] lean-away-lateral-raise 4.1s  {"pop": 0, "amp": 0.952, "rot": 0, "lost": [], "ej": 0}
+[m] band-face-pull 10.6s  {"pop": [1, 0.996, "root", 1], "amp": 0.404, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] cable-y-raise 6.9s  {"pop": [0, 0.25, "foot.L", 0], "amp": 1.183, "rot": 0, "lost": [], "ej": 0}
+[m] trap-bar-shrug 2.1s  {"pop": [5, 0.017, "lowerarm01.L", 9], "amp": 0.08, "rot": [1, 0.017, "lowerarm02.L", 2], "lost": [], "ej": 0}
+[m] overhead-carry 5.8s  {"pop": 0, "amp": 0.38, "rot": [0, 0.479, "upperleg01.R", 1], "lost": [], "ej": 0}
+[m] windmill 4.7s  {"pop": [0, 0.067, "toe1-1.L", 0], "amp": 0.673, "rot": 0, "lost": [], "ej": 0}
+[m] kettlebell-windmill 6.8s  {"pop": [0, 0.067, "toe1-1.L", 0], "amp": 0.673, "rot": 0, "lost": [], "ej": 0}
+[m] dowel-windmill 4.7s  {"pop": [0, 0.067, "toe1-1.L", 0], "amp": 0.673, "rot": 0, "lost": [], "ej": 0}
+[m] suspension-hip-drop 4.2s  {"pop": 0, "amp": 0.162, "rot": 0, "lost": [], "ej": [20, 0.75, "_seg:strap", "cr11_8", 24]}
+[m] suspension-leg-raise 4.3s  {"pop": 0, "amp": 1.236, "rot": 0, "lost": [], "ej": 0}
+[m] leg-raises-with-stability-ball 3.7s  {"pop": [0, 0.146, "wrist.R", 0], "amp": 1.176, "rot": 0, "lost": [], "ej": 0}
+[m] mini-band-leg-raise 8.7s  {"pop": [0, 0.067, "finger3-3.R", 0], "amp": 1.196, "rot": 0, "lost": [], "ej": [1, 0.038, "_seg:band", "mb1_19", 27]}
+[m] vertical-leg-raise 2.4s  {"pop": [1, 0.983, "root", 1], "amp": 1.309, "rot": [1, 0.854, "foot.L", 10], "lost": [], "ej": 0}
+[m] hanging-oblique-knee-raise 2.7s  {"pop": [0, 0.146, "wrist.L", 0], "amp": 1.239, "rot": 0, "lost": [], "ej": 0}
+[m] hip-lift-march 3.5s  {"pop": [0, 0.067, "foot.L", 0], "amp": 0.777, "rot": [2, 0.565, "upperleg01.L", 9], "lost": [], "ej": 0}
+[m] hanging-windshield-wiper 13.2s  {"pop": [0, 0.716, "wrist.R", 1], "amp": 0.588, "rot": 0, "lost": [], "ej": 0}
+[m] suspension-pike 7.6s  {"pop": 0, "amp": 0.484, "rot": [2, 0.5, "wrist.L", 2], "lost": [], "ej": 0}
+[m] stability-ball-pike 6.1s  {"pop": [0, 0.038, "finger3-3.R", 0], "amp": 0.416, "rot": [2, 0.565, "wrist.L", 2], "lost": [], "ej": 0}
+[m] balance-trainer-bird-dog 4.6s  {"pop": 0, "amp": 0.838, "rot": [6, 0.933, "upperleg01.L", 11], "lost": [], "ej": 0}
+[m] high-plank-arm-reach 8.9s  {"pop": [0, 0.435, "finger3-3.L", 0], "amp": 0.925, "rot": 0, "lost": [], "ej": 0}
+[m] balance-trainer-up-and-down-plank 4.6s  {"pop": [0, 0.629, "foot.L", 0], "amp": 0.32, "rot": [0, 0.996, "head", 0], "lost": [], "ej": 0}
+[m] balance-trainer-walk-out-plank 29.5s  {"pop": [4, 0.052, "head", 6], "amp": 0.546, "rot": [1, 0.052, "root", 1], "lost": [], "ej": 0}
+[m] balance-trainer-star-plank-knee-to-elbow 2.4s  {"pop": 0, "amp": 0.889, "rot": 0, "lost": [], "ej": 0}
+[m] balance-trainer-traveling-dome-plank 33.2s  {"pop": [6, 0.542, "lowerarm01.L", 126], "amp": 0.289, "rot": [5, 0.042, "upperarm01.L", 10], "lost": [], "ej": 0}
+done 27 in 199s
