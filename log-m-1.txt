@@ -1,0 +1,57 @@
+[m] reverse-plank 11.1s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.294, "rot": 0, "lost": [], "ej": 0}
+<m> reverse-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] reverse-plank-on-elbows 2.8s  {"pop": [0, 0.629, "toe1-1.L", 0], "amp": 0.115, "rot": 0, "lost": [], "ej": 0}
+<m> reverse-plank-on-elbows {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-reverse-plank 12.7s  {"pop": [0, 0.691, "toe1-1.L", 0], "amp": 0.025, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-reverse-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] plank-body-saw 2.6s  {"pop": 0, "amp": 0.1, "rot": 0, "lost": [], "ej": 0}
+<m> plank-body-saw {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-bodysaw 6.4s  {"pop": 0, "amp": 0.219, "rot": 0, "lost": [], "ej": [11, 0.983, "_seg:strap", "cr01_4", 20]}
+<m> suspension-bodysaw {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] plank-hip-dip 2.2s  {"pop": [0, 0.983, "foot.L", 0], "amp": 0.189, "rot": 0, "lost": [], "ej": 0}
+<m> plank-hip-dip {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] stability-ball-plank 20.2s  {"pop": [0, 0.933, "wrist.R", 0], "amp": 0.019, "rot": [1, 0.962, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> stability-ball-plank {"arm": {}, "line": [], "bar": [], "solid": [[16, 7, 0.0, "stability_ball", "lowerleg01.L"], [16, 7, 0.0, "stability_ball", "lowerleg01.R"], [7, 2, 0.0, "stability_ball", "lowerleg02.L"], [7, 2, 0.0, "stability_ball", "lowerleg02.R"]]}
+[m] forward-stability-ball-plank 3.0s  {"pop": 0, "amp": 0.015, "rot": 0, "lost": [], "ej": 0}
+<m> forward-stability-ball-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] stability-ball-plank-on-balance-trainer 18.8s  {"pop": 0, "amp": 0.019, "rot": [1, 0.962, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> stability-ball-plank-on-balance-trainer {"arm": {}, "line": [], "bar": [], "solid": [[15, 7, 0.0, "stability_ball", "lowerleg01.L"], [15, 7, 0.0, "stability_ball", "lowerleg01.R"], [8, 2, 0.0, "stability_ball", "lowerleg02.L"], [8, 2, 0.0, "stability_ball", "lowerleg02.R"]]}
+[m] balance-trainer-leg-crossover-plank 39.7s  {"pop": [13, 0.017, "lowerleg01.R", 19], "amp": 0.431, "rot": [9, 0.371, "foot.R", 37], "lost": [], "ej": 0}
+<m> balance-trainer-leg-crossover-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] plank-with-dumbbell-pull-through 12.6s  {"pop": [0, 0.103, "finger3-3.L", 0], "amp": 0.472, "rot": [6, 0.103, "upperarm01.R", 25], "lost": [], "ej": 0}
+<m> plank-with-dumbbell-pull-through {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mini-band-plank-with-straight-leg-kickback 8.9s  {"pop": [23, 0.017, "toe1-1.R", 24], "amp": 0.599, "rot": [4, 0.371, "foot.R", 43], "lost": [], "ej": [18, 0.0, "_seg:band", "mb1_4", 20]}
+<m> mini-band-plank-with-straight-leg-kickback {"arm": {}, "line": [[46, 20, 0.15, "band"]], "bar": [], "solid": []}
+[m] balance-trainer-shoulder-tap-plank 15.4s  {"pop": [0, 0.854, "wrist.L", 0], "amp": 0.758, "rot": 0, "lost": [], "ej": 0}
+<m> balance-trainer-shoulder-tap-plank {"arm": {"R": [0.007, 9, 1.0, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-plank 2.8s  {"pop": 0, "amp": 0.015, "rot": 0, "lost": [], "ej": 0}
+<m> balance-trainer-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] elevated-plank 11.3s  {"pop": [0, 0.75, "wrist.R", 0], "amp": 0.03, "rot": 0, "lost": [], "ej": 0}
+<m> elevated-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] elevated-plank-with-slow-mountain-climber 51.9s  {"pop": [0, 0.933, "wrist.R", 0], "amp": 0.849, "rot": [1, 0.983, "foot.R", 9], "lost": [], "ej": 0}
+<m> elevated-plank-with-slow-mountain-climber {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-side-plank 13.7s  {"pop": [0, 0.962, "wrist.L", 0], "amp": 0.015, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-side-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] side-plank-with-knees-bent 8.4s  {"pop": 0, "amp": 0.174, "rot": 0, "lost": [], "ej": 0}
+<m> side-plank-with-knees-bent {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-side-plank-row 5.9s  {"pop": 0, "amp": 0.712, "rot": 0, "lost": [], "ej": 0}
+<m> band-side-plank-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-plank-row 12.8s  {"pop": [0, 0.038, "finger3-3.L", 0], "amp": 0.379, "rot": [1, 0.371, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> band-plank-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] plank-surrender 9.2s  {"pop": 0, "amp": 0.18, "rot": 0, "lost": [], "ej": 0}
+<m> plank-surrender {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] plank-jack-on-elbows 3.4s  {"pop": [0, 0.017, "root", 1], "amp": 0.415, "rot": [0, 0.017, "upperarm01.L", 0], "lost": [], "ej": 0}
+<m> plank-jack-on-elbows {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] quadruped-plank-with-leg-extensions 7.7s  {"pop": [0, 0.038, "finger3-3.L", 0], "amp": 0.61, "rot": 0, "lost": [], "ej": 0}
+<m> quadruped-plank-with-leg-extensions {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mini-band-around-the-world-plank 4.1s  {"pop": [12, 0.017, "toe1-1.R", 24], "amp": 0.48, "rot": [4, 0.017, "foot.R", 4], "lost": [], "ej": 0}
+<m> mini-band-around-the-world-plank {"arm": {}, "line": [[80, 24, 0.63, "band"]], "bar": [], "solid": []}
+[m] balance-trainer-side-star-plank 3.3s  {"pop": 0, "amp": 0.478, "rot": 0, "lost": [], "ej": 0}
+<m> balance-trainer-side-star-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] extended-plank 9.3s  {"pop": 0, "amp": 0.015, "rot": 0, "lost": [], "ej": 0}
+<m> extended-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-plank 14.2s  {"pop": [0, 0.435, "wrist.L", 0], "amp": 0.038, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] partner-plank-and-reach 13.9s  {"pop": [0, 0.067, "wrist.L", 0], "amp": 0.65, "rot": [0, 0.371, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> partner-plank-and-reach {"arm": {}, "line": [], "bar": [], "solid": []}
+done 28 in 328s
