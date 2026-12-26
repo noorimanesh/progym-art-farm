@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:86mm"
+ ],
+ "grip_mm": 86.0,
+ "feet": {
+  "L": {
+   "slide": 6.938893903907228e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 6.938893903907228e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "feba2cc6319ee339",
+ "view": [
+  -40.0,
+  8.0
+ ],
+ "key": "pallof-press-and-twist",
+ "name_en": "Pallof Press and Twist",
+ "template": "pallof_press",
+ "gender": "m",
+ "seconds": 151.6,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 94780,
+ "frames": 48,
+ "unique": 25
+}

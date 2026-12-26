@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:64mm"
+ ],
+ "grip_mm": 64.2,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.84,
+ "thumb": "0.56@0.57",
+ "pose_hash": "e0a7b41459afbb13",
+ "bar_moved_mm": 3.5,
+ "view": [
+  -78.0,
+  8.0
+ ],
+ "key": "ez-bar-pjr-pull-over",
+ "name_en": "EZ Bar PJR Pull Over",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 445.1,
+ "pose_seconds": 7.5,
+ "quality": 27,
+ "bytes": 131843,
+ "frames": 67,
+ "unique": 67
+}

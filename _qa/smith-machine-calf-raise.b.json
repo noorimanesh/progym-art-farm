@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.2566871346510768e-13,
+   "gap_min": -9.652052938938144,
+   "gap_max": 1.7841561436653108
+  },
+  "R": {
+   "slide": 1.2566871346510768e-13,
+   "gap_min": -9.652052938938144,
+   "gap_max": 1.7841561436653108
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 62.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "11aa55b4732ec2d0",
+ "view": [
+  150.0,
+  22.0
+ ],
+ "key": "smith-machine-calf-raise",
+ "name_en": "Smith Machine Calf Raise",
+ "template": "calf_raise",
+ "gender": "m",
+ "seconds": 194.9,
+ "pose_seconds": 5.4,
+ "quality": 27,
+ "bytes": 101783,
+ "frames": 48,
+ "unique": 25
+}
