@@ -1,0 +1,55 @@
+[m] mini-band-glute-bridge 5.8s  {"pop": [0, 0.067, "toe1-1.L", 0], "amp": 0.321, "rot": 0, "lost": [], "ej": [11, 0.691, "_seg:band", "mb1_12", 31], "far": {}}
+<m> mini-band-glute-bridge {"arm": {}, "line": [[120, 21, 0.63, "band"]], "bar": [], "solid": []}
+[m] balance-trainer-balance-bar-hip-thruster 5.0s  {"pop": [3, 0.038, "lowerarm01.L", 9], "amp": 0.245, "rot": [1, 0.038, "lowerarm02.L", 1], "lost": [], "ej": 0, "far": {}}
+<m> balance-trainer-balance-bar-hip-thruster {"arm": {}, "line": [], "bar": [], "solid": [[8, 10, 0.85, "bosu", "spine01"]]}
+[m] balance-trainer-single-leg-hip-thruster 12.9s  {"pop": [3, 0.196, "lowerarm01.L", 7], "amp": 0.289, "rot": [1, 0.196, "upperarm01.L", 2], "lost": [], "ej": 0, "far": {}}
+<m> balance-trainer-single-leg-hip-thruster {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] hip-hinge 7.1s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.575, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> hip-hinge {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dowel-good-morning 10.5s  {"pop": [0, 0.196, "toe1-1.L", 0], "amp": 0.664, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> dowel-good-morning {"arm": {"L": [0.002, 2, 0.0, "lowerarm01.L", "spine02"], "R": [0.002, 2, 0.0, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-good-morning 3.7s  {"pop": [0, 0.629, "toe1-1.L", 0], "amp": 0.712, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-good-morning {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-good-morning 3.0s  {"pop": 0, "amp": 0.707, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> kettlebell-good-morning {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-romanian-deadlift 4.0s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.673, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> band-romanian-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] medicine-ball-romanian-deadlift 3.0s  {"pop": [0, 0.983, "foot.L", 0], "amp": 0.671, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> medicine-ball-romanian-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] medicine-ball-single-leg-romanian-deadlift 4.8s  {"pop": [0, 0.371, "foot.R", 0], "amp": 1.023, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> medicine-ball-single-leg-romanian-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] landmine-romanian-deadlift 3.0s  {"pop": 0, "amp": 0.67, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> landmine-romanian-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] landmine-single-leg-romanian-deadlift 4.3s  {"pop": [0, 0.038, "foot.R", 0], "amp": 1.017, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> landmine-single-leg-romanian-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] elevated-platform-barbell-romanian-deadlift 5.2s  {"pop": 0, "amp": 0.673, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> elevated-platform-barbell-romanian-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-stiff-leg-deadlift 4.1s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.691, "rot": [1, 0.962, "wrist.L", 2], "lost": [], "ej": 0, "far": {}}
+<m> smith-machine-stiff-leg-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] single-arm-kettlebell-deadlift 4.9s  {"pop": [0, 0.017, "foot.L", 0], "amp": 0.827, "rot": [1, 0.017, "upperarm01.R", 2], "lost": [], "ej": 0, "far": {}}
+<m> single-arm-kettlebell-deadlift {"arm": {"R": [0.02, 33, 0.0, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] deadlift-to-calf-raise 15.3s  {"pop": [1, 0.512, "lowerleg01.L", 1], "amp": 0.794, "rot": [0, 0.512, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> deadlift-to-calf-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-romanian-deadlift-to-calf-raise 11.1s  {"pop": [1, 0.841, "root", 1], "amp": 0.675, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-romanian-deadlift-to-calf-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-romanian-deadlift-to-shrug 9.3s  {"pop": [1, 0.976, "root", 1], "amp": 0.666, "rot": [0, 0.976, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-romanian-deadlift-to-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-romanian-deadlift-to-high-pull 10.3s  {"pop": [1, 0.939, "root", 1], "amp": 0.666, "rot": [0, 0.939, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-romanian-deadlift-to-high-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-romanian-deadlift-to-bent-over-row 10.2s  {"pop": [0, 0.302, "lowerleg01.L", 0], "amp": 0.664, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-romanian-deadlift-to-bent-over-row {"arm": {}, "line": [], "bar": [], "solid": [[8, 3, 0.55, "dumbbell", "spine02"]]}
+[m] romanian-deadlift-to-bent-over-row 14.0s  {"pop": [1, 0.535, "root", 1], "amp": 0.663, "rot": [0, 0.535, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> romanian-deadlift-to-bent-over-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] romanian-deadlift-to-shrug 12.7s  {"pop": [1, 0.927, "root", 1], "amp": 0.659, "rot": [0, 0.927, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> romanian-deadlift-to-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] romanian-deadlift-to-high-pull 13.3s  {"pop": [1, 0.793, "root", 1], "amp": 0.659, "rot": [0, 0.561, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> romanian-deadlift-to-high-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] bodyweight-kneeling-banded-deadlift 4.7s  {"pop": 0, "amp": 0.539, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> bodyweight-kneeling-banded-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] alternating-single-arm-kettlebell-swing 9.5s  {"pop": [0, 0.05, "foot.L", 0], "amp": 1.203, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> alternating-single-arm-kettlebell-swing {"arm": {"R": [0.004, 2, 0.25, "lowerarm01.R", "upperleg02.R"], "L": [0.004, 5, 0.75, "lowerarm01.L", "upperleg02.L"]}, "line": [], "bar": [], "solid": []}
+[m] cable-row-with-squat 3.7s  {"pop": [1, 0.996, "root", 1], "amp": 0.542, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {"handL": [34, 0.0], "handR": [34, 0.017]}}
+<m> cable-row-with-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] standing-band-hamstring-curl 8.5s  {"pop": [0, 0.691, "lowerleg01.R", 0], "amp": 0.614, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> standing-band-hamstring-curl {"arm": {}, "line": [[220, 32, 0.96, "band"]], "bar": [], "solid": []}
+done 27 in 204s
