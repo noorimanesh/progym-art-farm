@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.5515838457795457e-13,
+   "gap_min": 1.6134895682334898,
+   "gap_max": 1.6134895682334898
+  },
+  "R": {
+   "slide": 1.5515838457795457e-13,
+   "gap_min": 1.6134895682334898,
+   "gap_max": 1.6134895682334898
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "1a0f386ef61afe22",
+ "view": [
+  62.0,
+  8.0
+ ],
+ "key": "heel-elevated-goblet-squat",
+ "name_en": "Heel-Elevated Goblet Squat",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 148.5,
+ "pose_seconds": 3.1,
+ "quality": 27,
+ "bytes": 86536,
+ "frames": 48,
+ "unique": 25
+}
