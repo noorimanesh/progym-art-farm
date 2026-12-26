@@ -208,7 +208,7 @@ finger-curl,Finger Curl,x54,"barbell ; standing ; supinated, shoulder-width","{"
 recumbent-bike,Recumbent Bike,x54,recumbent_bike ; machine seat (reclined with backrest) ; seated ; hands on side handles,{},cycle,even,"80,8",,0.0,quads;glutes;calves,,wrong_implement,high
 battle-ropes,Battle Ropes,battle_ropes,battle_rope ; standing ; neutral,"{""attach"": ""rope"", ""grip"": ""neutral""}",cycle,even,,,0.25,front_delts;side_delts;abs,upper_back;forearms,ok,high
 butt-kicks,Butt Kicks,high_knees,standing,{},rep,even,,,end,quads;glutes;calves,hamstrings,ok,medium
-star-jump,Star Jump,jumping_jack,standing,{},rep,even,,,end,quads;calves;side_delts,front_delts;glutes,wrong_motion,high
+star-jump,Star Jump,x54,standing,{},cycle,even,"10,8",,.5,quads;calves;side_delts,front_delts;glutes,wrong_motion,high
 one-arm-kettlebell-swing,One-Arm Kettlebell Swing,kb_swing,"kettlebell single ; standing ; pronated, one hand","{""freeze"": ""L"", ""grip"": ""pro""}",rep,con,,,end,quads;glutes;upper_back,hamstrings;abs;front_delts;lower_back,ok,high
 kettlebell-figure-8,Kettlebell Figure 8,x54,kettlebell single ; bent_over_hinge ; one hand at a time,{},cycle,con,"30,10",,0.3,quads;glutes;upper_back,abs;hamstrings;forearms,wrong_exercise,high
 barbell-clean-and-press,Barbell Clean and Press,olympic,"barbell ; standing ; pronated, just outside shoulder","{""catch"": ""power"", ""grip"": ""pro"", ""implement"": ""barbell"", ""lift"": ""clean"", ""start"": ""floor"", ""then"": ""press"", ""slow"": 1.7}",rep,con,,,end,quads;glutes;upper_back,front_delts;triceps,wrong_motion,high
@@ -395,7 +395,7 @@ smith-machine-split-squat,Smith Machine Split Squat,split_squat,smith ; split_st
 cossack-squat,Cossack Squat,cossack_squat,standing (very wide stance),{},rep,ecc,,,end,quads;adductors,glutes;hamstrings,wrong_motion,high
 bodyweight-lunge,Bodyweight Lunge,forward_lunge,standing,{},rep,ecc,,,end,quads;glutes,hamstrings;calves;adductors,ok,high
 broad-jump,Broad Jump,broad_jump,standing,{},rep,even,,,end,quads;glutes,hamstrings;calves,wrong_motion,medium
-tuck-jump,Tuck Jump,tuck_jump,standing,{},rep,even,,,end,quads,glutes;calves;abs,stiff,medium
+tuck-jump,Tuck Jump,x54,standing,{},cycle,even,"70,8",,.5,quads,glutes;calves;abs,stiff,medium
 copenhagen-plank,Copenhagen Plank,x54,bench ; floor + bench ; side_plank,{},rep,even,"20,10",,end,adductors,obliques;abs;abductors,wrong_exercise,high
 suspension-pistol-squat,Suspension Pistol Squat,pistol_squat,suspension straps trx ; standing (single leg) ; neutral,"{""grip"": ""neutral""}",rep,ecc,,,end,quads;glutes,hamstrings;abs;calves,ok,high
 smith-machine-reverse-lunge,Smith Machine Reverse Lunge,x54,smith ; standing to lunge ; pronated,{},rep,ecc,"50,8",,end,quads;glutes,hamstrings;adductors,wrong_implement,high
@@ -411,7 +411,7 @@ kettlebell-sumo-deadlift,Kettlebell Sumo Deadlift,x54,kettlebell single ; standi
 45-degree-glute-hyperextension,45-Degree Glute Hyperextension,back_extension,hyperextension_45 ; hyperextension pad ; prone (45° bench) ; none (arms crossed),{},rep,con,,,end,glutes,hamstrings;lower_back,ok,high
 deficit-reverse-lunge,Deficit Reverse Lunge,x54,dumbbell pair ; step ; step ; standing to lunge ; neutral,"{""grip"": ""neutral""}",rep,ecc,"78,8",,end,glutes;quads,hamstrings;adductors,wrong_implement,high
 seated-dumbbell-calf-raise,Seated Dumbbell Calf Raise,seated_calf_raise,dumbbell pair ; step ; flat bench ; seated ; neutral (dumbbells upright on knees),"{""grip"": ""neutral""}",rep,con,,,end,calves,,ok,high
-pogo-hops,Pogo Hops,lateral_hop,standing,{},rep,even,"90,8",,end,calves,quads,ok,high
+pogo-hops,Pogo Hops,x54,standing,{},cycle,even,"75,8",,.17,calves,quads,ok,high
 thread-the-needle,Thread the Needle,cat_cow,mat ; quadruped,{},rep,even,,,end,upper_back,rear_delts;obliques,wrong_motion,medium
 couch-stretch,Couch Stretch,x54,wall or sofa ; half_kneeling,{},rep,even,"75,8",,end,quads,abs,wrong_support,high
 frog-stretch,Frog Stretch,butterfly_stretch,mat ; quadruped (forearms),{},rep,even,"55,30",,end,adductors,glutes,wrong_position,high
@@ -461,7 +461,7 @@ stability-ball-pike,Stability Ball Pike,pike,stability ball ; floor (hands) + ba
 balance-trainer-bird-dog,Balance Trainer Bird Dog,x54,bosu (dome up) ; bosu ; quadruped,{},rep,even,"70,10",,end,abs;lower_back,glutes;rear_delts,wrong_implement,high
 high-plank-arm-reach,High Plank Arm Reach,plank,mat ; plank_hands,{},rep,even,,,end,abs,front_delts;obliques,wrong_motion,medium
 balance-trainer-up-and-down-plank,Balance Trainer Up and Down Plank,x54,bosu (dome down) ; bosu (flat side) ; plank_elbows to plank_hands ; neutral (edges),"{""grip"": ""neutral""}",rep,even,"65,12",,end,abs;triceps,front_delts;mid_chest,wrong_implement,high
-balance-trainer-walk-out-plank,Balance Trainer Walk Out Plank,walkout,bosu (dome down) ; bosu (flat side) ; bent_over_hinge to plank_hands ; neutral (edges),"{""grip"": ""neutral""}",rep,even,,,end,abs,front_delts;triceps;hamstrings,wrong_implement,high
+balance-trainer-walk-out-plank,Balance Trainer Walk Out Plank,walkout,bosu (dome down) ; bosu (flat side) ; bent_over_hinge to plank_hands ; neutral (edges),"{""slow"": 1.7}",rep,even,,,end,abs,front_delts;triceps;hamstrings,wrong_implement,high
 balance-trainer-star-plank-knee-to-elbow,Balance Trainer Star Plank Knee to Elbow,x54,bosu (dome down) ; bosu (flat side) ; side_plank,{},rep,even,"25,10",,end,obliques,abductors;side_delts,wrong_exercise,high
 balance-trainer-traveling-dome-plank,Balance Trainer Traveling Dome Plank,x54,bosu (dome up) ; bosu + floor ; plank_hands,{},cycle,even,"20,14",,0.75,abs,front_delts;triceps,wrong_position,high
 reverse-plank,Reverse Plank,reverse_plank,mat ; reverse plank,{},hold,even,,,end,glutes;hamstrings,lower_back;triceps;rear_delts,ok,high

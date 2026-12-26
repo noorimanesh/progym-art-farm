@@ -341,7 +341,7 @@ class Rig:
                     if fing is not None:
                         Fh = self._wrist(Fh, fa_guess, key, sd, A.get("wrist_to", 60.0))
                     Rh = Fh @ hr["F"].T
-                    Wt = target - (Rh @ hr[key] if key != "wrist" else 0)
+                    Wt = target - (Rh @ hr[key] if key != "wrist" else 0) - (Rh @ (hr["palm"] - hr["grip"]) * A["flat"] if "flat" in A else 0)     # flat: a fist that opens to a palm
                     E, Wc, err = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
                     fa_new = unit(Wc - E)
                     off = float(fa_new @ fa_guess)

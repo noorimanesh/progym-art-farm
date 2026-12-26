@@ -208,8 +208,11 @@ def _seq_arms(c, kv, dbs=False):
             air = sh + unit(D[c.r.bi("spine01")] @ v) * c.Lh * 0.96
             pt = np.asarray(kv["p" + sd], float)
             m = float(kv["m" + sd])
-            if kv["palm"] > 0.5 and m > 0.98:
+            q = min(1.0, max(0.0, float(kv["palm"])))
+            if q > 0.995 and m > 0.98:
                 return dict(palm=pt, thumb=np.array([-s, 0.15, 0]), fing=Y, pole=np.array([s * 0.25, -1, 0.25]), curl=0.05)
+            if q > 0.005 and m > 0.98:                       # the fist opens and lies down on the surface
+                return dict(grip=pt, flat=q, thumb=np.array([-s, 0.15 * q, 1e-3]), fing=unit(unit(pt - sh) * (1 - q) + Y * q), pole=unit(np.array([s * 0.4, -1, 0.2]) * (1 - q) + np.array([s * 0.25, -1, 0.25]) * q), curl=0.9 - 0.85 * q)
             p = air * (1 - m) + pt * m
             d = p - sh
             p = sh + unit(d) * min(np.linalg.norm(d), c.Lh * 0.97)
@@ -268,7 +271,7 @@ def _bt_burpee(c, t, L, row, push):
           (min(0.9, t_in + 0.2), lift), (1.0, stand)]
     K = _mirror_u(_seq_defaults(K, c))
     kv = _interp(K, t)
-    held = kv["palm"] < 0.5 and not (kv["mL"] > 0.98 and t > 0.2 and t < t_in + 0.06)
+    held = kv["palm"] < 0.005 and not (kv["mL"] > 0.98 and t > 0.2 and t < t_in + 0.06)
     if held:
         eq = [H("bosu_dn", "C", "bar", eid="bt")]
     else:
@@ -315,8 +318,8 @@ def devil_press(c, t, L, row):
     top = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.98, py=0.0, pitch=2, uL=(0.12, 0.05, 1.0), uR=(0.12, 0.05, 1.0),
                mL=0.0, mR=0.0, el=6)
     down = dict(drive, pz=c.pz * 0.90, py=-0.07, pitch=30, neck=-10, uL=(0.12, 0.95, 0.05), uR=(0.12, 0.95, 0.05), el=22, hL=0, hR=0)       # the bells come down in front
-    K = [(0.0, plank), (0.11, bottom), (0.22, plank), (0.29, mid), (0.36, squat), (0.50, swing), (0.63, drive), (0.72, top), (0.76, top), (0.84, down),
-         (0.92, squat), (0.96, mid), (1.0, plank)]
+    K = [(0.0, plank), (0.11, bottom), (0.22, plank), (0.29, mid), (0.36, squat), (0.50, swing), (0.63, drive), (0.72, top), (0.75, top), (0.82, down),
+         (0.89, squat), (0.945, mid), (1.0, plank)]
     K = _mirror_u(_seq_defaults(K, c))
     kv = _interp(K, t)
     fr = keyed_stand(c, kv, arms=_seq_arms(c, kv, dbs=True), equip=[H("dumbbell", "L"), H("dumbbell", "R"),

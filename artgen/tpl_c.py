@@ -877,7 +877,7 @@ def dead_bug(c, t, L, row, prev):
 
 
 # ================================================================== balance trainer (dome down) under the hands
-def _pike_hands_up(c, hand_y, hz, feet_y, heel, guess):
+def _pike_hands_up(c, hand_y, hz, feet_y, heel, guess, straight=0.99):
     """Pitch and pelvis with straight legs (ankles at feet_y on the floor)
     and straight arms to palms at (hand_y, hz): for each pitch the hip joint
     lies where a leg-length circle around the ankle meets an arm-length
@@ -887,7 +887,7 @@ def _pike_hands_up(c, hand_y, hz, feet_y, heel, guess):
     sh_r = c.r.joint("upperarm01.R")
     hj_r = c.r.joint("upperleg01.R")
     an_r = c.r.joint("foot.R")
-    leg = np.linalg.norm(hj_r - an_r) * 0.99
+    leg = np.linalg.norm(hj_r - an_r) * straight
     a_h = math.radians(heel)
     A = np.array([feet_y + c.ball_y * 0 - c.ball_y * math.cos(a_h) + c.ball_y, an_r[2] * math.cos(a_h) + c.ball_y * math.sin(a_h)])
     best = None
@@ -925,8 +925,8 @@ def walkout(c, t, L, row, prev):
     hz = 0.25
     hand_y = 0.0
     near, far = 0.78 * c.S, 1.27 * c.S
-    # three steps per foot, alternating (right, left, ...), one foot always down
-    nst = 3
+    # two steps per foot, alternating (right, left, ...), one foot always down
+    nst = 2
     fy, lift = {}, {}
     for sd, k0 in (("R", 0), ("L", 1)):
         off, lf = 0.0, 0.0
@@ -941,11 +941,12 @@ def walkout(c, t, L, row, prev):
         lift[sd] = lf
     feet_y = 0.5 * (fy["L"] + fy["R"])
     heel = 30 - 10 * t
-    pitch, pel = _pike_hands_up(c, hand_y, hz, feet_y + c.ball_y * 0, heel, 128 - 52 * _smooth(t))
+    pitch, pel = _pike_hands_up(c, hand_y, hz, feet_y + c.ball_y * 0, heel, 128 - 52 * _smooth(t), 0.972)
     hw = 0.42
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * hw / 2, hand_y, hz + 0.004]), (-1, 0.2, 0),
                   (0.2, -0.3, 1.0), key="palm", curl=0.35, fing=(0, 1, 0))
-    legs = {sd: c.foot(SIDES[sd] * 0.1 * c.S, fy[sd] - c.ball_y, 0, heel, lift[sd]) for sd in "LR"}
+    back = {sd: (feet_y - fy[sd]) / c.S for sd in "LR"}                  # the foot further back is higher on its toes, the other one flatter
+    legs = {sd: c.foot(SIDES[sd] * 0.1 * c.S, fy[sd] - c.ball_y, 0, min(62.0, max(8.0, heel + 230.0 * back[sd] + 260.0 * lift[sd])), lift[sd]) for sd in "LR"}
     eq = [E("bosu", (0, hand_y, hz), R=fam.rx(180), eid="bosu", dyn=True), E("mat", (0, -0.6, 0), eid="mat")]
     return c.stand(legs, pz=pel[2], py=pel[1], pel=(pitch, 0, 0), arms=arms, balance=None, reach=False,
                    equip=eq, neck=(20, 0, 0), planted=["L", "R"])

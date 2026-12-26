@@ -810,3 +810,99 @@ def shin_box_hip(c, t, L, row):
             return dict(palm=flo * (1 - v) + top * v + X * s * 0.05 * math.sin(math.pi * v), thumb=unit(np.array([-s * (1 - v) * 0.9, 0.35 + 0.65 * v, 0.0])), pole=np.array([s * 0.5, -1.0, 0.1]), fing=unit(np.array([s * 0.7 * (1 - v), 0.55 * (1 - v), -v])), curl=0.06 + 0.25 * v)
         return f
     return c.stand(legs, pz=float(p[2]), px=float(p[0]), py=float(p[1]), pel=(pit, 0, 0), spine=(6 - 8 * k, 0, 0), neck=(-3, 0, 0), arms={"L": hand("L"), "R": hand("R")}, balance=None, reach=False, planted=(), equip=[MAT(0.0)])
+
+
+# ================================================================== tuck jump
+@x("tuck-jump")
+def tuck_jump(c, t, L, row):
+    """From a quick half squat with the arms back: a jump as high as possible, the knees come up to the chest and the hands to the
+    shins, the legs reach down again and land softly in the next half squat (cycle)."""
+    t = t % 1.0
+    S, w, T0, T1 = c.S, c.hw * 0.72, 0.30, 0.70
+    rise = c.ankle_rise(46.0) * 0.9
+    pz = _pch(t, [(0.0, 0.72 * c.pz), (T0, 0.975 * c.pz + rise), (0.5, 0.985 * c.pz + rise + 0.33 * S), (T1, 0.955 * c.pz + 0.5 * rise), (1.0, 0.72 * c.pz)])
+    lean = _pch(t, [(0.0, 34.0), (T0, 5.0), (0.5, 14.0), (T1, 8.0), (1.0, 34.0)])
+    heel = _pch(t, [(0.0, 0.0), (0.16, 6.0), (T0, 48.0), (T1, 26.0), (0.80, 2.0), (1.0, 0.0)])
+    air = T0 < t < T1
+    foot = lambda sd, h: c.foot(SIDES[sd] * w, 0.0, 8, h)
+    k = _pch(t, [(0.0, 0.0), (T0, 0.66), (0.5, 1.0), (T1, 0.60), (1.0, 0.0)])
+
+    def arm(sd):
+        ua = _turn((0.16, -0.62, -0.72), (0.16, 0.90, -0.16), min(1.0, 1.15 * k))
+        return arm_fk(tuple(ua), elbow=18 + 34 * k, thumb="up", curl=0.35, sides=sd)[sd]
+    fr = c.stand({sd: foot(sd, heel) for sd in "LR"}, pz=pz, py=-0.03 * S * (1 - k), pel=(lean, 0, 0), spine=(6 * k, 0, 0), neck=(-12 * (1 - k), 0, 0), arms={sd: arm(sd) for sd in "LR"}, balance=None, reach=False,
+                 planted=() if air else ("L", "R"))
+    if not air:
+        return fr
+    b0 = fr.build
+
+    def fk(sd):
+        def f(v):
+            th, kn = _pch(v, [(0.0, (4.0, 5.0)), (0.5, (106.0, 116.0)), (1.0, (12.0, 20.0))])
+            return _angles(None, SIDES[sd], float(th), float(kn), wide=0.10)
+        return f
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        for sd in "LR":
+            spec["leg"][sd] = fam.swing(c, D, Hp, foot(sd, 48.0), foot(sd, 26.0), sd, fk(sd), (t - T0) / (T1 - T0), 0.34, 0.34)
+        return spec, eq, ex
+    fr.build = build
+    return fr
+
+
+@x("star-jump")
+def star_jump(c, t, L, row):
+    """From a half squat with the hands down in front: a high jump that opens arms and legs to a star in the air, both close again and
+    the feet land under the hips in the next half squat (cycle)."""
+    t = t % 1.0
+    S, w, T0, T1 = c.S, c.hw * 0.72, 0.30, 0.70
+    rise = c.ankle_rise(46.0) * 0.9
+    pz = _pch(t, [(0.0, 0.70 * c.pz), (T0, 0.975 * c.pz + rise), (0.5, 0.985 * c.pz + rise + 0.27 * S), (T1, 0.955 * c.pz + 0.5 * rise), (1.0, 0.70 * c.pz)])
+    lean = _pch(t, [(0.0, 34.0), (T0, 4.0), (0.5, -2.0), (T1, 6.0), (1.0, 34.0)])
+    heel = _pch(t, [(0.0, 0.0), (0.16, 6.0), (T0, 48.0), (T1, 26.0), (0.80, 2.0), (1.0, 0.0)])
+    air = T0 < t < T1
+    foot = lambda sd, h: c.foot(SIDES[sd] * w, 0.0, 10, h)
+    k = _pch(t, [(0.0, 0.0), (0.18, 0.12), (T0, 0.48), (0.5, 1.0), (T1, 0.48), (0.86, 0.10), (1.0, 0.0)])
+
+    def arm(sd):
+        lo, side, hi = (0.05, 0.55, -0.85), (0.95, 0.18, -0.25), (0.78, 0.02, 0.66)
+        ua = _turn(lo, side, k / 0.5) if k < 0.5 else _turn(side, hi, (k - 0.5) / 0.5)
+        return arm_fk(tuple(ua), elbow=22 - 14 * k, thumb="up", curl=0.12, sides=sd)[sd]
+    fr = c.stand({sd: foot(sd, heel) for sd in "LR"}, pz=pz, py=-0.035 * S * (1 - k), pel=(lean, 0, 0), neck=(-14 * (1 - k), 0, 0), arms={sd: arm(sd) for sd in "LR"}, balance=None, reach=False,
+                 planted=() if air else ("L", "R"))
+    if not air:
+        return fr
+    b0 = fr.build
+
+    def fk(sd):
+        def f(v):
+            a, kn = _pch(v, [(0.0, (5.0, 5.0)), (0.5, (36.0, 6.0)), (1.0, (6.0, 16.0))])
+            a = math.radians(float(a))
+            return dict(thigh=np.array([SIDES[sd] * math.sin(a), 0.03, -math.cos(a)]), knee=float(kn), kbend=np.array([0.0, -1.0, 0.0]), fdir=unit(np.array([SIDES[sd] * 0.35, 0.70, -0.75])))
+        return f
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        for sd in "LR":
+            spec["leg"][sd] = fam.swing(c, D, Hp, foot(sd, 48.0), foot(sd, 26.0), sd, fk(sd), (t - T0) / (T1 - T0), 0.34, 0.34)
+        return spec, eq, ex
+    fr.build = build
+    return fr
+
+
+@x("pogo-hops")
+def pogo(c, t, L, row):
+    """Quick hops on the balls of the feet with nearly straight knees: the ankles do the work and the heels never touch the floor
+    (three hops per clip, cycle)."""
+    h = (t % 1.0) * 3.0 % 1.0
+    S, w, T0, T1 = c.S, c.hw * 0.62, 0.24, 0.80
+    f = min(1.0, max(0.0, (h - T0) / (T1 - T0)))
+    fly = 0.105 * S * 4 * f * (1 - f)
+    heel = _pch(h, [(0.0, 17.0), (T0, 48.0), (0.52, 40.0), (T1, 32.0), (1.0, 17.0)])
+    kn = _pch(h, [(0.0, 0.962), (T0, 0.985), (0.52, 0.982), (T1, 0.982), (1.0, 0.962)])
+    a = 0.5 - 0.5 * math.cos(2 * math.pi * h)
+    arms = arm_fk((0.20, 0.10 + 0.12 * a, -0.95), elbow=74 + 10 * a, thumb="up", curl=0.5)
+    return c.stand({sd: c.foot(SIDES[sd] * w, 0.0, 6, heel, fly) for sd in "LR"}, pz=c.pz * kn + c.ankle_rise(heel) + fly, py=0.055 * S, pel=(4, 0, 0), arms=arms, balance=None, reach=False, planted=() if T0 < h < T1 else ("L", "R"))
