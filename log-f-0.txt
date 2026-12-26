@@ -1,0 +1,55 @@
+[f] medicine-ball-russian-twist 5.3s  {"pop": 0, "amp": 0.486, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> medicine-ball-russian-twist {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] stability-ball-russian-twist 4.5s  {"pop": 0, "amp": 0.876, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> stability-ball-russian-twist {"arm": {}, "line": [], "bar": [], "solid": [[19, 14, 0.15, "stability_ball", "spine01"]]}
+[f] cable-russian-twist 6.2s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.434, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> cable-russian-twist {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-russian-twist 28.9s  {"pop": [0, 0.732, "foot.L", 0], "amp": 0.938, "rot": 0, "lost": [["medball", "mb", 0.5], ["medball", "p_mb", 0.5]], "ej": 0, "far": {}}
+<f> partner-russian-twist {"arm": {"L": [0.004, 10, 0.39, "lowerarm01.L", "upperleg02.L"], "R": [0.009, 13, 0.15, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[f] partner-medicine-ball-full-twist 17.2s  {"pop": [0, 0.731, "toe1-1.L", 0], "amp": 1.04, "rot": 0, "lost": [["medball", "mb", 0.49], ["medball", "p_mb", 0.51]], "ej": [12, 0.507, "medball", "mb", 28], "far": {"handR": [94, 0.0], "handL": [94, 0.507]}}
+<f> partner-medicine-ball-full-twist {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] balance-trainer-russian-twist 3.0s  {"pop": [0, 0.996, "lowerleg01.R", 0], "amp": 0.531, "rot": [0, 0.5, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> balance-trainer-russian-twist {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] decline-russian-twist 3.5s  {"pop": [0, 0.983, "root", 1], "amp": 0.49, "rot": [0, 0.017, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> decline-russian-twist {"arm": {}, "line": [], "bar": [], "solid": [[7, 2, 0.0, "bench", "lowerleg01.L"], [7, 2, 0.96, "bench", "lowerleg01.R"]]}
+[f] band-standing-ab-twist 4.1s  {"pop": [0, 0.933, "foot.R", 0], "amp": 0.572, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> band-standing-ab-twist {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] standing-cable-core-twist 3.9s  {"pop": [0, 0.933, "foot.R", 0], "amp": 0.545, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> standing-cable-core-twist {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] stability-ball-abdominal-twist 3.1s  {"pop": 0, "amp": 0.404, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> stability-ball-abdominal-twist {"arm": {}, "line": [], "bar": [], "solid": [[18, 4, 0.9, "stability_ball", "lowerleg01.L"], [18, 4, 0.1, "stability_ball", "lowerleg01.R"], [15, 5, 0.0, "stability_ball", "upperleg01.L"], [15, 4, 0.0, "stability_ball", "upperleg01.R"], [10, 1, 0.15, "stability_ball", "lowerleg02.L"], [10, 1, 0.15, "stability_ball", "lowerleg02.R"], [8, 3, 1.0, "stability_ball", "upperleg02.L"], [8, 3, 0.0, "stability_ball", "upperleg02.R"]]}
+[f] stability-ball-seated-twist 3.1s  {"pop": 0, "amp": 0.507, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> stability-ball-seated-twist {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] torture-twist 4.5s  {"pop": [1, 0.983, "root", 1], "amp": 1.381, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> torture-twist {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] weighted-torture-twist 22.2s  {"pop": [1, 0.933, "root", 1], "amp": 1.381, "rot": [6, 0.5, "foot.L", 67], "lost": [], "ej": 0, "far": {}}
+<f> weighted-torture-twist {"arm": {}, "line": [], "bar": [], "solid": [[9, 5, 0.0, "medball", "lowerleg01.L"], [9, 5, 1.0, "medball", "lowerleg01.R"]]}
+[f] pallof-press-walk-out 5.2s  {"pop": [0, 0.983, "toe1-1.L", 0], "amp": 0.401, "rot": [4, 0.5, "upperleg01.R", 11], "lost": [], "ej": 0, "far": {}}
+<f> pallof-press-walk-out {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] supine-pallof-press 7.2s  {"pop": [6, 0.962, "lowerarm01.R", 14], "amp": 0.318, "rot": [1, 0.962, "upperarm01.R", 3], "lost": [], "ej": 0, "far": {}}
+<f> supine-pallof-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] full-kneeling-pallof-press 5.5s  {"pop": [2, 0.962, "lowerarm01.R", 6], "amp": 0.283, "rot": [2, 0.962, "wrist.R", 2], "lost": [], "ej": 0, "far": {}}
+<f> full-kneeling-pallof-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] pallof-press-and-twist 4.9s  {"pop": [0, 0.996, "root", 1], "amp": 0.386, "rot": [0, 0.996, "upperleg01.R", 0], "lost": [], "ej": 0, "far": {}}
+<f> pallof-press-and-twist {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-pallof-twist 5.3s  {"pop": [0, 0.962, "lowerarm01.R", 4], "amp": 0.266, "rot": [2, 0.933, "wrist.R", 3], "lost": [], "ej": 0, "far": {}}
+<f> partner-pallof-twist {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-resisted-rotation 4.2s  {"pop": [0, 0.103, "foot.R", 0], "amp": 0.726, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> suspension-resisted-rotation {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-lying-leg-throw-down 13.5s  {"pop": [0, 0.067, "lowerarm01.L", 1], "amp": 1.068, "rot": [0, 0.067, "upperarm01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> partner-lying-leg-throw-down {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-leg-toss-windshields 7.5s  {"pop": 0, "amp": 0.941, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> partner-leg-toss-windshields {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] stance-jack 2.5s  {"pop": 0, "amp": 0.405, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> stance-jack {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] exercise-ball-pull-in 12.5s  {"pop": [0, 0.038, "wrist.L", 0], "amp": 0.525, "rot": [1, 0.103, "upperarm01.L", 2], "lost": [], "ej": 0, "far": {}}
+<f> exercise-ball-pull-in {"arm": {}, "line": [], "bar": [], "solid": [[22, 15, 0.98, "stability_ball", "lowerleg02.L"], [22, 15, 0.98, "stability_ball", "lowerleg02.R"], [21, 7, 1.0, "stability_ball", "foot.R"], [20, 7, 1.0, "stability_ball", "foot.L"], [17, 8, 0.15, "stability_ball", "lowerleg01.L"], [17, 8, 0.15, "stability_ball", "lowerleg01.R"]]}
+[f] balance-trainer-stability-ball-knee-tuck 11.7s  {"pop": [0, 0.897, "wrist.L", 0], "amp": 0.419, "rot": [1, 0.146, "upperarm01.L", 3], "lost": [], "ej": 0, "far": {}}
+<f> balance-trainer-stability-ball-knee-tuck {"arm": {}, "line": [], "bar": [], "solid": [[19, 13, 0.85, "stability_ball", "lowerleg02.L"], [19, 13, 0.85, "stability_ball", "lowerleg02.R"], [16, 9, 0.0, "stability_ball", "lowerleg01.L"], [16, 9, 0.0, "stability_ball", "lowerleg01.R"]]}
+[f] cable-wood-chop-low-to-high 6.5s  {"pop": [0, 0.146, "toe1-1.R", 0], "amp": 0.683, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> cable-wood-chop-low-to-high {"arm": {}, "line": [], "bar": [], "solid": [[7, 3, 0.93, "d_handle", "lowerarm02.R"]]}
+[f] balance-trainer-wood-chopper 4.0s  {"pop": [0, 0.067, "foot.L", 0], "amp": 1.052, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> balance-trainer-wood-chopper {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] high-butt-bear-crawl 7.4s  {"pop": 0, "amp": 0.198, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> high-butt-bear-crawl {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 207s
