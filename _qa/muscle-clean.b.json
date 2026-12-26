@@ -1,0 +1,46 @@
+{
+ "issues": [
+  "grip:gripL:111mm"
+ ],
+ "grip_mm": 111.0,
+ "feet": {
+  "L": {
+   "slide": 1.5265566588595902e-13,
+   "gap_min": 0.9720914363861083,
+   "gap_max": 1.7807215750217436
+  },
+  "R": {
+   "slide": 1.5265566588595902e-13,
+   "gap_min": 0.9720914363861083,
+   "gap_max": 1.7807215750217436
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [
+  "wrist.L@0.63:68deg",
+  "wrist.L@0.72:166deg",
+  "wrist.R@0.63:68deg",
+  "wrist.R@0.72:166deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.71,
+ "thumb": "0.74@0.72",
+ "pose_hash": "b5753f6e3d09574f",
+ "bar_moved_mm": 114.7,
+ "view": [
+  242.0,
+  22.0
+ ],
+ "key": "muscle-clean",
+ "name_en": "Muscle Clean",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 183.3,
+ "pose_seconds": 6.0,
+ "quality": 27,
+ "bytes": 111127,
+ "frames": 62,
+ "unique": 32
+}

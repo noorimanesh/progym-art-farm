@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.37719759779838086,
+   "gap_min": 1.2190977409482,
+   "gap_max": 1.8969524949789045
+  },
+  "R": {
+   "slide": 0.37719759779838086,
+   "gap_min": 1.2190977409482,
+   "gap_max": 1.8969524949789045
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "ffe688a1eb554d08",
+ "view": [
+  255.0,
+  8.0
+ ],
+ "key": "downward-dog",
+ "name_en": "Downward Dog",
+ "template": "downward_dog",
+ "gender": "m",
+ "seconds": 189.3,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 79032,
+ "frames": 48,
+ "unique": 25
+}

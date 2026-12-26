@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:palmL:44mm"
+ ],
+ "grip_mm": 44.2,
+ "feet": {
+  "L": {
+   "slide": 4.440892098500626e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 4.440892098500626e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "f3c45c321481101f",
+ "view": [
+  270.0,
+  8.0
+ ],
+ "key": "dumbbell-hip-thrust",
+ "name_en": "Dumbbell Hip Thrust",
+ "template": "hip_thrust",
+ "gender": "f",
+ "seconds": 202.2,
+ "pose_seconds": 2.5,
+ "quality": 27,
+ "bytes": 139187,
+ "frames": 48,
+ "unique": 25
+}

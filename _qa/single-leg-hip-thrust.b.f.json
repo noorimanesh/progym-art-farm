@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 4.440892098500626e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "56e7470727e6bb4c",
+ "view": [
+  270.0,
+  8.0
+ ],
+ "key": "single-leg-hip-thrust",
+ "name_en": "Single-Leg Hip Thrust",
+ "template": "hip_thrust",
+ "gender": "f",
+ "seconds": 198.9,
+ "pose_seconds": 2.0,
+ "quality": 27,
+ "bytes": 116006,
+ "frames": 48,
+ "unique": 25
+}
