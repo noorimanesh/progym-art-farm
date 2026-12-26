@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": -1.3186105228960516,
+   "gap_max": -1.3186105228960516
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": -1.3186105228960516,
+   "gap_max": -1.3186105228960516
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "2142d5958267c8b8",
+ "view": [
+  80.0,
+  16.0
+ ],
+ "key": "weighted-ball-hyperextension",
+ "name_en": "Weighted Ball Hyperextension",
+ "template": "back_extension",
+ "gender": "f",
+ "seconds": 266.9,
+ "pose_seconds": 1.2,
+ "quality": 27,
+ "bytes": 108665,
+ "frames": 48,
+ "unique": 25
+}

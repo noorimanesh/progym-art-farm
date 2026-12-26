@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.9,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "acdfa7128a230647",
+ "view": [
+  84.0,
+  12.0
+ ],
+ "key": "opposite-leg-toe-touch",
+ "name_en": "Opposite Leg Toe Touch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 267.3,
+ "pose_seconds": 5.2,
+ "quality": 27,
+ "bytes": 145754,
+ "frames": 48,
+ "unique": 25
+}

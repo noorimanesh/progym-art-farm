@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "71cb9c28a14302ab",
+ "line_moved_mm": 25.2,
+ "view": [
+  80.0,
+  8.0
+ ],
+ "key": "suspension-hamstring-curl",
+ "name_en": "Suspension Hamstring Curl",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 258.0,
+ "pose_seconds": 6.6,
+ "quality": 27,
+ "bytes": 121300,
+ "frames": 48,
+ "unique": 25
+}

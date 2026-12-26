@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "grip:gripL:129mm"
+ ],
+ "grip_mm": 129.1,
+ "feet": {
+  "L": {
+   "slide": 1.0569008315563938e-13,
+   "gap_min": -0.4724164195358755,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.0569008315563938e-13,
+   "gap_min": -0.4724164195358755,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [
+  "lowerarm01.L@0.72:61deg",
+  "lowerarm01.R@0.72:60deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.72,
+ "thumb": "0.74@0.72",
+ "pose_hash": "ddf11c59a75239b1",
+ "bar_moved_mm": 133.6,
+ "view": [
+  62,
+  8
+ ],
+ "key": "muscle-snatch",
+ "name_en": "Muscle Snatch",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 202.3,
+ "pose_seconds": 5.9,
+ "quality": 27,
+ "bytes": 96643,
+ "frames": 62,
+ "unique": 32
+}

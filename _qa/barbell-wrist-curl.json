@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "support:+21mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 20.6,
+ "floor_mm": 18.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.11,
+ "thumb": "end@1.00",
+ "pose_hash": "b8cfaec3d619717c",
+ "view": [
+  58.0,
+  18.0
+ ],
+ "key": "barbell-wrist-curl",
+ "name_en": "Barbell Wrist Curl",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 296.5,
+ "pose_seconds": 5.0,
+ "quality": 27,
+ "bytes": 171503,
+ "frames": 48,
+ "unique": 25
+}
