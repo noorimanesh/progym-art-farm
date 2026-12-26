@@ -1,0 +1,29 @@
+[f] band-pulse-lunge 19.7s  {"pop": [0, 0.843, "foot.R", 0], "amp": 0.235, "rot": 0, "lost": [], "ej": 0}
+[f] suspension-lunge 8.4s  {"pop": [0, 0.5, "toe1-1.R", 0], "amp": 0.461, "rot": 0, "lost": [], "ej": 0}
+[f] suspension-pulse-lunge 8.5s  {"pop": [0, 0.933, "toe1-1.R", 0], "amp": 0.164, "rot": 0, "lost": [], "ej": 0}
+[f] suspension-balance-lunge 19.2s  {"pop": [18, 0.081, "toe1-1.R", 18], "amp": 1.093, "rot": [6, 0.081, "foot.R", 6], "lost": [], "ej": 0}
+[f] suspension-crossing-balance-lunge 13.3s  {"pop": [16, 0.3, "lowerleg01.R", 52], "amp": 0.686, "rot": [8, 0.3, "foot.R", 12], "lost": [], "ej": 0}
+[f] suspension-curtsy-lunge 6.4s  {"pop": [0, 0.067, "foot.R", 0], "amp": 0.32, "rot": 0, "lost": [], "ej": 0}
+[f] suspension-lateral-lunge 7.2s  {"pop": [0, 0.5, "foot.L", 0], "amp": 0.433, "rot": 0, "lost": [], "ej": 0}
+[f] suspension-forward-lunge-with-chest-stretch 7.3s  {"pop": 0, "amp": 0.886, "rot": 0, "lost": [], "ej": 0}
+[f] suspension-reverse-lunge-to-knee-drive 15.5s  {"pop": [17, 0.09, "toe1-1.R", 18], "amp": 1.093, "rot": [6, 0.09, "foot.R", 6], "lost": [], "ej": 0}
+[f] suspension-reverse-lunge-to-jump 14.4s  {"pop": [17, 0.09, "toe1-1.R", 18], "amp": 1.162, "rot": [6, 0.09, "foot.R", 6], "lost": [], "ej": 0}
+[f] kneel-to-stand 10.0s  {"pop": [0, 0.081, "foot.L", 0], "amp": 1.071, "rot": 0, "lost": [], "ej": 0}
+[f] dumbbell-kneel-to-stand 21.0s  {"pop": [0, 0.081, "foot.L", 0], "amp": 1.071, "rot": [1, 0.337, "lowerarm02.L", 2], "lost": [], "ej": 0}
+[f] dumbbell-overhead-kneel-to-stand 15.5s  {"pop": [0, 0.558, "foot.R", 0], "amp": 1.071, "rot": [0, 0.721, "foot.R", 0], "lost": [], "ej": 0}
+[f] lateral-step-up 2.8s  {"pop": [20, 0.196, "lowerleg01.L", 72], "amp": 0.466, "rot": [3, 0.196, "upperleg01.L", 11], "lost": [], "ej": 0}
+[f] lateral-step-up-with-knee-drive 6.5s  {"pop": [0, 0.5, "foot.R", 0], "amp": 0.972, "rot": 0, "lost": [], "ej": 0}
+[f] box-step-down 2.9s  {"pop": [0, 0.103, "foot.R", 0], "amp": 0.468, "rot": [1, 0.565, "upperleg01.L", 4], "lost": [], "ej": 0}
+[f] step-up-to-deficit-reverse-lunge 7.1s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.747, "rot": 0, "lost": [], "ej": 0}
+[f] bodyweight-step-up-to-deficit-reverse-lunge 2.4s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.747, "rot": 0, "lost": [], "ej": 0}
+[f] clean 15.4s  {"pop": [0, 0.803, "foot.L", 0], "amp": 1.141, "rot": [5, 0.772, "wrist.L", 19], "lost": [], "ej": 0}
+[f] hang-clean 16.2s  {"pop": [0, 0.803, "foot.L", 0], "amp": 0.736, "rot": [5, 0.772, "wrist.L", 19], "lost": [], "ej": 0}
+[f] clean-from-blocks 15.0s  {"pop": [0, 0.803, "foot.L", 0], "amp": 0.901, "rot": [5, 0.772, "wrist.L", 19], "lost": [], "ej": 0}
+[f] power-clean-from-blocks 14.2s  {"pop": [12, 0.669, "finger3-3.L", 123], "amp": 0.901, "rot": [4, 0.481, "wrist.R", 20], "lost": [], "ej": [1, 0.669, "barbell", "bar", 109]}
+[f] power-clean-to-front-squat 16.6s  {"pop": [9, 0.83, "lowerleg01.L", 76], "amp": 1.132, "rot": [10, 0.778, "wrist.L", 14], "lost": [], "ej": 0}
+[f] clean-pull 11.7s  {"pop": 0, "amp": 0.756, "rot": 0, "lost": [], "ej": 0}
+[f] clean-high-pull 12.8s  {"pop": [12, 0.557, "root", 66], "amp": 1.013, "rot": [0, 0.994, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] clean-pull-to-hang-clean 15.7s  {"pop": [0, 0.803, "foot.L", 0], "amp": 0.736, "rot": [5, 0.772, "wrist.L", 19], "lost": [], "ej": 0}
+[f] clean-deadlift 8.1s  {"pop": [0, 0.565, "foot.L", 0], "amp": 0.698, "rot": [0, 0.996, "lowerarm02.L", 0], "lost": [], "ej": 0}
+[f] split-clean 15.1s  {"pop": [12, 0.669, "finger3-3.L", 125], "amp": 1.141, "rot": [4, 0.481, "wrist.R", 20], "lost": [], "ej": [5, 0.669, "barbell", "bar", 110]}
+done 28 in 329s
