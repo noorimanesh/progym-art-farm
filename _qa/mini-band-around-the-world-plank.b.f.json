@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7853113301098347
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "79fc812189e33ae4",
+ "view": [
+  -90.0,
+  22.0
+ ],
+ "key": "mini-band-around-the-world-plank",
+ "name_en": "Mini Band Around the World Plank",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 139.5,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 89935,
+ "frames": 48,
+ "unique": 25
+}

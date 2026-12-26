@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:81mm"
+ ],
+ "grip_mm": 81.3,
+ "feet": {
+  "L": {
+   "slide": 6.938893903907228e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.047826821247256526,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.3192288875579832
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "7194ef9e1a91f69e",
+ "bar_moved_mm": 17.5,
+ "view": [
+  92.0,
+  22.0
+ ],
+ "key": "dowel-windmill",
+ "name_en": "Dowel Windmill",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 82.6,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 67225,
+ "frames": 48,
+ "unique": 25
+}

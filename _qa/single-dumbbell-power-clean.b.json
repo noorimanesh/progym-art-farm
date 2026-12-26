@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:126mm"
+ ],
+ "grip_mm": 125.7,
+ "feet": {
+  "L": {
+   "slide": 1.0007415106216802e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.7557220831513403
+  },
+  "R": {
+   "slide": 1.0007415106216802e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.7557220831513403
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "296f9583d769b44d",
+ "bar_moved_mm": 126.1,
+ "view": [
+  135.0,
+  22.0
+ ],
+ "key": "single-dumbbell-power-clean",
+ "name_en": "Single Dumbbell Power Clean",
+ "template": "kb_clean",
+ "gender": "m",
+ "seconds": 112.7,
+ "pose_seconds": 3.5,
+ "quality": 27,
+ "bytes": 101468,
+ "frames": 48,
+ "unique": 25
+}

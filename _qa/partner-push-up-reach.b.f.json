@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "frame:0.54"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.11572715565260464,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7767226733267307
+  },
+  "R": {
+   "slide": 0.11572715565260464,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7767226733267307
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.54,
+ "thumb": "0.38@0.38",
+ "pose_hash": "eb6b3a05e8d2e37a",
+ "view": [
+  -18.0,
+  8.0
+ ],
+ "key": "partner-push-up-reach",
+ "name_en": "Partner Push-up Reach",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 674.5,
+ "pose_seconds": 16.9,
+ "quality": 27,
+ "bytes": 222264,
+ "frames": 82,
+ "unique": 82
+}

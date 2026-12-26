@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.2,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.63,
+ "thumb": "end@1.00",
+ "pose_hash": "164605a9e55ed809",
+ "view": [
+  122.0,
+  22.0
+ ],
+ "key": "balance-trainer-balance-bar-hip-thruster",
+ "name_en": "Balance Trainer Balance Bar Hip Thruster",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 206.4,
+ "pose_seconds": 3.9,
+ "quality": 27,
+ "bytes": 147542,
+ "frames": 48,
+ "unique": 25
+}
