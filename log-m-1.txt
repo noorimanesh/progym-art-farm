@@ -1,0 +1,55 @@
+[m] kettlebell-snatch 11.1s  {"pop": [8, 0.565, "lowerleg01.L", 38], "amp": 1.597, "rot": [2, 0.565, "upperleg01.L", 8], "lost": [], "ej": 0, "far": {}}
+<m> kettlebell-snatch {"arm": {"R": [0.009, 19, 0.0, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] hang-power-clean 17.3s  {"pop": [0, 0.948, "foot.L", 0], "amp": 0.864, "rot": [16, 0.772, "wrist.R", 19], "lost": [], "ej": 0, "far": {}}
+<m> hang-power-clean {"arm": {"L": [0.009, 10, 0.67, "lowerarm01.L", "spine03"], "R": [0.011, 13, 0.67, "lowerarm01.R", "spine03"]}, "line": [], "bar": [], "solid": [[11, 3, 0.7, "barbell", "upperarm02.R"], [10, 2, 0.7, "barbell", "upperarm02.L"]]}
+[m] clean-and-jerk 22.4s  {"pop": [26, 0.339, "finger3-3.R", 159], "amp": 1.775, "rot": [0, 0.5, "lowerarm02.R", 95], "lost": [], "ej": [24, 0.339, "barbell", "bar", 160], "far": {}}
+<m> clean-and-jerk {"arm": {}, "line": [], "bar": [], "solid": [[9, 1, 0.66, "barbell", "upperarm02.L"]]}
+[m] barbell-snatch 14.9s  {"pop": [6, 0.481, "lowerarm01.R", 137], "amp": 1.849, "rot": [1, 0.964, "wrist.L", 1], "lost": [], "ej": 0, "far": {}}
+<m> barbell-snatch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] sled-drag 12.2s  {"pop": 0, "amp": 0.361, "rot": [1, 0.042, "foot.L", 6], "lost": [], "ej": 0, "far": {}}
+<m> sled-drag {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] hanging-knee-raise 4.0s  {"pop": [0, 0.371, "finger3-3.L", 0], "amp": 0.824, "rot": [5, 0.804, "foot.L", 6], "lost": [], "ej": 0, "far": {}}
+<m> hanging-knee-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] captains-chair-knee-raise 4.3s  {"pop": [1, 0.983, "root", 1], "amp": 0.743, "rot": [0, 0.996, "upperarm01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> captains-chair-knee-raise {"arm": {}, "line": [], "bar": [], "solid": [[20, 11, 0.75, "captain_station", "lowerarm01.L"], [20, 11, 0.75, "captain_station", "lowerarm01.R"]]}
+[m] toes-to-bar 7.3s  {"pop": [1, 0.75, "wrist.L", 1], "amp": 2.102, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> toes-to-bar {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dragon-flag 7.5s  {"pop": [6, 0.804, "head", 10], "amp": 1.764, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> dragon-flag {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] l-sit 4.4s  {"pop": [0, 0.629, "head", 1], "amp": 0.329, "rot": [1, 0.897, "foot.L", 6], "lost": [], "ej": 0, "far": {}}
+<m> l-sit {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] windshield-wipers 3.8s  {"pop": 0, "amp": 0.947, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> windshield-wipers {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] plank-up-down 7.3s  {"pop": [0, 0.196, "foot.L", 0], "amp": 0.267, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> plank-up-down {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] side-plank-hip-dip 9.8s  {"pop": 0, "amp": 0.344, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> side-plank-hip-dip {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] stir-the-pot 10.6s  {"pop": 0, "amp": 0.148, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> stir-the-pot {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suitcase-carry 11.3s  {"pop": [1, 0.479, "lowerleg01.R", 14], "amp": 0.42, "rot": [0, 0.229, "upperleg01.L", 2], "lost": [], "ej": 0, "far": {}}
+<m> suitcase-carry {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] decline-sit-up 20.3s  {"pop": [1, 0.038, "toe1-1.L", 1], "amp": 0.899, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> decline-sit-up {"arm": {}, "line": [], "bar": [], "solid": [[21, 3, 0.93, "bench", "upperleg02.L"], [21, 3, 0.93, "bench", "upperleg02.R"]]}
+[m] toe-touch-crunch 21.0s  {"pop": 0, "amp": 0.376, "rot": [1, 0.996, "upperarm01.L", 2], "lost": [], "ej": 0, "far": {}}
+<m> toe-touch-crunch {"arm": {"R": [0.017, 4, 1.0, "finger5-1.R", "lowerleg01.R"], "L": [0.004, 3, 1.0, "finger5-1.L", "lowerleg01.L"]}, "line": [], "bar": [], "solid": []}
+[m] bear-plank-hold 11.3s  {"pop": [1, 0.435, "finger3-3.L", 11], "amp": 0.021, "rot": [1, 0.435, "upperarm01.L", 2], "lost": [], "ej": 0, "far": {}}
+<m> bear-plank-hold {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-atomic-push-up 89.2s  {"pop": [13, 0.958, "lowerarm01.R", 26], "amp": 0.887, "rot": [3, 0.958, "upperarm01.R", 6], "lost": [], "ej": [0, 0.979, "_seg:strap", "cr01_6", 39], "far": {}}
+<m> suspension-atomic-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-oblique-crunch 8.3s  {"pop": [0, 0.897, "foot.L", 0], "amp": 0.338, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> cable-oblique-crunch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] plate-pinch-hold 5.7s  {"pop": [1, 0.435, "root", 1], "amp": 0.014, "rot": [0, 0.435, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> plate-pinch-hold {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] hand-gripper 5.7s  {"pop": [1, 0.897, "root", 1], "amp": 0.055, "rot": [0, 0.897, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> hand-gripper {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-wrist-rotation 4.5s  {"pop": 0, "amp": 0.096, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-wrist-rotation {"arm": {"R": [0.007, 1, 0.43, "lowerarm01.R", "upperleg02.R"], "L": [0.004, 1, 0.43, "lowerarm01.L", "upperleg02.L"]}, "line": [], "bar": [], "solid": []}
+[m] neck-isometric-hold 16.6s  {"pop": [1, 0.25, "root", 1], "amp": 0.036, "rot": [0, 0.038, "upperarm01.R", 0], "lost": [], "ej": 0, "far": {}}
+<m> neck-isometric-hold {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lying-neck-flexion 21.4s  {"pop": [1, 0.962, "root", 1], "amp": 0.067, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> lying-neck-flexion {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lying-neck-extension 17.3s  {"pop": [2, 0.067, "finger3-3.L", 3], "amp": 0.052, "rot": [0, 0.067, "upperarm01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> lying-neck-extension {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] pendulum-squat 4.1s  {"pop": [0, 0.435, "toe1-1.L", 0], "amp": 0.418, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> pendulum-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 374s
