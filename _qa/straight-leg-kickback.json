@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "0e8dfdd51f059eeb",
+ "view": [
+  88.0,
+  10.0
+ ],
+ "key": "straight-leg-kickback",
+ "name_en": "Straight Leg Kickback",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 300.2,
+ "pose_seconds": 24.6,
+ "quality": 27,
+ "bytes": 87091,
+ "frames": 48,
+ "unique": 25
+}
