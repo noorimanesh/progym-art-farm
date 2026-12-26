@@ -1,0 +1,28 @@
+[f] standing-leg-curl 7.6s  {"pop": [0, 0.25, "lowerleg01.R", 0], "amp": 0.551, "rot": 0, "lost": [], "ej": 0}
+[f] reverse-hyperextension 3.4s  {"pop": [5, 0.017, "root", 9], "amp": 0.503, "rot": [1, 0.017, "lowerarm02.L", 2], "lost": [], "ej": 0}
+[f] kettlebell-single-leg-deadlift 9.7s  {"pop": [0, 0.565, "foot.R", 0], "amp": 0.953, "rot": 0, "lost": [], "ej": 0}
+[f] wide-grip-lat-pulldown 5.2s  {"pop": [4, 0.017, "lowerarm01.L", 13], "amp": 0.526, "rot": [1, 0.017, "upperarm01.L", 3], "lost": [], "ej": 0}
+[f] one-arm-lat-pulldown 7.2s  {"pop": [0, 0.067, "lowerarm01.R", 17], "amp": 0.536, "rot": [0, 0.067, "upperarm01.R", 3], "lost": [], "ej": 0}
+[f] one-arm-seated-cable-row 10.1s  {"pop": [1, 0.897, "root", 1], "amp": 0.48, "rot": [0, 0.854, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] smith-machine-bent-over-row 6.4s  {"pop": [1, 0.854, "lowerleg01.L", 1], "amp": 0.314, "rot": [1, 0.196, "lowerarm02.L", 2], "lost": [], "ej": 0}
+[f] chest-supported-dumbbell-row 7.3s  {"pop": [6, 0.067, "lowerarm01.L", 15], "amp": 0.404, "rot": [2, 0.067, "lowerarm02.L", 3], "lost": [], "ej": 0}
+[f] barbell-lunge 4.6s  {"pop": 0, "amp": 0.886, "rot": 0, "lost": [], "ej": 0}
+[f] wide-stance-barbell-squat 4.7s  {"pop": [0, 0.5, "foot.L", 0], "amp": 0.534, "rot": 0, "lost": [], "ej": 0}
+[f] single-leg-leg-extension 2.8s  {"pop": [0, 0.962, "lowerleg01.R", 0], "amp": 0.616, "rot": 0, "lost": [], "ej": 0}
+[f] barbell-hack-squat 5.3s  {"pop": 0, "amp": 0.541, "rot": 0, "lost": [], "ej": 0}
+[f] smith-machine-shoulder-press 5.3s  {"pop": 0, "amp": 0.507, "rot": [0, 0.962, "upperarm01.L", 1], "lost": [], "ej": 0}
+[f] cable-rear-delt-fly 5.9s  {"pop": [1, 0.103, "root", 1], "amp": 0.887, "rot": [0, 0.103, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] reverse-machine-fly 3.3s  {"pop": 0, "amp": 0.657, "rot": 0, "lost": [], "ej": 0}
+[f] cable-shrug 7.8s  {"pop": [1, 0.962, "root", 1], "amp": 0.055, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] smith-machine-upright-row 6.0s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.512, "rot": 0, "lost": [], "ej": 0}
+[f] machine-triceps-extension 3.7s  {"pop": 0, "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+[f] one-arm-cable-triceps-extension 5.3s  {"pop": [1, 0.933, "root", 1], "amp": 0.503, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] lying-dumbbell-triceps-extension 6.5s  {"pop": 0, "amp": 0.479, "rot": 0, "lost": [], "ej": 0}
+[f] kettlebell-sumo-high-pull 4.9s  {"pop": 0, "amp": 0.72, "rot": 0, "lost": [], "ej": 0}
+[f] side-lying-groin-stretch 19.9s  {"pop": [1, 0.996, "lowerarm01.R", 1], "amp": 0.304, "rot": [1, 0.196, "lowerarm02.L", 2], "lost": [], "ej": 0}
+[f] standing-calf-stretch 8.5s  {"pop": [1, 0.854, "lowerleg01.L", 26], "amp": 0.103, "rot": 0, "lost": [], "ej": 0}
+[f] seated-hamstring-stretch 12.9s  {"pop": [0, 0.017, "finger3-3.L", 1], "amp": 0.76, "rot": [3, 0.017, "upperarm01.L", 6], "lost": [], "ej": 0}
+[f] standing-biceps-stretch 3.2s  {"pop": [1, 0.996, "root", 1], "amp": 0.211, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] decline-dumbbell-fly 6.6s  {"pop": 0, "amp": 0.601, "rot": 0, "lost": [], "ej": 0}
+[f] wide-push-up 6.7s  {"pop": [0, 0.962, "foot.L", 0], "amp": 0.34, "rot": 0, "lost": [], "ej": 0}
+done 27 in 181s
