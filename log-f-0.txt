@@ -1,0 +1,5 @@
+[f] band-face-pull 21.1s  {"pop": [0, 0.5, "foot.L", 0], "amp": 0.406, "rot": 0, "lost": [], "ej": 0}
+[f] high-plank-arm-reach 15.3s  {"pop": 0, "amp": 0.787, "rot": [1, 0.196, "upperarm01.L", 2], "lost": [], "ej": 0}
+[f] balance-trainer-up-and-down-plank 8.5s  {"pop": [0, 0.897, "foot.L", 0], "amp": 0.25, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-traveling-dome-plank 65.7s  {"pop": [1, 0.354, "head", 2], "amp": 0.3, "rot": [0, 0.562, "wrist.R", 1], "lost": [], "ej": 0}
+done 4 in 111s
