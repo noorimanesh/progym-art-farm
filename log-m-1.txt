@@ -1,0 +1,55 @@
+[m] seated-dumbbell-calf-raise 9.4s  {"pop": [1, 0.565, "root", 1], "amp": 0.094, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> seated-dumbbell-calf-raise {"arm": {"L": [0.022, 16, 0.0, "finger1-3.L", "upperleg02.L"], "R": [0.022, 16, 0.0, "finger1-3.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] pogo-hops 3.1s  {"pop": 0, "amp": 0.291, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> pogo-hops {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] thread-the-needle 37.5s  {"pop": [0, 0.565, "toe1-1.L", 0], "amp": 1.38, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> thread-the-needle {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] couch-stretch 23.1s  {"pop": [0, 0.103, "foot.L", 0], "amp": 0.368, "rot": [1, 0.25, "upperarm01.R", 5], "lost": [], "ej": 0, "far": {}}
+<m> couch-stretch {"arm": {"L": [0.037, 29, 1.0, "lowerarm02.L", "upperleg02.L"]}, "line": [], "bar": [], "solid": []}
+[m] frog-stretch 3.7s  {"pop": 0, "amp": 0.164, "rot": [0, 0.017, "upperarm01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> frog-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] deep-squat-hold 8.5s  {"pop": [1, 0.146, "lowerleg01.L", 1], "amp": 0.017, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> deep-squat-hold {"arm": {"L": [0.011, 26, 0.07, "lowerarm01.L", "lowerleg01.L"], "R": [0.011, 26, 0.07, "lowerarm01.R", "lowerleg01.R"]}, "line": [], "bar": [], "solid": []}
+[m] knee-to-wall-ankle-mobilization 18.7s  {"pop": [0, 0.983, "toe1-1.R", 0], "amp": 0.22, "rot": [0, 0.309, "foot.R", 0], "lost": [], "ej": 0, "far": {}}
+<m> knee-to-wall-ankle-mobilization {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] sleeper-stretch 3.1s  {"pop": [4, 0.017, "lowerarm01.R", 13], "amp": 0.49, "rot": [2, 0.017, "lowerarm02.R", 3], "lost": [], "ej": 0, "far": {}}
+<m> sleeper-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kneeling-lat-stretch 4.3s  {"pop": 0, "amp": 0.064, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> kneeling-lat-stretch {"arm": {"L": [0.011, 7, 0.0, "lowerarm02.L", "head"], "R": [0.011, 7, 0.0, "lowerarm02.R", "head"]}, "line": [], "bar": [], "solid": []}
+[m] foam-roll-thoracic-spine 9.1s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.24, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> foam-roll-thoracic-spine {"arm": {"L": [0.219, 32, 0.0, "finger3-3.L", "head"], "R": [0.219, 32, 0.0, "finger3-3.R", "head"]}, "line": [], "bar": [], "solid": []}
+[m] foam-roll-quads 2.7s  {"pop": 0, "amp": 0.24, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> foam-roll-quads {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] foam-roll-glutes 9.4s  {"pop": [7, 0.5, "lowerarm01.L", 25], "amp": 0.21, "rot": [6, 0.5, "upperarm01.L", 8], "lost": [], "ej": 0, "far": {}}
+<m> foam-roll-glutes {"arm": {}, "line": [], "bar": [], "solid": [[10, 4, 0.04, "foam_roller", "pelvis.L"]]}
+[m] foam-roll-calves 11.4s  {"pop": 0, "amp": 0.24, "rot": [6, 0.435, "upperarm01.L", 7], "lost": [], "ej": 0, "far": {}}
+<m> foam-roll-calves {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] seated-spinal-twist 28.3s  {"pop": [0, 0.196, "finger3-3.R", 0], "amp": 0.151, "rot": [4, 0.371, "upperarm01.L", 8], "lost": [], "ej": 0, "far": {}}
+<m> seated-spinal-twist {"arm": {"L": [0.004, 9, 0.0, "lowerarm01.L", "lowerleg01.R"]}, "line": [], "bar": [], "solid": []}
+[m] supine-spinal-twist 3.2s  {"pop": [1, 0.854, "root", 1], "amp": 0.53, "rot": [0, 0.017, "upperarm01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> supine-spinal-twist {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] shoulder-cars 13.5s  {"pop": [1, 0.209, "root", 1], "amp": 1.494, "rot": [0, 0.709, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> shoulder-cars {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] hip-cars 29.1s  {"pop": [1, 0.903, "lowerleg01.R", 4], "amp": 0.802, "rot": [5, 0.847, "foot.L", 37], "lost": [], "ej": 0, "far": {}}
+<m> hip-cars {"arm": {"L": [0.074, 18, 0.43, "finger4-3.L", "upperleg02.L"]}, "line": [], "bar": [], "solid": []}
+[m] adductor-rockback 17.7s  {"pop": [0, 0.371, "foot.R", 0], "amp": 0.259, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> adductor-rockback {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] jefferson-curl 3.1s  {"pop": [0, 0.038, "foot.L", 0], "amp": 1.013, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> jefferson-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] reverse-snow-angel 1.6s  {"pop": 0, "amp": 1.434, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> reverse-snow-angel {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] landmine-press 1.9s  {"pop": [1, 0.691, "lowerleg01.R", 1], "amp": 0.675, "rot": [0, 0.691, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> landmine-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] z-press 3.1s  {"pop": 0, "amp": 0.665, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> z-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] plate-front-raise 1.5s  {"pop": [1, 0.804, "root", 1], "amp": 0.764, "rot": [0, 0.804, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> plate-front-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-front-raise 3.9s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.826, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> cable-front-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] incline-y-raise 2.4s  {"pop": [1, 0.996, "root", 1], "amp": 1.204, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> incline-y-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] prone-y-t-w-raise 6.5s  {"pop": 0, "amp": 0.711, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> prone-y-t-w-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-upright-row 3.6s  {"pop": [0, 0.017, "head", 0], "amp": 0.625, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-upright-row {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 264s
