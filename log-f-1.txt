@@ -1,0 +1,29 @@
+[f] barbell-glute-bridge 4.6s  {"pop": [0, 0.996, "toe1-1.L", 0], "amp": 0.298, "rot": 0, "lost": [], "ej": 0}
+[f] dumbbell-glute-bridge 2.8s  {"pop": 0, "amp": 0.298, "rot": [0, 0.017, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] medicine-ball-glute-bridge 3.2s  {"pop": [0, 0.75, "foot.L", 0], "amp": 0.298, "rot": 0, "lost": [], "ej": 0}
+[f] foam-roll-glute-bridge 2.8s  {"pop": [0, 0.435, "toe1-1.L", 0], "amp": 0.384, "rot": 0, "lost": [], "ej": 0}
+[f] banded-glute-bridge-with-alternating-leg-raise 4.5s  {"pop": [9, 0.25, "lowerleg01.R", 17], "amp": 0.727, "rot": [5, 0.017, "foot.R", 5], "lost": [], "ej": [115, 0.75, "_seg:band", "mb0_12", 117]}
+[f] single-leg-glute-bridge-with-external-rotation 3.1s  {"pop": [0, 0.691, "toe1-1.L", 0], "amp": 0.298, "rot": 0, "lost": [], "ej": 0}
+[f] elevated-hip-bridge 2.7s  {"pop": [0, 0.067, "foot.L", 0], "amp": 0.394, "rot": 0, "lost": [], "ej": 0}
+[f] seated-figure-four 4.7s  {"pop": [0, 0.75, "lowerleg01.L", 0], "amp": 0.304, "rot": [0, 0.804, "upperarm01.R", 4], "lost": [], "ej": 0}
+[f] standing-leg-side-circle 6.8s  {"pop": [0, 0.562, "wrist.R", 0], "amp": 0.195, "rot": 0, "lost": [], "ej": 0}
+[f] standing-leg-side-hold 5.0s  {"pop": [0, 0.5, "root", 1], "amp": 0.398, "rot": 0, "lost": [], "ej": 0}
+[f] side-leg-hip-circle 9.6s  {"pop": 0, "amp": 0.402, "rot": 0, "lost": [], "ej": 0}
+[f] side-leg-kick 6.4s  {"pop": [0, 0.958, "foot.L", 0], "amp": 1.286, "rot": 0, "lost": [], "ej": 0}
+[f] kettlebell-swing-american 6.5s  {"pop": 0, "amp": 1.475, "rot": 0, "lost": [], "ej": 0}
+[f] prone-flutter-kick 3.9s  {"pop": [0, 0.125, "root", 1], "amp": 0.095, "rot": [0, 0.354, "upperarm01.R", 0], "lost": [], "ej": 0}
+[f] mini-band-fire-hydrant 4.1s  {"pop": 0, "amp": 0.471, "rot": 0, "lost": [], "ej": 0}
+[f] knee-to-chest-stretch 4.8s  {"pop": 0, "amp": 0.146, "rot": [0, 0.629, "upperarm01.R", 3], "lost": [], "ej": 0}
+[f] medicine-ball-curtsy-lunge 2.2s  {"pop": [0, 0.067, "foot.L", 0], "amp": 0.333, "rot": 0, "lost": [], "ej": 0}
+[f] medicine-ball-reverse-lunge 2.6s  {"pop": [0, 0.103, "foot.R", 0], "amp": 0.885, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-lying-toe-tap 3.1s  {"pop": [0, 0.854, "toe1-1.L", 0], "amp": 0.39, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-reverse-hyperextension 24.7s  {"pop": [1, 0.196, "root", 1], "amp": 0.101, "rot": [0, 0.038, "upperarm01.L", 0], "lost": [], "ej": 0}
+[f] medicine-ball-hip-thrust 9.2s  {"pop": [1, 0.75, "lowerarm01.L", 29], "amp": 0.244, "rot": [0, 0.75, "upperarm01.L", 8], "lost": [], "ej": 0}
+[f] stability-ball-hip-thrust 9.7s  {"pop": [0, 0.25, "finger3-3.L", 5], "amp": 0.178, "rot": 0, "lost": [], "ej": 0}
+[f] single-leg-stability-ball-hip-thrust 9.6s  {"pop": [0, 0.25, "finger3-3.L", 5], "amp": 0.178, "rot": 0, "lost": [], "ej": 0}
+[f] foam-roll-hip-thrust 1.9s  {"pop": [83, 0.962, "finger3-3.L", 85], "amp": 0.278, "rot": [160, 0.962, "wrist.L", 160], "lost": [], "ej": 0}
+[f] single-leg-foam-roll-hip-thrust 2.1s  {"pop": [83, 0.962, "finger3-3.L", 85], "amp": 0.248, "rot": [160, 0.962, "wrist.L", 160], "lost": [], "ej": 0}
+[f] single-leg-hip-thrust 1.9s  {"pop": [83, 0.962, "finger3-3.L", 85], "amp": 0.248, "rot": [160, 0.962, "wrist.L", 160], "lost": [], "ej": 0}
+[f] band-hip-thrust 3.8s  {"pop": [83, 0.962, "finger3-3.L", 85], "amp": 0.248, "rot": [160, 0.962, "wrist.L", 160], "lost": [], "ej": 0}
+[f] mini-band-hip-thrust 2.2s  {"pop": [83, 0.962, "finger3-3.L", 85], "amp": 0.248, "rot": [160, 0.962, "wrist.L", 160], "lost": [], "ej": [102, 0.933, "_seg:band", "mb0_11", 109]}
+done 28 in 148s
