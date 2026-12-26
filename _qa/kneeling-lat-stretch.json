@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.79,
+ "thumb": "end@1.00",
+ "pose_hash": "6565b8e750491d8a",
+ "view": [
+  85.0,
+  16.0
+ ],
+ "key": "kneeling-lat-stretch",
+ "name_en": "Kneeling Lat Stretch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 200.2,
+ "pose_seconds": 0.8,
+ "quality": 27,
+ "bytes": 76232,
+ "frames": 48,
+ "unique": 25
+}

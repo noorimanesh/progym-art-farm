@@ -1,0 +1,39 @@
+{
+ "issues": [
+  "grip:palmR:21mm",
+  "pop:lowerleg01.L@0.15:76mm"
+ ],
+ "grip_mm": 20.9,
+ "feet": {
+  "R": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 1.0000120501278964,
+   "gap_max": 1.0000120501278964
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerleg01.L@0.15:76mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "36056b656c154e48",
+ "bar_moved_mm": 145.5,
+ "view": [
+  8.0,
+  8.0
+ ],
+ "key": "lateral-step-up",
+ "name_en": "Lateral Step Up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 95.7,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 84657,
+ "frames": 48,
+ "unique": 25
+}
