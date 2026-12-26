@@ -1,0 +1,6 @@
+[f] squat-side-kick 3.2s  {"pop": [11, 0.0, "toe1-1.R", 11], "amp": 0.774, "rot": [5, 0.0, "foot.R", 5], "lost": [], "ej": 0}
+[f] machine-squat 1.2s  {"pop": [1, 0.017, "toe1-1.L", 5], "amp": 0.39, "rot": 0, "lost": [], "ej": 0}
+[f] landmine-squat 1.2s  {"pop": [0, 0.067, "foot.L", 0], "amp": 0.537, "rot": 0, "lost": [], "ej": 0}
+[f] landmine-squat-to-press 1.9s  {"pop": [0, 0.804, "root", 2], "amp": 1.029, "rot": [0, 0.804, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] single-arm-overhead-kettlebell-squat 2.1s  {"pop": [0, 0.25, "foot.L", 0], "amp": 0.605, "rot": 0, "lost": [], "ej": 0}
+done 5 in 10s
