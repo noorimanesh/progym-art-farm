@@ -1,0 +1,2 @@
+[m] seated-forward-bend 4.2s  {"pop": 0, "amp": 0.784, "rot": 0, "lost": [], "ej": 0}
+done 1 in 4s

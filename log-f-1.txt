@@ -1,0 +1,2 @@
+[f] seated-forward-bend 4.5s  {"pop": [0, 0.371, "lowerleg01.L", 0], "amp": 0.76, "rot": 0, "lost": [], "ej": 0}
+done 1 in 5s

@@ -1,0 +1,2 @@
+[m] smith-machine-stiff-leg-deadlift 3.4s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.691, "rot": [1, 0.962, "wrist.L", 2], "lost": [], "ej": 0}
+done 1 in 3s
