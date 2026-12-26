@@ -1,0 +1,28 @@
+[f] cluster 11.7s  {"pop": [17, 0.339, "wrist.R", 113], "amp": 1.685, "rot": 0, "lost": [], "ej": [10, 0.339, "barbell", "bar", 119]}
+[f] front-squat-to-jerk 14.5s  {"pop": [0, 0.857, "lowerleg01.L", 0], "amp": 0.563, "rot": 0, "lost": [], "ej": 0}
+[f] push-jerk 7.2s  {"pop": [5, 0.331, "lowerarm01.L", 39], "amp": 0.566, "rot": [1, 0.739, "wrist.L", 5], "lost": [], "ej": [5, 0.331, "barbell", "bar", 38]}
+[f] split-jerk 7.2s  {"pop": [32, 0.481, "lowerleg01.L", 71], "amp": 0.548, "rot": [6, 0.481, "foot.L", 20], "lost": [], "ej": [5, 0.331, "barbell", "bar", 38]}
+[f] dowel-jerk-press 7.0s  {"pop": [5, 0.331, "lowerarm01.L", 39], "amp": 0.566, "rot": [1, 0.739, "wrist.L", 5], "lost": [], "ej": [5, 0.331, "pvc", "bar", 37]}
+[f] dowel-clean-and-jerk 11.1s  {"pop": [16, 0.339, "wrist.R", 113], "amp": 1.58, "rot": 0, "lost": [], "ej": [12, 0.339, "pvc", "bar", 117]}
+[f] dowel-hang-clean 9.0s  {"pop": [4, 0.669, "finger3-3.L", 119], "amp": 0.751, "rot": [5, 0.481, "wrist.R", 20], "lost": [], "ej": 0}
+[f] dowel-snatch 9.3s  {"pop": [2, 0.481, "lowerarm01.R", 116], "amp": 1.674, "rot": [1, 0.93, "wrist.L", 4], "lost": [], "ej": 0}
+[f] power-snatch 9.2s  {"pop": [6, 0.405, "lowerleg01.L", 45], "amp": 1.65, "rot": [1, 0.481, "wrist.R", 14], "lost": [], "ej": 0}
+[f] hang-power-snatch 9.1s  {"pop": [3, 0.632, "lowerarm01.R", 126], "amp": 1.214, "rot": [1, 0.481, "wrist.R", 15], "lost": [], "ej": 0}
+[f] hang-snatch 9.0s  {"pop": [3, 0.481, "lowerarm01.R", 115], "amp": 1.214, "rot": [1, 0.93, "wrist.L", 4], "lost": [], "ej": 0}
+[f] snatch-from-blocks 9.2s  {"pop": [2, 0.481, "lowerarm01.R", 117], "amp": 1.407, "rot": [1, 0.93, "wrist.L", 4], "lost": [], "ej": 0}
+[f] power-snatch-from-blocks 9.1s  {"pop": [4, 0.632, "lowerarm01.R", 126], "amp": 1.407, "rot": [1, 0.481, "wrist.R", 14], "lost": [], "ej": 0}
+[f] power-snatch-to-overhead-squat 10.5s  {"pop": [31, 0.75, "lowerarm01.L", 82], "amp": 1.647, "rot": [9, 0.467, "wrist.L", 16], "lost": [], "ej": 0}
+[f] snatch-balance 11.0s  {"pop": [1, 0.5, "lowerleg01.L", 1], "amp": 0.518, "rot": [0, 0.5, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] snatch-pull 8.2s  {"pop": 0, "amp": 0.779, "rot": 0, "lost": [], "ej": 0}
+[f] snatch-high-pull 8.4s  {"pop": [3, 0.557, "root", 62], "amp": 1.04, "rot": 0, "lost": [], "ej": 0}
+[f] snatch-pull-to-low-hang-snatch 9.1s  {"pop": [2, 0.481, "lowerarm01.R", 116], "amp": 1.408, "rot": [1, 0.93, "wrist.L", 4], "lost": [], "ej": 0}
+[f] split-snatch 9.3s  {"pop": [3, 0.632, "lowerarm01.L", 126], "amp": 1.634, "rot": [1, 0.481, "wrist.R", 14], "lost": [], "ej": 0}
+[f] muscle-snatch 9.0s  {"pop": [8, 0.669, "lowerleg01.L", 13], "amp": 1.65, "rot": [1, 0.481, "wrist.R", 14], "lost": [], "ej": 0}
+[f] muscle-clean 9.2s  {"pop": [36, 0.669, "finger3-3.R", 151], "amp": 1.157, "rot": [4, 0.481, "wrist.R", 20], "lost": [], "ej": [28, 0.669, "barbell", "bar", 136]}
+[f] smith-machine-hang-power-clean 14.3s  {"pop": [34, 0.443, "head", 96], "amp": 0.746, "rot": 0, "lost": [], "ej": 0}
+[f] dumbbell-clean 6.7s  {"pop": [10, 0.371, "lowerleg01.L", 38], "amp": 1.043, "rot": 0, "lost": [], "ej": 0}
+[f] dumbbell-hang-power-clean 4.0s  {"pop": 0, "amp": 0.767, "rot": 0, "lost": [], "ej": 0}
+[f] single-dumbbell-power-clean 3.1s  {"pop": [12, 0.371, "lowerleg01.L", 39], "amp": 1.045, "rot": 0, "lost": [], "ej": 0}
+[f] single-dumbbell-power-clean-and-jerk 3.2s  {"pop": [40, 0.435, "finger3-3.L", 65], "amp": 1.603, "rot": [19, 0.691, "lowerarm02.R", 47], "lost": [], "ej": 0}
+[f] double-dumbbell-power-snatch 3.9s  {"pop": [9, 0.565, "root", 49], "amp": 1.617, "rot": [1, 0.565, "upperleg01.L", 10], "lost": [], "ej": 0}
+done 27 in 233s
