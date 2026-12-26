@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 7.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.25@0.24",
+ "pose_hash": "72ab79226b374447",
+ "view": [
+  8.0,
+  6.0
+ ],
+ "key": "balance-trainer-lateral-jump",
+ "name_en": "Balance Trainer Lateral Jump",
+ "template": "x54f",
+ "gender": "m",
+ "seconds": 562.4,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 175200,
+ "frames": 62,
+ "unique": 62
+}

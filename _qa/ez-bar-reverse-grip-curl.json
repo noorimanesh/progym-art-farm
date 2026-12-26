@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:108mm"
+ ],
+ "grip_mm": 108.1,
+ "feet": {
+  "L": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "a0f5228654170ecd",
+ "bar_moved_mm": 108.2,
+ "view": [
+  28.0,
+  8.0
+ ],
+ "key": "ez-bar-reverse-grip-curl",
+ "name_en": "EZ-Bar Reverse Grip Curl",
+ "template": "barbell_curl",
+ "gender": "m",
+ "seconds": 231.2,
+ "pose_seconds": 6.1,
+ "quality": 27,
+ "bytes": 88115,
+ "frames": 48,
+ "unique": 25
+}

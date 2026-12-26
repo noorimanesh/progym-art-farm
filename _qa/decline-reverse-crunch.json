@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.4,
+ "floor_mm": 363.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.85,
+ "thumb": "end@1.00",
+ "pose_hash": "0109872980d44d01",
+ "view": [
+  78.0,
+  10.0
+ ],
+ "key": "decline-reverse-crunch",
+ "name_en": "Decline Reverse Crunch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 317.3,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 97380,
+ "frames": 48,
+ "unique": 25
+}
