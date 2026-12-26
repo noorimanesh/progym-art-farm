@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "foot_slideL:70mm",
+  "foot_slideR:70mm",
+  "floor:-18mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 69.57121372222907,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.3805007971823215
+  },
+  "R": {
+   "slide": 69.55020427703884,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.379525236785412
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -18.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.46@0.47",
+ "pose_hash": "557e1429a9f20fae",
+ "view": [
+  70.0,
+  10.0
+ ],
+ "key": "plank-surrender",
+ "name_en": "Plank Surrender",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 426.5,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 160578,
+ "frames": 86,
+ "unique": 86
+}
