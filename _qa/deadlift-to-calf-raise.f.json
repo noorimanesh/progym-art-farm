@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:gripL:106mm",
+  "equip_floor:-11mm"
+ ],
+ "grip_mm": 106.3,
+ "feet": {
+  "L": {
+   "slide": 1.4152622167509189e-13,
+   "gap_min": -0.4753407724201681,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.4152622167509189e-13,
+   "gap_min": -0.4753407724201681,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "0.74@0.74",
+ "pose_hash": "a8180b2b029ed747",
+ "bar_moved_mm": 106.5,
+ "view": [
+  66.0,
+  8.0
+ ],
+ "key": "deadlift-to-calf-raise",
+ "name_en": "Deadlift to Calf Raise",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 624.6,
+ "pose_seconds": 19.7,
+ "quality": 27,
+ "bytes": 136030,
+ "frames": 82,
+ "unique": 82
+}
