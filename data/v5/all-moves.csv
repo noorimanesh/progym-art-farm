@@ -138,7 +138,7 @@ dumbbell-wrist-curl,Dumbbell Wrist Curl,wrist_curl,dumbbell single ; flat bench 
 dumbbell-reverse-wrist-curl,Dumbbell Reverse Wrist Curl,wrist_curl,dumbbell single ; flat bench ; seated ; pronated (palm down),"{""freeze"": ""L"", ""grip"": ""pro"", ""focus"": ""hands:0.56""}",rep,con,"42,24",,end,forearms,,wrong_motion,medium
 standing-leg-curl,Standing Leg Curl,x54,"leg_curl_standing (machine) ; machine (thigh pad, ankle pad) ; standing ; hands on handles",{},rep,con,"66,8",,end,hamstrings,calves,wrong_implement,high
 reverse-hyperextension,Reverse Hyperextension,back_extension,"reverse_hyper machine (or high bench) ; flat bench (high, hips at edge) ; prone ; hands grip bench/handles",{},rep,con,,,end,glutes,hamstrings;lower_back,ok,medium
-kettlebell-single-leg-deadlift,Kettlebell Single-Leg Deadlift,single_leg_rdl,"kettlebell single ; standing ; pronated, hand opposite standing leg","{""grip"": ""pro""}",rep,ecc,,,end,hamstrings,glutes;lower_back,ok,high
+kettlebell-single-leg-deadlift,Kettlebell Single-Leg Deadlift,x54,"kettlebell single ; standing ; pronated, hand opposite standing leg","{""grip"": ""pro""}",rep,ecc,"80,8",,end,hamstrings,glutes;lower_back,ok,high
 wide-grip-lat-pulldown,Wide-Grip Lat Pulldown,lat_pulldown,"lat_pulldown + lat_bar (long bar) ; machine seat ; seated ; pronated, wide (about 1.5x shoulder)","{""attach"": ""lat"", ""grip"": ""pro""}",rep,con,"15,8",,end,lats,biceps;rear_delts,wrong_implement,high
 one-arm-lat-pulldown,One-Arm Lat Pulldown,lat_pulldown,"cable high pulley + d-handle (lat_pulldown seat) ; machine seat ; seated ; neutral or pronated, one hand","{""attach"": ""d"", ""freeze"": ""L"", ""grip"": ""neutral"", ""pulley"": ""high""}",rep,con,"98,8",,end,lats,biceps;rear_delts;forearms,ok,high
 one-arm-seated-cable-row,One-Arm Seated Cable Row,cable_row,"seated_row (cable low pulley + d-handle) ; machine seat ; seated ; neutral, one hand","{""attach"": ""d"", ""freeze"": ""L"", ""grip"": ""neutral"", ""pulley"": ""low""}",rep,con,,,end,upper_back;lats,biceps;rear_delts;forearms,ok,high
@@ -401,7 +401,7 @@ suspension-pistol-squat,Suspension Pistol Squat,pistol_squat,suspension straps t
 smith-machine-reverse-lunge,Smith Machine Reverse Lunge,x54,smith ; standing to lunge ; pronated,{},rep,ecc,"50,8",,end,quads;glutes,hamstrings;adductors,wrong_implement,high
 band-leg-curl,Band Leg Curl,lying_leg_curl,band_low (ankle) ; prone,"{""fit_equip"": [""lc_post""]}",rep,con,,,end,hamstrings,calves,wrong_implement,high
 single-leg-romanian-deadlift,Single-Leg Romanian Deadlift,single_leg_rdl,standing (single leg),{},rep,ecc,,,end,hamstrings;glutes,lower_back;abductors;abs,ok,high
-kettlebell-deadlift,Kettlebell Deadlift,deadlift,kettlebell single ; standing ; neutral (both hands on handle),"{""grip"": ""neutral""}",rep,con,,,start,hamstrings;glutes,lower_back;quads;forearms,wrong_implement,high
+kettlebell-deadlift,Kettlebell Deadlift,x54,kettlebell single ; standing ; neutral (both hands on handle),"{""grip"": ""neutral""}",rep,con,"46,8",,start,hamstrings;glutes,lower_back;quads;forearms,wrong_implement,high
 suspension-hamstring-curl,Suspension Hamstring Curl,x54,suspension straps trx ; supine,{},rep,con,"80,8",,end,hamstrings,glutes;abs;calves,wrong_motion,high
 dumbbell-hip-thrust,Dumbbell Hip Thrust,hip_thrust,dumbbell single ; flat bench (upper back) ; supine (bridge) ; neutral,"{""grip"": ""neutral""}",rep,con,,,end,glutes,hamstrings;quads;abs,ok,high
 machine-hip-thrust,Machine Hip Thrust,x54,hip_thrust_machine ; machine seat ; supine (bridge) ; neutral handles,"{""grip"": ""neutral""}",rep,con,"80,10",,end,glutes,hamstrings;quads,wrong_implement,medium
@@ -605,7 +605,7 @@ ez-bar-reverse-grip-curl,EZ-Bar Reverse Grip Curl,barbell_curl,ez bar ; standing
 ez-bar-reverse-close-grip-curl,EZ-Bar Reverse Close Grip Curl,barbell_curl,ez bar ; standing ; pronated close ; reverse grip,"{""grip"": ""pro"", ""width"": ""close""}",rep,con,"28,8",,end,forearms;biceps,,wrong_grip,medium
 reverse-dumbbell-curl,Reverse Dumbbell Curl,db_curl,dumbbell pair ; standing ; pronated ; reverse grip,"{""grip"": ""pro""}",rep,con,,,end,forearms;biceps,,wrong_grip,medium
 band-hammer-curl,Band Hammer Curl,db_curl,band under feet ; standing ; neutral ; hammer grip,"{""grip"": ""neutral""}",rep,con,,,end,biceps;forearms,,ok,high
-mini-band-kneeling-biceps-curl,Mini Band Kneeling Biceps Curl,db_curl,mini band (front foot) ; half_kneeling ; supinated,"{""freeze"": ""L"", ""grip"": ""sup""}",rep,con,,,end,biceps,,wrong_position,high
+mini-band-kneeling-biceps-curl,Mini Band Kneeling Biceps Curl,db_curl,mini band (front foot) ; half_kneeling ; supinated,"{""freeze"": ""L"", ""grip"": ""sup""}",rep,con,"52,8",,end,biceps,,wrong_position,high
 single-arm-cable-biceps-curl,Single-Arm Cable Biceps Curl,x54,cable low pulley ; d-handle ; standing ; supinated,"{""attach"": ""d"", ""freeze"": ""L"", ""grip"": ""sup"", ""pulley"": ""low""}",rep,con,"42,8",,end,biceps,forearms,wrong_implement,high
 zottman-preacher-curl,Zottman Preacher Curl,x54,"dumbbell single ; preacher bench ; seated ; supinated up, pronated down","{""freeze"": ""L"", ""grip"": ""sup"", ""slow"": 1.4}",cycle,con,"70,10",,0.41,biceps;forearms,,wrong_implement,high
 biceps-curl-to-shoulder-press,Biceps Curl To Shoulder Press,x54,dumbbell pair ; standing ; supinated then neutral/pronated,"{""grip"": ""sup""}",rep,con,"30,8",,end,biceps;front_delts,triceps;side_delts,ok,high
@@ -639,7 +639,7 @@ shotgun-row,Shotgun Row,x54,cable low pulley or cable mid pulley ; d-handle ; sp
 half-kneeling-shotgun-row,Half Kneeling Shotgun Row,x54,cable low pulley or cable mid pulley ; d-handle ; half_kneeling ; neutral to supinated,"{""attach"": ""d"", ""freeze"": ""L"", ""grip"": ""sup"", ""pulley"": ""low""}",rep,con,"55,8",,end,lats,upper_back;obliques;glutes,wrong_implement,high
 band-bent-over-row,Band Bent Over Row,barbell_row,band under feet ; bent_over_hinge ; neutral,"{""grip"": ""neutral""}",rep,con,,,end,lats;upper_back,biceps;rear_delts,ok,high
 single-arm-band-row,Single-Arm Band Row,x54,band_mid ; standing ; neutral,"{""freeze"": ""L"", ""grip"": ""neutral""}",rep,con,"60,8",,end,lats;upper_back,biceps;obliques,wrong_implement,high
-mini-band-kneeling-row,Mini Band Kneeling Row,barbell_row,mini band (front foot) ; half_kneeling ; neutral,"{""grip"": ""neutral""}",rep,con,,,end,upper_back;lats,biceps,wrong_position,high
+mini-band-kneeling-row,Mini Band Kneeling Row,barbell_row,mini band (front foot) ; half_kneeling ; neutral,"{""grip"": ""neutral""}",rep,con,"-58,10",,end,upper_back;lats,biceps,wrong_position,high
 band-rear-delt-fly,Band Rear Delt Fly,rear_delt_raise,band_mid (shoulder height) ; standing ; neutral,"{""grip"": ""neutral""}",rep,con,,,end,rear_delts,upper_back,wrong_position,high
 band-y-raise,Band Y Raise,x54,band_low (crossed) ; standing ; neutral (thumbs up),"{""grip"": ""neutral""}",rep,con,"42,8",,end,upper_back;rear_delts,side_delts;traps,wrong_exercise,high
 band-overhead-pull-apart,Band Overhead Pull Apart,x54,band (held) ; standing ; pronated,"{""grip"": ""pro""}",rep,con,"150,14",,end,upper_back;lats,rear_delts,wrong_exercise,high

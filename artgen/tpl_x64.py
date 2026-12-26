@@ -401,6 +401,12 @@ def kb_suitcase2(c, t, L, row):
     return _bell_deadlift(c, t, L, row, c.hw * 1.0, 6, "LR", c.hw * 1.0 + 0.145)
 
 
+@x("kettlebell-deadlift")
+def kb_dead(c, t, L, row):
+    """One bell between the feet, feet a little wider than the hips, both hands on the handle: the hips go back, then the body stands up."""
+    return _bell_deadlift(c, t, L, row, c.hw * 1.80, 14, "LR", 0.032, both=True)
+
+
 @x("kettlebell-sumo-deadlift")
 def kb_sumo(c, t, L, row):
     """Wide stance, toes turned out, the bell in the middle, both hands on the handle: an upright trunk, knees pushed out."""
@@ -626,6 +632,21 @@ def _drop_gear(fr, *keep):
         return spec, [e for e in eq if e.get("kind") in keep], ex
     fr.build = build
     return fr
+
+
+@x("kettlebell-single-leg-deadlift")
+def kb_sl_dead(c, t, L, row):
+    """Standing on the right leg, the bell in the left hand: the hips go back while the other leg extends behind, the bell sinks beside
+    the standing foot."""
+    k = L(0.0, 1.0)
+    fr = _run("single_leg_rdl", c, t, L, row, name_en="Single Leg Romanian Deadlift", equipment="standing")
+
+    def pt(D, Hp, c_, sd):
+        sh = fam.shoulder(D, Hp, c, "L")
+        d = np.array([0.04 * k, 0.10 - 0.06 * k, 0.0]) * c.S
+        return sh + d - Z * math.sqrt((c.Lh * 0.985) ** 2 - float(d @ d))
+    arms = dict(arm_ik(pt, (-1, 0.15, 0), (0.8, -0.8, -0.2), curl=0.9, sides="L"), **arm_fk((0.35, 0.05, -1), elbow=10, sides="R"))
+    return _with_eq(_swap_arms(c, _drop_gear(fr), arms), [H("kettlebell", "L", "kb_hang", eid="kb")])
 
 
 @x("landmine-single-leg-romanian-deadlift")

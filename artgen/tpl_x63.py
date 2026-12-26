@@ -302,7 +302,7 @@ def _band_press(c, t, L, zpost, up, one=False):
     for sd in ("R" if one else "LR"):
         w = _around(c, an, sd, out=0.135, down=-0.09)
         eq += [seg(f"band{sd}a", an, w, 0.008, "band"), seg(f"band{sd}b", w, f"grip{sd}", 0.008, "band")]
-    return c.stand(c.feet(w=c.hw * 1.15, toe=8, split=0.36 * c.S), hk=0.965, pel=(7, 0, 0), arms=arms, equip=eq, balance="com")
+    return c.stand(c.feet(w=c.hw * 1.15, toe=8, split=(-0.36 if one else 0.36) * c.S), hk=0.965, pel=(7, 0, 0), arms=arms, equip=eq, balance="com")      # (one hand: the other foot in front)
 
 
 @x("band-chest-press")
