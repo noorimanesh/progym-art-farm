@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": ".10@0.10",
+ "pose_hash": "2555627a46422d4a",
+ "view": [
+  60.0,
+  8.0
+ ],
+ "key": "duck-walk",
+ "name_en": "Duck Walk",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 306.1,
+ "pose_seconds": 2.6,
+ "quality": 27,
+ "bytes": 118683,
+ "frames": 48,
+ "unique": 48
+}

@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 0.9999947547912613,
+   "gap_max": 0.9999947547912613
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 0.9999947547912613,
+   "gap_max": 0.9999947547912613
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 218.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.67,
+ "thumb": "end@1.00",
+ "pose_hash": "22f451ff645186c4",
+ "view": [
+  90.0,
+  8.0
+ ],
+ "key": "balance-trainer-stability-ball-overhead-squat",
+ "name_en": "Balance Trainer Stability Ball Overhead Squat",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 98.7,
+ "pose_seconds": 3.0,
+ "quality": 27,
+ "bytes": 56503,
+ "frames": 48,
+ "unique": 25
+}
