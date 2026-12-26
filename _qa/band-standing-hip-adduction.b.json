@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 7.47341745035227e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.84,
+ "thumb": "end@1.00",
+ "pose_hash": "71b41b34b4209473",
+ "view": [
+  -54.0,
+  8.0
+ ],
+ "key": "band-standing-hip-adduction",
+ "name_en": "Band Standing Hip Adduction",
+ "template": "hip_adduction_standing",
+ "gender": "m",
+ "seconds": 92.8,
+ "pose_seconds": 6.7,
+ "quality": 27,
+ "bytes": 64609,
+ "frames": 48,
+ "unique": 25
+}

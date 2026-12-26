@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.57,
+ "thumb": "end@1.00",
+ "pose_hash": "e172523acb006c29",
+ "view": [
+  2.0,
+  8.0
+ ],
+ "key": "partner-plank-and-reach",
+ "name_en": "Partner Plank and Reach",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 129.8,
+ "pose_seconds": 7.3,
+ "quality": 27,
+ "bytes": 75006,
+ "frames": 48,
+ "unique": 25
+}
