@@ -1,0 +1,36 @@
+{
+ "issues": [
+  "grip:palmR:17mm"
+ ],
+ "grip_mm": 16.9,
+ "feet": {
+  "L": {
+   "slide": 1.688305753616065e-13,
+   "gap_min": -0.8555811531841756,
+   "gap_max": 1.78364872187376
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "bb29fd613faa1f1a",
+ "bar_moved_mm": 16.9,
+ "view": [
+  88,
+  6
+ ],
+ "key": "bodyweight-lunge",
+ "name_en": "Bodyweight Lunge",
+ "template": "forward_lunge",
+ "gender": "m",
+ "seconds": 212.1,
+ "pose_seconds": 6.2,
+ "quality": 27,
+ "bytes": 95674,
+ "frames": 48,
+ "unique": 25
+}

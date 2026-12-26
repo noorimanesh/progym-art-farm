@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.5,
+ "feet": {
+  "L": {
+   "slide": 4.163336342344337e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 4.163336342344337e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "5f37f7a805768b0d",
+ "view": [
+  40,
+  8
+ ],
+ "key": "upright-row",
+ "name_en": "Upright Row",
+ "template": "upright_row",
+ "gender": "f",
+ "seconds": 294.5,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 108738,
+ "frames": 48,
+ "unique": 25
+}

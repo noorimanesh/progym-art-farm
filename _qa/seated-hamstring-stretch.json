@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:palmR:87mm"
+ ],
+ "grip_mm": 87.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "0b499f11bb64566c",
+ "bar_moved_mm": 87.0,
+ "view": [
+  62.0,
+  18.0
+ ],
+ "key": "seated-hamstring-stretch",
+ "name_en": "Seated Hamstring Stretch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 354.7,
+ "pose_seconds": 8.8,
+ "quality": 27,
+ "bytes": 165146,
+ "frames": 48,
+ "unique": 25
+}
