@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 1.9,
+ "feet": {
+  "R": {
+   "slide": 0.1345061352170466,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.3806095644831655
+  },
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": -0.8555811531841756,
+   "gap_max": -0.8555811531841756
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "88f8cde78f100b67",
+ "view": [
+  -32.0,
+  8.0
+ ],
+ "key": "dumbbell-split-squat",
+ "name_en": "Dumbbell Split Squat",
+ "template": "split_squat",
+ "gender": "m",
+ "seconds": 193.3,
+ "pose_seconds": 7.3,
+ "quality": 27,
+ "bytes": 88373,
+ "frames": 48,
+ "unique": 25
+}
