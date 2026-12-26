@@ -1,0 +1,28 @@
+[m] incline-machine-chest-press 3.7s  {"pop": 0, "amp": 0.492, "rot": 0, "lost": [], "ej": 0}
+[m] plyo-push-up 15.7s  {"pop": [7, 0.833, "lowerarm01.L", 31], "amp": 0.322, "rot": [0, 0.792, "upperleg01.L", 2], "lost": [], "ej": 0}
+[m] reverse-grip-lat-pulldown 16.1s  {"pop": 0, "amp": 0.657, "rot": 0, "lost": [], "ej": 0}
+[m] machine-row 3.3s  {"pop": 0, "amp": 0.391, "rot": 0, "lost": [], "ej": 0}
+[m] neutral-grip-pull-up 4.0s  {"pop": 0, "amp": 0.608, "rot": 0, "lost": [], "ej": 0}
+[m] scapular-pull-up 3.6s  {"pop": [0, 0.25, "finger3-3.L", 0], "amp": 0.162, "rot": 0, "lost": [], "ej": 0}
+[m] trap-bar-deadlift 4.6s  {"pop": 0, "amp": 0.622, "rot": 0, "lost": [], "ej": 0}
+[m] band-shoulder-press 7.4s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.596, "rot": [0, 0.804, "wrist.L", 1], "lost": [], "ej": 0}
+[m] band-external-rotation 4.8s  {"pop": [1, 0.897, "root", 1], "amp": 0.537, "rot": [0, 0.897, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] dumbbell-scaption 7.8s  {"pop": [1, 0.691, "root", 1], "amp": 0.849, "rot": [0, 0.691, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] cuban-press 7.4s  {"pop": [1, 0.897, "root", 1], "amp": 1.326, "rot": [3, 0.691, "lowerarm02.L", 12], "lost": [], "ej": 0}
+[m] cross-body-hammer-curl 6.6s  {"pop": 0, "amp": 0.6, "rot": 0, "lost": [], "ej": 0}
+[m] overhead-cable-curl 5.4s  {"pop": [1, 0.25, "root", 1], "amp": 0.634, "rot": [0, 0.25, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] reverse-cable-curl 10.5s  {"pop": [1, 0.983, "root", 1], "amp": 0.614, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] incline-hammer-curl 7.3s  {"pop": [1, 0.371, "lowerleg01.L", 1], "amp": 0.654, "rot": [0, 0.371, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] machine-dip 2.8s  {"pop": 0, "amp": 0.21, "rot": 0, "lost": [], "ej": 0}
+[m] band-overhead-triceps-extension 9.8s  {"pop": [0, 0.146, "head", 1], "amp": 0.682, "rot": [0, 0.629, "upperleg01.R", 0], "lost": [], "ej": 0}
+[m] close-grip-dumbbell-press 7.2s  {"pop": [1, 0.854, "root", 1], "amp": 0.484, "rot": [0, 0.854, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] standing-overhead-barbell-triceps-extension 8.8s  {"pop": [1, 0.435, "root", 1], "amp": 0.678, "rot": [0, 0.435, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] dumbbell-sumo-squat 20.1s  {"pop": [0, 0.017, "foot.L", 0], "amp": 0.462, "rot": [0, 0.933, "upperarm01.L", 2], "lost": [], "ej": 0}
+[m] box-squat 21.9s  {"pop": 0, "amp": 0.546, "rot": 0, "lost": [], "ej": 0}
+[m] barbell-step-up 11.8s  {"pop": [0, 0.933, "foot.R", 0], "amp": 0.541, "rot": [1, 0.25, "upperleg01.L", 4], "lost": [], "ej": 0}
+[m] band-squat 8.6s  {"pop": [0, 0.435, "foot.L", 0], "amp": 0.636, "rot": 0, "lost": [], "ej": 0}
+[m] double-kettlebell-front-squat 5.8s  {"pop": 0, "amp": 0.525, "rot": 0, "lost": [], "ej": 0}
+[m] jumping-lunge 4.2s  {"pop": 0, "amp": 0.959, "rot": 0, "lost": [], "ej": 0}
+[m] stability-ball-leg-curl 15.8s  {"pop": 0, "amp": 0.32, "rot": 0, "lost": [], "ej": 0}
+[m] band-good-morning 7.9s  {"pop": [0, 0.435, "foot.L", 0], "amp": 0.63, "rot": 0, "lost": [], "ej": 0}
+done 27 in 233s
