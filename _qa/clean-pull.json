@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:125mm"
+ ],
+ "grip_mm": 125.1,
+ "feet": {
+  "L": {
+   "slide": 1.5515838457795457e-13,
+   "gap_min": 0.9692164435982703,
+   "gap_max": 1.7763499468564985
+  },
+  "R": {
+   "slide": 1.5515838457795457e-13,
+   "gap_min": 0.9692164435982703,
+   "gap_max": 1.7763499468564985
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.81,
+ "thumb": "0.74@0.72",
+ "pose_hash": "86eca90656528a3a",
+ "bar_moved_mm": 129.1,
+ "view": [
+  62,
+  8
+ ],
+ "key": "clean-pull",
+ "name_en": "Clean Pull",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 218.3,
+ "pose_seconds": 5.1,
+ "quality": 27,
+ "bytes": 122547,
+ "frames": 62,
+ "unique": 32
+}

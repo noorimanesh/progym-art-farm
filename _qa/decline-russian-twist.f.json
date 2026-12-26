@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 403.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "3e2f4f1059039fb4",
+ "view": [
+  20,
+  8
+ ],
+ "key": "decline-russian-twist",
+ "name_en": "Decline Russian Twist",
+ "template": "russian_twist",
+ "gender": "f",
+ "seconds": 193.6,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 109047,
+ "frames": 48,
+ "unique": 25
+}
