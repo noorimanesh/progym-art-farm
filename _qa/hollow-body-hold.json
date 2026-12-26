@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "e8d80e7668818b5a",
+ "view": [
+  90,
+  16
+ ],
+ "key": "hollow-body-hold",
+ "name_en": "Hollow Body Hold",
+ "template": "leg_raise",
+ "gender": "m",
+ "seconds": 106.4,
+ "pose_seconds": 1.1,
+ "quality": 27,
+ "bytes": 76014,
+ "frames": 48,
+ "unique": 25
+}

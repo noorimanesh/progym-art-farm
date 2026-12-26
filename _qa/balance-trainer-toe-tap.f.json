@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 7.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.81,
+ "thumb": "0.0@0.00",
+ "pose_hash": "0e9bb60b26833597",
+ "view": [
+  40.0,
+  8.0
+ ],
+ "key": "balance-trainer-toe-tap",
+ "name_en": "Balance Trainer Toe Tap",
+ "template": "x54f",
+ "gender": "f",
+ "seconds": 147.8,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 107414,
+ "frames": 48,
+ "unique": 48
+}

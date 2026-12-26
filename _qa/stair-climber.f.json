@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:166mm"
+ ],
+ "grip_mm": 166.1,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 425.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.0@0.00",
+ "pose_hash": "887a6fd6ea7bc813",
+ "view": [
+  60.0,
+  8.0
+ ],
+ "key": "stair-climber",
+ "name_en": "Stair Climber",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 225.0,
+ "pose_seconds": 7.2,
+ "quality": 27,
+ "bytes": 82124,
+ "frames": 48,
+ "unique": 48
+}

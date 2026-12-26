@@ -1,0 +1,37 @@
+{
+ "issues": [
+  "pop:lowerarm01.L@0.43:25mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.5,
+ "floor_mm": -2.5,
+ "pops": [
+  "lowerarm01.L@0.43:25mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "f4655f931c311c7b",
+ "view": [
+  80,
+  10
+ ],
+ "key": "foam-roll-glutes",
+ "name_en": "Foam Roll Glutes",
+ "template": "foam_roll",
+ "gender": "m",
+ "seconds": 177.1,
+ "pose_seconds": 4.8,
+ "quality": 27,
+ "bytes": 137150,
+ "frames": 48,
+ "unique": 25
+}

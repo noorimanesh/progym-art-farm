@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "pop:wrist.R@0.50:15mm,lowerarm01.R@0.65:29mm"
+ ],
+ "grip_mm": 0.4,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [
+  "wrist.R@0.50:15mm",
+  "lowerarm01.R@0.65:29mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.96@0.96",
+ "pose_hash": "26ba822035e8e050",
+ "view": [
+  85.0,
+  6.0
+ ],
+ "key": "handstand-walk",
+ "name_en": "Handstand Walk",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 196.9,
+ "pose_seconds": 6.9,
+ "quality": 27,
+ "bytes": 62947,
+ "frames": 48,
+ "unique": 48
+}
