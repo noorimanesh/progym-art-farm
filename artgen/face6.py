@@ -40,7 +40,10 @@ def round_the_face(ctx, fr, row):
     b = fr.build
 
     def build():
+        ctx.__dict__["_clear"] = False
         spec, eq, ex = b()
+        if ctx.__dict__.get("_clear"):
+            return spec, eq, ex
         A = spec.get("arm", {})
         if not all("grip" in A.get(sd, {}) for sd in "LR"):
             return spec, eq, ex

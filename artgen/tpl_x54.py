@@ -559,7 +559,7 @@ def bt_leg_crossover(c, t, L, row):
 
     def cross(R0, q):
         return dict(thigh=R0 @ unit(np.array([-0.45 * q, 0.32 * q, -1.0])), knee=4 + 18 * q, kbend=R0 @ np.array([0, -1, 0]), fdir=R0 @ _toes(q))
-    fr = fam.plank(c, down=0.0, hand_w=0.5, hands_h=hh, feet_w=0.24 * c.S, hands_on=True, hip_raise=0.03 * k,
+    fr = fam.plank(c, down=0.0, lock=-1.2, hand_w=0.5, hands_h=hh, feet_w=0.24 * c.S, hands_on=True, hip_raise=0.03 * k,
                    equip=[E("mat", (0, -0.4, 0), eid="mat"), E("bosu", (0, 0.0, hh), R=rx(180), eid="bosu")])
     fr.cons.append(("reach_arms", -Z, ["L", "R"]))
     return fam.leaving(c, fr, k, cross)

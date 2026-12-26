@@ -730,7 +730,7 @@ def mountain_climber(c, t, L, row):
         hw = 0.44
     s = SIDES[side]
     rise = 0.015 + (0.08 if mode != "spider" else 0.02) * kk
-    fr = fam.plank(c, down=0.02, equip=[MAT(-0.4)] + seq, spine=((14 if mode != "spider" else 4) * kk, (9 * s * kk if mode == "spider" else 0), (-10 * s * kk if mode == "cross" else 0)),
+    fr = fam.plank(c, down=0.02, lock=-1.2 if mode == "cross" else 0, equip=[MAT(-0.4)] + seq, spine=((14 if mode != "spider" else 4) * kk, (9 * s * kk if mode == "spider" else 0), (-10 * s * kk if mode == "cross" else 0)),
                    hands_h=hh, feet_h=fh, hand_w=hw, hands_on=bool(seq) or None, hip_raise=rise * (0.3 if hh or fh else 1.0))
     b0 = fr.build
 

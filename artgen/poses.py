@@ -97,6 +97,9 @@ class Pose:
         self.D, self.Hp, self.verts, self.equip, self.info = D, Hp, verts, equip, info
 
 
+OVERHEAD = ("oh_bar", "oh_pvc", "oh_bar_n")
+
+
 class Ctx:
     def __init__(self, gender):
         self.g = gender
@@ -1006,6 +1009,8 @@ class Ctx:
                 return self.hold(h[0], D, Hp, h[1])
             return self.hold(h, D, Hp)
         a1, e1, x1 = one(h1)
+        n1, n2 = [h[0] if isinstance(h, tuple) else h for h in (h1, h2)]
+        self.__dict__["_clear"] = n1 in OVERHEAD and (n2 is None or n2 in OVERHEAD) or n1 in ("back_bar", "high_pull") and n2 in OVERHEAD   # (this path keeps clear of the head by itself)
         if h2 is None or mix <= 1e-6:
             return a1, e1, x1
         a2, e2, x2 = one(h2)
@@ -1013,6 +1018,12 @@ class Ctx:
         # hand does not jump between the two arm descriptions on the last frame)
         # blend in hand space: resolve FK arms to positions first
         out = {}
+        loop = np.zeros(3)
+        if n1 == "high_pull" and n2 in OVERHEAD and mix < 1 - 1e-6:       # a snatch: the bar loops in front of the face on its way up
+            u = 0.5 - math.sin(math.asin(max(-1.0, min(1.0, 1.0 - 2.0 * mix))) / 3.0)
+            loop = Y * 0.17 * self.S * math.sin(math.pi * min(1.0, max(0.0, u))) ** 1.5
+        if n1 == "back_bar" and n2 in OVERHEAD and mix < 1 - 1e-6:       # from the back of the neck: up behind the head
+            loop = -Y * 0.11 * self.S * math.sin(math.pi * mix) ** 0.8
         for sd in set(a1) | set(a2):
             A, B = a1.get(sd), a2.get(sd)
             if A is None or B is None:
@@ -1022,7 +1033,7 @@ class Ctx:
             ta, tb = self._thumb_vec(A, D, sd), self._thumb_vec(B, D, sd)
             g = pa[0] * (1 - mix) + pb[0] * mix
             sh = self.J(D, Hp, f"upperarm01.{sd}")
-            dg = g - sh
+            dg = g + loop - sh
             g = sh + unit(dg) * min(np.linalg.norm(dg), self.Lh * 0.985)   # blended paths stay within reach
             o = dict(grip=g)
             o["thumb"] = unit(ta * (1 - mix) + tb * mix + 1e-6 * Y)
@@ -1055,7 +1066,7 @@ class Ctx:
             eb = next((q for q in e2 if q["id"] == eid), None)
             if ea is not None and eb is not None:
                 M = ea["M"].copy()
-                M[:3, 3] = ea["M"][:3, 3] * (1 - mix) + eb["M"][:3, 3] * mix
+                M[:3, 3] = ea["M"][:3, 3] * (1 - mix) + eb["M"][:3, 3] * mix + loop
                 Ra, Rb = ea["M"][:3, :3], eb["M"][:3, :3]
                 M[:3, :3] = _blend_R(Ra, Rb, mix)
                 e = dict(ea, M=M)

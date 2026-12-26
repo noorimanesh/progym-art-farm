@@ -3,6 +3,7 @@
 Every loop is solved exactly as render3 does it (body, clothes, partner, both cameras) and one line per exercise is written:
   * how smoothly everything moves: jumps of the joints and of the implements from picture to picture, sudden turns of hands, arms,
     feet and head, implements that vanish on the way;
+  * what is inside what (inside6): bars, bells, cables and arms in the body, the body in benches and machines;
   * a compact record of the loop (joints, implements, cameras, timing), so that two versions of the drawings can be compared and
     only the clips in which something visibly changed are rendered again.
 
@@ -162,6 +163,7 @@ def main():
     from . import scene, templates, motion, spec3, paint, muscles, look6, rest6
     from . import render3 as R
     from .clear6 import Clear, Taut
+    from .inside6 import Inside
     from .mirror import Mirror
     from .poses import Ctx
     rows = list(csv.DictReader(open(a.moves, encoding="utf-8")))[a.start:a.end]
@@ -177,6 +179,7 @@ def main():
     body = look6.Athlete(ctx.r, a.gender, partner=False)
     mirror = Mirror(ctx.r)
     clear, taut, rest = Clear(body), None, None
+    within = Inside(ctx.r)
     bi, names = ctx.r.bi, set(ctx.r.names)
     os.makedirs(a.out, exist_ok=True)
     f = gzip.open(os.path.join(a.out, f"{a.gender}-{a.start:04d}.jsonl.gz"), "wt", encoding="utf-8")
@@ -223,6 +226,7 @@ def main():
                 rec["J2"] = pack([np.asarray(pp[i].Hp, float) for i in sub])
             rec["E"] = [implements(both[i].equip) for i in sub]
             rec["mo"] = motion_of(both, tl, bi, names)
+            rec["in"] = within.loop(poses, tl)
         except Exception as e:                      # one bad drawing never stops the rest
             import traceback
             traceback.print_exc()
@@ -231,6 +235,7 @@ def main():
         f.write(json.dumps(rec, separators=(",", ":")) + "\n")
         f.flush()
         print(f"[{a.gender}] {r['key']} {rec['s']}s {rec.get('err', '')} {json.dumps(rec.get('mo', {}))}", flush=True)
+        print(f"<{a.gender}> {r['key']} {json.dumps(rec.get('in', {}))}", flush=True)
     f.close()
     print(f"done {len(rows)} in {time.time() - t_all:.0f}s", flush=True)
 

@@ -719,11 +719,11 @@ def supine_on_bench(c, kind="flat", angle=0.0, arms=None, hold_eq=(), legs="floo
 # -------------------------------------------------------------------- plank
 def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=None, knees=False,
           elbows=False, legs_over=None, arms_over=None, equip=(), hands_on=None, spine=(0, 0, 0),
-          hip_raise=0.0, foot_heel=72.0, top_down=0.0, neck=(0, 0, 0), fingers="fwd", _up=None):
+          hip_raise=0.0, foot_heel=72.0, top_down=0.0, neck=(0, 0, 0), fingers="fwd", _up=None, lock=True):
     """Prone plank / push-up: hands (palms) at hand_y on a surface of height
     hands_h, toes on a surface of height feet_h; the body stays a straight
     line pivoting about the toes (or knees).  down: 0 = arms straight,
-    1 = chest just above the hands."""
+    1 = chest just above the hands.  lock: the knees locked; 0 = as straight as in standing, less = a little soft (for legs that set off from here)."""
     hand_w = c.sw * 1.15 if hand_w is None else hand_w
     feet_w = 0.2 * c.S if feet_w is None else feet_w
     if elbows:
@@ -809,7 +809,7 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
         if knees:
             lg[sd] = dict(thigh=None, knee=None)
         else:
-            ball_y = py_piv - float(ank0[1]) - 0.0045 * c.S          # (the knees locked, a little straighter than in standing)
+            ball_y = py_piv - float(ank0[1]) - 0.0045 * float(lock) * c.S          # (the knees locked, a little straighter than in standing)
             lg[sd] = dict(ball=np.array([s * feet_w / 2, ball_y, feet_h + SOLE]), surf=feet_h, yaw=0, heel=foot_heel,
                           pole=np.array([0, -0.2, -1.0]))
     if knees:
