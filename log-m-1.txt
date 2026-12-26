@@ -1,0 +1,55 @@
+[m] stability-ball-v-pass 30.7s  {"pop": 0, "amp": 1.346, "rot": [4, 0.739, "wrist.R", 27], "lost": [], "ej": 0, "far": {}}
+<m> stability-ball-v-pass {"arm": {}, "line": [], "bar": [], "solid": [[10, 4, 0.14, "stability_ball", "lowerarm02.R"]]}
+[m] side-bend-stretch 8.8s  {"pop": [0, 0.75, "foot.L", 0], "amp": 0.756, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> side-bend-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-close-grip-bench-press 8.1s  {"pop": [1, 0.897, "lowerarm01.L", 12], "amp": 0.485, "rot": [1, 0.897, "upperarm01.L", 3], "lost": [], "ej": 0, "far": {}}
+<m> smith-machine-close-grip-bench-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] incline-barbell-skull-crusher 8.9s  {"pop": [0, 0.435, "lowerarm01.L", 4], "amp": 0.556, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> incline-barbell-skull-crusher {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-one-arm-triceps-side-extension 13.7s  {"pop": [1, 0.371, "root", 1], "amp": 0.671, "rot": [0, 0.371, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> cable-one-arm-triceps-side-extension {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-one-arm-underhand-triceps-extension 13.1s  {"pop": [1, 0.067, "root", 1], "amp": 0.622, "rot": [0, 0.067, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> cable-one-arm-underhand-triceps-extension {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-single-arm-triceps-extension 9.4s  {"pop": [1, 0.565, "root", 1], "amp": 0.718, "rot": [0, 0.565, "upperleg01.R", 0], "lost": [], "ej": 0, "far": {}}
+<m> band-single-arm-triceps-extension {"arm": {}, "line": [[100, 31, 0.85, "band"]], "bar": [], "solid": []}
+[m] mini-band-triceps-press 5.1s  {"pop": [1, 0.196, "root", 1], "amp": 0.381, "rot": [0, 0.196, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> mini-band-triceps-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cobra-triceps-extension 5.5s  {"pop": [1, 0.038, "lowerarm01.L", 4], "amp": 0.53, "rot": [0, 0.038, "upperarm01.L", 2], "lost": [], "ej": 0, "far": {}}
+<m> cobra-triceps-extension {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] ring-dip 15.6s  {"pop": [0, 0.983, "wrist.L", 0], "amp": 0.381, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> ring-dip {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] assisted-dip 10.4s  {"pop": [0, 0.983, "wrist.L", 0], "amp": 0.381, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> assisted-dip {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dowel-triceps-stretch 7.6s  {"pop": [1, 0.962, "root", 1], "amp": 0.069, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> dowel-triceps-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-wrist-curl 5.1s  {"pop": 0, "amp": 0.147, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> cable-wrist-curl {"arm": {"L": [0.013, 9, 0.37, "lowerarm01.L", "upperleg02.L"], "R": [0.013, 9, 0.37, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] palms-down-barbell-wrist-curl 8.6s  {"pop": 0, "amp": 0.145, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> palms-down-barbell-wrist-curl {"arm": {"L": [0.013, 14, 0.31, "lowerarm01.L", "upperleg02.L"], "R": [0.013, 14, 0.31, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] band-reverse-curl 6.3s  {"pop": [1, 0.983, "root", 1], "amp": 0.674, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> band-reverse-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] plate-flips 9.0s  {"pop": [1, 0.104, "root", 1], "amp": 0.284, "rot": [0, 0.104, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> plate-flips {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] wrist-extension-stretch 4.3s  {"pop": [1, 0.933, "root", 1], "amp": 0.094, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {"handR": [54, 1.0]}}
+<m> wrist-extension-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dowel-forearm-stretch 7.5s  {"pop": [1, 0.371, "root", 1], "amp": 0.015, "rot": [0, 0.371, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> dowel-forearm-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] wide-grip-barbell-curl 12.4s  {"pop": [1, 0.565, "root", 1], "amp": 0.654, "rot": [0, 0.565, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> wide-grip-barbell-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] barbell-pause-curl 34.9s  {"pop": [1, 0.943, "root", 1], "amp": 0.668, "rot": [0, 0.943, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> barbell-pause-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] ez-bar-pause-curl 36.7s  {"pop": [1, 0.943, "root", 1], "amp": 0.668, "rot": [0, 0.943, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> ez-bar-pause-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-pause-curl 14.6s  {"pop": [1, 0.157, "root", 1], "amp": 0.701, "rot": [0, 0.157, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-pause-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-hammer-pause-curl 14.2s  {"pop": [1, 0.157, "root", 1], "amp": 0.676, "rot": [0, 0.157, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-hammer-pause-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-drag-curl 5.8s  {"pop": [1, 0.996, "root", 1], "amp": 0.369, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-drag-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-drag-pause-curl 5.8s  {"pop": [1, 0.996, "root", 1], "amp": 0.369, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-drag-pause-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-wide-curl 4.9s  {"pop": [1, 0.983, "root", 1], "amp": 0.675, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-wide-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] close-grip-ez-bar-curl 11.1s  {"pop": [1, 0.983, "root", 1], "amp": 0.666, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> close-grip-ez-bar-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 318s
