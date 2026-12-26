@@ -260,21 +260,30 @@ def susp_atomic(c, t, L, row):
         k = 0.0
     else:
         k = 0.5 - 0.5 * math.cos(2 * math.pi * (t - 0.5) / 0.5)
+        memo = c.__dict__.setdefault("_cache", {})
+        if "susp_atomic" not in memo:                         # where the straight plank settles: the tuck starts and ends there
+            sec, c.r.sec_offsets = getattr(c.r, "sec_offsets", None), None
+            memo["susp_atomic"] = c.run(fam.plank(c, down=0.0, feet_h=fh, equip=[MAT(-0.1)], neck=(-8, 0, 0), hands_on=True)).info["adj"].copy()
+            c.adj, c.r.sec_offsets = np.zeros(3), sec
         fr = fam.plank(c, down=0.0, feet_h=fh, equip=[MAT(-0.1)], neck=(-8 + 10 * k, 0, 0), hands_on=True, spine=(26 * k, 0, 0))
         b0 = fr.build
 
+        q = k ** 1.7                                          # straight legs begin to bend softly
+
         def build():
             spec, eq, ex = b0()
-            base = np.asarray(spec["pelvis"], float)
-            spec["pelvis"] = base + np.array([0.0, 0.10 * c.S, 0.14 * c.S]) * k
-            spec["pel"] = (spec["pel"][0] - 4 * k, 0, 0)
+            start = {sd: fam.planted_ankle(c, spec["leg"][sd], sd) for sd in "LR"}      # where the straight legs of the plank have the feet
+            base = np.asarray(spec["pelvis"], float) + (memo["susp_atomic"] if k > 0.02 else 0.0)
+            spec["pelvis"] = base + np.array([0.0, 0.10 * c.S, 0.14 * c.S]) * q
+            spec["pel"] = (spec["pel"][0] - 4 * q, 0, 0)
             D, Hp = c.torso(spec)
             lg = {}
             for sd in "LR":
                 hip = Hp[c.r.bi(f"upperleg01.{sd}")]
-                a0 = np.array([SIDES[sd] * 0.09, base[1] - 0.80 * c.S, fh + 0.10])
+                a0, Rf = start[sd]
                 a1 = np.array([SIDES[sd] * 0.09, hip[1] - 0.12 * c.S, fh + 0.06])
-                lg[sd] = dict(ankle=a0 * (1 - k) + a1 * k, fdir=np.array([0, -0.5, -1]), fup=np.array([0, -1, 0.5]), pole=np.array([0, 1.0, -0.6]))
+                tw = lambda v0, v1: unit(np.asarray(v0, float) * (1 - q) + unit(np.asarray(v1, float)) * q)
+                lg[sd] = dict(ankle=a0 * (1 - q) + a1 * q, fdir=tw(Rf @ Y, (0, -0.5, -1)), fup=tw(Rf @ Z, (0, -1, 0.5)), pole=tw((0, 0.4, -1.0), (0, 1.0, -0.6)))
             if k > 0.02:
                 spec["leg"] = lg
             return spec, eq, ex
@@ -502,8 +511,8 @@ def prone_ytw(c, t, L, row):
 
 @x("prone-flutter-kick")
 def prone_flutter(c, t, L, row):
-    """Face down with the forehead on the hands: both straight legs are held just off the floor and flutter up and down."""
-    u = L(-1.0, 1.0)
+    """Face down with the forehead on the hands: both straight legs are held just off the floor and flutter up and down, one against the other (cycle)."""
+    u = math.sin(4 * math.pi * t)                        # two flutters per clip
     legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.05, -1, 0.10 + 0.10 * (u if sd == "R" else -u)]), knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, -1.0, -0.1]), fup=np.array([0, 0.1, -1.0])) for sd in "LR"}
     arms = fam.under_brow(c)
     return c.stand(legs, pz=0.15, pel=(90, 0, 0), arms=arms, neck=(-24, 0, 0), balance=None, reach=False, equip=[MAT(0.2)], settle=[("floor_part", c._region("noarms"), -0.002)], planted=())

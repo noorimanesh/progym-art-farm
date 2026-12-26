@@ -490,11 +490,22 @@ class Rig:
             c += (max(0.0, -s * q[0] - inner) / 0.04) ** 2       # nor one that crosses to the other side while the hand does not
             c += (max(0.0, min(0.045, S[2] - 0.02, Wt[2]) - E[2]) / 0.03) ** 2     # nor one in the floor
             return c
-        if bad(0.0) < 0.02:
+        was = (self.__dict__.get("_phase_el") or {}).get(sd)
+        was = orth(was, ax) if was is not None else None
+        if was is not None and np.linalg.norm(was) > 0.25:              # between two phases of a clip an elbow never jumps to the other side of the arm
+            was, lim = unit(was), float(self.__dict__.get("_phase_lim", 180.0))
+
+            def leap(d):
+                v = unit(rot(ax, d) @ p0)
+                return max(0.0, math.degrees(math.acos(max(-1.0, min(1.0, float(v @ was))))) - lim)
+        else:
+            leap = lambda d: 0.0
+        l0 = leap(0.0)
+        if bad(0.0) < 0.02 and l0 <= 0.0:
             self.__dict__.setdefault("_swing", {})[sd] = 0.0
             return None
         last = self.__dict__.setdefault("_swing", {}).get(sd, 0.0)
-        cost = lambda d: bad(d) + (d / 55.0) ** 2 + ((d - last) / 70.0) ** 2
+        cost = lambda d: bad(d) + (d / 55.0) ** 2 + ((d - last) / 70.0) ** 2 + (leap(d) / 6.0) ** 2
         g = [(cost(d), d) for d in range(-150, 151, 10)]
         _, d = min(g)
         st = 5.0
@@ -502,7 +513,22 @@ class Rig:
             _, d = min((cost(x), x) for x in (d - st, d, d + st))
             st *= 0.5
         self._swing[sd] = d
+        if l0 > 0.0 or leap(d) > 0.0:
+            self.__dict__.setdefault("_held_el", set()).add(sd)
         return rot(ax, d * part) @ p0
+
+    def note_elbows(self, pose, dt, fast=False):
+        """After a phase of a clip: where the elbows are now (see _elbow), and that this pose keeps them when it is solved again."""
+        el = {}
+        for sd in "LR":
+            S, E, W = (pose.Hp[self.bi(f"{n}.{sd}")] for n in ("upperarm01", "lowerarm01", "wrist"))
+            v = orth(E - S, unit(W - S)) if np.linalg.norm(W - S) > 1e-6 else np.zeros(3)
+            el[sd] = v / max(float(np.linalg.norm(v)), 1e-9) if np.linalg.norm(v) > 0.02 else None
+            A = (pose.info.get("spec") or {}).get("arm", {}).get(sd)
+            if el[sd] is not None and sd in self.__dict__.get("_held_el", ()) and isinstance(A, dict) and "ua" not in A:
+                A["pole"], A["swing"] = el[sd].copy(), 0.0
+        self._phase_el, self._held_el = el, set()
+        self._phase_lim = min(180.0, max(34.0, 46.0 * dt / 0.05) * (1.5 if fast else 1.0))
 
     @staticmethod
     def _thumb(spec, sd, fa, ua, bend, torso_R):

@@ -392,8 +392,6 @@ def glute_bridge(c, t, L, row):
         # bridge held at the top; one knee straightens (thighs stay level), then the other
         sd = row.get("_side", "R")
         k = L(0.0, 1.0)
-        legs_over = {sd: legs_fk((0.05, 0.96, 0.22), knee=118 - 112 * k, kbend=(0, 0, -1), sides=sd,
-                                 fdir=(0.0, 1.0 - 0.75 * k, 0.05 + k))[sd]}   # thighs stay level; toes turn up as the knee straightens
         pitch = -118.0
     if "ball" in n and "medicine" not in n:
         return ball_bridge(c, t, L, row)
@@ -419,8 +417,8 @@ def glute_bridge(c, t, L, row):
                               pole=np.array([SIDES[sd] * 1.0, 0, 0.6])) for sd in "LR"}
     fr = supine_knees(c, t, L, row, arms=arms, hold=hold, equip=eq, pitch=pitch, feet_d=feet_d,
                       feet_w=fw, legs_over=legs_over, cons=[("joint", "upperarm01.R", 1, -0.36 * c.S)])
-    if legs_over and "alternating leg raise" in nm:
-        fr.planted = [s_ for s_ in "LR" if s_ not in legs_over]
+    if "alternating leg raise" in nm:           # the foot leaves the floor from where it stands; thighs stay level, toes turn up as the knee straightens
+        return fam.leaving(c, fr, k, lambda R0, q: legs_fk((0.05, 0.96, 0.22), knee=118 - 112 * q, kbend=(0, 0, -1), sides=sd, fdir=(0.0, 1.0 - 0.75 * q, 0.05 + q))[sd], sd)
     if shift is not None:
         b0 = fr.build
 
@@ -708,41 +706,49 @@ def side_plank(c, t, L, row):
 
 @tpl("mountain_climber", (70, 12))
 def mountain_climber(c, t, L, row):
+    """A plank from which one knee after the other drives to the chest: straight ahead, out to the elbow of its own side (spiderman)
+    or across to the elbow of the other side (cross-body)."""
     n = eqw(row)
-    cross = "cross" in n or "spiderman" in n
-    def knee(sd, a):
-        return dict(thigh=np.array([SIDES[sd] * (0.25 if cross else 0.05) * (-1 if "cross" in n else 1), a, -0.6]),
-                    knee=110, kbend=np.array([0, -1, 0]), fdir=np.array([0, -0.5, -0.3]))
-    legs_over = {"R": knee("R", 0.8)} if True else {}
+    mode = "cross" if "cross" in n else "spider" if "spiderman" in n else ""
     kk = abs(t - 0.5) * 2
+    side = "R" if t > 0.5 else "L"
     # hips rise a little while the knee passes under the body (clears the floor)
     from .tpl_v3 import _plank_supports
     hh, fh, seq = _plank_supports(row, c)
+    if "trx" in n and not fh:
+        return trx_plank(c, t, L, row)
     hw = None
     if any(e["kind"] == "bosu" for e in seq):
         hw = 0.44
-    fr = fam.plank(c, down=0.02, equip=[MAT(-0.4)] + seq, spine=(14 * kk, 0, 0), legs_over=None, hands_h=hh, feet_h=fh, hand_w=hw,
-                   hands_on=bool(seq) or None,
-                   hip_raise=(0.015 + 0.08 * kk) * (0.3 if hh or fh else 1.0))
+    s = SIDES[side]
+    rise = 0.015 + (0.08 if mode != "spider" else 0.02) * kk
+    fr = fam.plank(c, down=0.02, equip=[MAT(-0.4)] + seq, spine=((14 if mode != "spider" else 4) * kk, (9 * s * kk if mode == "spider" else 0), (-10 * s * kk if mode == "cross" else 0)),
+                   hands_h=hh, feet_h=fh, hand_w=hw, hands_on=bool(seq) or None, hip_raise=rise * (0.3 if hh or fh else 1.0))
     b0 = fr.build
+
+    def leg(R0, k):
+        if mode == "spider":            # the thigh swings out to the side at the height of the hips, the shin trails it
+            a = math.radians(118 * k)
+            th = np.array([s * (0.03 + 0.95 * math.sin(a)), 0.12 * math.sin(a), -math.cos(a)])
+            return dict(thigh=R0 @ unit(th), knee=4 + 100 * k, kbend=R0 @ unit(np.array([s * 0.35 * k, -1.0 + 0.75 * k, -0.9 * k])), fdir=R0 @ unit(np.array([s * 0.5 * k, 0.35, -1.0])))
+        a = math.radians((118 if mode == "cross" else 100) * k)
+        x_ = s * (-0.55 if mode == "cross" else 0.06 if not hh else -0.03) * k
+        # knee drives toward the chest, under the body but clear of the floor
+        th = unit(np.array([x_, (1.0 if mode == "cross" else 0.3) * math.sin(a), -math.cos(a)]))
+        return dict(thigh=R0 @ th, knee=4 + 106 * k, fdir=R0 @ np.array([0, 0.3, -1]))
 
     def build():
         spec, eq, ex = b0()
         D, Hp = c.torso(spec)
         R0 = D[c.r.bi("root")]
-        side = "R" if t > 0.5 else "L"
-        k = abs(t - 0.5) * 2
-        a = math.radians(100 * k)
-        # knee drives toward the chest, under the body but clear of the floor
-        spec["leg"][side] = dict(thigh=unit(R0 @ np.array([SIDES[side] * (0.3 if cross else 0.06 if not hh else -0.03) * k,
-                                                           0.3 * math.sin(a), -math.cos(a)])),
-                                 knee=10 + 100 * k, kbend=R0 @ np.array([0, -1, 0]), fdir=R0 @ np.array([0, 0.3, -1]))
+        if "ball" in spec["leg"][side]:
+            spec["leg"][side] = fam.leave_floor(c, D, Hp, spec["leg"][side], side, lambda q: leg(R0, q), kk)
+        else:
+            spec["leg"][side] = leg(R0, kk)
         return spec, eq, ex
     fr.build = build
     # the supporting foot stays planted; the driving foot may only touch the floor, never sink into it
-    fr.planted = ["L" if t > 0.5 else "R"]
-    if "trx" in n and not fh:
-        return trx_plank(c, t, L, row)
+    fr.planted = ["L" if side == "R" else "R"]
     return fr
 
 

@@ -86,7 +86,7 @@ def _split_ms(total, n_ecc, n_con, ratio):
 
 
 def timeline(kind="rep", first="ecc", hold_a=200, hold_b=200, ratio=1.45, linear=False, n=None, slow=1.0):
-    """Build the unique phases and the frame sequence for one loop.  slow (cycles only): the loop lasts that much longer,
+    """Build the unique phases and the frame sequence for one loop.  slow (cycles and reps): the loop lasts that much longer,
     with that many more frames (two people who take turns)."""
     E = (lambda u: u) if linear else ease
     if kind == "cycle":
@@ -136,11 +136,13 @@ def timeline(kind="rep", first="ecc", hold_a=200, hold_b=200, ratio=1.45, linear
             if frames[j][1] == 0:
                 frames[j] = (frames[j][0], rest / n_mov)
         return Timeline(uniq, _round(frames), kind)
-    # rep
+    # rep (slow: a lift with several parts gets more time and as many more pictures)
+    if slow != 1.0 and n is None:
+        m = round((N_REP - 1) * slow) + 1
     uniq = [(f"p{i}", E(i / (m - 1)), None) for i in range(m)]
     down = list(range(1, m - 1))            # moving frames start -> end
     up = list(range(m - 2, 0, -1))          # moving frames end -> start
-    rest = LOOP_MS - hold_a - hold_b
+    rest = LOOP_MS * slow - hold_a - hold_b
     if first == "even":
         a = b = rest / (len(down) + len(up))
     elif first == "ecc":

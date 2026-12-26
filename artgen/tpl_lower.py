@@ -34,6 +34,7 @@ def platform(c, row, legs, extra=None):
                 legs[sd] = dict(legs[sd])
                 legs[sd]["ball"] = legs[sd]["ball"] + np.array([0, 0, 0.21])
                 legs[sd]["surf"] = legs[sd].get("surf", 0.0) + 0.21
+                legs[sd]["on_dome"] = True          # the body still has to go up (templates._raise_on_dome)
         xs = [L["ball"][0] for L in legs.values() if "ball" in L]
         ys = [L["ball"][1] for L in legs.values() if "ball" in L]
         eq.append(E("bosu", (np.mean(xs), np.mean(ys) - 0.05, 0), eid="bosu"))

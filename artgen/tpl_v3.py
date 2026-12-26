@@ -619,7 +619,7 @@ def olympic(c, t, L, row):
                 K.append((1.0, dict(hold=oh, pitch=0, heel=0, neck=0, hk=0.86 if then != "press" else 0.99,
                                     split=0.75 if then == "split_jerk" else 0.0)))
             if then in ("jerk", "split_jerk", "press"):       # the lift overhead gets its own time after the clean
-                when = ((0.0, 0.24, 0.42, 0.58, 0.74, 0.82, 0.90, 1.0), (0.0, 0.15, 0.28, 0.38, 0.48, 0.65, 0.73, 1.0))
+                when = ((0.0, 0.24, 0.42, 0.58, 0.74, 0.82, 0.90, 1.0), (0.0, 0.17, 0.31, 0.42, 0.54, 0.69, 0.76, 1.0))
                 K = [(float(np.interp(tk, *when)), d) for tk, d in K]
     # after the extension the pelvis is driven by knee bend: start that from
     # the pelvis height the bar-height constraint gave at the extension key

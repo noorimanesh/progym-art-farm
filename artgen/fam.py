@@ -527,6 +527,59 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
 HANG_CLEAR = 0.55    # feet above the floor in a dead hang (m, scaled with the athlete)
 
 
+def planted_ankle(c, leg, sd):
+    """Where the ankle is and how the foot is turned when a leg spec holds the ball of the foot on the floor (see Rig._solve_leg)."""
+    r, h = c.r, leg.get("heel", 0.0)
+    Rf = rot(Z, leg.get("turn", 0.0)) @ rot(Z, -leg.get("yaw", 0.0) * SIDES[sd]) @ rot(X, -h)
+    toe = r.joint(f"toe3-1.{sd}")
+    return np.asarray(leg["ball"], float) - Rf @ (rot(X, h) @ (r.foot_rest[sd]["ball"] - toe) + toe - r.joint(f"foot.{sd}")), Rf
+
+
+def leave_floor(c, D, Hp, leg0, sd, fk, k, over=0.5):
+    """A leg that stands on the floor or on its toes (leg0: the ball target) and leaves it: at 0 exactly the planted leg, from
+    `over` on the leg fk(k) = dict(thigh, knee, fdir[, kbend]).  The other leg can take its place without a jump."""
+    r, R0 = c.r, D[c.r.bi("root")]
+    dm = r.dims[sd]
+    hip = c.J(D, Hp, f"upperleg01.{sd}")
+
+    def ankle(L):
+        th = unit(np.asarray(L["thigh"], float))
+        anat = unit(np.cross(th, R0 @ X))                                    # the shin folds behind the thigh (see Rig._solve_leg)
+        kb = np.asarray(L["kbend"], float) if L.get("kbend") is not None else anat
+        raw = kb - th * (kb @ th)
+        rn = unit(raw) if np.linalg.norm(raw) > 1e-6 else anat
+        w = min(1.0, np.linalg.norm(raw) / np.linalg.norm(kb) / 0.4) * min(1.0, max(0.0, (float(rn @ anat) + 0.4) / 0.4))
+        kb = unit(rn * w + anat * (1 - w))
+        kn = hip + dm["T1"] * th
+        return kn, kn + dm["T2"] * (rot(np.cross(th, kb), L.get("knee", 0.0)) @ th), kb
+    (kn, a1, kb), a00 = ankle(fk(k)), ankle(fk(0.0))[1]
+    a0, Rf = planted_ankle(c, leg0, sd)
+    foot0 = Rf @ Y
+    q = min(1.0, max(0.0, k / over))
+    w = 1.0 - q * q * (3 - 2 * q)
+    out = kn - 0.5 * (hip + a1)
+    out = unit(out) if np.linalg.norm(out) > 1e-3 else -kb
+    f1 = unit(np.asarray(fk(k)["fdir"], float))
+    ang = math.acos(float(np.clip(foot0 @ f1, -1, 1)))
+    fdir = f1 if ang < 1e-4 else unit((foot0 * math.sin(w * ang) + f1 * math.sin((1 - w) * ang)) / math.sin(ang))
+    return dict(ankle=a1 + (a0 - a00) * w, pole=unit(out * (1 - w) + unit(np.asarray(leg0.get("pole", -Z), float)) * w), fdir=fdir, fup=np.cross(R0 @ X, fdir))
+
+
+def leaving(c, fr, k, fk, sd="R", over=0.5):
+    """One leg of a frame that stands on both feet leaves the floor: fk(R0, k) says where it goes (see leave_floor)."""
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        R0 = D[c.r.bi("root")]
+        spec["leg"][sd] = leave_floor(c, D, Hp, spec["leg"][sd], sd, lambda q: fk(R0, q), k, over)
+        return spec, eq, ex
+    fr.build = build
+    fr.planted = ["L" if sd == "R" else "R"]
+    return fr
+
+
 def hang_bar_h(c, clear=HANG_CLEAR):
     """Bar height for a hanging athlete: overhead reach (shoulder height plus
     the straight arm to the grip) plus a clearance, so the feet hang clearly

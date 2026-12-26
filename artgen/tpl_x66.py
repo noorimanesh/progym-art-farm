@@ -7,6 +7,8 @@ from .fam import arm_fk, arm_ik
 from .tpl_x61 import _ez, _cyc
 from .tpl_x63 import x
 from .tpl_x65 import _pch, _turn
+from .tpl_v3 import keyed_stand
+from .tpl_x54 import DOME
 
 
 # ================================================================== skater jump
@@ -176,3 +178,163 @@ def jump_rope(c, t, L, row):
         return spec, out, ex
     fr.build = build
     return fr
+
+
+# ================================================================== muscle-up
+@x("muscle-up")
+def muscle_up(c, t, L, row):
+    """From a dead hang the bar is pulled to the chest, the chest leans over it while the elbows turn from below the bar to behind it,
+    and the arms press to a straight support above the bar."""
+    u = L(0.0, 1.0)
+    S = c.S
+    gw = c.sw * 1.35
+    bar_h = fam.hang_bar_h(c)
+    bar = np.array([0.0, 0.0, bar_h])
+    hang = math.sqrt(max(c.Lh ** 2 - max(gw / 2 - c.sw / 2, 0) ** 2, 0.01)) * 0.985
+    d = _pch(u, [(0.0, hang), (0.30, 0.27 * S), (0.41, 0.09 * S), (0.50, -0.09 * S), (0.60, -0.215 * S), (0.72, -0.27 * S), (1.0, -c.Lh * 0.80)])       # how far the shoulders are below the bar
+    y = _pch(u, [(0.0, -0.02), (0.30, -0.17 * S), (0.41, -0.245 * S), (0.50, -0.225 * S), (0.60, -0.09 * S), (0.72, 0.05 * S), (1.0, 0.03 * S)])      # and in front of (+) or behind it: they go round the hands
+    lean = _pch(u, [(0.0, 0.0), (0.30, -16.0), (0.41, -12.0), (0.50, 12.0), (0.62, 40.0), (0.74, 34.0), (1.0, 5.0)])
+    turn = math.radians(_pch(u, [(0.0, 0.0), (0.30, 8.0), (0.41, 48.0), (0.50, 78.0), (0.62, 112.0), (1.0, 118.0)]))
+    pole = _pch(u, [(0.0, (0.75, 0.15, -0.6)), (0.30, (0.65, 0.05, -0.8)), (0.41, (0.60, 0.0, -1.0)), (0.50, (0.60, -0.45, -0.75)), (0.60, (0.50, -1.0, -0.15)), (0.72, (0.45, -1.0, 0.25)), (1.0, (0.45, -1.0, 0.1))])
+    arms = arm_ik(lambda D, Hp, c_, sd: bar + X * SIDES[sd] * gw / 2, lambda D, Hp, c_, sd: -SIDES[sd] * X, tuple(pole), curl=0.9,
+                  fing=lambda D, Hp, c_, sd: Z * math.cos(turn) + Y * math.sin(turn))
+    swing = _pch(u, [(0.0, 0.0), (0.35, 0.30), (0.58, 0.12), (1.0, -0.04)])
+    knee = _pch(u, [(0.0, 12.0), (0.40, 24.0), (0.62, 40.0), (1.0, 14.0)])
+    legs = fam.legs_fk((0.05, 0.03 + swing, -1), knee=knee, kbend=(0, -1, 0), fdir=(0, 0.35, -1))
+    fr = c.stand(legs, pz=bar_h - d - 0.45, py=0.0, pel=(lean, 0, 0), spine=(6 * (1 - u), 0, 0), arms=arms, balance=None, reach=False, planted=(),
+                 equip=[dict(E("pullup_station", (0, 0, 0), eid="station", height=bar_h, width=1.3), fit=True)], neck=(-12 * (1 - u), 0, 0))
+    b0 = fr.build
+
+    def build():                                      # the pelvis goes where it brings the shoulders to their place
+        spec, eq, ex = b0()
+        for _ in range(3):
+            D, Hp = c.torso(spec)
+            m = 0.5 * (Hp[c.r.bi("upperarm01.L")] + Hp[c.r.bi("upperarm01.R")])
+            spec["pelvis"] = np.asarray(spec["pelvis"], float) + np.array([0.0, y - m[1], bar_h - d - m[2]])
+        D, Hp = c.torso(spec)
+        for sd in "LR":
+            spec["arm"][sd] = arms[sd](D, Hp, c)
+        return spec, eq, ex
+    fr.build = build
+    return fr
+
+
+# ================================================================== swings from hand to hand
+@x("alternating-single-arm-kettlebell-swing")
+def alt_swing(c, t, L, row):
+    """One swing with the right hand, one with the left: the hips throw the bell to the height of the chest, where it floats for a
+    moment and the other hand takes the handle; the free arm swings beside the body (cycle of two swings)."""
+    t = t % 1.0
+    h, P = (t * 2.0) % 1.0, "R" if t < 0.5 else "L"                      # h: from one hand-over (top) to the next
+    w = 0.5 + 0.5 * math.cos(2 * math.pi * h)                            # 1: standing tall, the bell in front of the chest; 0: hinged, the bell behind the knees
+    th = math.radians(-28 + 116 * w)
+    d = np.array([0.0, math.sin(th), -math.cos(th)])
+    off = _ez(0.02, 0.24, h) - _ez(0.76, 0.98, h)                        # how far the free hand is away from the handle
+    e = 0.045 * (1.0 - _ez(0.03, 0.18, h) + _ez(0.82, 0.97, h))          # both hands share the handle at the top
+
+    def grip(D, Hp):
+        return fam.sh_mid(D, Hp, c) + d * c.Lh * 0.935
+
+    def hand(sd):
+        s = SIDES[sd]
+
+        def f(D, Hp, c_):
+            g = grip(D, Hp)
+            if sd == P:
+                return dict(grip=g + X * s * e, thumb=np.array([-s, 0.0, 0.0]), pole=np.array([s, -0.2, 0.3]), curl=0.9)
+            sh, R0 = fam.shoulder(D, Hp, c, sd), D[c.r.bi("spine01")]
+            free = sh + R0 @ unit(np.array([s * 0.52, -0.34, -1.0])) * c.Lh * 0.93
+            p = (g + X * s * 0.045) * (1 - off) + free * off + X * s * 0.07 * math.sin(math.pi * off)
+            v = p - sh
+            p = sh + v * min(1.0, c.Lh * 0.965 / max(float(np.linalg.norm(v)), 1e-6))
+            return dict(grip=p, thumb=unit(np.array([-s, 0.0, 0.0]) * (1 - off) + (R0 @ np.array([-s * 0.35, 1.0, 0.0])) * off), pole=unit(np.array([s, -0.4, 0.2])), curl=0.9 - 0.55 * off)
+        return f
+
+    def bell(D, Hp, c_, ex):
+        z = -d
+        return E("kettlebell", grip(D, Hp), np.stack([X, np.cross(z, X), z], axis=1), eid="kb", dyn=True)
+    return c.stand(c.feet(w=c.hw * 1.85, toe=20), hk=0.80 + 0.19 * w, pel=(62 - 64 * w, 0, 0), spine=(4 - 4 * w, 0, 0), neck=(-30 + 30 * w, 0, 0), arms={"L": hand("L"), "R": hand("R")}, equip=[bell], balance="com", load=0.1)
+
+
+# ================================================================== jumps from place to place
+def _jumps(c, t, st, low=0.80, apex=0.10, t0=0.36, t1=0.80, lean=(24, 6), ua=((0.15, -0.45, -0.85), (0.15, 0.60, 0.25)), el=(20, 30), clear=0.09, equip=(), arms=None):
+    """Jumps from station to station and round again (cycle).  A station is the lowest point of a crouch: fL, fR (feet), p (pelvis x, y),
+    hL, hR (heels up), z (pelvis height).  The legs stretch, both feet leave the floor at t0 and land at t1 on the toes; what flies
+    keeps its speed over the ground and follows a throw in height."""
+    n = len(st)
+    v = (t % 1.0) * n
+    i = min(int(v), n - 1)
+    h, A, B = v - i, st[i], st[(i + 1) % n]
+    base = lambda q: min(q["fL"][2], q["fR"][2])
+    zl = lambda q: q.get("z", c.pz * low + base(q))
+    up = lambda q: c.pz * 0.965 + base(q) + 0.055 * c.S
+    zt = [(0.0, zl(A)), (t0, max(up(A), zl(A))), (0.5 * (t0 + t1), max(up(A), up(B)) + apex), (t1, max(up(B), zl(B)) - 0.03 * c.S), (1.0, zl(B))]
+    pa, pb = np.asarray(A["p"], float), np.asarray(B["p"], float)
+    pxy = _pch(h, [(0.0, pa), (t0, pa + 0.16 * (pb - pa)), (t1, pb - 0.08 * (pb - pa)), (1.0, pb)])
+    f = min(1.0, max(0.0, (h - t0) / (t1 - t0)))
+    fs = 0.5 * f + 0.5 * f * f * (3 - 2 * f)
+    kv = dict(pz=_pch(h, zt), px=float(pxy[0]), py=float(pxy[1]), pitch=_pch(h, [(0.0, lean[0]), (t0, lean[1]), (t1, lean[1] + 5.0), (1.0, lean[0])]))
+    for sd in "LR":
+        a, b = np.asarray(A["f" + sd], float), np.asarray(B["f" + sd], float)
+        ha, hb = A.get("h" + sd, 0.0), B.get("h" + sd, 0.0)
+        kv["f" + sd] = a + (b - a) * fs + Z * (clear * 4 * f * (1 - f))
+        kv["h" + sd] = _pch(h, [(0.0, ha), (0.5 * t0, ha + 3.0), (t0, max(ha, 44.0)), (0.5 * (t0 + t1), max(30.0, 0.5 * (ha + hb))), (t1, max(hb, 20.0)), (t1 + 0.45 * (1 - t1), hb), (1.0, hb)])
+        kv["g" + sd] = 1.0 if h <= t0 or h >= t1 else 0.0
+    k = _pch(h, [(0.0, 0.0), (t0, 0.72), (0.5 * (t0 + t1), 1.0), (t1, 0.62), (1.0, 0.0)])
+    kv["ua"], kv["el"] = _turn(ua[0], ua[1], k), el[0] + (el[1] - el[0]) * k
+    return keyed_stand(c, kv, equip=list(equip), arms=arms)
+
+
+@x("box-shuffle", "lateral-box-shuffle", "balance-trainer-lateral-cross-over-jump")
+def box_shuffle(c, t, L, row):
+    """One foot on top of the box (or dome), the other on the floor beside it; a hop sideways over it switches the feet (cycle)."""
+    dome = "balance" in row["key"]
+    h = DOME if dome else 0.3 * c.S
+    w = (0.45 if dome else 0.30) * c.S                                   # foot on the floor this far from the middle of the box (dome)
+    m = 0.05
+    A = dict(fL=(-w, 0, 0), fR=(m, 0, h), p=(-0.42 * w, 0.0), z=c.pz * 0.86 + 0.25 * h)
+    B = dict(fL=(-m, 0, h), fR=(w, 0, 0), p=(0.42 * w, 0.0), z=c.pz * 0.86 + 0.25 * h)
+    eq = [E("bosu", (0, 0.05, 0), eid="bosu")] if dome else [E("plyo_box", (0, 0.05, 0), eid="box", size=(0.36, 0.62, h))]
+    return _jumps(c, t, [A, B] if dome else [A, B, A, B], apex=0.10 if dome else 0.05, lean=(18, 8), ua=((0.18, -0.25, -0.95), (0.35, 0.35, -0.75)), el=(70, 75), clear=0.10, equip=eq)
+
+
+@x("balance-trainer-lateral-jump")
+def bt_lateral_jump(c, t, L, row):
+    """Both feet jump sideways onto the dome, off it to the other side and back the same way (cycle)."""
+    d, w = 0.52 * c.S, c.hw * 0.55
+    st = [dict(fL=(x_ - w, 0, z_), fR=(x_ + w, 0, z_), p=(x_, 0.0)) for x_, z_ in ((-d, 0.0), (0.0, DOME), (d, 0.0), (0.0, DOME))]
+    return _jumps(c, t, st, apex=0.09, equip=[E("bosu", (0, 0.05, 0), eid="bosu")])
+
+
+@x("balance-trainer-front-back-cross-jump")
+def bt_front_back(c, t, L, row):
+    """Both feet jump forward onto the dome, on over it to the floor and back the same way (cycle, side view)."""
+    d, w = 0.50 * c.S, c.hw * 0.55
+    st = [dict(fL=(-w, y_, z_), fR=(w, y_, z_), p=(0.0, y_ - 0.01)) for y_, z_ in ((-d, 0.0), (0.0, DOME), (d, 0.0), (0.0, DOME))]
+    return _jumps(c, t, st, apex=0.09, equip=[E("bosu", (0, 0.05, 0), eid="bosu")])
+
+
+@x("balance-trainer-toe-tap")
+def bt_toe_tap(c, t, L, row):
+    """Facing the dome, the toes of one foot tap its top; a quick skip changes the feet (cycle)."""
+    w, y, z = c.hw * 0.55, 0.36 * c.S, c.pz
+    A = dict(fL=(-w, 0, 0), fR=(w * 0.7, y, DOME), hR=26, p=(-0.3 * w, 0.03), z=z * 0.95)
+    B = dict(fL=(-w * 0.7, y, DOME), fR=(w, 0, 0), hL=26, p=(0.3 * w, 0.03), z=z * 0.95)
+    n = 4
+    a = (t % 1.0) * n % 2.0
+    k = 0.5 - 0.5 * math.cos(math.pi * a)                                # 0: right foot on the dome, 1: left foot
+    arms = {sd: arm_fk(tuple(_turn((0.15, 0.40, -0.85), (0.15, -0.45, -0.85), k if sd == "L" else 1 - k)), elbow=85, sides=sd)[sd] for sd in "LR"}
+    return _jumps(c, t, [A, B, A, B], apex=0.02, t0=0.24, t1=0.82, lean=(6, 5), clear=0.05, arms=arms, equip=[E("bosu", (0, y + 0.05, 0), eid="bosu")])
+
+
+@x("balance-trainer-alternating-lunge-jump")
+def bt_lunge_jump(c, t, L, row):
+    """Split stance with the front foot on the dome: a jump, the legs change places in the air and the other foot lands on the dome
+    (cycle, side view)."""
+    w, fy, by = c.hw * 0.5, 0.36 * c.S, -0.52 * c.S
+    z = c.pz * 0.62 + DOME * 0.5
+    A = dict(fL=(-w, fy, DOME), fR=(w, by, 0.0), hR=68, p=(0.0, 0.0), z=z)
+    B = dict(fL=(-w, by, 0.0), fR=(w, fy, DOME), hL=68, p=(0.0, 0.0), z=z)
+    k = 0.5 - 0.5 * math.cos(2 * math.pi * t)                            # the arm opposite to the front foot is in front
+    arms = {sd: arm_fk(tuple(_turn((0.12, 0.55, -0.65), (0.12, -0.60, -0.75), k if sd == "R" else 1 - k)), elbow=75, sides=sd)[sd] for sd in "LR"}
+    return _jumps(c, t, [A, B], apex=0.12, lean=(8, 4), clear=0.13, arms=arms, equip=[E("bosu", (0, fy + 0.05, 0), eid="bosu")])

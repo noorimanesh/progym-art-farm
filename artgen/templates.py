@@ -99,12 +99,18 @@ def _raise_on_dome(ctx, fr, row):
     state = {}
 
     def build():
+        if "own" not in state:                  # a drawing that brings its own dome has its body where it belongs already
+            spec, eq, _ = b()
+            state["dome"] = any(e["kind"] == "bosu" for e in eq)
+            state["own"] = state["dome"] and not any(L.get("on_dome") for L in spec.get("leg", {}).values())
+        if state["own"]:
+            return b()
         ctx.adj = ctx.adj + np.array([0, 0, DOME_H])
         try:
             spec, eq, ex = b()
         finally:
             ctx.adj = ctx.adj - np.array([0, 0, DOME_H])
-        if any(e["kind"] == "bosu" for e in eq):
+        if state["dome"]:
             return spec, eq, ex
         pts = []
         for sd, L in spec.get("leg", {}).items():

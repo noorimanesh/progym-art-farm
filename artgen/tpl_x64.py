@@ -777,6 +777,13 @@ def airplane(c, t, L, row):
 
 
 # ================================================================== knees, kicks and curls on one leg
+def _two_feet(c, k, sd, w=0.55, over=0.4, **kw):
+    """Standing on both feet; while the leg sd gets ready to leave the floor (k from 0) the weight goes over the other foot."""
+    w = c.hw * w
+    q = min(1.0, max(0.0, k / over))
+    return c.stand({x_: c.foot(SIDES[x_] * w, 0.0, 6) for x_ in "LR"}, px=-SIDES[sd] * 0.9 * w * q * q * (3 - 2 * q), balance=None, reach=False, planted=("L" if sd == "R" else "R",), **kw)
+
+
 def _one_leg(c, legL, hk=0.99, side="R"):
     s = SIDES[side]
     return {side: c.foot(s * c.hw * 0.25, 0.0, 6), ("L" if side == "R" else "R"): legL}
@@ -809,9 +816,12 @@ def mb_knee_up(c, t, L, row):
     sd = row.get("_side", "R")
     s = SIDES[sd]
     k = L(0.0, 1.0)
-    a = math.radians(4 + 84 * k)
-    legs = _one_leg(c, dict(thigh=np.array([s * 0.05, math.sin(a), -math.cos(a)]), knee=6 + 86 * k, kbend=np.array([0, -1, 0]), fdir=np.array([0, 1.0, 0.1])), side="L" if sd == "R" else "R")
-    return c.stand(legs, pz=c.pz * 0.988, px=-s * c.hw * 0.35 * k, pel=(2, 0, 0), hold="hips", balance=None, reach=False, planted=("L" if sd == "R" else "R",))
+    fr = _two_feet(c, k, sd, pz=c.pz * 0.988, pel=(2, 0, 0), hold="hips")
+
+    def knee_up(R0, q):
+        a = math.radians(4 + 84 * q)
+        return dict(thigh=np.array([s * 0.05, math.sin(a), -math.cos(a)]), knee=6 + 86 * q, fdir=np.array([0, 1.0, 0.1]))
+    return fam.leaving(c, fr, k, knee_up, sd)
 
 
 @x("standing-elbow-to-knee-crunch")
@@ -820,10 +830,12 @@ def st_elbow_knee(c, t, L, row):
     sd = row.get("_side", "R")
     s = SIDES[sd]
     k = L(0.0, 1.0)
-    a = math.radians(3 + 95 * k)
-    o = "L" if sd == "R" else "R"
-    legs = _one_leg(c, dict(thigh=np.array([-s * 0.22 * k + s * 0.03, math.sin(a), -math.cos(a)]), knee=8 + 92 * k, kbend=np.array([0, -1, 0]), fdir=np.array([0, 1.0, -0.3])), side=o)
-    return c.stand(legs, pz=c.pz * 0.985, px=-s * c.hw * 0.35 * k, pel=(3 + 8 * k, 0, 0), spine=(30 * k, 0, s * 44 * k), neck=(8 * k, 0, 0), hold="head", balance=None, reach=False, planted=(o,))
+    fr = _two_feet(c, k, sd, pz=c.pz * 0.985, pel=(3 + 8 * k, 0, 0), spine=(30 * k, 0, s * 44 * k), neck=(8 * k, 0, 0), hold="head")
+
+    def knee_up(R0, q):
+        a = math.radians(3 + 95 * q)
+        return dict(thigh=np.array([-s * 0.22 * q + s * 0.03, math.sin(a), -math.cos(a)]), knee=8 + 92 * q, fdir=np.array([0, 1.0, -0.3]))
+    return fam.leaving(c, fr, k, knee_up, sd)
 
 
 @x("standing-oblique-crunch")
@@ -833,10 +845,13 @@ def st_oblique(c, t, L, row):
     sd = row.get("_side", "R")
     s = SIDES[sd]
     k = L(0.0, 1.0)
-    a = math.radians(3 + 88 * k)
-    o = "L" if sd == "R" else "R"
-    legs = _one_leg(c, dict(thigh=unit(np.array([s * (0.05 + 1.0 * math.sin(a)), 0.30 * math.sin(a), -math.cos(a)])), knee=8 + 92 * k, kbend=np.array([0, -0.55, -1.0 * k - 0.05]) if k > 0.05 else np.array([0, -1, 0]), fdir=np.array([s * 0.55 * k, 0.9, -0.35 * k])), side=o)
-    return c.stand(legs, pz=c.pz * 0.985, px=-s * c.hw * 0.4 * k, pel=(3, s * 6 * k, 0), spine=(4, s * 34 * k, 0), neck=(0, s * 6 * k, 0), hold="head", balance=None, reach=False, planted=(o,))
+    fr = _two_feet(c, k, sd, pz=c.pz * 0.985, pel=(3, s * 6 * k, 0), spine=(4, s * 34 * k, 0), neck=(0, s * 6 * k, 0), hold="head")
+
+    def knee_out(R0, q):
+        a = math.radians(3 + 88 * q)
+        return dict(thigh=unit(np.array([s * (0.05 + 1.0 * math.sin(a)), 0.30 * math.sin(a), -math.cos(a)])), knee=8 + 92 * q, kbend=unit(np.array([0, -1.0 + 0.5 * q, -1.05 * q])),
+                    fdir=np.array([s * 0.55 * q, 0.9, -0.35 * q]))
+    return fam.leaving(c, fr, k, knee_out, sd)
 
 
 @x("standing-band-hamstring-curl")

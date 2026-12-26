@@ -414,7 +414,15 @@ def solve_loop(tpl, ctx, tl, row, mirror):
     # come from the same (converged) solution
     r0 = dict(row)
     r0["_side"], r0["_phase"] = "R", tl.unique[order[0]][1]
+    ctx.r._phase_el, ctx.r._held_el = None, set()
     warm = tpl.pose(ctx, tl.unique[order[0]][1], r0).info.get("adj")
+    phs = [tl.unique[i][1] for i in order if tl.unique[i][2] != "L"]
+    step = [(b - a) for a, b in zip(phs, phs[1:])] + [0.05]
+    fast = bool(getattr(tpl, "fast", False))
+    if tl.kind == "cycle" and len(phs) >= 12:                  # a loop: come in from its end, so that the last and the first picture fit together
+        for q in phs[-max(4, len(phs) // 9):]:
+            ctx.r.note_elbows(tpl.pose(ctx, q, dict(r0, _phase=q), warm=warm), step[0], fast)
+    done = 0
     for i in order:
         key, ph, side = tl.unique[i]
         if side == "L":
@@ -427,8 +435,11 @@ def solve_loop(tpl, ctx, tl, row, mirror):
         r["_phase"] = ph
         p = tpl.pose(ctx, ph, r, warm=warm)
         warm = p.info.get("adj")
+        ctx.r.note_elbows(p, step[done], fast)
+        done += 1
         poses[i] = p
         solved[(side or "R", round(ph, 6))] = p
+    ctx.r._phase_el, ctx.r._held_el = None, set()
     return poses
 
 

@@ -314,7 +314,8 @@ def devil_press(c, t, L, row):
                  mL=0.0, mR=0.0, el=30, hL=20, hR=20)
     top = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.98, py=0.0, pitch=2, uL=(0.12, 0.05, 1.0), uR=(0.12, 0.05, 1.0),
                mL=0.0, mR=0.0, el=6)
-    K = [(0.0, plank), (0.12, bottom), (0.24, plank), (0.32, mid), (0.40, squat), (0.55, swing), (0.68, drive), (0.78, top),
+    down = dict(drive, pz=c.pz * 0.90, py=-0.07, pitch=30, neck=-10, uL=(0.12, 0.95, 0.05), uR=(0.12, 0.95, 0.05), el=22, hL=0, hR=0)       # the bells come down in front
+    K = [(0.0, plank), (0.11, bottom), (0.22, plank), (0.29, mid), (0.36, squat), (0.50, swing), (0.63, drive), (0.72, top), (0.76, top), (0.84, down),
          (0.92, squat), (0.96, mid), (1.0, plank)]
     K = _mirror_u(_seq_defaults(K, c))
     kv = _interp(K, t)
@@ -520,14 +521,9 @@ def db_halo_oblique(c, t, L, row):
         return REG["kb_halo"].fn(c, u, lambda a, b: (tuple(np.asarray(a, float) * (1 - u) + np.asarray(b, float) * u)
                                                      if isinstance(a, (tuple, list)) else a * (1 - u) + b * u),
                                  dict(row, equipment="dumbbell"))
-    k = math.sin(math.pi * (t - 0.6) / 0.4)
-    legs = c.feet(w=c.hw * 1.3)
-    legs["R"] = dict(thigh=unit(np.array([0.7 * k + 0.05, 0.1 + 0.4 * k, -1 + 1.0 * k])), knee=10 + 80 * k,
-                     kbend=unit(np.array([0, -1 + k, -k])), fdir=np.array([0.2, 0.7, -0.6]))
+    v = (t - 0.6) / 0.4
+    k = 0.5 - 0.5 * math.cos(math.pi * min(1.0, v / 0.45, (1.0 - v) / 0.45))
 
-    def tgt(D, Hp, c_, sd):
-        hd = c.lmk(D, Hp, "head_top") - Z * 0.1
-        return hd + np.array([0.0, 0.18, 0.0]) + X * SIDES[sd] * 0.03
     def tgt(D, Hp, c_, sd):         # the halo ends in front of the face; it stays there while the body bends
         return D[c.r.bi("spine01")] @ (np.array([SIDES[sd] * 0.042, 0.215 * c.S, -0.105 * c.S])) + c.lmk(D, Hp, "head_top")
     up_ = lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([0.0, 0.25, 1.0]))
@@ -537,8 +533,9 @@ def db_halo_oblique(c, t, L, row):
         m = 0.5 * (tgt(D, Hp, c, "L") + tgt(D, Hp, c, "R"))
         d, ax = up_(D, Hp, c, "R"), D[c.r.bi("spine01")] @ X
         return E("dumbbell", m + d * 0.02, np.stack([d, -np.cross(ax, d), ax], axis=1), eid="db", dyn=True)
-    fr = c.stand(legs, arms=arms, spine=(10 * k, -28 * k, 0), equip=[bell], planted=("L",))
-    return fr
+    fr = c.stand(c.feet(w=c.hw * 1.3), arms=arms, spine=(10 * k, -28 * k, 0), equip=[bell], planted=("L",))
+    return fam.leaving(c, fr, k, lambda R0, q: dict(thigh=unit(np.array([0.7 * q + 0.05, 0.1 + 0.4 * q, -1 + 1.0 * q])), knee=10 + 80 * q, kbend=unit(np.array([0, -1 + q, -q])),
+                                                    fdir=np.array([0.2, 0.7, -0.6])), over=0.4)
 
 
 # ================================================================== fixes of earlier drafts
@@ -754,8 +751,8 @@ def rev_leg_crossover(c, t, L, row):
     behind the body toward the left hand, then back (alternating legs)."""
     k = L(0.0, 1.0)
     legs = legs_fk((0.06, -1.0, 0.0), knee=4, kbend=(0, 0, 1), fdir=(0, -0.2, -1))
-    legs["R"] = dict(thigh=unit(np.array([0.1 - 0.75 * k, -1.0 + 0.4 * k, 0.15 + 0.45 * k])), knee=10 + 80 * k,
-                     kbend=unit(np.array([-0.2 * k, 0, 1.0])), fdir=np.array([-0.5 * k, -0.3, -0.8]))
+    legs["R"] = dict(thigh=unit(np.array([0.06 - 0.71 * k, -1.0 + 0.4 * k, 0.60 * k])), knee=4 + 86 * k,
+                     kbend=unit(np.array([-0.2 * k, 0, 1.0])), fdir=np.array([-0.5 * k, -0.2 - 0.1 * k, -1 + 0.2 * k]))
     arms = arm_fk((1.0, 0.0, -0.05), elbow=5, thumb="fwd", world=True)
     return fam.floor_body(c, pitch=90, roll=L(0, 28), legs=legs, arms=arms, neck=(-8, 0, L(0, 20)), equip=[MAT(0.1)])
 

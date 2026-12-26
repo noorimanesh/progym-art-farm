@@ -687,8 +687,10 @@ def opp_toe_touch(c, t, L, row):
         b = math.pi * (0.5 - 0.5 * math.cos(math.pi * k))
         over = np.array([-0.06, -math.cos(b * 0.5), math.sin(b * 0.5) + 0.06])
         d = unit(over * (1 - k * k) + unit(toe - sh) * k * k)
-        return sh + d * c.Lp * 0.96
-    armL = arm_ik(left, (0, 0, 1), (-1, 0.0, 0.2), key="palm", curl=0.15, fing=lambda D, Hp, c_, sd: unit(left(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, "L")), sides="L")
+        return sh + d * c.Lp * 0.975
+    # the thumb goes round with the arm: to the floor while it lies overhead, to the head when it points up
+    turn = lambda D, Hp, c_, sd: unit(np.cross(X, unit(left(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, "L"))) + X * 0.35)
+    armL = arm_ik(left, turn, (-1, 0.0, 0.2), key="palm", curl=0.15, fing=lambda D, Hp, c_, sd: unit(left(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, "L")), sides="L")
     armR = arm_ik(lambda D, Hp, c_, sd: fam.shoulder(D, Hp, c, "R") + unit(np.array([0.45 + 0.35 * k, -1.0 + 0.7 * k, 0.0])) * c.Lp * 0.95 - Z * (fam.shoulder(D, Hp, c, "R")[2] - 0.02),
                   (1, 0.4, 0), (1, 0.0, 0.4), key="palm", curl=0.1, fing=(0.4, -1, 0), sides="R")
     return supine_legs(c, legs, arms=dict(armR, **armL), spine=(36 * k, 0, 26 * k), neck=(10 * k, 0, 0))
@@ -706,9 +708,11 @@ def ball_bicycle(c, t, L, row):
 
     def build():
         spec, eq, ex = b0()
-        f0 = np.asarray(spec["leg"][sd]["ball"], float) + np.array([0, -0.06, 0.07])
+        f0, Rf = fam.planted_ankle(c, spec["leg"][sd], sd)
         up = np.array([0.0, 0.42 * c.S, 0.62 * c.S]) + np.array([s * 0.10, 0.18, 0.18]) * c.S
-        spec["leg"][sd] = dict(ankle=f0 + (up - f0) * k, fdir=unit(np.array([0, 0.9, 0.1 - 0.7 * k])), fup=unit(np.array([0, 0.1 * k, 1.0])), pole=np.array([0, -0.1, 1.0]))
+        tw = lambda v0, v1: unit(v0 * (1 - k) + v1 * k)
+        spec["leg"][sd] = dict(ankle=f0 + (up - f0) * k, fdir=tw(Rf @ Y, unit(np.array([0, 0.83, -0.55]))), fup=tw(Rf @ Z, unit(np.array([0, 0.1, 1.0]))),
+                               pole=tw(np.asarray(spec["leg"][sd].get("pole", Rf @ Y), float), np.array([0, -0.1, 1.0])))
         spec["spine"] = (-6 + 34 * k, 0, s * 34 * k)
         D, Hp = c.torso(spec)
         spec["arm"], _, _ = c.hold("head", D, Hp)

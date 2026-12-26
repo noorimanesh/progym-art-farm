@@ -48,6 +48,13 @@ def _keys(K, defaults=None):
     return K
 
 
+def _toes(k, far=1.0):
+    """Which way a foot points (in the pelvis frame) that leaves the floor out of a plank: on its toes at 0, stretched at 1."""
+    q = min(1.0, max(0.0, k / 0.6))
+    a = math.radians(14 + (93 * far) * q * q * (3 - 2 * q))
+    return np.array([0.0, math.cos(a), -math.sin(a)])
+
+
 def _with_eq(fr, extra):
     """Frame with more equipment (a list, or a function (spec, eq, ex) -> list)."""
     b0 = fr.build
@@ -65,95 +72,6 @@ ARMS_DOWN = dict(ua=(0.12, 0.1, -1), el=15)
 
 
 # ================================================================== side to side over a box / a balance trainer
-@x("box-shuffle", "lateral-box-shuffle", "balance-trainer-lateral-cross-over-jump")
-def box_shuffle(c, t, L, row):
-    """One foot on top of the box (or dome), the other on the floor beside it; a small hop sideways over it
-    switches feet (cycle: right foot up, hop left over, left foot up, hop back)."""
-    dome = "balance" in row["key"]
-    h = DOME if dome else 0.3 * c.S
-    w = (0.42 if dome else 0.28) * c.S   # foot on the floor this far from the box (dome) centre
-    z0 = c.pz * 0.9
-    K = _keys([
-        (0.00, dict(fL=(-w, 0, 0), fR=(0.04, 0, h), sR=h, pz=z0 + h * 0.5, px=-0.1, pitch=12, **ARMS_RUN)),
-        (0.25, dict(fL=(-w * 0.4, 0, 0.12), fR=(w * 0.4, 0, h + 0.1), gL=0, gR=0, sR=h, pz=z0 + h * 0.5 + 0.12, px=0.0, pitch=10,
-                    ua=(0.3, 0.25, -0.8), el=70)),
-        (0.50, dict(fL=(-0.04, 0, h), fR=(w, 0, 0), sL=h, pz=z0 + h * 0.5, px=0.1, pitch=12, ua=(0.15, -0.2, -0.9), el=80)),
-        (0.75, dict(fL=(-w * 0.4, 0, h + 0.1), fR=(w * 0.4, 0, 0.12), gL=0, gR=0, sL=h, pz=z0 + h * 0.5 + 0.12, px=0.0, pitch=10,
-                    ua=(0.3, 0.25, -0.8), el=70)),
-        (1.00, dict(fL=(-w, 0, 0), fR=(0.04, 0, h), sR=h, pz=z0 + h * 0.5, px=-0.1, pitch=12, **ARMS_RUN)),
-    ])
-    kv = _interp(K, min(t, 0.9999))
-    eq = [E("bosu", (0, -0.05, 0), eid="bosu")] if dome else [E("plyo_box", (0, -0.02, 0), eid="box", size=(0.36, 0.62, h))]
-    return keyed_stand(c, kv, equip=eq)
-
-
-@x("balance-trainer-lateral-jump")
-def bt_lateral_jump(c, t, L, row):
-    """Jump sideways onto the dome with both feet, then off to the other side and back (cycle)."""
-    d = 0.5 * c.S
-    w = c.hw * 0.55
-    z = c.pz
-    sq = dict(pitch=24, ua=(0.15, -0.3, -0.9), el=20)
-    K = _keys([
-        (0.00, dict(fL=(-d - w, 0, 0), fR=(-d + w, 0, 0), pz=z * 0.8, px=-d, **sq)),
-        (0.13, dict(fL=(-d / 2 - w, 0, DOME + 0.12), fR=(-d / 2 + w, 0, DOME + 0.12), gL=0, gR=0, hL=30, hR=30, pz=z * 0.97 + DOME, px=-d / 2,
-                    pitch=6, ua=(0.15, 0.5, 0.5), el=20)),
-        (0.25, dict(fL=(-w, 0, DOME), fR=(w, 0, DOME), sL=DOME, sR=DOME, pz=z * 0.8 + DOME, px=0.0, **sq)),
-        (0.38, dict(fL=(d / 2 - w, 0, DOME + 0.12), fR=(d / 2 + w, 0, DOME + 0.12), gL=0, gR=0, hL=30, hR=30, pz=z * 0.97 + DOME, px=d / 2,
-                    pitch=6, ua=(0.15, 0.5, 0.5), el=20)),
-        (0.50, dict(fL=(d - w, 0, 0), fR=(d + w, 0, 0), pz=z * 0.8, px=d, **sq)),
-        (0.63, dict(fL=(d / 2 - w, 0, DOME + 0.12), fR=(d / 2 + w, 0, DOME + 0.12), gL=0, gR=0, hL=30, hR=30, pz=z * 0.97 + DOME, px=d / 2,
-                    pitch=6, ua=(0.15, 0.5, 0.5), el=20)),
-        (0.75, dict(fL=(-w, 0, DOME), fR=(w, 0, DOME), sL=DOME, sR=DOME, pz=z * 0.8 + DOME, px=0.0, **sq)),
-        (0.88, dict(fL=(-d / 2 - w, 0, DOME + 0.12), fR=(-d / 2 + w, 0, DOME + 0.12), gL=0, gR=0, hL=30, hR=30, pz=z * 0.97 + DOME, px=-d / 2,
-                    pitch=6, ua=(0.15, 0.5, 0.5), el=20)),
-        (1.00, dict(fL=(-d - w, 0, 0), fR=(-d + w, 0, 0), pz=z * 0.8, px=-d, **sq)),
-    ])
-    kv = _interp(K, min(t, 0.9999))
-    return keyed_stand(c, kv, equip=[E("bosu", (0, -0.04, 0), eid="bosu")])
-
-
-@x("balance-trainer-front-back-cross-jump")
-def bt_front_back(c, t, L, row):
-    """Jump forward onto the dome, then on over it, and back the same way (cycle, side view)."""
-    d = 0.45 * c.S
-    w = c.hw * 0.55
-    z = c.pz
-    sq = dict(pitch=14, ua=(0.15, -0.3, -0.9), el=20)
-    air = dict(gL=0, gR=0, hL=30, hR=30, pitch=8, ua=(0.15, 0.6, 0.4), el=20)
-    K = _keys([
-        (0.00, dict(fL=(-w, -d, 0), fR=(w, -d, 0), pz=z * 0.8, py=-d, **sq)),
-        (0.13, dict(fL=(-w, -d / 2, DOME + 0.14), fR=(w, -d / 2, DOME + 0.14), pz=z * 0.97 + DOME, py=-d / 2, **air)),
-        (0.25, dict(fL=(-w, 0, DOME), fR=(w, 0, DOME), sL=DOME, sR=DOME, pz=z * 0.8 + DOME, py=0.0, **sq)),
-        (0.38, dict(fL=(-w, d / 2, DOME + 0.14), fR=(w, d / 2, DOME + 0.14), pz=z * 0.97 + DOME, py=d / 2, **air)),
-        (0.50, dict(fL=(-w, d, 0), fR=(w, d, 0), pz=z * 0.8, py=d, **sq)),
-        (0.63, dict(fL=(-w, d / 2, DOME + 0.14), fR=(w, d / 2, DOME + 0.14), pz=z * 0.97 + DOME, py=d / 2, **air)),
-        (0.75, dict(fL=(-w, 0, DOME), fR=(w, 0, DOME), sL=DOME, sR=DOME, pz=z * 0.8 + DOME, py=0.0, **sq)),
-        (0.88, dict(fL=(-w, -d / 2, DOME + 0.14), fR=(w, -d / 2, DOME + 0.14), pz=z * 0.97 + DOME, py=-d / 2, **air)),
-        (1.00, dict(fL=(-w, -d, 0), fR=(w, -d, 0), pz=z * 0.8, py=-d, **sq)),
-    ])
-    kv = _interp(K, min(t, 0.9999))
-    return keyed_stand(c, kv, equip=[E("bosu", (0, -0.04, 0), eid="bosu")])
-
-
-@x("balance-trainer-toe-tap")
-def bt_toe_tap(c, t, L, row):
-    """Facing the dome, the toes tap its top one foot at a time, a quick skip in between (cycle)."""
-    w = c.hw * 0.55
-    y = 0.36 * c.S
-    z = c.pz * 0.97
-    tap = lambda sd: dict(pitch=6, ua=(0.15, 0.35, -0.85) if sd == "R" else (0.15, -0.35, -0.85), el=85)
-    K = _keys([
-        (0.00, dict(fL=(-w, 0, 0), fR=(w * 0.7, y, DOME), sR=DOME, hR=25, pz=z, py=0.04, **tap("R"))),
-        (0.25, dict(fL=(-w, 0.04, 0.06), fR=(w, 0.04, 0.08), gL=0, gR=0, pz=z + 0.05, py=0.04, pitch=6, ua=(0.15, 0.0, -0.9), el=85)),
-        (0.50, dict(fL=(-w * 0.7, y, DOME), fR=(w, 0, 0), sL=DOME, hL=25, pz=z, py=0.04, **tap("L"))),
-        (0.75, dict(fL=(-w, 0.04, 0.08), fR=(w, 0.04, 0.06), gL=0, gR=0, pz=z + 0.05, py=0.04, pitch=6, ua=(0.15, 0.0, -0.9), el=85)),
-        (1.00, dict(fL=(-w, 0, 0), fR=(w * 0.7, y, DOME), sR=DOME, hR=25, pz=z, py=0.04, **tap("R"))),
-    ])
-    kv = _interp(K, min(t, 0.9999))
-    return keyed_stand(c, kv, equip=[E("bosu", (0, y - 0.04, 0), eid="bosu")])
-
-
 # ================================================================== hurdle
 @x("hurdle-step-over")
 def hurdle_step_over(c, t, L, row):
@@ -564,14 +482,9 @@ def miniband_atw(c, t, L, row):
     then the other (alternating)."""
     k = L(0.0, 1.0)
 
-    def out(D):
-        R0 = D[c.r.bi("root")]
-        a = math.sin(math.pi * k) * 0.06
-        return dict(thigh=unit(R0 @ np.array([0.48 * k, 0.0, -1.0])), knee=4 + 10 * math.sin(math.pi * k), kbend=R0 @ np.array([0, -1, 0]),
-                    fdir=R0 @ np.array([0.1, -0.4 - a, -1]))
-    fr = fam.plank(c, elbows=True, feet_w=0.14 * c.S, equip=[E("mat", (0, -0.4, 0), eid="mat")], hands_on=True,
-                   legs_over={"R": out})
-    fr.planted = ["L"]
+    def out(R0, q):
+        return dict(thigh=R0 @ unit(np.array([0.03 + 0.45 * q, 0.0, -1.0])), knee=4 + 10 * math.sin(math.pi * q), kbend=R0 @ np.array([0, -1, 0]), fdir=R0 @ _toes(q, 0.55))
+    fr = fam.leaving(c, fam.plank(c, elbows=True, feet_w=0.14 * c.S, equip=[E("mat", (0, -0.4, 0), eid="mat")], hands_on=True), k, out)
 
     def band(spec, eq, ex):
         def ank(sd):
@@ -636,14 +549,11 @@ def bt_leg_crossover(c, t, L, row):
     hh = 0.25
     k = L(0.0, 1.0)
 
-    def cross(D):
-        R0 = D[c.r.bi("root")]
-        return dict(thigh=unit(R0 @ np.array([-0.45 * k, 0.32 * k, -1.0])), knee=4 + 18 * k, kbend=R0 @ np.array([0, 0.4, -1]),
-                    fdir=R0 @ np.array([0, -0.3, -1]))
-    fr = fam.plank(c, down=0.0, hand_w=0.5, hands_h=hh, feet_w=0.24 * c.S, hands_on=True, legs_over={"R": cross},
-                   hip_raise=0.03 * k, equip=[E("mat", (0, -0.4, 0), eid="mat"), E("bosu", (0, 0.0, hh), R=rx(180), eid="bosu")])
-    fr.planted = ["L"]
-    return fr
+    def cross(R0, q):
+        return dict(thigh=R0 @ unit(np.array([-0.45 * q, 0.32 * q, -1.0])), knee=4 + 18 * q, kbend=R0 @ np.array([0, -1, 0]), fdir=R0 @ _toes(q))
+    fr = fam.plank(c, down=0.0, hand_w=0.5, hands_h=hh, feet_w=0.24 * c.S, hands_on=True, hip_raise=0.03 * k,
+                   equip=[E("mat", (0, -0.4, 0), eid="mat"), E("bosu", (0, 0.0, hh), R=rx(180), eid="bosu")])
+    return fam.leaving(c, fr, k, cross)
 
 
 # ================================================================== push-ups
@@ -1679,23 +1589,6 @@ def power_skip(c, t, L, row):
     return c.stand(legs, pz=z, pel=(8, 0, 0), arms=dict(armL, **armR), planted=("L",) if kk < 0.2 else (), balance=None, reach=kk < 0.2)
 
 
-@x("balance-trainer-alternating-lunge-jump")
-def bt_lunge_jump(c, t, L, row):
-    """Split stance with the front foot on the dome: jump, switch legs in the air and land with the other foot
-    on the dome (cycle, side view)."""
-    w = c.hw * 0.5
-    fy, by = 0.36 * c.S, -0.5 * c.S
-    low = c.pz * 0.62 + DOME * 0.5
-    arms_a = dict(ua=(0.12, 0.6, -0.5), el=70)
-    K = _keys([(0.0, dict(fL=(-w, fy, DOME), sL=DOME, fR=(w, by, 0), hR=70, pz=low, py=0.0, pitch=6, **arms_a)),
-               (0.25, dict(fL=(-w, 0.1, DOME + 0.2), fR=(w, -0.05, 0.25), gL=0, gR=0, pz=c.pz * 0.95 + 0.25, py=0.0, pitch=4, ua=(0.12, 0.2, 0.6), el=40)),
-               (0.5, dict(fL=(-w, by, 0), hL=70, fR=(w, fy, DOME), sR=DOME, pz=low, py=0.0, pitch=6, **arms_a)),
-               (0.75, dict(fL=(-w, -0.05, 0.25), fR=(w, 0.1, DOME + 0.2), gL=0, gR=0, pz=c.pz * 0.95 + 0.25, py=0.0, pitch=4, ua=(0.12, 0.2, 0.6), el=40)),
-               (1.0, dict(fL=(-w, fy, DOME), sL=DOME, fR=(w, by, 0), hR=70, pz=low, py=0.0, pitch=6, **arms_a))])
-    kv = _interp(K, min(t, 0.9999))
-    return keyed_stand(c, kv, equip=[E("bosu", (0, fy - 0.04, 0), eid="bosu")])
-
-
 # ================================================================== cardio machines
 @x("stair-climber")
 def stair_climber_m(c, t, L, row):
@@ -2004,12 +1897,9 @@ def mb_plank_kick(c, t, L, row):
     lowers (alternating)."""
     k = L(0.0, 1.0)
 
-    def kick(D):
-        R0 = D[c.r.bi("root")]
-        return dict(thigh=unit(R0 @ np.array([0.04, -0.42 * k, -1.0])), knee=4, kbend=R0 @ np.array([0, -1, 0]), fdir=R0 @ np.array([0, -0.3, -1]))
-    fr = fam.plank(c, elbows=True, feet_w=0.14 * c.S, equip=[MATP()], hands_on=True, legs_over={"R": kick})
-    fr.planted = ["L"]
-    return fr
+    def kick(R0, q):
+        return dict(thigh=R0 @ unit(np.array([0.03, -0.42 * q, -1.0])), knee=4, kbend=R0 @ np.array([0, -1, 0]), fdir=R0 @ _toes(q))
+    return fam.leaving(c, fam.plank(c, elbows=True, feet_w=0.14 * c.S, equip=[MATP()], hands_on=True), k, kick)
 
 
 @x("seated-point-and-flex")
