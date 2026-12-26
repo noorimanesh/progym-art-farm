@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:53mm"
+ ],
+ "grip_mm": 52.6,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": 330.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.61,
+ "thumb": "end@1.00",
+ "pose_hash": "b801efcb12c21c98",
+ "view": [
+  -60.0,
+  22.0
+ ],
+ "key": "seal-row",
+ "name_en": "Seal Row",
+ "template": "barbell_row",
+ "gender": "m",
+ "seconds": 273.4,
+ "pose_seconds": 5.3,
+ "quality": 27,
+ "bytes": 93342,
+ "frames": 48,
+ "unique": 25
+}

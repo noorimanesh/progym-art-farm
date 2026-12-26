@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "11e0cb45a5960d24",
+ "view": [
+  -90.0,
+  22.0
+ ],
+ "key": "bridge-side-to-side",
+ "name_en": "Bridge Side to Side",
+ "template": "glute_bridge",
+ "gender": "m",
+ "seconds": 295.1,
+ "pose_seconds": 2.6,
+ "quality": 27,
+ "bytes": 121268,
+ "frames": 48,
+ "unique": 25
+}
