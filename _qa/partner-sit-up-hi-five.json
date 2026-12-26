@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "twist:wrist.L@0.75:72deg,wrist.R@0.75:72deg",
+  "frame:0.45"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [
+  "wrist.L@0.75:72deg",
+  "wrist.R@0.75:72deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.45,
+ "thumb": "end@1.00",
+ "pose_hash": "427f31180fabb76e",
+ "view": [
+  80.0,
+  12.0
+ ],
+ "key": "partner-sit-up-hi-five",
+ "name_en": "Partner Sit-up Hi-Five",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 146.9,
+ "pose_seconds": 4.9,
+ "quality": 27,
+ "bytes": 146140,
+ "frames": 48,
+ "unique": 25
+}

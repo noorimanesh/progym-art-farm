@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "grip:gripR:54mm",
+  "pop:wrist.L@0.42:63mm,wrist.R@0.42:63mm"
+ ],
+ "grip_mm": 53.9,
+ "feet": {
+  "L": {
+   "slide": 1.6653345369377348e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.6653345369377348e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "wrist.L@0.42:63mm",
+  "wrist.R@0.42:63mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.63,
+ "thumb": "0.35@0.35",
+ "pose_hash": "c5bc97a4e9292814",
+ "view": [
+  75.0,
+  8.0
+ ],
+ "key": "suspension-squat-and-row",
+ "name_en": "Suspension Squat and Row",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 207.1,
+ "pose_seconds": 3.7,
+ "quality": 27,
+ "bytes": 79113,
+ "frames": 48,
+ "unique": 48
+}

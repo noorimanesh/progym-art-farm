@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "grip:gripL:127mm"
+ ],
+ "grip_mm": 126.8,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.6,
+ "pops": [
+  "lowerleg01.R@0.88:61mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.82,
+ "thumb": "0.74@0.72",
+ "pose_hash": "527d99a46fc8ac4c",
+ "bar_moved_mm": 131.2,
+ "view": [
+  32.0,
+  8.0
+ ],
+ "key": "split-snatch",
+ "name_en": "Split Snatch",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 167.5,
+ "pose_seconds": 4.8,
+ "quality": 27,
+ "bytes": 137843,
+ "frames": 62,
+ "unique": 32
+}
