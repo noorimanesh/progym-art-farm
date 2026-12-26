@@ -99,8 +99,8 @@ def _lever_row(c, t, L, row, a0):
     if not high:
         # chest pad on the chest (it does not move), stem forward-down to the column
         bone, pt = c.lm["chest"]
-        eq.append(dict(kind="chest_pad", M=np.eye(4), id="cpad", shape={}, bone=bone,
-                       bone_pt=pt + np.array([0, 0.004, -0.06])))
+        eq.append(dict(kind="chest_pad", M=np.eye(4), id="cpad", shape=dict(h=0.33), bone=bone,
+                       bone_pt=pt + np.array([0, 0.004, -0.035])))
         eq.append(seg("cstem", lambda pts, D, Hp, c_: c_.lmk(D, Hp, "chest") + np.array([0, 0.13, -0.08]),
                       np.array([0, 1.15, 0.62]), 0.03, "frame"))
     for sd in "LR":
@@ -115,9 +115,9 @@ def _lever_row(c, t, L, row, a0):
 
 
 # ================================================================== preacher curls
-def _preacher_pad_eq(c, spec, u, top=0.07, length=0.36, arm_r=0.05):
+def _preacher_pad_eq(c, spec, u, top=0.17, length=0.31, arm_r=0.057):
     """Pad under the upper arms: its face is the plane the upper arms lie on
-    (direction u, both shoulders), its top edge just below the armpits, its
+    (direction u, both shoulders), its top edge at the chest that leans on it, its
     column straight down to the base.  Evaluated from the current torso so
     the pad follows the solved shoulders exactly."""
     D, Hp = c.torso(spec)
@@ -204,8 +204,8 @@ def preacher_curl(c, t, L, row, prev):
             eq.append(H("dumbbell", "R"))
     feet = {sd: dict(ball=np.array([SIDES[sd] * 0.13, 0.33, 0.13 + SOLE]), yaw=8, heel=0, surf=0.13,
                      pole=np.array([SIDES[sd] * 0.2, 1, 0.5])) for sd in "LR"}
-    fr = fam.seated(c, seat_h=seat_h, seat_y=0.0, pitch=8, arms=arms, legs=feet, equip=eq,
-                    spine=(5, 0, 0), neck=(L(-4, -8), 0, 0))
+    fr = fam.seated(c, seat_h=seat_h, seat_y=0.0, pitch=15, arms=arms, legs=feet, equip=eq,
+                    spine=(10, 0, 0), neck=(L(-4, -8), 0, 0))
     b = fr.build
     vm = v * np.array([0, 1, 1])
 

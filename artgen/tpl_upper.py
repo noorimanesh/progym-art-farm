@@ -265,7 +265,7 @@ def lateral_raise(c, t, L, row):
         y0 = -0.34 if "behind" in n else 0.36
         arms = arm_fk((L(-0.25, 1.0), L(y0, 0.12), L(-1, 0.02)), elbow=L(12, 18), thumb="fwd", curl=0.85, sides="R")
         arms.update(arm_fk((0.2, 0.15, -1), elbow=60, sides="L"))
-        pul = np.array([-0.45, -0.2 if "behind" in n else 0.2, 0.15])         # the cable runs in front of the legs, or behind them
+        pul = np.array([-0.50 if c.g == "f" else -0.60, -0.2 if "behind" in n else 0.2, 0.15])         # the cable runs in front of the legs, or behind them
         eq = [H("dumbbell", "R", eid="h", shape_head=0.0)] if False else []
         extra = [E("cable_tower", pul + np.array([0, -0.12, -0.15]), eid="tower", pulley_h=0.15),
                  seg("cable", pul, "gripR", 0.006, "darksteel")]

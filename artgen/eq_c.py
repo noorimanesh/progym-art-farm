@@ -77,8 +77,10 @@ def preacher_pad(length=0.36, width=0.44, th=0.07, **_):
     """Arm pad: local Y down the slope, local Z its face normal, top face
     through the origin (the pad lies under the upper arms)."""
     g = Geo()
-    g.box(PAD, (0, 0, -th / 2), (width, length, th))
-    g.box(FRAME, (0, 0.02, -th - 0.015), (0.16, length * 0.7, 0.03))
+    a, b, w = -length / 2, length / 2, width / 2                         # the upper end is cut upright, along the chest
+    v = [(s * w, y, z) for s in (-1, 1) for y, z in ((a, 0.0), (b, 0.0), (b, -th), (a + th, -th))]
+    g._add(PAD, v, [[0, 1, 2, 3], [7, 6, 5, 4], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]])
+    g.box(FRAME, (0, 0.04, -th - 0.015), (0.16, length * 0.6, 0.03))
     return g
 
 
@@ -166,7 +168,8 @@ def bike_frame(crank=(0.3, 0.42), seat=(-0.2, 0.9), bars=(0.5, 1.18), **_):
     g.box(FRAME, (0, -0.48, 0.03), (0.55, 0.08, 0.05))
     g.box(FRAME, (0, 0.72, 0.03), (0.55, 0.08, 0.05))
     g.cyl(FRAME, (0, sy - 0.12, 0.05), (0, sy, sz - 0.04), 0.035)               # seat post
-    g.box(PAD, (0, sy + 0.02, sz), (0.2, 0.28, 0.06))
+    g.box(PAD, (0, sy - 0.045, sz - 0.018), (0.2, 0.15, 0.06))                    # saddle: wide behind, a narrow nose between the thighs
+    g.box(PAD, (0, sy + 0.095, sz - 0.020), (0.075, 0.15, 0.052))
     g.cyl(FRAME, (0, sy - 0.08, 0.35), (0, cy, cz), 0.03)                        # down tube to the crank
     g.cyl(FRAME, (0, 0.68, 0.05), (0, by - 0.05, bz - 0.06), 0.04)              # front column
     g.cyl(FRAME, (0, cy, cz), (0, 0.6, 0.6), 0.03)

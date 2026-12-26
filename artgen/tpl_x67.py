@@ -951,19 +951,19 @@ def hip_machine(c, t, L, row):
     closed (abduction); the pads travel with the knees."""
     add = "adduction" in row["key"]
     k = L(0.0, 1.0)
-    an = math.radians(40.0 - 36.0 * k if add else 3.0 + 35.0 * k)
+    an = math.radians(40.0 - 31.0 * k if add else 3.0 + 35.0 * k)
 
     def lg(sd):
         s = SIDES[sd]
         d = np.array([s * math.sin(an), math.cos(an), -0.05])
         return dict(thigh=d, knee=88, kbend=np.array([0, 0, -1]), fdir=np.array([s * math.sin(an) * 0.8, 1.0, 0.15]))
 
-    gz = 0.53 if c.g == "m" else 0.615                                    # the grips where the hands reach them
+    gz, gx = (0.545, 0.345) if c.g == "m" else (0.615, 0.30)              # the grips where the hands reach them, beside the thighs
 
     def handle(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, sd)
-        return fam.within(c, sh, np.array([SIDES[sd] * 0.27, -0.05, gz]) - sh, 0.98)
-    fr = fam.seated(c, seat_h=0.54, seat_y=0.0, legs={sd: lg(sd) for sd in "LR"}, arms=arm_ik(handle, (0, 1, 0), (1, -0.3, 0), curl=0.85), equip=[E("hip_machine", (0, 0, 0), eid="hm", grip_z=gz)], planted=(), pitch=-12,
+        return fam.within(c, sh, np.array([SIDES[sd] * gx, -0.05, gz]) - sh, 0.98)
+    fr = fam.seated(c, seat_h=0.54, seat_y=0.0, legs={sd: lg(sd) for sd in "LR"}, arms=arm_ik(handle, (0, 1, 0), (1, -0.3, 0), curl=0.85), equip=[E("hip_machine", (0, 0, 0), eid="hm", grip_z=gz, gx=gx)], planted=(), pitch=-12,
                     back=(np.array([0, -0.28, 0.85]), np.array([0, 1, 0.35])))
 
     def pads(spec, eq, ex):
@@ -973,7 +973,7 @@ def hip_machine(c, t, L, row):
             s = SIDES[sd]
             d = unit(lg(sd)["thigh"] * np.array([1, 1, 0]))
             n = np.array([s * d[1], -s * d[0], 0.0]) * (-1.0 if add else 1.0)      # towards the pad: the inner side (adduction) or the outer side of the thigh
-            p = c.J(D, Hp, f"upperleg01.{sd}") + d * 0.345 * c.S + n * (0.070 * c.S + 0.035)
+            p = c.J(D, Hp, f"upperleg01.{sd}") + d * 0.345 * c.S + n * ((0.090 if c.g == "m" else 0.080) * c.S + 0.035)
             o.append(E("hip_pad", (p[0], p[1], p[2] + 0.01), R=rz(-s * math.degrees(an)), eid=f"pad{sd}", dyn=True))
             q = np.array([p[0], p[1], 0.435])                              # the arm of the pad: it turns under the hip, runs under the seat and comes up to the pad
             o += [seg(f"ha{sd}", np.array([s * 0.10, 0.0, 0.435]), q, 0.021, "frame"), seg(f"hb{sd}", q, np.array([p[0], p[1], p[2] - 0.04]), 0.021, "frame"),
@@ -1475,11 +1475,11 @@ def back_extension(c, t, L, row):
     r, S = c.r, c.S
     h0 = 0.80
     d, n = np.array([0.0, 0.70711, 0.70711]), np.array([0.0, -0.70711, 0.70711])
-    th = 0.108 * S
+    th = (0.126 if c.g == "m" else 0.118) * S
     pad = np.array([0.0, 0.0, h0])
-    H_ = pad + d * 0.172 * S + n * th                                    # the hip joints, a hand over the middle of the pad
+    H_ = pad + d * 0.185 * S + n * th                                    # the hip joints, a hand over the middle of the pad
     leg = (r.dims["R"]["T1"] + r.dims["R"]["T2"]) * 0.996
-    down = leg - 0.172 * S                                               # from the middle of the pad to the ankles
+    down = leg - 0.185 * S                                               # from the middle of the pad to the ankles
     pitch = 114.0 + (45.0 - 114.0) * k
     rd = (20.0 - 8.0 * k) if glute else (13.0 * (1 - k) - 2.0 * k)
     hip = 0.5 * (r.joint("upperleg01.L") + r.joint("upperleg01.R"))

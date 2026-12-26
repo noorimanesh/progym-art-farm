@@ -74,6 +74,9 @@ def partner_pose(c2, t, row, main, side, warm):
 
 
 # ================================================================== machines and bars
+SSB_OFF = np.array([0.0, -0.022, 0.020])                                 # the pad round it is thicker than a bar
+
+
 @x("safety-bar-squat")
 def ssb_squat(c, t, L, row):
     """Safety squat bar on the upper back, hands on the two handles in front of the shoulders: a squat to
@@ -83,7 +86,7 @@ def ssb_squat(c, t, L, row):
             Rt = D[c.r.bi("spine01")]
             lat, up, fwd = Rt @ X, Rt @ Z, Rt @ Y
             M = _bar_R(lat)
-            g = np.asarray(c.lmk(D, Hp, "back_bar"), float) + M @ np.array([SIDES[sd] * 0.13, 0.4, -0.115])
+            g = np.asarray(c.lmk(D, Hp, "back_bar"), float) + Rt @ SSB_OFF + M @ np.array([SIDES[sd] * 0.13, 0.4, -0.115])
             return dict(grip=g, thumb=unit(up * 0.3 - fwd), pole=-up + lat * SIDES[sd] * 0.35, curl=0.9)
         return A
 
@@ -92,6 +95,8 @@ def ssb_squat(c, t, L, row):
             if e["kind"] == "barbell":
                 e["kind"] = "ssb"
                 e["shape"] = {}
+                e["M"] = np.array(e["M"], float)
+                e["M"][:3, 3] += D[c.r.bi("spine01")] @ SSB_OFF
     legs = c.feet(w=c.hw * 1.3 + 0.08, toe=22)
     return c.stand(legs, hk=L(0.985, 0.56), pel=(L(3, 26), 0, 0), spine=(L(0, 4), 0, 0), neck=(L(0, -18), 0, 0),
                    hold="back_bar", load=0.4, arms={"L": handle("L"), "R": handle("R")}, post=post)

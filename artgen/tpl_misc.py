@@ -80,7 +80,7 @@ def captain_chair(c, t, L, row):
     peg = {sd: np.array([SIDES[sd] * 0.285, 0.275 * c.S, h + 0.052]) for sd in "LR"}
     arms = arm_ik(lambda D, Hp, c_, sd: peg[sd], (0, 0, 1), (0.05, -0.25, -1), curl=0.88, fing=(0, 1, 0))
     fr = c.stand(legs, pz=h - 0.22 * c.S, py=-0.05, arms=arms, balance=None, reach=False, planted=(),
-                 equip=[dict(E("captain_station", (0, 0.0, 0), eid="cc", height=h, peg=float(peg["R"][1])), fit=True)], spine=(L(0, 10), 0, 0),
+                 equip=[dict(E("captain_station", (0, 0.0, 0), eid="cc", height=h, peg=float(peg["R"][1]), low=0.058 if c.g == "m" else 0.045), fit=True)], spine=(L(0, 10), 0, 0),
                  settle=[("plane", np.array([0, -0.165, h - 0.1]), Y, X, 0.15, Z, 0.25, -0.004)])
     return fr
 

@@ -411,7 +411,7 @@ def meadows(c, t, L, row):
         v = lo - sh
         lo[2] = sh[2] - math.sqrt(max((c.Lh * 0.985) ** 2 - v[0] ** 2 - v[1] ** 2, 0.02))
         R0 = D[c.r.bi("spine01")]
-        hi = sh + R0 @ (np.array([0.115, 0.06, -0.215]) * c.S)
+        hi = sh + R0 @ (np.array([0.115, 0.118, -0.215]) * c.S)
         return lo + (hi - lo) * k
     arms = arm_ik(pull, (-1, 0, 0.05), lambda D, Hp, c_, sd: np.array([0.75, -0.55, 0.9]), curl=0.9, sides="R")
     fr = c.stand(legs, pz=c.pz * 0.85, px=0.0, py=-0.13 * c.S, pel=(66, 0, -8 + 8 * k), spine=(5, 0, -6 + 12 * k), neck=(-26, 0, 0), arms=arms, balance=None, reach=False, planted=("L", "R"))
@@ -430,7 +430,7 @@ def meadows(c, t, L, row):
         u_ = unit(piv - h)
         v = unit(np.cross(Z, u_))
         M = np.stack([np.cross(u_, np.cross(v, u_)) if False else v, u_, np.cross(v, u_)], axis=1)
-        eq = list(eq) + [seg("sleeve", h - u_ * 0.15, h + u_ * 0.16, 0.025, "steel"), seg("lbar", h + u_ * 0.16, piv, 0.0145, "steel"), E("plate_held", h + u_ * 0.185, M, eid="lpl", dyn=True, r=0.165, th=0.05),
+        eq = list(eq) + [seg("sleeve", h - u_ * 0.15, h + u_ * 0.16, 0.025, "steel"), seg("lbar", h + u_ * 0.16, piv, 0.0145, "steel"), E("plate_held", h + u_ * 0.185, M, eid="lpl", dyn=True, r=0.150, th=0.05),
                          E("landmine_base", (float(piv[0]), float(piv[1]), 0), R=fam.rz(90), eid="lbase")]
         return spec, eq, ex
     fr.build = build
@@ -516,7 +516,7 @@ def machine_tri(c, t, L, row):
     """The backs of the upper arms on the pad, elbows in line with the pivot: the handles go forward and down until the arms are
     nearly straight."""
     fr = _run("preacher_curl", c, t, L, row, equipment="triceps machine ; preacher bench ; seated", name_en="Machine Preacher Curl")
-    a = L(112, 1)
+    a = L(112, 12)
     u0 = np.array([0.07, 0.70, -0.71])
 
     def mk(sd):

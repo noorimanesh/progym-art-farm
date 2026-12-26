@@ -648,19 +648,19 @@ def calf_block(**_):
     return g
 
 
-def hip_machine(grip_z=0.52, **_):
+def hip_machine(grip_z=0.52, gx=0.27, **_):
     """Seated abductor/adductor: user sits facing +Y on seat at origin."""
     g = Geo()
-    g.box(PAD, (0, 0, 0.5), (0.45, 0.42, 0.08))
+    g.box(PAD, (0, -0.0175, 0.5), (0.45, 0.385, 0.08))
     g.box(PAD, (0, -0.323, 0.865), (0.45, 0.08, 0.6), rx(19.3))
     g.box(FRAME, (0, -0.19, 0.03), (0.09, 0.50, 0.06))
     g.box(FRAME, (0, -0.42, 0.03), (0.80, 0.08, 0.06))
     g.box(FRAME, (0, 0.03, 0.03), (0.50, 0.08, 0.06))
     g.cyl(FRAME, (0, 0, 0.46), (0, 0, 0.06), 0.045)
     for s in (-1, 1):                                               # the grips beside the seat
-        g.cyl(FRAME, (s * 0.20, -0.115, 0.485), (s * 0.27, -0.125, grip_z), 0.013)
-        g.cyl(FRAME, (s * 0.20, 0.035, 0.485), (s * 0.27, 0.030, grip_z), 0.013)
-        g.cyl(RUBBER, (s * 0.27, -0.13, grip_z), (s * 0.27, 0.035, grip_z), 0.016)
+        g.cyl(FRAME, (s * 0.20, -0.115, 0.485), (s * gx, -0.125, grip_z), 0.013)
+        g.cyl(FRAME, (s * 0.20, 0.035, 0.485), (s * gx, 0.030, grip_z), 0.013)
+        g.cyl(RUBBER, (s * gx, -0.13, grip_z), (s * gx, 0.035, grip_z), 0.016)
     return g
 
 
@@ -741,7 +741,8 @@ def bike(**_):
     g = Geo()
     g.box(FRAME, (0, 0, 0.03), (0.5, 1.0, 0.06))
     g.cyl(FRAME, (0, -0.25, 0.06), (0, -0.2, 0.86), 0.035)  # seat post
-    g.box(PAD, (0, -0.2, 0.9), (0.18, 0.28, 0.06))
+    g.box(PAD, (0, -0.265, 0.882), (0.19, 0.15, 0.06))                       # saddle: wide behind, a narrow nose between the thighs
+    g.box(PAD, (0, -0.125, 0.880), (0.075, 0.15, 0.052))
     g.cyl(FRAME, (0, 0.38, 0.06), (0, 0.32, 1.05), 0.035)
     g.cyl(FRAME, (-0.22, 0.32, 1.05), (0.22, 0.32, 1.05), 0.02)
     g.cyl(DARKSTEEL, (-0.03, 0.3, 0.42), (0.03, 0.3, 0.42), 0.22, n=32)
@@ -1057,17 +1058,17 @@ def parallettes(**_):
     return g
 
 
-def captain_station(height=1.45, peg=0.22, **_):
+def captain_station(height=1.45, peg=0.22, low=0.040, **_):
     """Vertical knee raise station: back pad, forearm pads with handles at
     `height` (forearm top), foot steps; user faces +Y, back pad at -Y."""
     g = Geo()
     for x in (-0.3, 0.3):
         upright(g, x, -0.25, height + 0.35, 0.07)
-        g.box(PAD, (x * 0.95, 0.0, height - 0.02), (0.11, 0.42, 0.06))
+        g.box(PAD, (x * 0.95, 0.0, height - low), (0.11, 0.42, 0.06))
         g.cyl(FRAME, (x * 0.95, 0.15, height - 0.03), (x * 0.95, peg, height - 0.03), 0.018)
         g.cyl(RUBBER, (x * 0.95, peg, height - 0.045), (x * 0.95, peg, height + 0.125), 0.0175)
         g.box(DARKSTEEL, (x * 1.1, -0.05, 0.3), (0.14, 0.22, 0.04))     # foot steps beside the legs
-        g.cyl(FRAME, (x, -0.25, height - 0.02), (x * 0.95, 0.15, height - 0.02), 0.022)   # pad arms
+        g.cyl(FRAME, (x, -0.25, height - 0.05), (x * 0.95, 0.15, height - 0.05), 0.022)   # pad arms
     g.box(PAD, (0, -0.2, height - 0.05), (0.36, 0.07, 0.62))
     g.box(FRAME, (0, -0.25, height + 0.33), (0.67, 0.07, 0.07))
     g.box(FRAME, (0, -0.2, 0.03), (0.8, 0.7, 0.06))

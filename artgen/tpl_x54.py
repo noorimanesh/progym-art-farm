@@ -905,7 +905,7 @@ def lean_away_raise(c, t, L, row):
     D0, H0 = c.torso(dict(pelvis=np.array([0.06, 0.0, c.pz * 0.995]), pel=(1, lean, 0), spine=(0, -lean * 0.2, 0)))
     sh0 = fam.shoulder(D0, H0, c, "L")                                   # the post stands where the straight arm holds it while the body leans away
     post = np.array([0.0, 0.04, 0.0])
-    post[0] = sh0[0] - math.sqrt((c.Lh * 0.985) ** 2 - (sh0[2] - 1.05 * c.S) ** 2 - (sh0[1] - post[1]) ** 2)
+    post[0] = min(sh0[0] - math.sqrt((c.Lh * 0.985) ** 2 - (sh0[2] - 1.05 * c.S) ** 2 - (sh0[1] - post[1]) ** 2), -0.48 * c.S)
 
     def hold_post(D, Hp, c_, sd):
         return post + np.array([0.0, 0.0, 1.05 * c.S])
