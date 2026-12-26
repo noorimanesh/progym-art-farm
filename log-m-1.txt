@@ -1,0 +1,55 @@
+[m] band-curl 5.4s  {"pop": [1, 0.983, "root", 1], "amp": 0.675, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> band-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] triceps-pushdown 9.6s  {"pop": [1, 0.933, "root", 1], "amp": 0.432, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> triceps-pushdown {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] skull-crusher 6.7s  {"pop": [0, 0.435, "lowerarm01.R", 4], "amp": 0.556, "rot": 0, "lost": [], "ej": 0}
+<m> skull-crusher {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] overhead-dumbbell-extension 5.8s  {"pop": [0, 0.146, "head", 2], "amp": 0.665, "rot": 0, "lost": [], "ej": 0}
+<m> overhead-dumbbell-extension {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] bench-dip 6.5s  {"pop": [0, 0.854, "toe1-1.L", 0], "amp": 0.256, "rot": 0, "lost": [], "ej": 0}
+<m> bench-dip {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] diamond-push-up 14.0s  {"pop": [0, 0.691, "foot.L", 0], "amp": 0.409, "rot": 0, "lost": [], "ej": 0}
+<m> diamond-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] barbell-squat 15.4s  {"pop": 0, "amp": 0.595, "rot": 0, "lost": [], "ej": 0}
+<m> barbell-squat {"arm": {"L": [0.002, 2, 0.0, "lowerarm01.L", "spine02"], "R": [0.002, 2, 0.0, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] goblet-squat 6.0s  {"pop": 0, "amp": 0.612, "rot": 0, "lost": [], "ej": 0}
+<m> goblet-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] leg-press 4.9s  {"pop": [2, 0.962, "root", 2], "amp": 0.221, "rot": [0, 0.565, "wrist.L", 0], "lost": [], "ej": 0}
+<m> leg-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] leg-extension 9.2s  {"pop": [0, 0.804, "lowerleg01.L", 0], "amp": 0.657, "rot": 0, "lost": [], "ej": 0}
+<m> leg-extension {"arm": {}, "line": [], "bar": [], "solid": [[20, 29, 0.0, "leg_machine", "spine01"]]}
+[m] dumbbell-lunge 5.2s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+<m> dumbbell-lunge {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] bulgarian-split-squat 5.0s  {"pop": [0, 0.565, "foot.L", 0], "amp": 0.413, "rot": 0, "lost": [], "ej": 0}
+<m> bulgarian-split-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] bodyweight-squat 4.5s  {"pop": [2, 0.038, "wrist.L", 5], "amp": 0.645, "rot": 0, "lost": [], "ej": 0}
+<m> bodyweight-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-romanian-deadlift 6.8s  {"pop": 0, "amp": 0.671, "rot": 0, "lost": [], "ej": 0}
+<m> dumbbell-romanian-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lying-leg-curl 3.5s  {"pop": [0, 0.067, "lowerleg01.L", 0], "amp": 0.867, "rot": 0, "lost": [], "ej": 0}
+<m> lying-leg-curl {"arm": {}, "line": [], "bar": [], "solid": [[7, 10, 0.37, "lying_curl", "spine02"], [7, 18, 0.43, "lying_curl", "breast.L"], [7, 18, 0.43, "lying_curl", "breast.R"]]}
+[m] romanian-deadlift 7.9s  {"pop": [0, 0.25, "foot.L", 0], "amp": 0.673, "rot": 0, "lost": [], "ej": 0}
+<m> romanian-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] hip-thrust 7.6s  {"pop": [7, 0.038, "lowerarm01.L", 11], "amp": 0.233, "rot": [0, 0.038, "lowerarm02.L", 1], "lost": [], "ej": 0}
+<m> hip-thrust {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] glute-bridge 4.8s  {"pop": [0, 0.067, "foot.L", 0], "amp": 0.321, "rot": 0, "lost": [], "ej": 0}
+<m> glute-bridge {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-kickback 29.7s  {"pop": 0, "amp": 1.024, "rot": 0, "lost": [], "ej": 0}
+<m> band-kickback {"arm": {}, "line": [[60, 20, 0.57, "band"]], "bar": [], "solid": []}
+[m] standing-calf-raise 2.8s  {"pop": 0, "amp": 0.122, "rot": 0, "lost": [], "ej": 0}
+<m> standing-calf-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] bodyweight-calf-raise 6.1s  {"pop": [5, 0.146, "wrist.R", 35], "amp": 0.108, "rot": [2, 0.146, "wrist.R", 18], "lost": [], "ej": 0}
+<m> bodyweight-calf-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] plank 2.1s  {"pop": [0, 0.75, "foot.L", 0], "amp": 0.022, "rot": [0, 0.75, "upperarm01.L", 0], "lost": [], "ej": 0}
+<m> plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] crunch 7.1s  {"pop": [0, 0.196, "foot.L", 0], "amp": 0.583, "rot": 0, "lost": [], "ej": 0}
+<m> crunch {"arm": {"L": [0.221, 32, 0.57, "finger3-3.L", "head"], "R": [0.221, 32, 0.57, "finger3-3.R", "head"]}, "line": [], "bar": [], "solid": []}
+[m] lying-leg-raise 2.8s  {"pop": [0, 0.196, "wrist.L", 0], "amp": 1.21, "rot": 0, "lost": [], "ej": 0}
+<m> lying-leg-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-crunch 5.2s  {"pop": [0, 0.962, "foot.L", 0], "amp": 0.678, "rot": 0, "lost": [], "ej": 0}
+<m> cable-crunch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mountain-climber 31.3s  {"pop": [0, 0.854, "finger3-3.R", 0], "amp": 0.76, "rot": [1, 0.565, "upperleg01.R", 3], "lost": [], "ej": 0}
+<m> mountain-climber {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] treadmill 3.4s  {"pop": [7, 0.979, "lowerleg01.R", 21], "amp": 0.694, "rot": [1, 0.479, "upperleg01.R", 3], "lost": [], "ej": 0}
+<m> treadmill {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 219s
