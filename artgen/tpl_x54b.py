@@ -544,30 +544,30 @@ TW = -70.0
 
 @x("rotation-push-up")
 def rotation_push_up(c, t, L, row):
-    """A push-up; at the top the body turns onto the right hand into a side plank with the left arm reaching
-    to the ceiling, then back down (the next rep turns the other way)."""
-    if t <= 0.5:
-        dn, k = 0.9 * math.sin(math.pi * t / 0.5), 0.0
-    else:
-        dn, k = 0.0, math.sin(math.pi * (t - 0.5) / 0.5)
-    hw = c.sw * 1.15
+    """A push-up; at the top the body turns onto one hand into a side plank with the other arm reaching to the ceiling, then back
+    down; the next push-up turns the other way (cycle)."""
+    t = t % 1.0
+    h, up_sd = (t * 2.0) % 1.0, "L" if t < 0.5 else "R"                  # up_sd: the arm that goes to the ceiling
+    wave = lambda a, b: 0.5 - 0.5 * math.cos(2 * math.pi * min(1.0, max(0.0, (h - a) / (b - a))))
+    dn, k = 0.9 * wave(0.0, 0.46), wave(0.46, 1.0)
+    hw, s = c.sw * 1.15, SIDES[up_sd]
 
-    def armL(D, Hp, c_, sd):
-        flo = np.array([-hw / 2, 0.0, 0.004])
-        sh = fam.shoulder(D, Hp, c, "L")
+    def arm_up(D, Hp, c_, sd):
+        flo = np.array([s * hw / 2, 0.0, 0.004])
+        sh = fam.shoulder(D, Hp, c, up_sd)
         up = sh + Z * c.Lh * 0.95
         return flo * (1 - k) + up * k + Z * 0.06 * math.sin(math.pi * min(1.0, k * 2))
-    arms_over = arm_ik(armL, (-1, 0.15, 0.0), lambda D, Hp, c_, sd: np.array([-0.3, -1.0 + 0.5 * k, 0.3 + 0.5 * k]),
-                       curl=0.05 + 0.2 * k, key="palm", sides="L", fing=(0, 1, 0))
+    arms_over = arm_ik(arm_up, (-1, 0.15, 0.0), lambda D, Hp, c_, sd: np.array([s * 0.3, -1.0 + 0.5 * k, 0.3 + 0.5 * k]),
+                       curl=0.05 + 0.2 * k, key="palm", sides=up_sd, fing=(0, 1, 0))
 
     fr = fam.plank(c, down=dn, hand_w=hw, feet_w=0.3 * c.S, equip=[MATP()], neck=(-10, 0, 0), hands_on=True,
                    arms_over=arms_over)
-    fr.cons = [cn for cn in fr.cons if cn[0] != "reach_arms"] + [("reach_arms", -Z, ["R"] if k > 0 else ["L", "R"])]
+    fr.cons = [cn for cn in fr.cons if cn[0] != "reach_arms"] + [("reach_arms", -Z, ["R" if up_sd == "L" else "L"] if k > 0 else ["L", "R"])]
     b0 = fr.build
 
     def build():
         spec, eq, ex = b0()
-        spec["twist"] = TW * k
+        spec["twist"] = TW * k * (1.0 if up_sd == "L" else -1.0)
         return spec, eq, ex
     fr.build = build
     return fr
@@ -709,18 +709,6 @@ def foam_roll_lats(c, t, L, row):
     return _with_eq(fr, [E("foam_roller", (S[0] - 0.05 - roll, 0.0, 0.0), R=fam.rz(90), eid="fr", dyn=True)])
 
 
-@x("foam-roll-hip-abductors")
-def foam_roll_abd(c, t, L, row):
-    """On the right forearm with the roller under the outer right hip: the body rocks and rolls a few centimetres
-    along the outer hip."""
-    from .tpl_x54 import side_plank_x
-    roll = L(-0.06, 0.06)
-    fr = side_plank_x(c, t, L, drop=30.0, elev=0.0)
-    S, R = fr.sp_S, fr.sp_R
-    pel = S - R @ (c.r.joint("upperarm01.R") - c.r.pc_rest)
-    return _with_eq(fr, [E("foam_roller", (pel[0] + roll, 0.0, 0.0), R=fam.rz(90), eid="fr", dyn=True)])
-
-
 @x("single-leg-foam-roll-hip-thrust")
 def sl_foam_thrust(c, t, L, row):
     """Shoulder blades on a bench, the right heel on a foam roller and the left leg lifted: the hips drive up and
@@ -759,54 +747,24 @@ def rev_leg_crossover(c, t, L, row):
 
 @x("handstand-walk")
 def handstand_walk(c, t, L, row):
-    """Kicked up to a handstand, body straight: short alternating steps forward on the hands (one hand shifts,
-    the other follows; cycle of two steps)."""
+    """Kicked up to a handstand, body straight: short alternating steps on the hands, shown on the spot (cycle of two steps)."""
     from .rig import body_rot
-    s = t % 1.0
+    t = t % 1.0
     hw = c.sw * 1.15
-    step = 0.12
-    # hand y over the loop: right steps (0-0.25), left follows (0.25-0.5), then both walk on (the camera follows)
-    def hy(sd):
-        if sd == "R":
-            u = min(1.0, max(0.0, s / 0.25)) if s < 0.5 else 1.0 + min(1.0, max(0.0, (s - 0.5) / 0.25))
-        else:
-            u = min(1.0, max(0.0, (s - 0.25) / 0.25)) if s < 0.75 else 1.0 + min(1.0, max(0.0, (s - 0.75) / 0.25))
-        return u * step
-    yb = 0.5 * (hy("L") + hy("R"))
-    lift = {sd: 0.05 * math.sin(math.pi * ((hy(sd) / step) % 1.0)) for sd in "LR"}
-    sz = c.straight(body_rot(180, 0, 0), 0.98)
-    sh_r = c.r.joint("upperarm01.R")
-    sh_mid_r = np.array([0, sh_r[1], sh_r[2]])
+    way = {sd: fam.walk_foot(t + o, 0.62, 0.070 * c.S, 0.050) for sd, o in (("R", 0.0), ("L", 0.5))}
+    sway = 0.022 * c.S * math.sin(2 * math.pi * (t + 0.06))                 # the weight goes over the standing hand
     R = body_rot(180, 0, 0)
-    S = np.array([0, -0.02 + yb - step, sz])
-    pel = S - R @ (sh_mid_r - c.r.pc_rest)
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * hw / 2, hy(sd) - step, 0.004 + lift[sd]]), (-1, 0.15, 0),
+    sh_r = c.r.joint("upperarm01.R")
+    S = np.array([sway, 0.01, c.straight(R, 0.98)])
+    pel = S - R @ (np.array([0, sh_r[1], sh_r[2]]) - c.r.pc_rest)
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * hw / 2, way[sd][0], 0.004 + way[sd][1]]), (-1, 0.15, 0),
                   (0.55, -1.0, 0.0), curl=0.05, key="palm", fing=(0, 1, 0))
-    legs = legs_fk((0.04, -0.12, 1), knee=6, kbend=(0, 1, 0), fdir=(0, -0.3, 1))
-    fr = c.stand(legs, pz=pel[2], py=pel[1], pel=(172, 0, 0), neck=(-25, 0, 0), arms=arms, balance=None,
-                 reach=False, planted=(), equip=[E("mat", (0, -0.2 - yb, 0), eid="mat")])
-    fr.cons.append(("reach_arms", -Z, ["L", "R"]))
+    k = math.sin(2 * math.pi * t)
+    legs = dict(legs_fk((0.04, -0.10 + 0.07 * k, 1), knee=6, kbend=(0, 1, 0), fdir=(0, -0.3, 1), sides="L"), **legs_fk((0.04, -0.10 - 0.07 * k, 1), knee=6, kbend=(0, 1, 0), fdir=(0, -0.3, 1), sides="R"))
+    fr = c.stand(legs, pz=pel[2], py=pel[1], px=sway * 0.6, pel=(173, 0, 0), neck=(-25, 0, 0), arms=arms, balance=None,
+                 reach=False, planted=(), equip=[E("mat", (0, -0.2, 0), eid="mat")])
+    fr.cons.append(("reach_arms", -Z, [sd for sd in "LR" if way[sd][1] == 0.0]))
     return fr
-
-
-@x("reverse-lunge-with-half-kneeling-pallof-press")
-def rev_lunge_pallof(c, t, L, row):
-    """Side-on to a pulley at chest height, the handle at the chest: the leg nearest the machine steps back into a
-    lunge, at the bottom the handle presses straight out and holds, comes back, and the front foot drives up."""
-    from .tpl_x54 import _lunge_keys
-    up, bottom = _lunge_keys(c, depth=0.95)
-    K = _keys([(0.0, up), (0.35, bottom), (0.65, bottom), (1.0, up)])
-    kv = _interp(K, min(t, 0.9999) if t < 1 else 0.9999)
-    p = 0.0 if t < 0.35 or t > 0.65 else math.sin(math.pi * (t - 0.35) / 0.3)
-    pul = np.array([-1.1, 0.0, 1.1])
-
-    def tgt(D, Hp, c_, sd):
-        ch = c.lmk(D, Hp, "chest") + Y * 0.12
-        return ch + Y * (c.Lh * 0.75 * p) + X * SIDES[sd] * 0.02
-    arms = arm_ik(tgt, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.8, -0.3, -0.6]), curl=0.9)
-    eq = [H("d_handle", "C", "db", eid="dh"), E("cable_tower", (pul[0] - 0.12, 0, 0), R=fam.rz(-90), eid="tower", pulley_h=pul[2]),
-          seg("cable", pul, "gripC", 0.0045, "darksteel")]
-    return keyed_stand(c, kv, arms=arms, equip=eq)
 
 
 # ================================================================== partner exercises (second person in tpl PARTNER)
@@ -975,20 +933,17 @@ def _p_ball_push(c, t, L, row):
 
 def _wheelbarrow(c, t, L, row, walk):
     fh = 0.78
-    if walk:
-        s = t % 1.0
+    if walk:                                              # shown on the spot: the standing hand goes back with the ground
         hw = c.sw * 1.1
-        step = 0.16
-
-        def hy(sd):
-            u = min(1.0, max(0.0, s / 0.5)) if sd == "R" else min(1.0, max(0.0, (s - 0.5) / 0.5))
-            return u * step - step / 2
+        way = {sd: fam.walk_foot(t + o, 0.60, 0.080 * c.S, 0.055) for sd, o in (("R", 0.0), ("L", 0.5))}
 
         def palm(D, Hp, c_, sd):
-            return np.array([SIDES[sd] * hw / 2, hy(sd), 0.004 + 0.05 * math.sin(math.pi * (hy(sd) / step + 0.5))])
+            return np.array([SIDES[sd] * hw / 2, way[sd][0], 0.004 + way[sd][1]])
         arms_over = arm_ik(palm, (-1, 0.15, 0), (0.25, -1.0, 0.25), curl=0.05, key="palm", fing=(0, 1, 0))
-        return fam.plank(c, down=0.0, hand_w=hw, feet_h=fh, feet_w=0.32 * c.S, arms_over=arms_over, hands_on=True,
-                         neck=(-14, 0, 0))
+        fr = fam.plank(c, down=0.0, hand_w=hw, feet_h=fh, feet_w=0.32 * c.S, arms_over=arms_over, hands_on=True,
+                       neck=(-14, 0, 0))
+        fr.cons = [cn if cn[0] != "reach_arms" else (cn[0], cn[1], [sd for sd in "LR" if way[sd][1] == 0.0]) for cn in fr.cons]
+        return fr
     return fam.plank(c, down=L(0.0, 0.85), feet_h=fh, feet_w=0.32 * c.S, hands_on=True, neck=(-14, 0, 0))
 
 
@@ -1014,14 +969,14 @@ def _p_wheelbarrow(c, t, L, row):
     yaw, off = 0.0, np.array([0.0, fy - 0.42, 0.0])
     pts = {sd: local(ank[sd] - np.array([0, 0.03, 0.0]), yaw, off) for sd in "LR"}
     walk = row["key"].endswith("walk")
-    s = math.sin(2 * math.pi * t) if walk else 0.0
 
     def tgt(D, Hp, c_, sd):
         return pts[sd]
     arms = arm_ik(tgt, (0, 1, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.7, -0.5, -0.5]), curl=0.9)
     legs = c.feet(w=c.hw * 1.2, toe=8)
     if walk:
-        legs["R"] = dict(legs["R"], ball=np.asarray(legs["R"]["ball"]) + np.array([0, 0.1 * s, 0]))
-        legs["L"] = dict(legs["L"], ball=np.asarray(legs["L"]["ball"]) + np.array([0, -0.1 * s, 0]))
+        for sd, o in (("R", 0.5), ("L", 0.0)):
+            y, z, _ = fam.walk_foot(t + o, 0.60, 0.080 * c.S, 0.06)
+            legs[sd] = c.foot(SIDES[sd] * c.hw * 0.75, y, 8, 0.0, z)
     fr = c.stand(legs, hk=0.97, pel=(8, 0, 0), arms=arms, balance=None)
     return fr, yaw, off

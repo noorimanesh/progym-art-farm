@@ -79,12 +79,6 @@ def susp_calf(c, t, L, row):
     return on_straps(c, fr, reach=0.99)
 
 
-@x("suspension-ice-skater")
-def susp_skater(c, t, L, row):
-    """Facing the anchor on the handles: from one bent leg a leap sideways onto the other, the free leg crossing behind."""
-    return on_straps(c, REG["skater_jump"].fn(c, t, L, _bare(row, "Skater Jump")), reach=0.8)
-
-
 X54["suspension-balance-lunge"] = X54["suspension-reverse-lunge-to-knee-drive"]
 
 
@@ -350,26 +344,6 @@ def front_squat_jerk(c, t, L, row):
     return c.stand(legs, hk=z, pel=(2 + 22 * q, 0, 0), neck=(-18 * q, 0, 0), balance="com", load=0.3, **_bar_hold(c, "front_bar", "oh_bar_n", m, c.rack_gw))
 
 
-@x("kettlebell-jerk")
-def kb_jerk(c, t, L, row):
-    """The bell in the rack with the elbow at the ribs: dip, drive up hard, dip again under it with a locked arm, and stand."""
-    z = float(_cyc(t, (0.0, 0.985), (0.18, 0.87), (0.30, 1.0), (0.42, 0.88), (0.58, 0.985), (1.0, 0.985)))
-    m = float(_cyc(t, (0.0, 0.0), (0.22, 0.0), (0.42, 1.0), (0.72, 1.0), (1.0, 0.0)))
-    legs = c.feet(w=c.hw * 1.25, toe=12)
-
-    def tgt(D, Hp, c_, sd):
-        Rt = D[c.r.bi("spine01")]
-        sh = fam.shoulder(D, Hp, c, sd)
-        rack = sh + Rt @ (np.array([-0.055, 0.135, -0.025]) * c.S)
-        top = sh + Rt @ np.array([0.0, 0.0, 1.0]) * c.Lh * 0.97
-        side = Rt @ np.array([0.09, 0.10, 0.0]) * math.sin(math.pi * m)
-        return rack * (1 - m) + top * m + side
-    arms = arm_ik(tgt, lambda D, Hp, c_, sd: unit((-X) * (1 - m) + (-Y - 0.3 * X) * m), lambda D, Hp, c_, sd: np.array([0.45, 0.25, -1.0]) * (1 - m) + np.array([0.9, -0.2, -0.2]) * m, curl=0.9,
-                  sides="R", fing=lambda D, Hp, c_, sd: unit(np.array([-0.35, 0.1, 1.0])))
-    arms.update(arm_fk((0.42, 0.05, -1.0), elbow=14, sides="L"))
-    return c.stand(legs, hk=z, pel=(2, 0, 0), arms=arms, equip=[H("kettlebell", "R", "kb_up")], balance="com", load=0.1)
-
-
 # ================================================================== lying on the back
 @x("figure-4-glute-stretch")
 def figure_four(c, t, L, row):
@@ -582,7 +556,7 @@ def windmill(c, t, L, row):
         d = p - sh
         return sh + d * min(1.0, c.Lp * 0.985 / np.linalg.norm(d))
     arms = arm_ik(up, (-0.92, -0.40, 0), (0, 0.2, -1), curl=0.9, sides="R", fing=(0, 0, 1))
-    arms.update(arm_ik(down, (0, 0.8, 0.6), (-0.8, -0.6, 0.0), curl=0.25, sides="L", key="palm", fing=lambda D, Hp, c_, sd: unit(np.array([-0.10, 0.12, -1.0]))))
+    arms.update(arm_ik(down, (0, 0.8, 0.6), (0.8, -0.6, 0.0), curl=0.25, sides="L", key="palm", fing=lambda D, Hp, c_, sd: unit(np.array([-0.10, 0.12, -1.0]))))
     eq = []
     if "kettlebell" in row["key"]:
         eq = [H("kettlebell", "R", "kb_up")]

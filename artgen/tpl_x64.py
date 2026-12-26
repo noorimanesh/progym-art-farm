@@ -638,7 +638,7 @@ def landmine_sl_rdl(c, t, L, row):
         sh = fam.shoulder(D, Hp, c, "L")
         d = np.array([0.05, 0.20 - 0.08 * k, 0.0]) * c.S
         return sh + d - Z * math.sqrt((c.Lh * 0.985) ** 2 - float(d @ d))
-    arms = dict(arm_ik(pt, (0, 0.35, 1), (-0.8, -0.8, -0.2), curl=0.9, sides="L"), **arm_fk((0.35, 0.05, -1), elbow=10, sides="R"))
+    arms = dict(arm_ik(pt, (0, 0.35, 1), (0.8, -0.8, -0.2), curl=0.9, sides="L"), **arm_fk((0.35, 0.05, -1), elbow=10, sides="R"))
     fr = _swap_arms(c, _drop_gear(fr), arms)
     return _with_eq(fr, _landmine(c, lambda D, Hp: pt(D, Hp, c, "L")))
 

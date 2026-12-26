@@ -470,9 +470,14 @@ class Rig:
         forearm needs to hold the hand like this without being wrung (or the wrist without being broken).  None = fine."""
         ax = np.asarray(Wt, float) - S
         n = float(np.linalg.norm(ax))
-        if n < 1e-6 or part < 1e-3 or not getattr(self, "swing", True):
+        if n < 1e-6:
             return None
         ax = ax / n
+        held = (self.__dict__.get("_force_el") or {}).get(sd)
+        if held is not None and np.linalg.norm(orth(held, ax)) > 0.05:      # the way of this elbow through the clip is already known (render3._calm_elbows)
+            return unit(orth(held, ax))
+        if part < 1e-3 or not getattr(self, "swing", True):
+            return None
         p0 = orth(pole, ax)
         if np.linalg.norm(p0) < 1e-6:
             return None

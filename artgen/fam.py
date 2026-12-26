@@ -562,7 +562,21 @@ def leave_floor(c, D, Hp, leg0, sd, fk, k, over=0.5):
     f1 = unit(np.asarray(fk(k)["fdir"], float))
     ang = math.acos(float(np.clip(foot0 @ f1, -1, 1)))
     fdir = f1 if ang < 1e-4 else unit((foot0 * math.sin(w * ang) + f1 * math.sin((1 - w) * ang)) / math.sin(ang))
-    return dict(ankle=a1 + (a0 - a00) * w, pole=unit(out * (1 - w) + unit(np.asarray(leg0.get("pole", -Z), float)) * w), fdir=fdir, fup=np.cross(R0 @ X, fdir))
+    return dict(ankle=a1 + (a0 - a00) * w, pole=unit(out * (1 - w) + unit(np.asarray(leg0.get("pole", rot(Z, -leg0.get("yaw", 0.0) * SIDES[sd]) @ Y), float)) * w), fdir=fdir, fup=np.cross(R0 @ X, fdir))
+
+
+def swing(c, D, Hp, leg0, leg1, sd, fk, v, a=0.25, b=0.25):
+    """A leg between two places on the floor: at 0 exactly the planted leg leg0, at 1 exactly leg1 (ball targets), in between the
+    leg fk(v) = dict(thigh, knee, fdir[, kbend]) of a run or a skip."""
+    if v <= 0.0:
+        return leg0
+    if v >= 1.0:
+        return leg1
+    up = leave_floor(c, D, Hp, leg0, sd, lambda q: fk(q), v, a)
+    if v <= 1.0 - b:
+        return up
+    down = leave_floor(c, D, Hp, leg1, sd, lambda q: fk(1.0 - q), 1.0 - v, b)
+    return down
 
 
 def leaving(c, fr, k, fk, sd="R", over=0.5):
@@ -578,6 +592,18 @@ def leaving(c, fr, k, fk, sd="R", over=0.5):
     fr.build = build
     fr.planted = ["L" if sd == "R" else "R"]
     return fr
+
+
+def walk_foot(p, duty, d, lift):
+    """Way of a foot in a walk that stays on the spot: on the floor (p < duty) it slides back from +d to -d with the ground, then it
+    swings forward without a jerk.  Returns (y, z, share of the swing)."""
+    p = p % 1.0
+    if p < duty:
+        return d - 2 * d * p / duty, 0.0, 0.0
+    q = (p - duty) / (1 - duty)
+    m = -2 * d / duty * (1 - duty)
+    y = (2 * q ** 3 - 3 * q ** 2 + 1) * -d + (q ** 3 - 2 * q ** 2 + q) * m + (-2 * q ** 3 + 3 * q ** 2) * d + (q ** 3 - q ** 2) * m
+    return y, lift * math.sin(math.pi * q) ** 2, q
 
 
 def hang_bar_h(c, clear=HANG_CLEAR):

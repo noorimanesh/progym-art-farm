@@ -404,25 +404,6 @@ def cable_y(c, t, L, row):
     return _stand(c, t, L, arms=arms, legs=c.feet(w=c.hw * 1.25, toe=8), equip=eq)
 
 
-@x("band-single-arm-archer-pull")
-def archer_pull(c, t, L, row):
-    """The band in both hands in front of the chest: the left arm stays straight ahead while the right elbow draws back at
-    shoulder height like a bow, the chest turning a little."""
-    k = L(0.0, 1.0)
-
-    def far(D, Hp, c_, sd):
-        return fam.shoulder(D, Hp, c, sd) + unit(np.array([0.16, 1.0, -0.02])) * c.Lh * 0.965
-
-    def near(D, Hp, c_, sd):
-        R0 = D[c.r.bi("spine01")]
-        a = fam.shoulder(D, Hp, c, "R") + unit(np.array([-0.18, 1.0, -0.02])) * c.Lh * 0.955
-        b = fam.shoulder(D, Hp, c, "R") + R0 @ (np.array([0.005, 0.13, -0.005]) * c.S)
-        return a + (b - a) * k
-    arms = dict(arm_ik(far, (0, 0, 1), (-1, -0.3, -0.8), curl=0.9, sides="L"), **arm_ik(near, (0, 0, 1), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([1.0, -0.9 * k - 0.1, 0.05]), curl=0.9, sides="R"))
-    return _stand(c, t, L, arms=arms, legs=c.feet(w=c.hw * 1.3, toe=8, split=0.10 * c.S), spine=(0, 0, L(-4, 18)), neck=(0, 0, L(4, -16)),
-                  equip=[seg("band", "gripL", "gripR", 0.009, "band")])
-
-
 @x("dowel-shoulder-external-rotation")
 def dowel_er(c, t, L, row):
     """The right elbow bent at the side with one end of the stick in the hand; the left hand holds the other end and pushes, so
@@ -434,7 +415,7 @@ def dowel_er(c, t, L, row):
         e = fam.shoulder(D, Hp, c, "R") - Z * c.r.dims["R"]["L1"]
         h = e + np.array([math.sin(a), math.cos(a), 0.0]) * (c.Lh - c.r.dims["R"]["L1"])
         return h + unit(np.array([-1.0, -0.10 - 0.35 * math.sin(max(a, 0)), 0.02])) * 0.50 * c.S
-    Lh = arm_ik(left, (0, 0, 1), (-0.9, -0.6, -0.8), curl=0.85, sides="L")
+    Lh = arm_ik(left, (0, 0, 1), (0.9, -0.6, -0.8), curl=0.85, sides="L")
     return _stand(c, t, L, arms=dict(R, **Lh), equip=[seg("stick", lambda p, D, Hp, cx: np.asarray(p["gripL"], float) + unit(np.asarray(p["gripL"], float) - np.asarray(p["gripR"], float)) * 0.05,
                                                           lambda p, D, Hp, cx: np.asarray(p["gripR"], float) + unit(np.asarray(p["gripR"], float) - np.asarray(p["gripL"], float)) * 0.035, 0.013, "wood")])
 
@@ -690,7 +671,7 @@ def opp_toe_touch(c, t, L, row):
         return sh + d * c.Lp * 0.975
     # the thumb goes round with the arm: to the floor while it lies overhead, to the head when it points up
     turn = lambda D, Hp, c_, sd: unit(np.cross(X, unit(left(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, "L"))) + X * 0.35)
-    armL = arm_ik(left, turn, (-1, 0.0, 0.2), key="palm", curl=0.15, fing=lambda D, Hp, c_, sd: unit(left(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, "L")), sides="L")
+    armL = arm_ik(left, turn, (1, 0.0, 0.2), key="palm", curl=0.15, fing=lambda D, Hp, c_, sd: unit(left(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, "L")), sides="L")
     armR = arm_ik(lambda D, Hp, c_, sd: fam.shoulder(D, Hp, c, "R") + unit(np.array([0.45 + 0.35 * k, -1.0 + 0.7 * k, 0.0])) * c.Lp * 0.95 - Z * (fam.shoulder(D, Hp, c, "R")[2] - 0.02),
                   (1, 0.4, 0), (1, 0.0, 0.4), key="palm", curl=0.1, fing=(0.4, -1, 0), sides="R")
     return supine_legs(c, legs, arms=dict(armR, **armL), spine=(36 * k, 0, 26 * k), neck=(10 * k, 0, 0))

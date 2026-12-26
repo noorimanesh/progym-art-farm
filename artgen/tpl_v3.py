@@ -1057,8 +1057,8 @@ def burpee(c, t, L, row):
         in_ = dict(in_, fL=(-w, 0, 0), fR=(w, 0, 0), py=hy - 0.24 * S - tor * math.sin(math.radians(72)), pitch=72)
         mid = dict(mid, py=mid["py"] - 0.1 * S)
     if broad:
-        K += [(t_in - 0.06, mid), (t_in, in_), (t_in + 0.10, load), (min(0.93, t_in + 0.22), jump),
-              (0.975, dict(stand, pz=c.pz * 0.84, pitch=22, ua=(0.15, 0.4, -0.8))), (1.0, stand)]
+        K += [(t_in - 0.06, mid), (t_in, in_), (t_in + 0.08, load), (t_in + 0.165, jump),
+              (t_in + 0.235, dict(stand, pz=c.pz * 0.82, pitch=24, ua=(0.15, 0.4, -0.8))), (1.0, stand)]
     else:                                           # the arms swing up past the front, the feet leave the floor, a soft landing
         off = dict(load, fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 1.03, py=0.0, pitch=5, ua=(0.15, 1.0, 0.12 if not high else -0.2), el=10, hL=30, hR=30)
         land = dict(stand, pz=c.pz * 0.86, pitch=20, ua=(0.18, 0.95, -0.25), el=16)
@@ -1544,7 +1544,7 @@ def squat(c, t, L, row):
     def hold(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, "L")
         return np.array([post[0] + 0.03, post[1] - 0.02, sh[2] - 0.3])
-    arms = arm_ik(hold, (0, 1, 0), (-1, -0.4, -0.3), curl=0.9, sides="L")
+    arms = arm_ik(hold, (0, 1, 0), (1, -0.4, -0.3), curl=0.9, sides="L")
     arms.update(arm_fk((0.15, 0.9, -0.2), elbow=10, thumb="in", sides="R"))
     return c.stand(legs, hk=L(0.985, 0.6), pel=(L(0, -32), 0, 0), spine=(L(0, 4), 0, 0), arms=arms,
                    balance="com", equip=[E("band_anchor", post, eid="post", h=1.2)])

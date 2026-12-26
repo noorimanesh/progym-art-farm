@@ -4,11 +4,14 @@ from .templates import E, H, seg, X, Y, Z, np, math, SIDES, REG
 from .rig import unit
 from . import fam
 from .fam import arm_fk, arm_ik
-from .tpl_x61 import _ez, _cyc
+from .tpl_x61 import _ez, _cyc, on_straps
+from .poses import frame3
+from .equipment import rz
 from .tpl_x63 import x
 from .tpl_x65 import _pch, _turn
 from .tpl_v3 import keyed_stand
 from .tpl_x54 import DOME
+from .tpl_floor import MAT
 
 
 # ================================================================== skater jump
@@ -43,7 +46,7 @@ def skater(c, t, L, row):
 
 
 # ================================================================== shadow boxing
-@x("shadow-boxing")
+@x("shadow-boxing", "dumbbell-punches")
 def boxing(c, t, L, row):
     """A fighting stance with the left foot in front, the knees soft and both fists at the cheeks: a straight left from the front
     shoulder, back to the guard, a straight right with the hips and the back heel turning into it, back to the guard (cycle)."""
@@ -67,12 +70,15 @@ def boxing(c, t, L, row):
             aim = np.array([0.03 * s, 0.0, hd[2] + 0.015])
             d = unit(np.array([aim[0], sh[1] + 1.0, aim[2] + (sh[2] - aim[2]) * 0.35]) - sh)
             far = sh + d * c.Lh * 0.985
+            if bells:                                                    # the dumbbells stay clear of the face: upright in front of the shoulders
+                guard = sh + Rt @ (np.array([-s * 0.030, 0.235, -0.030]) * S)
             g = guard * (1 - k) + far * k
-            th = _turn((0.0, -0.95, 0.30), (-s, 0.0, 0.12), min(1.0, k * 1.15))
+            th = _turn(Rt @ np.array([-s * 0.10, -0.25, 1.0]) if bells else (0.0, -0.95, 0.30), (-s, 0.0, 0.12), min(1.0, k * 1.15))
             return dict(grip=g, thumb=th, pole=np.array([s * (0.30 + 0.35 * k), -0.30, -1.0]), curl=1.02, thumb_curl=1.15)
         return f
+    bells = row["key"] == "dumbbell-punches"
     return c.stand(legs, hk=0.925 - 0.018 * b - 0.012 * cross, pel=(7 + 3 * cross, 0, yaw), spine=(6, 0, turn), neck=(-2, 0, -(yaw + turn) * 0.86), arms={"L": fist("L"), "R": fist("R")},
-                   balance="com", load=0.0)
+                   balance="com", load=0.0, equip=[H("dumbbell", sd, eid=f"pdb{sd}", head=0.045) for sd in "LR"] if bells else [])
 
 
 # ================================================================== kettlebell figure 8
@@ -338,3 +344,469 @@ def bt_lunge_jump(c, t, L, row):
     k = 0.5 - 0.5 * math.cos(2 * math.pi * t)                            # the arm opposite to the front foot is in front
     arms = {sd: arm_fk(tuple(_turn((0.12, 0.55, -0.65), (0.12, -0.60, -0.75), k if sd == "R" else 1 - k)), elbow=75, sides=sd)[sd] for sd in "LR"}
     return _jumps(c, t, [A, B], apex=0.12, lean=(8, 4), clear=0.13, arms=arms, equip=[E("bosu", (0, fy + 0.05, 0), eid="bosu")])
+
+
+# ================================================================== suspension skater
+@x("suspension-ice-skater")
+def susp_skater(c, t, L, row):
+    """Facing the anchor with both hands on the handles: the skater jump from one bent leg to the other, the straps help to land softly
+    (cycle)."""
+    return on_straps(c, skater(c, t, L, row), reach=0.80, anchor=np.array([0.0, 1.35 * c.S, 2.4]), wide=0.10)
+
+
+# ================================================================== landmine from hand to hand
+@x("landmine-press-and-catch")
+def landmine_catch(c, t, L, row):
+    """Facing the landmine: one hand presses the end of the bar up and forward, over the middle the other hand catches it and brings it
+    down to its own shoulder; press and pass back (cycle)."""
+    t = t % 1.0
+    h, P = (t * 2.0) % 1.0, "R" if t < 0.5 else "L"                      # h: from one catch (top) to the next
+    s = SIDES[P]
+    w = _pch(h, [(0.0, 1.0), (0.10, 0.94), (0.44, 0.0), (0.58, 0.0), (0.90, 0.95), (1.0, 1.0)])          # 1: arm straight, the bar over the middle
+    dip = _pch(h, [(0.0, 0.0), (0.40, 0.6), (0.56, 1.0), (0.80, 0.0), (1.0, 0.0)])
+    off = _ez(0.02, 0.26, h) - _ez(0.72, 0.97, h)                        # how far the free hand is away from the bar
+    piv = np.array([0.0, 1.75 * c.S, 0.06])
+
+    def end(D, Hp):
+        top = fam.sh_mid(D, Hp, c) + unit(np.array([0.0, 1.0, 0.85])) * c.Lh * 0.93
+        low = fam.shoulder(D, Hp, c, P) + D[c.r.bi("spine01")] @ (np.array([-s * 0.035, 0.150, -0.035]) * c.S)
+        return low * (1 - w) + top * w
+
+    def hand(sd):
+        q = SIDES[sd]
+
+        def f(D, Hp, c_):
+            g = end(D, Hp)
+            both = 0.030 * (1.0 - _ez(0.02, 0.18, h) + _ez(0.80, 0.97, h))
+            if sd == P:
+                return dict(grip=g + X * q * both, thumb=unit(np.array([-q * 0.35, 0.0, 1.0])), pole=np.array([q, -0.4, -0.6]), curl=0.85)
+            sh, R0 = fam.shoulder(D, Hp, c, sd), D[c.r.bi("spine01")]
+            p = (g + X * q * 0.030) * (1 - off) + (sh + R0 @ (np.array([q * 0.02, 0.30, -0.27]) * c.S)) * off
+            return dict(grip=p, thumb=unit(np.array([-q * 0.35, 0.0, 1.0])), pole=np.array([q, -0.4, -0.6]), curl=0.85 - 0.45 * off)
+        return f
+
+    def bar(D, Hp, c_, ex):
+        d = end(D, Hp) - piv
+        return E("landmine_bar", piv, frame3(d, Z), eid="lm", dyn=True, length=float(np.linalg.norm(d)) + 0.33)
+    return c.stand(c.feet(w=c.hw * 1.7, toe=10), hk=0.975 - 0.035 * dip, pel=(11 + 4 * dip, 0, -s * 5 * (1 - w)), spine=(2, 0, -s * 5 * (1 - w)), neck=(-8, 0, s * 8 * (1 - w)), arms={"L": hand("L"), "R": hand("R")},
+                   equip=[bar, E("landmine_base", piv * np.array([1, 1, 0]), eid="lbase")], balance="com", load=0.2)
+
+
+# ================================================================== bow and arrow with a band
+@x("band-single-arm-archer-pull")
+def archer_pull(c, t, L, row):
+    """The band in both hands, arms straight in front of the chest: one arm stays, the other elbow draws back at shoulder height like
+    a bow and the chest turns a little with it (sides alternate)."""
+    k = L(0.0, 1.0)
+
+    def far(D, Hp, c_, sd):
+        return fam.shoulder(D, Hp, c, sd) + unit(np.array([0.10 + 0.06 * k, 1.0, -0.02])) * c.Lh * 0.96
+
+    def near(D, Hp, c_, sd):
+        R0, sh = D[c.r.bi("spine01")], fam.shoulder(D, Hp, c, "R")
+        a = sh + unit(np.array([-0.10, 1.0, -0.02])) * c.Lh * 0.96
+        b = sh + R0 @ (np.array([0.005, 0.13, -0.005]) * c.S)
+        return a + (b - a) * k
+    arms = dict(arm_ik(far, (0, 0, 1), (1, -0.3, -0.8), curl=0.9, sides="L"),
+                **arm_ik(near, (0, 0, 1), lambda D, Hp, c_, sd: unit(np.array([1.0, -0.3, -0.8]) * (1 - k) + D[c.r.bi("spine01")] @ np.array([1.0, -1.0, 0.05]) * k), curl=0.9, sides="R"))
+    return c.stand(c.feet(w=c.hw * 1.3, toe=8), hk=0.985, pel=(3, 0, 0), spine=(0, 0, 18 * k), neck=(0, 0, -16 * k), arms=arms, balance="com", equip=[seg("band", "gripL", "gripR", 0.009, "band")])
+
+
+# ================================================================== kicks
+@x("squat-side-kick")
+def squat_side_kick(c, t, L, row):
+    """Hands in front of the chest: a squat, up on one leg while the other kicks out to the side, down into the next squat and a kick to
+    the other side (cycle, front view)."""
+    t = t % 1.0
+    h, sd = (t * 2.0) % 1.0, "R" if t < 0.5 else "L"                     # h: from the bottom of one squat to the bottom of the next
+    s, w = SIDES[sd], c.hw * 1.15
+    dn = _pch(h, [(0.0, 1.0), (0.08, 0.97), (0.34, 0.03), (0.42, 0.0), (0.66, 0.0), (0.92, 0.97), (1.0, 1.0)])
+    k = _ez(0.26, 0.48, h) - _ez(0.54, 0.76, h)
+    q = _ez(0.14, 0.32, h) - _ez(0.72, 0.88, h)                          # the weight over the standing foot
+    legs = c.feet(w=w, toe=14)
+    fr = c.stand(legs, pz=c.pz * (0.975 - 0.335 * dn), px=-s * 0.93 * w * q, py=-0.015 - 0.115 * c.S * dn, pel=(5 + 27 * dn, -s * 11 * k, 0), spine=(4 * dn, -s * 5 * k, 0), neck=(-3 - 17 * dn, s * 9 * k, 0),
+                 arms=arm_fk((0.16, 0.62, -0.62), elbow=112, bend=(-0.25, 1, 1), curl=0.95), balance=None, reach=False, planted=("L" if sd == "R" else "R",))
+
+    def kick(R0, v):
+        return dict(thigh=unit(np.array([s * (0.12 + 1.02 * v), 0.04, -1.0 + 0.62 * v])), knee=10 + 34 * math.sin(math.pi * v) ** 2 - 4 * v, kbend=np.array([0.0, -1.0, -0.35 * v]), fdir=np.array([s * 0.10, 1.0, -0.10 + 0.25 * v]))
+    return fam.leaving(c, fr, k, kick, sd, over=0.35)
+
+
+@x("walking-front-kick")
+def walking_front_kick(c, t, L, row):
+    """Standing tall with the arms in front: a straight leg swings up and the opposite hand reaches for its toes, the foot comes down
+    and the other leg follows (sides alternate)."""
+    sd = row.get("_side", "R")
+    s, k = SIDES[sd], L(0.0, 1.0)
+    o = "L" if sd == "R" else "R"
+    w = c.hw * 0.55
+    q = _ez(0.0, 0.35, k)
+
+    def leg(R0, v):
+        a = math.radians(2 + 88 * v)
+        return dict(thigh=np.array([s * 0.03, math.sin(a), -math.cos(a)]), knee=5 + 6 * v, kbend=np.array([0, -1, 0]), fdir=unit(np.array([0, math.cos(a) + 0.35, math.sin(a)])))
+
+    def reach_(side):
+        z = SIDES[side]
+        v = k if side == o else 0.0
+
+        def f(D, Hp, c_, sd_):
+            sh = fam.shoulder(D, Hp, c, side)
+            a = sh + unit(np.array([z * 0.10, 1.0, -0.12 - 0.25 * (k if side != o else 0.0)])) * c.Lh * 0.95
+            a1 = math.radians(2 + 88 * k)
+            toe = c.J(D, Hp, f"upperleg01.{sd}") + np.array([s * 0.03, math.sin(a1), -math.cos(a1)]) * (c.leg + 0.06) + np.array([-s * 0.03, -0.02, 0.10])
+            p = a * (1 - v) + toe * v
+            d = p - sh
+            return sh + d * min(1.0, c.Lh * 0.965 / max(float(np.linalg.norm(d)), 1e-6))
+        return arm_ik(f, (0, 0.1, 1), (0.6, -0.3, -1), curl=0.25, sides=side)[side]
+    fr = c.stand({x_: c.foot(SIDES[x_] * w, 0.0, 6) for x_ in "LR"}, pz=c.pz * 0.985, px=-s * 0.9 * w * q, pel=(3 - 2 * k, 0, 0), spine=(12 * k, 0, s * 12 * k), neck=(-2, 0, -s * 8 * k),
+                 arms={x_: reach_(x_) for x_ in "LR"}, balance=None, reach=False, planted=(o,))
+    return fam.leaving(c, fr, k, leg, sd, over=0.4)
+
+
+@x("single-leg-cycles")
+def sl_cycles(c, t, L, row):
+    """Beside a wall with one hand on it: the free leg runs in a circle - knee up in front, the foot reaches out, claws back under the
+    body, the heel comes to the glutes (cycle)."""
+    t = t % 1.0
+    th, kn = _pch(t, [(0.0, (82.0, 96.0)), (0.15, (76.0, 40.0)), (0.30, (40.0, 17.0)), (0.44, (5.0, 25.0)), (0.58, (-22.0, 40.0)), (0.72, (-14.0, 104.0)), (0.86, (36.0, 122.0)), (1.0, (82.0, 96.0))])
+    a = math.radians(float(th))
+    sh = a - math.radians(float(kn))                                     # the way the shin points
+    leg = dict(thigh=np.array([0.04, math.sin(a), -math.cos(a)]), knee=float(kn), kbend=np.array([0, -math.cos(a), -math.sin(a)]), fdir=np.array([0.0, math.cos(sh - 0.12), math.sin(sh - 0.12)]))
+    armL = arm_ik(lambda D, Hp, c_, sd: np.array([-0.55, 0.05, 1.15 * c.S]), (0, 1, 0), (1, -0.3, -0.4), key="palm", curl=0.1, fing=(0, 0, 1), sides="L")
+    v = 0.5 - 0.5 * math.cos(2 * math.pi * (t + 0.08))                   # the free arm runs against the leg
+    armR = arm_fk(tuple(_turn((0.14, -0.62, -0.80), (0.12, 0.42, -0.90), v)), elbow=82, sides="R")
+    return c.stand({"L": c.foot(-c.hw * 0.3, 0, 6), "R": leg}, hk=0.99, pel=(4, 0, 0), arms=dict(armL, **armR), planted=("L",), balance="com", equip=[E("wall", (-0.80, 0, 0), R=rz(90), eid="wall")])
+
+
+# ================================================================== skipping for height
+@x("power-skip")
+def power_skip(c, t, L, row):
+    """A skip for height: from one foot the body flies up while the other knee and the opposite arm drive up, it lands on the same foot,
+    steps over to the other one and the next skip follows (cycle, side view)."""
+    t = t % 1.0
+    h, Q = (t * 2.0) % 1.0, "R" if t < 0.5 else "L"                      # Q: the knee that drives up; P: the foot that jumps and lands
+    P = "L" if Q == "R" else "R"
+    S, w = c.S, c.hw * 0.45
+    T0, T1 = 0.30, 0.70
+    f = min(1.0, max(0.0, (h - T0) / (T1 - T0)))
+    fly = 0.17 * S * 4 * f * (1 - f)
+    heel = _pch(h, [(0.0, 6.0), (0.14, 4.0), (T0, 46.0), (0.5, 38.0), (T1, 24.0), (0.80, 2.0), (1.0, 6.0)])
+    pz = _pch(h, [(0.0, 0.965), (0.13, 0.930), (T0, 0.985), (T1, 0.975), (0.84, 0.930), (1.0, 0.965)]) * c.pz + fly + c.ankle_rise(heel) * 0.85
+    legs = {P: c.foot(SIDES[P] * w, 0.0, 6, heel, fly), Q: c.foot(SIDES[Q] * w, 0.0, 6, 6.0)}
+    k = _ez(0.02, 0.36, h) - _ez(0.60, 0.98, h)
+    a = 0.5 + 0.5 * math.cos(2 * math.pi * (t - 0.215))                  # 1: the left arm in front (right knee up)
+    arms = {sd: arm_fk(tuple(_turn((0.16, -0.66, -0.76), (0.12, 0.86, -0.12), a if sd == "L" else 1 - a)), elbow=78, sides=sd)[sd] for sd in "LR"}
+    fr = c.stand(legs, pz=pz, px=SIDES[P] * w * 0.35 * math.sin(math.pi * h), py=0.01, pel=(4, 0, 0), spine=(2, 0, SIDES[Q] * -8 * k), neck=(0, 0, SIDES[Q] * 6 * k), arms=arms, balance=None, reach=False, planted=(P,) if h <= T0 or h >= T1 else ())
+
+    def knee(R0, v):
+        b = math.radians(2 + 90 * v)
+        return dict(thigh=np.array([SIDES[Q] * 0.03, math.sin(b), -math.cos(b)]), knee=6 + 94 * v, fdir=np.array([0, 1.0, 0.12 * v]))
+    pl = fr.planted
+    fr = fam.leaving(c, fr, k, knee, Q, over=0.45)
+    fr.planted = pl
+    return fr
+
+
+# ================================================================== carioca
+@x("high-knee-carioca")
+def carioca(c, t, L, row):
+    """Moving sideways: the trailing leg drives its knee up and crosses over in front, the other leg steps out behind it; then the same
+    way back with the other leg (cycle, front view)."""
+    t = t % 1.0
+    h, m = (t * 2.0) % 1.0, 1.0 if t < 0.5 else -1.0                     # m = 1: to his right, the left knee crosses over
+    S, w = c.S, c.hw * 0.95
+    cr, D_ = 0.23 * S, 0.23 * S + 2 * w                                  # the crossing foot lands this far past the other one; the way of one crossing
+    P, Q = ("R", "L") if m > 0 else ("L", "R")                           # Q crosses over, P stands and then steps out
+    x0 = -D_ / 2                                                         # middle of the stance at the start (in the direction of the way)
+    xp, xq = x0 + w, x0 - w
+    T1, T2 = 0.52, 0.94
+    legs = {}
+    sole = c.foot(0.0, 0.0, 4)
+    an, _ = fam.planted_ankle(c, sole, "R")
+    za, ya = float(an[2]), float(an[1])
+    up = lambda a, b, v: a + (b - a) * v
+    if h < T1:                                                           # the knee goes up and over
+        v = h / T1
+        xx = _pch(v, [(0.0, xq), (0.22, xq + 0.10 * (xp - xq)), (0.55, xp + 0.02 * S), (1.0, xp + cr)])
+        yy = _pch(v, [(0.0, 0.0), (0.48, 0.34 * S), (0.72, 0.27 * S), (1.0, 0.10 * S)])
+        zz = _pch(v, [(0.0, 0.0), (0.50, 0.455 * S), (1.0, 0.0)])
+        legs[Q] = dict(ankle=np.array([m * xx, ya + yy, za + zz]), fdir=unit(np.array([0.0, 1.0, -0.25 * math.sin(math.pi * v)])), fup=Z, pole=np.array([m * 0.45, 1.0, 0.25]))
+        legs[P] = c.foot(m * xp, 0.0, 4)
+        pl = (P,)
+    else:
+        v = min(1.0, (h - T1) / (T2 - T1))
+        legs[Q] = c.foot(m * (xp + cr), 0.10 * S, 4)
+        xx, zz = up(xp, xp + D_, v * v * (3 - 2 * v)), 0.10 * S * math.sin(math.pi * v)
+        yy = -0.07 * S * math.sin(math.pi * v)
+        legs[P] = dict(ankle=np.array([m * xx, ya + yy, za + zz]), fdir=unit(np.array([0.0, 1.0, -0.45 * math.sin(math.pi * v)])), fup=Z, pole=np.array([m * 0.10, 1.0, 0.0])) if 0.0 < v < 1.0 else c.foot(m * xx, 0.0, 4)
+        pl = (Q,)
+    # the crossing foot walks back from its place in front to the line of the feet while the other one steps
+    if h >= T1:
+        legs[Q] = c.foot(m * (xp + cr), 0.10 * S * (1 - _ez(T1 + 0.30, 1.0, h)), 4)
+    k = _ez(0.0, 0.26, h) - _ez(0.30, T1, h)
+    px = _pch(h, [(0.0, x0), (0.16, x0 + 0.70 * w), (0.40, xp + 0.25 * cr), (T1, xp + 0.55 * cr), (0.74, xp + 0.95 * cr), (1.0, x0 + D_)])
+    pz = c.pz * _pch(h, [(0.0, 0.955), (0.25, 0.985), (T1, 0.950), (0.72, 0.965), (1.0, 0.955)])
+    a = 0.30 * math.sin(math.pi * h)
+    arms = {sd: arm_fk((0.75, 0.25 + a * (1 if sd == P else -1), -0.55), elbow=48, sides=sd)[sd] for sd in "LR"}
+    return c.stand(legs, pz=pz, px=m * px, py=0.0, pel=(4, 0, m * 24 * k), spine=(2, 0, -m * 22 * k), neck=(0, 0, 0), arms=arms, balance=None, reach=False, planted=pl)
+
+
+# ================================================================== running drills
+def _angles(D, s, th, kn, fdir=None, wide=0.03):
+    """A leg from the angle of the thigh (0 = straight down, 90 = level in front) and of the knee."""
+    a = math.radians(th)
+    sh = a - math.radians(kn)
+    f = np.array([0.0, math.cos(sh - 0.10), math.sin(sh - 0.10)]) if fdir is None else np.asarray(fdir, float)
+    return dict(thigh=np.array([s * wide, math.sin(a), -math.cos(a)]), knee=kn, kbend=np.array([0.0, -math.cos(a), -math.sin(a)]), fdir=f)
+
+
+@x("bounds")
+def bounds(c, t, L, row):
+    """Long running jumps from one leg to the other: a powerful push from behind with the other knee driven high, a long flight with the
+    legs apart, landing on the other foot; running arms.  Shown on the spot: the standing foot travels back under the body (cycle)."""
+    t = t % 1.0
+    S, ST = c.S, 0.27                                                    # ST: the share of the clip that a foot stands
+    legs, stand, pl = {}, {}, []
+
+    def foot(sd, u):                                                     # u 0..1 over the time on the floor
+        return c.foot(SIDES[sd] * c.hw * 0.42, (0.27 - 0.60 * u) * S, 6, _pch(u, [(0.0, 6.0), (0.18, 0.0), (0.50, 4.0), (1.0, 52.0)]), 0.0)
+    ph = {"R": t, "L": (t - 0.5) % 1.0}
+    for sd in "LR":
+        p = ph[sd]
+        stand[sd] = p < ST
+        legs[sd] = foot(sd, min(1.0, p / ST)) if stand[sd] else foot(sd, 1.0)
+        if stand[sd]:
+            pl.append(sd)
+    q = (t % 0.5) / 0.5                                                  # one bound: landing 0, push off 0.54, flight to 1
+    up = 0.030 * S / c.pz
+    pz = c.pz * _pch(q if q >= 0.2 else q + 1.0, [(0.2, 0.895), (2 * ST, 0.978 + up), (0.5 + ST, 0.985 + up + 0.115 * S / c.pz), (1.0, 0.955), (1.2, 0.895)])       # lowest point, push off, top of the flight, landing
+    sw = math.cos(2 * math.pi * (t + 0.03))
+    arms = {"R": arm_fk((0.12, 0.75 * sw, -0.7), elbow=80, thumb="up", sides="R")["R"], "L": arm_fk((0.12, -0.75 * sw, -0.7), elbow=80, thumb="up", sides="L")["L"]}
+    fr = c.stand(legs, pz=pz, pel=(13, 0, 9 * sw), spine=(0, 0, -16 * sw), neck=(-6, 0, 7 * sw), arms=arms, balance=None, reach=False, planted=pl)
+    b0 = fr.build
+
+    def fk(sd):
+        def f(v):
+            th, kn = _pch(v, [(0.0, (-30.0, 10.0)), (0.22, (-27.0, 62.0)), (0.42, (14.0, 118.0)), (0.62, (76.0, 104.0)), (0.74, (84.0, 88.0)), (0.88, (58.0, 34.0)), (1.0, (30.0, 10.0))])
+            return _angles(None, SIDES[sd], float(th), float(kn))
+        return f
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        for sd in "LR":
+            if not stand[sd]:
+                spec["leg"][sd] = fam.swing(c, D, Hp, foot(sd, 1.0), foot(sd, 0.0), sd, fk(sd), (ph[sd] - ST) / (1 - ST), 0.22, 0.20)
+        return spec, eq, ex
+    fr.build = build
+    return fr
+
+
+@x("b-skip")
+def b_skip(c, t, L, row):
+    """The knee rises to hip height, the lower leg reaches forward and the foot claws back down under the body, then the other side with
+    a small skip on the standing foot (cycle)."""
+    t = t % 1.0
+    w = c.hw * 0.42
+    ph = {"R": t, "L": (t + 0.5) % 1.0}                                  # 0 .. 0.5 in the air, 0.5 .. 1 standing (with the skip)
+
+    def hop(p):
+        u = min(1.0, max(0.0, (p - 0.60) / 0.24))
+        return 0.050 * c.S * 4 * u * (1 - u)
+    hz = hop(ph["L"]) + hop(ph["R"])
+
+    def foot(sd, p=None):
+        h = 0.0 if p is None else hop(p)
+        return c.foot(SIDES[sd] * w, 0.0, 6, 0.0 if p is None else _pch(p, [(0.5, 0.0), (0.56, 0.0), (0.60, 24.0), (0.84, 16.0), (0.90, 0.0), (1.0, 0.0)]), h)
+    legs = {sd: foot(sd, ph[sd] if ph[sd] >= 0.5 else None) for sd in "LR"}
+    s_ = math.cos(2 * math.pi * (t - 0.02))
+    arms = dict(arm_fk((0.12, -0.55 * s_, -1), elbow=88, thumb="fwd", bend=(0, 1, 0.3), curl=0.6, sides="R"), **arm_fk((0.12, 0.55 * s_, -1), elbow=88, thumb="fwd", bend=(0, 1, 0.3), curl=0.6, sides="L"))
+    fr = c.stand(legs, pz=c.pz * 0.98 + hz, px=-w * 0.45 * math.sin(2 * math.pi * t), py=0.0, pel=(3, 0, 0), arms=arms, balance=None, reach=False, planted=())
+    b0 = fr.build
+
+    def fk(sd):
+        def f(v):
+            th, kn = _pch(v, [(0.0, (2.0, 8.0)), (0.20, (32.0, 84.0)), (0.44, (86.0, 98.0)), (0.56, (84.0, 72.0)), (0.72, (66.0, 14.0)), (0.86, (34.0, 7.0)), (1.0, (2.0, 8.0))])
+            return _angles(None, SIDES[sd], float(th), float(kn))
+        return f
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        for sd in "LR":
+            if ph[sd] < 0.5:
+                spec["leg"][sd] = fam.swing(c, D, Hp, foot(sd), foot(sd), sd, fk(sd), ph[sd] / 0.5, 0.25, 0.25)
+        return spec, eq, ex
+    fr.build = build
+    return fr
+
+
+# ================================================================== curl to press
+@x("biceps-curl-to-shoulder-press")
+def curl_to_press(c, t, L, row):
+    """Dumbbells beside the thighs, palms forward: a full curl to the front of the shoulders, then the palms turn round while the arms
+    press overhead; the same way back."""
+    u = L(0.0, 1.0)
+    v, p = _ez(0.0, 0.48, u), _ez(0.50, 1.0, u)
+    press, eq = fam.press_db(c, p, "oh", w0=c.sw * 0.80, w1=c.sw * 1.05, thumb_mode="arnold")
+    start, _ = fam.press_db(c, 0.0, "oh", w0=c.sw * 0.80, w1=c.sw * 1.05, thumb_mode="arnold")
+
+    def arm(sd):
+        s = SIDES[sd]
+
+        def f(D, Hp, c_):
+            if p > 0.0:
+                return press[sd](D, Hp, c)
+            a = start[sd](D, Hp, c)
+            sh, R0 = fam.shoulder(D, Hp, c, sd), D[c.r.bi("spine01")]
+            el = fam.elbow_at(c, sh, a["grip"], a["pole"], sd)
+            l1, l2 = float(np.linalg.norm(el - sh)), float(np.linalg.norm(a["grip"] - el))
+            ua = _turn(R0 @ np.array([s * 0.13, -0.02, -1.0]), el - sh, v)
+            f0, f1, f2 = R0 @ np.array([s * 0.10, 0.14, -1.0]), R0 @ np.array([s * 0.02, 1.0, 0.0]), a["grip"] - el
+            fa = _turn(f0, f1, v / 0.46) if v < 0.46 else _turn(f1, f2, (v - 0.46) / 0.54)
+            e = sh + ua * l1
+            g = e + fa * l2
+            out = e - 0.5 * (sh + g)
+            low = unit(R0 @ np.array([s * 0.3, -1.0, 0.0]))                 # nearly straight: the elbow points back
+            w = min(1.0, float(np.linalg.norm(out)) / 0.06)
+            return dict(grip=g, thumb=R0 @ np.array([s, 0.0, 0.0]), pole=unit(out / max(float(np.linalg.norm(out)), 1e-6) * w + low * (1 - w)), curl=0.85)
+        return f
+    return c.stand(c.feet(w=c.hw * 1.15, toe=8), hk=0.99, pel=(1, 0, 0), spine=(-3 * p, 0, 0), arms={"L": arm("L"), "R": arm("R")}, equip=eq, balance="com", load=0.05)
+
+
+# ================================================================== lunges that end on one leg
+def _step(c, D, Hp, leg0, leg1, sd, v, lift):
+    """A foot on its way from leg0 to leg1 (both on the floor), lifted by `lift` in the middle."""
+    if v <= 0.0:
+        return leg0
+    if v >= 1.0:
+        return leg1
+    (a0, F0), (a1, F1) = fam.planted_ankle(c, leg0, sd), fam.planted_ankle(c, leg1, sd)
+    k = v * v * (3 - 2 * v)
+    f = _turn(F0 @ Y, F1 @ Y, k)
+    R0 = D[c.r.bi("root")]
+    return dict(ankle=a0 + (a1 - a0) * k + Z * lift * math.sin(math.pi * v) ** 2, fdir=f, fup=np.cross(R0 @ X, f), pole=np.array([0.0, 1.0, -0.1 + 0.1 * k]))
+
+
+@x("suspension-crossing-balance-lunge")
+def susp_cross_lunge(c, t, L, row):
+    """Facing the anchor with both hands on the handles: one foot steps diagonally behind the other and the body lowers; back up, and the
+    same knee drives up in front while the standing leg balances (cycle)."""
+    t = t % 1.0
+    S, w = c.S, c.hw * 0.55
+    low = _pch(t, [(0.0, 0.0), (0.14, 0.12), (0.36, 1.0), (0.42, 1.0), (0.62, 0.05), (0.70, 0.0), (1.0, 0.0)])
+    side = _pch(t, [(0.0, 0.0), (0.12, 0.85), (0.36, 1.0), (0.66, 1.0), (0.84, 0.95), (1.0, 0.0)])                  # the weight over the left foot
+    st, back = c.foot(w, 0.0, 6), c.foot(-w - 0.30 * S, -0.52 * S, 12, 66.0)
+    fr = c.stand({"L": c.foot(-w, 0.0, 6), "R": st}, pz=c.pz * (0.982 - 0.285 * low), px=-w * 0.9 * side - 0.035 * S * low, py=-0.135 * S * low, pel=(4 + 6 * low, 0, 0), balance=None, reach=False, planted=("L",))
+    b0 = fr.build
+
+    def fk(v):
+        th, kn = _pch(v, [(0.0, (-26.0, 70.0)), (0.22, (4.0, 84.0)), (0.46, (86.0, 98.0)), (0.62, (86.0, 98.0)), (1.0, (3.0, 8.0))])
+        return _angles(None, 1.0, float(th), float(kn), fdir=(0, 1.0, -0.25))
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        spec["leg"]["R"] = _step(c, D, Hp, st, back, "R", min(1.0, max(0.0, (t - 0.03) / 0.27)), 0.10) if t < 0.44 else fam.swing(c, D, Hp, back, st, "R", fk, (t - 0.44) / 0.54, 0.35, 0.35)
+        return spec, eq, ex
+    fr.build = build
+    return on_straps(c, fr, reach=0.90 - 0.06 * low, anchor=np.array([0.0, 1.35 * S, 2.4]), wide=0.06)
+
+
+@x("mini-band-lunge-kickback")
+def mb_lunge_kick(c, t, L, row):
+    """A mini band round the ankles: a step back into a lunge, then up onto the front leg while the back leg stays straight and lifts
+    behind the body against the band; the foot comes back beside the other one (cycle)."""
+    t = t % 1.0
+    S, w = c.S, c.hw * 0.55
+    low = _pch(t, [(0.0, 0.0), (0.12, 0.10), (0.36, 1.0), (0.42, 1.0), (0.62, 0.03), (0.70, 0.0), (1.0, 0.0)])
+    side = _pch(t, [(0.0, 0.0), (0.12, 0.80), (0.36, 0.55), (0.60, 1.0), (0.84, 0.95), (1.0, 0.0)])
+    st, back = c.foot(w, 0.0, 6), c.foot(w, -0.70 * S, 6, 68.0)
+    kick = _ez(0.46, 0.66, t) - _ez(0.76, 0.96, t)
+    v_ = 0.5 - 0.5 * math.cos(2 * math.pi * t)
+    arms = {"R": arm_fk(tuple(_turn((0.14, 0.45, -0.85), (0.14, 0.62, -0.60), v_)), elbow=82, sides="R")["R"], "L": arm_fk(tuple(_turn((0.14, 0.45, -0.85), (0.14, 0.62, -0.60), v_)), elbow=82, sides="L")["L"]}
+    fr = c.stand({"L": c.foot(-w, 0.0, 6), "R": st}, pz=c.pz * (0.982 - 0.285 * low), px=-w * 0.9 * side, py=-0.205 * S * low, pel=(4 + 5 * low + 13 * kick, 0, 0), neck=(-8 * kick, 0, 0), arms=arms, balance=None, reach=False, planted=("L",))
+    b0 = fr.build
+
+    def fk(v):
+        th, kn = _pch(v, [(0.0, (-30.0, 60.0)), (0.36, (-27.0, 6.0)), (0.58, (-27.0, 6.0)), (0.82, (-6.0, 18.0)), (1.0, (3.0, 6.0))])
+        a = math.radians(float(th))
+        return dict(thigh=np.array([0.03, math.sin(a), -math.cos(a)]), knee=float(kn), kbend=np.array([0.0, -math.cos(a), -math.sin(a)]), fdir=np.array([0.0, 0.75, -0.75]))
+
+    def build():
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        spec["leg"]["R"] = _step(c, D, Hp, st, back, "R", min(1.0, max(0.0, (t - 0.03) / 0.27)), 0.07) if t < 0.44 else fam.swing(c, D, Hp, back, st, "R", fk, (t - 0.44) / 0.54, 0.35, 0.30)
+        return spec, eq, ex
+    fr.build = build
+    return fr
+
+
+# ================================================================== walks shown on the spot
+@x("duck-walk")
+def duck_walk(c, t, L, row):
+    """Deep squat on the balls of the feet, chest up, arms in front: short steps without rising, shown on the spot (cycle)."""
+    t = t % 1.0
+    S, w = c.S, c.hw * 0.72
+    legs, pl = {}, []
+    for sd, o in (("R", 0.0), ("L", 0.5)):
+        y, z, q = fam.walk_foot(t + o, 0.64, 0.155 * S, 0.075 * S)
+        legs[sd] = c.foot(SIDES[sd] * w, y, 10, 30.0 + 14.0 * math.sin(math.pi * q) ** 2, z)
+        if z == 0.0:
+            pl.append(sd)
+    a = 2 * math.pi * (t + 0.07)
+    return c.stand(legs, pz=c.pz * 0.505 + 0.008 * S * math.cos(2 * a), px=-0.028 * S * math.sin(a), py=-0.035 * S, pel=(20, 2.0 * math.sin(a), 5 * math.cos(a)), spine=(-4, 0, -7 * math.cos(a)), neck=(-8, 0, 2 * math.cos(a)),
+                   arms=arm_fk((0.12, 0.95, -0.18), elbow=14, thumb="up"), balance=None, reach=False, planted=pl)
+
+
+# ================================================================== 90/90
+@x("shin-box-hip-flexor")
+def shin_box_hip(c, t, L, row):
+    """From a 90/90 seat the hips rise off the floor over both shins and drive forward, glutes tight, chest tall; the shins stay where
+    they are; then sit back down."""
+    k = L(0.0, 1.0)
+    S, dm = c.S, c.r.dims["R"]
+    T1, T2, kz = dm["T1"], dm["T2"], 0.062
+    hx = float(c.r.joint("upperleg01.R")[0])
+    pc = c.r.pc_rest
+    hipo = {sd: np.array([SIDES[sd] * hx, 0.0, float(c.r.joint("upperleg01.R")[2] - pc[2])]) for sd in "LR"}
+
+    def hips(p, pitch):
+        from .rig import body_rot
+        R = body_rot(pitch, 0, 0)
+        return {sd: p + R @ hipo[sd] for sd in "LR"}
+    p0, pit0 = np.array([0.0, 0.0, 0.135 * S]), 2.0
+    h0 = hips(p0, pit0)
+
+    def knee(sd, d):                                                     # the knee on the floor, in the direction d from the sitting hip
+        dz = kz - h0[sd][2]
+        r = math.sqrt(T1 ** 2 - dz ** 2)
+        d = unit(np.array([d[0], d[1], 0.0]))
+        return h0[sd] + np.array([d[0] * r, d[1] * r, dz])
+    KR, KL = knee("R", (0.34, 1.0)), knee("L", (-1.0, 0.30))
+    AR, AL = KR + T2 * unit(np.array([-1.0, -0.10, 0.0])), KL + T2 * unit(np.array([0.10, -1.0, 0.0]))
+    pit = pit0 - 5 * k
+    o1 = hips(np.zeros(3), pit0 - 5)
+    far = float(np.linalg.norm(((KR - o1["R"]) - (KL - o1["L"]))[:2]))       # as high as both thighs allow
+    z = p0[2] + min(0.60 * T1, kz + math.sqrt(T1 ** 2 - (0.53 * far) ** 2) - o1["R"][2] - p0[2]) * k
+    p = np.array([p0[0], p0[1], z])
+    for _ in range(12):                                                  # both hips stay one thigh away from their knees
+        h = hips(p, pit)
+        e = np.array([np.linalg.norm(h["R"] - KR) - T1, np.linalg.norm(h["L"] - KL) - T1])
+        J = np.array([unit(h["R"] - KR)[:2], unit(h["L"] - KL)[:2]])
+        p[:2] -= np.linalg.solve(J, e)
+    legs = {"R": dict(ankle=AR, pole=unit(KR - 0.5 * (AR + hips(p, pit)["R"])), fdir=np.array([-1.0, 0.25, -0.05]), fup=np.array([0.0, 1.0, 0.25])),
+            "L": dict(ankle=AL, pole=unit(KL - 0.5 * (AL + hips(p, pit)["L"])), fdir=np.array([-0.35, -1.0, -0.05]), fup=np.array([-1.0, 0.25, 0.25]))}
+
+    def hand(sd):
+        s = SIDES[sd]
+
+        def f(D, Hp, c_):
+            sh = fam.shoulder(D, Hp, c, sd)
+            flo = np.array([s * 0.33 * S, -0.10 * S, 0.004])
+            top = sh + unit(np.array([s * 0.22, 0.10, -1.0])) * c.Lpf * 0.96
+            v = _ez(0.0, 0.55, k)
+            return dict(palm=flo * (1 - v) + top * v + X * s * 0.05 * math.sin(math.pi * v), thumb=unit(np.array([-s * (1 - v) * 0.9, 0.35 + 0.65 * v, 0.0])), pole=np.array([s * 0.5, -1.0, 0.1]), fing=unit(np.array([s * 0.7 * (1 - v), 0.55 * (1 - v), -v])), curl=0.06 + 0.25 * v)
+        return f
+    return c.stand(legs, pz=float(p[2]), px=float(p[0]), py=float(p[1]), pel=(pit, 0, 0), spine=(6 - 8 * k, 0, 0), neck=(-3, 0, 0), arms={"L": hand("L"), "R": hand("R")}, balance=None, reach=False, planted=(), equip=[MAT(0.0)])

@@ -422,25 +422,113 @@ def solve_loop(tpl, ctx, tl, row, mirror):
     if tl.kind == "cycle" and len(phs) >= 12:                  # a loop: come in from its end, so that the last and the first picture fit together
         for q in phs[-max(4, len(phs) // 9):]:
             ctx.r.note_elbows(tpl.pose(ctx, q, dict(r0, _phase=q), warm=warm), step[0], fast)
-    done = 0
-    for i in order:
-        key, ph, side = tl.unique[i]
-        if side == "L":
-            src = solved.get(("R", round(ph, 6)))
-            if src is not None:
-                poses[i] = mirror.pose(src)
-                continue
-        r = dict(row)
-        r["_side"] = side or "R"
-        r["_phase"] = ph
-        p = tpl.pose(ctx, ph, r, warm=warm)
-        warm = p.info.get("adj")
-        ctx.r.note_elbows(p, step[done], fast)
-        done += 1
-        poses[i] = p
-        solved[(side or "R", round(ph, 6))] = p
+    memo = {}                                                  # what the arms remembered before each picture
+    for again in (False, True):
+        done = 0
+        for i in order:
+            key, ph, side = tl.unique[i]
+            if side == "L":
+                src = solved.get(("R", round(ph, 6)))
+                if src is not None:
+                    poses[i] = mirror.pose(src)
+                    continue
+            r = dict(row)
+            r["_side"] = side or "R"
+            r["_phase"] = ph
+            memo[i] = {k: dict(ctx.r.__dict__.get(k) or {}) for k in ("_swing", "_laid", "_twist")}
+            p = tpl.pose(ctx, ph, r, warm=warm)
+            warm = p.info.get("adj")
+            ctx.r.note_elbows(p, step[done], fast)
+            done += 1
+            poses[i] = p
+            solved[(side or "R", round(ph, 6))] = p
+        if again or tl.kind != "cycle" or len(order) < 12:
+            break
+        # the elbows went round and came back on another side: once more, from where they ended
+        J = [ctx.r.bi(f"{n}.{sd}") for n in ("lowerarm01", "wrist") for sd in "LR"]
+        at = lambda k: np.array([np.asarray(poses[order[k]].Hp[j], float) for j in J])
+        gap = np.linalg.norm(at(0) - at(-1), axis=1)
+        near = np.maximum(np.linalg.norm(at(-1) - at(-2), axis=1), np.linalg.norm(at(1) - at(0), axis=1))
+        if float((gap - 1.6 * near).max()) < 0.03:
+            break
     ctx.r._phase_el, ctx.r._held_el = None, set()
+    _calm_elbows(tpl, ctx, tl, row, mirror, order, poses, fast, memo)
     return poses
+
+
+def _calm_elbows(tpl, ctx, tl, row, mirror, order, poses, fast, memo):
+    """An elbow that has to change from one side of the arm to the other does it over a few pictures instead of one: the turn of
+    each elbow about the line from the shoulder to the wrist is smoothed along the clip and those pictures are solved again."""
+    r = ctx.r
+    ks = [i for i in order if tl.unique[i][2] != "L"]
+    n, cyc = len(ks), tl.kind == "cycle"
+    if n < 5:
+        return
+    force, keep = {}, {}
+    unit = lambda v: v / max(float(np.linalg.norm(v)), 1e-9)
+    for sd in "LR":
+        jj = [r.bi(f"{q}.{sd}") for q in ("upperarm01", "lowerarm01", "wrist")]
+        P = np.array([[np.asarray(poses[i].Hp[j], float) for j in jj] for i in ks])
+        if any("ua" in ((poses[i].info.get("spec") or {}).get("arm", {}).get(sd) or {"ua": 1}) for i in ks):
+            continue                                       # an arm that is drawn joint by joint
+        ax = np.array([unit(p[2] - p[0]) for p in P])
+        v = P[:, 1] - P[:, 0]
+        v = v - ax * np.sum(v * ax, axis=1)[:, None]
+        rad = np.linalg.norm(v, axis=1)
+        v = np.array([unit(q) for q in v])
+        for k in range(n):
+            if rad[k] > 0.004:
+                keep.setdefault(k, {})[sd] = v[k]
+        dl = np.zeros(n + 1)                               # turn from one picture to the next (the last one: back to the first)
+        for k in range(1, n + (1 if cyc else 0)):
+            a, b = k - 1, k % n
+            c, w = float(np.clip(ax[a] @ ax[b], -1, 1)), np.cross(ax[a], ax[b])
+            t = v[a] * c + np.cross(w, v[a]) + w * float(w @ v[a]) / (1 + c) if c > -0.999 else v[a]
+            dl[k] = math.atan2(float(np.cross(t, v[b]) @ ax[b]), float(t @ v[b]))
+        hop = max((min(rad[k - 1], rad[k % n]) * abs(dl[k]) for k in range(1, n + (1 if cyc else 0)) if abs(dl[k]) > math.radians(18)), default=0.0)
+        if hop < 0.028:
+            continue
+        al = np.cumsum(dl[:n])
+        full = float(al[-1] + dl[n])
+        wt = np.clip(rad / 0.05, 0.05, 1.0)
+        sig = 1.35 if fast else 1.8
+        out = np.zeros(n)
+        for k in range(n):
+            num = den = 0.0
+            for d in range(-7, 8):
+                j = k + d
+                if cyc:
+                    x, i = al[j % n] + full * (j // n), j % n
+                else:                                      # a repetition turns round at its ends
+                    i = -j if j < 0 else 2 * (n - 1) - j if j > n - 1 else j
+                    i = min(max(i, 0), n - 1)
+                    x = al[i]
+                g = math.exp(-0.5 * (d / sig) ** 2) * wt[i]
+                num, den = num + g * x, den + g
+            out[k] = num / den
+        for k in range(n):
+            a = float(out[k] - al[k])
+            if abs(a) > math.radians(1.5):
+                force.setdefault(k, {})[sd] = v[k] * math.cos(a) + np.cross(ax[k], v[k]) * math.sin(a)
+    if not force:
+        return
+    warm = None
+    for k, i in enumerate(ks):
+        warm = poses[i].info.get("adj")
+        if k in force:
+            q = dict(row)
+            q["_side"], q["_phase"] = tl.unique[i][2] or "R", tl.unique[i][1]
+            r._force_el = {**keep.get(k, {}), **force[k]}        # the other arm stays as it was
+            for name, was in memo[i].items():
+                setattr(r, name, dict(was))
+            try:
+                poses[i] = tpl.pose(ctx, tl.unique[i][1], q, warm=warm)
+            finally:
+                r._force_el = None
+    done = {round(tl.unique[i][1], 6): poses[i] for i in ks}
+    for i in order:
+        if tl.unique[i][2] == "L" and round(tl.unique[i][1], 6) in done:
+            poses[i] = mirror.pose(done[round(tl.unique[i][1], 6)])
 
 
 def view_dir(az, el):

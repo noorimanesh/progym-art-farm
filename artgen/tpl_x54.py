@@ -570,28 +570,6 @@ def deficit_push_up(c, t, L, row):
     return fam.plank(c, down=L(0.0, 1.32), hand_w=hw, hands_h=hh, equip=[MATP()] + eq, neck=(-10, 0, 0), hands_on=True)
 
 
-@x("rotation-push-up")
-def rotation_push_up(c, t, L, row):
-    """A push-up, then at the top the body turns onto the right hand into a side plank with the left arm
-    reaching to the ceiling; back down and the next push-up turns the other way (cycle of one side)."""
-    if t <= 0.5:
-        k = math.sin(math.pi * t / 0.5)
-        return fam.plank(c, down=0.9 * k, feet_w=0.28 * c.S, equip=[MATP()], neck=(-10, 0, 0), hands_on=True)
-    k = math.sin(math.pi * (t - 0.5) / 0.5)
-    hw = c.sw * 1.15
-
-    def armL(D, Hp, c_, sd):
-        floor = np.array([-hw / 2, 0.0, 0.004 + 0.1 * math.sin(math.pi * min(1.0, k * 1.6))])
-        sh = fam.shoulder(D, Hp, c, "L")
-        up = sh + np.array([0.0, 0.0, 1.0]) * c.Lh * 0.98
-        return floor * (1 - k) + up * k
-    arms_over = arm_ik(armL, (0, 1, 0), (-1, 0, 0.3), curl=0.1 + 0.2 * k, key="palm" if k < 0.15 else "grip", sides="L",
-                       fing=(0, 1, 0))
-    fr = fam.plank(c, down=0.0, feet_w=0.28 * c.S, equip=[MATP()], neck=(-10, 0, 0), hands_on=True, arms_over=arms_over)
-    fr.cons = [cn for cn in fr.cons if not (cn[0] == "reach_arms")]
-    return _roll_body(fr, 75 * k, 0.1)
-
-
 @x("alternating-medicine-ball-push-up")
 def alt_medball_push_up(c, t, L, row):
     """One hand on a medicine ball, the other on the floor: a push-up with the uneven hands (the next rep rolls
@@ -899,7 +877,7 @@ def lean_away_raise(c, t, L, row):
 
     def hold_post(D, Hp, c_, sd):
         return post + np.array([0.0, 0.0, 1.05 * c.S])
-    armL = arm_ik(hold_post, (0, 0, 1), (-0.3, -0.8, -0.6), curl=0.9, sides="L")
+    armL = arm_ik(hold_post, (0, 0, 1), (0.3, -0.8, -0.6), curl=0.9, sides="L")
     up = L(0.0, 1.0)
     armR = arm_fk((math.cos(math.radians(80 * up)) * 0.15 + math.sin(math.radians(80 * up)), 0.12, -math.cos(math.radians(80 * up))),
                   elbow=12, thumb="fwd", sides="R")
@@ -1081,27 +1059,6 @@ def supine_twist(c, t, L, row):
                         pole=np.array([math.sin(a), 0.15, math.cos(a) + 0.03]))
     arms = arm_fk((1.0, 0.0, 0.02), elbow=6, thumb="up", world=True)
     return fam.floor_body(c, pitch=-90, roll=0, yaw=0, legs=legs, arms=arms, spine=(0, 0, 0), neck=(0, 0, 52 * k), equip=[MAT(0.1)])
-
-
-@x("single-leg-glute-bridge-with-external-rotation")
-def sl_bridge_er(c, t, L, row):
-    """On the back, the right ankle crossed over the left knee with the right knee open: the left heel drives the
-    hips up and lowers them."""
-    def fig4(D):
-        R0 = D[c.r.bi("root")]
-        return dict(thigh=unit(R0 @ np.array([0.7, 0.6, -0.45])), knee=95, kbend=R0 @ np.array([-1, 0.0, -0.25]),
-                    fdir=R0 @ np.array([-0.4, 0.5, -0.4]))
-    fr = REG["glute_bridge"].fn(c, t, L, dict(row, name_en="Glute Bridge", equipment="mat ; supine"))
-    b0 = fr.build
-
-    def build():
-        spec, eq, ex = b0()
-        D, Hp = c.torso(spec)
-        spec["leg"]["R"] = fig4(D)
-        return spec, eq, ex
-    fr.build = build
-    fr.planted = ["L"]
-    return fr
 
 
 @x("leg-raises-with-stability-ball")
@@ -1373,34 +1330,6 @@ def susp_lunge_knee(c, t, L, row):
     return fr
 
 
-@x("suspension-crossing-balance-lunge")
-def susp_cross_lunge(c, t, L, row):
-    """Facing the anchor holding the handles: the right foot steps diagonally behind the left (curtsy) and the
-    body lowers, then stands and lifts the right knee to balance (cycle)."""
-    anchor = np.array([0.0, 1.35, 2.45])
-    w = c.hw * 0.5
-    arms_d = dict(ua=(0.1, 0.6, 0.5), el=10)
-    up = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.98, py=0.0, pitch=4, **arms_d)
-    cross = dict(fL=(-w, 0, 0), fR=(-w - 0.32 * c.S, -0.55 * c.S, 0), hR=70, pz=c.pz * 0.7, py=-0.15, px=-0.08, pitch=10, **arms_d)
-    K = _keys([(0.0, up), (0.4, cross), (0.7, dict(up, gR=0)), (1.0, up)])
-    kv = _interp(K, min(t, 0.9999))
-    kup = math.sin(math.pi * min(1.0, max(0.0, (t - 0.55) / 0.45)))
-    return _keyed_free(c, kv, _strap_arms(c, anchor), _handles(c, anchor), free=("R", _knee_up("R", kup)) if kup > 0.02 else None)
-
-
-@x("mini-band-lunge-kickback")
-def mb_lunge_kick(c, t, L, row):
-    """A mini band round the ankles: a reverse lunge, then standing on the front leg the back leg kicks straight
-    back against the band (cycle)."""
-    up, bottom = _lunge_keys(c)
-    arms_d = dict(ua=(0.15, 0.2, -0.9), el=70)
-    K = _keys([(0.0, dict(up, **arms_d)), (0.4, dict(bottom, **arms_d)), (0.7, dict(up, gR=0, pitch=14, **arms_d)), (1.0, dict(up, **arms_d))])
-    kv = _interp(K, min(t, 0.9999))
-    kk = math.sin(math.pi * min(1.0, max(0.0, (t - 0.55) / 0.45)))
-    kick = dict(thigh=unit(np.array([0.05, -0.55 * kk, -1])), knee=6, kbend=np.array([0, -1, 0]), fdir=np.array([0, 0.4, -1]))
-    return _keyed_free(c, kv, None, [], free=("R", kick) if kk > 0.02 else None)
-
-
 @x("lunge-to-hamstring-stretch")
 def lunge_ham(c, t, L, row):
     """Low lunge with the back knee down and the hands beside the front foot: the hips shift forward (hip flexor),
@@ -1505,88 +1434,6 @@ def deficit_calf(c, t, L, row):
     armL = arm_fk((0.12, 0.05, -1), elbow=12, sides="L")
     return c.stand(legs, hk=0.99, px=0.03, pel=(2, 0, 0), arms=dict(armR, **armL), balance=None, reach=True,
                    equip=[E("step", (0, 0.06, 0), eid="step", height=sh), E("rail", (0.45, 0.25, 0), eid="rail", h=1.0)])
-
-
-@x("single-leg-cycles")
-def sl_cycles(c, t, L, row):
-    """Side-on to a wall holding it with the left hand: the right leg runs in a circle — knee up and forward, foot
-    out, claw back under the body, heel to the glutes (cycle)."""
-    a = 2 * math.pi * t
-    th = unit(np.array([0.04, 0.35 + 0.55 * math.cos(a), -1 + 0.55 * (0.5 + 0.5 * math.cos(a))]))
-    knee = 60 + 50 * math.sin(a + 0.6)
-    leg = dict(thigh=th, knee=knee, kbend=np.array([0, -1, 0]), fdir=np.array([0, 1, -0.4]))
-    armL = arm_ik(lambda D, Hp, c_, sd: np.array([-0.55, 0.05, 1.15]), (0, 1, 0), (-1, -0.3, -0.4), key="palm", curl=0.1, fing=(0, 0, 1), sides="L")
-    armR = arm_fk((0.15, 0.1, -1), elbow=60, sides="R")
-    legs = {"L": c.foot(-c.hw * 0.3, 0, 6), "R": leg}
-    return c.stand(legs, hk=0.99, pel=(4, 0, 0), arms=dict(armL, **armR), planted=("L",), balance="com",
-                   equip=[E("wall", (-0.68 - 0.12, 0, 0), R=rz(90), eid="wall")])
-
-
-@x("duck-walk")
-def duck_walk(c, t, L, row):
-    """Deep squat, torso upright, hands forward: short steps forward without rising (cycle: right step, left step)."""
-    w = c.hw * 0.7
-    s = 0.22 * c.S
-    z = c.pz * 0.5
-    arms_d = dict(ua=(0.15, 0.95, -0.1), el=10)
-    K = _keys([(0.0, dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=z, py=0.04, pitch=22, **arms_d)),
-               (0.25, dict(fL=(-w, 0, 0), fR=(w, s * 0.5, 0.06), gR=0, pz=z + 0.02, py=s * 0.2, px=-0.04, pitch=22, **arms_d)),
-               (0.5, dict(fL=(-w, 0, 0), fR=(w, s, 0), pz=z, py=s * 0.5 + 0.04, pitch=22, **arms_d)),
-               (0.75, dict(fL=(-w, s * 0.5, 0.06), fR=(w, s, 0), gL=0, pz=z + 0.02, py=s * 0.7, px=0.04, pitch=22, **arms_d)),
-               (1.0, dict(fL=(-w, s, 0), fR=(w, s, 0), pz=z, py=s + 0.04, pitch=22, **arms_d))], {"hL": 25, "hR": 25})
-    kv = _interp(K, min(t, 0.9999))
-    return keyed_stand(c, kv)
-
-
-@x("squat-side-kick")
-def squat_side_kick(c, t, L, row):
-    """Hands at the chest: a squat, then standing on the left leg the right leg kicks out to the side; back into
-    the next squat (front view, alternating)."""
-    w = c.hw * 0.75
-    arms_d = dict(ua=(0.2, 0.6, -0.4), el=130)
-    K = _keys([(0.0, dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.98, pitch=4, **arms_d)),
-               (0.45, dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.66, pitch=26, **arms_d)),
-               (0.75, dict(fL=(-w, 0, 0), fR=(w, 0, 0.1), gR=0, pz=c.pz * 0.98, px=-0.08, pitch=6, **arms_d)),
-               (1.0, dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.98, pitch=4, **arms_d))])
-    kv = _interp(K, min(t, 0.9999))
-    kk = math.sin(math.pi * min(1.0, max(0.0, (t - 0.55) / 0.45)))
-    kick = dict(thigh=unit(np.array([0.95 * kk + 0.08, 0.05, -1 + 0.6 * kk])), knee=6, kbend=np.array([0, -1, 0]),
-                fdir=np.array([0.2, 1, 0.1]))
-    fr = _keyed_free(c, kv, None, [], free=("R", kick) if kk > 0.03 else None)
-    return fr
-
-
-@x("walking-front-kick")
-def walking_front_kick(c, t, L, row):
-    """Arms forward: the right leg kicks straight up in front and the left hand reaches toward its toes, then the
-    foot lands a step ahead (cycle of one kick)."""
-    kk = math.sin(math.pi * t)
-    leg = dict(thigh=unit(np.array([0.04, 0.05 + 1.0 * kk, -1 + 1.35 * kk])), knee=6, kbend=np.array([0, -1, 0]), fdir=np.array([0, 0.3, 1]))
-
-    def reachL(D, Hp, c_, sd):
-        sh = fam.shoulder(D, Hp, c, "L")
-        fwd = sh + np.array([0.12, 0.65, -0.1])
-        toe = c.J(D, Hp, "foot.R") + np.array([-0.04, 0.12, 0.06])
-        p = fwd * (1 - kk) + toe * kk
-        d = p - sh
-        return sh + unit(d) * min(np.linalg.norm(d), c.Lh * 0.97)
-    armL = arm_ik(reachL, (0, 0, 1), (-0.5, -0.3, -1), curl=0.3, sides="L")
-    armR = arm_fk((0.25, 0.9, 0.0), elbow=8, sides="R")
-    legs = {"L": c.foot(-c.hw * 0.3, 0, 6), "R": leg}
-    return c.stand(legs, hk=0.99, pel=(6 + 8 * kk, 0, 0), spine=(8 * kk, 0, -10 * kk), arms=dict(armL, **armR), planted=("L",), balance="com")
-
-
-@x("power-skip")
-def power_skip(c, t, L, row):
-    """A skip: a short hop on the left foot while the right knee and the left arm drive up hard (flight, side
-    view)."""
-    kk = math.sin(math.pi * t)
-    leg = _knee_up("R", kk)
-    z = c.pz * 0.98 + 0.22 * kk
-    legs = {"L": dict(c.foot(-c.hw * 0.3, 0, 6), ball=np.array([-c.hw * 0.3, c.ball_y, SOLE + 0.2 * kk]), heel=40 * kk), "R": leg}
-    armL = arm_fk((0.12, 0.2 + 0.8 * kk, -1 + 1.4 * kk), elbow=90, thumb="up", sides="L")
-    armR = arm_fk((0.22, -0.5 * kk, -1), elbow=80, thumb="up", sides="R")
-    return c.stand(legs, pz=z, pel=(8, 0, 0), arms=dict(armL, **armR), planted=("L",) if kk < 0.2 else (), balance=None, reach=kk < 0.2)
 
 
 # ================================================================== cardio machines
@@ -1808,26 +1655,6 @@ def plate_flips(c, t, L, row):
     return _with_eq(fr, plate)
 
 
-@x("kettlebell-figure-8")
-def kb_fig8(c, t, L, row):
-    """Wide stance, knees soft, hinged with a flat back: the kettlebell passes between the legs from the right hand
-    to the left round the front of the leg (cycle of a figure eight)."""
-    a = 2 * math.pi * t
-    legs = c.feet(w=c.hw * 1.5, toe=14)
-    # the bell follows a figure eight round the knees: x = sin(a), y = sin(2a)
-    bx = 0.32 * math.sin(a)
-    by = 0.12 * math.sin(2 * a) + 0.02
-
-    def g(D, Hp, c_, sd):
-        return np.array([bx + SIDES[sd] * 0.02, by + 0.06, 0.56])
-    hold = "R" if math.cos(a) > 0 else "L"
-    armsik = arm_ik(g, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.4, -0.2, -1]), curl=0.85)
-    free = arm_fk((0.35, 0.1, -0.9), elbow=30)
-    arms = {hold: armsik[hold], ("L" if hold == "R" else "R"): free["L" if hold == "R" else "R"]}
-    return c.stand(legs, hk=0.86, pel=(52, 0, 0), neck=(-25, 0, 0), arms=arms, balance="com",
-                   equip=[H("kettlebell", hold)])
-
-
 @x("single-leg-leg-press")
 def sl_leg_press(c, t, L, row):
     """The 45-degree leg press with only the right foot on the middle of the platform; the left foot rests down on
@@ -1872,25 +1699,6 @@ def vsit_jab(c, t, L, row):
 
 
 # ================================================================== more floor moves (part I)
-@x("walkout-to-push-up")
-def walkout_push(c, t, L, row):
-    """Fold from the hips, walk the hands out to a push-up position, one push-up, walk back and stand (the walk and
-    the push-up in one loop)."""
-    wk = REG["walkout"].fn
-    if t < 0.6:
-        u = t / 0.6
-        return wk(c, u, lambda a, b: (tuple(np.asarray(a, float) * (1 - u) + np.asarray(b, float) * u) if isinstance(a, (tuple, list)) else a * (1 - u) + b * u), row)
-    k = math.sin(math.pi * (t - 0.6) / 0.4)
-    return fam.plank(c, down=0.95 * k, equip=[MATP()], neck=(-10, 0, 0), hands_on=True)
-
-
-@x("spider-crawl")
-def spider_crawl(c, t, L, row):
-    """Low push-up position: the right knee turns out and drives up to the right elbow as the chest lowers, as in a
-    crawling step (alternating)."""
-    return REG["push_up"].fn(c, t, L, dict(row, name_en="Spiderman Push-up", equipment="mat ; plank_hands ; pronated"))
-
-
 @x("mini-band-plank-with-straight-leg-kickback")
 def mb_plank_kick(c, t, L, row):
     """Forearm plank with a mini band round the ankles: one straight leg lifts back and up against the band and
@@ -1949,18 +1757,6 @@ def shin_box_quad(c, t, L, row):
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.22, -0.32, 0.004]), (-1, 0, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.3, 0.3]),
                   key="palm", curl=0.05, fing=(0, -1, 0))
     return fam.floor_body(c, pitch=-12 - 14 * k, legs=_ninety("R"), arms=arms, py=0.04 * k, pz=0.12 + 0.06 * k, equip=[MAT(0.1)])
-
-
-@x("shin-box-hip-flexor")
-def shin_box_hip(c, t, L, row):
-    """From a 90/90 seat the hips lift off the floor onto the shins and drive forward, glutes squeezed, torso tall;
-    then sit back down."""
-    k = L(0.0, 1.0)
-    T1 = c.r.dims["R"]["T1"]
-    legs = _ninety("R", lift=0.9 * k)
-    arms = arm_fk((0.25, 0.25, -0.9), elbow=25)
-    fr = fam.floor_body(c, pitch=-4 - 6 * k, legs=legs, arms=arms, py=0.06 * k, pz=0.12 + (T1 * 0.75) * k, equip=[MAT(0.1)])
-    return fr
 
 
 @x("hip-flow")

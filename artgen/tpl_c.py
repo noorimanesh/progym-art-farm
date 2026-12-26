@@ -388,7 +388,7 @@ def hip_adduction_standing(c, t, L, row, prev):
         def hold(D, Hp, c_, sd):
             sh = fam.shoulder(D, Hp, c, sd)
             return reach(c, sh, np.array([up[0] + 0.05, up[1], sh[2] - 0.18]), 0.97)
-        arms = arm_ik(hold, (0, 0, 1), (-0.3, -1, -0.5), curl=0.9, sides="L")
+        arms = arm_ik(hold, (0, 0, 1), (0.3, -1, -0.5), curl=0.9, sides="L")
         arms.update(arm_fk((0.3, 0.1, -1), elbow=95, bend=(0, 0.2, 1), thumb="fwd", curl=0.5, sides="R"))
         fr = one_leg_stand(c, t, L, row, leg, hold="none", arms=arms, pel=(2, L(-4, 0), 0), equip=eq)
         return fr
