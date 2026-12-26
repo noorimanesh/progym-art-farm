@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "frame:0.48"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.2,
+ "floor_mm": -2.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.48,
+ "thumb": "start@0.00",
+ "pose_hash": "aae0333ab0ef3436",
+ "view": [
+  198.0,
+  22.0
+ ],
+ "key": "barbell-floor-press",
+ "name_en": "Barbell Floor Press",
+ "template": "bench_press",
+ "gender": "m",
+ "seconds": 317.9,
+ "pose_seconds": 5.6,
+ "quality": 27,
+ "bytes": 106269,
+ "frames": 48,
+ "unique": 25
+}
