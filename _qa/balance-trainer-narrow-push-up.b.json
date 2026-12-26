@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 4.449557262054371e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 4.449557262054371e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.7,
+ "thumb": "end@1.00",
+ "pose_hash": "f906b01a9508db0e",
+ "view": [
+  -30.0,
+  8.0
+ ],
+ "key": "balance-trainer-narrow-push-up",
+ "name_en": "Balance Trainer Narrow Push-up",
+ "template": "push_up",
+ "gender": "m",
+ "seconds": 177.5,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 102408,
+ "frames": 48,
+ "unique": 25
+}

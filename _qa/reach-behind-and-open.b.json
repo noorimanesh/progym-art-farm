@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "705ca1f74419c224",
+ "view": [
+  100.0,
+  8.0
+ ],
+ "key": "reach-behind-and-open",
+ "name_en": "Reach Behind and Open",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 177.4,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 103099,
+ "frames": 48,
+ "unique": 25
+}

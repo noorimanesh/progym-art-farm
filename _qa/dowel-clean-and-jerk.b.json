@@ -1,0 +1,33 @@
+{
+ "issues": [
+  "grip:gripL:111mm"
+ ],
+ "grip_mm": 110.6,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.6,
+ "pops": [
+  "upperarm01.L@0.88:30mm",
+  "upperarm01.R@0.88:30mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "2ffacd9a1fbf7633",
+ "bar_moved_mm": 114.1,
+ "view": [
+  242.0,
+  22.0
+ ],
+ "key": "dowel-clean-and-jerk",
+ "name_en": "Dowel Clean and Jerk",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 199.1,
+ "pose_seconds": 7.2,
+ "quality": 27,
+ "bytes": 162028,
+ "frames": 96,
+ "unique": 49
+}
