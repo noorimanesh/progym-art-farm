@@ -752,7 +752,7 @@ def susp_squat_row(c, t, L, row):
         rowed = sh + Rb @ np.array([SIDES[sd] * 0.08, 0.14, -0.1])
         return straight * (1 - rw) + rowed * rw
     arms = arm_ik(tgt, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.6, -0.3, -0.6]), curl=0.9)
-    return c.stand(legs, pz=c.pz * (0.98 - 0.32 * sq), py=-0.12 * sq - 0.05 * rw, pel=(4 + 22 * sq - 6 * rw, 0, 0), arms=arms,
+    return c.stand(legs, pz=c.pz * (0.985 - 0.405 * sq), level=True, py=-0.185 * sq - 0.05 * rw, pel=(4 + 25 * sq - 6 * rw, 0, 0), arms=arms,
                    balance=None, reach=True, equip=_handles(c, anchor))
 
 
