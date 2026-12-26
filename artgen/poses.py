@@ -548,7 +548,7 @@ class Ctx:
                 d = g - piv
                 Ld = np.linalg.norm(d)
                 R = frame3(d, Z)
-                e = dict(e, M=Mx(piv, R), shape=dict(length=Ld + 0.33))
+                e = dict(e, M=Mx(piv, R), shape=dict(length=Ld + 0.065))                    # the hands hold the very end of the sleeve, the plate is in front of them
                 out.append(e)
                 out.append(dict(kind="landmine_base", M=Mx(piv * np.array([1, 1, 0])), id="lmbase", shape={}))
                 continue
@@ -1188,4 +1188,4 @@ def _landmine(c, pivot=None):
     x = d / L
     R = frame3(x, Z)
     # bar from the pivot through the hands; sleeve end beyond the hands
-    return E("landmine_bar", pivot, R, eid="lm", dyn=True, length=L + 0.35)
+    return E("landmine_bar", pivot, R, eid="lm", dyn=True, length=L + 0.065)

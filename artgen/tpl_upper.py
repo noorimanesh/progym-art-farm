@@ -818,13 +818,13 @@ def tbar_row(c, t, L, row):
     else:
         legs, _ = stand_feet(c, row, w=c.hw * 1.5, toe=12)
     side = 0.275 * c.S
-    pivot = np.array([side if single else 0.0, -1.25, 0.06])
+    pivot = np.array([side if single else 0.0, -1.65 * c.S if single else -1.25, 0.06])
 
     def tgt(D, Hp, c_, sd):
         s, S3 = SIDES[sd], c.r.joint("spine03")
         lo = fam.shoulder(D, Hp, c, "R") if single else fam.sh_mid(D, Hp, c)
         lo = lo - Z * c.out(abs(0.048 - 0.5 * c.sw) if not single else abs(side - 0.5 * c.sw), D[c.r.bi("spine01")].T @ -Z)
-        hi = c.bp(D, Hp, "spine03", np.array([0.0, S3[1] + (0.05 if single else 0.215) * c.S, S3[2] - (0.05 * c.S if single else 0.0)]))
+        hi = c.bp(D, Hp, "spine03", np.array([0.0, S3[1] + (0.13 if single else 0.215) * c.S, S3[2] - (0.05 * c.S if single else 0.0)]))
         p = lo * (1 - k) + hi * k
         p[0] = side if single else s * 0.048
         return p
@@ -838,7 +838,7 @@ def tbar_row(c, t, L, row):
         m = tgt(D, Hp, c, "R") if single else 0.5 * (tgt(D, Hp, c, "L") + tgt(D, Hp, c, "R"))
         d = m - pivot
         r_ = float(np.linalg.norm(d))
-        return E("landmine_bar", pivot, frame3(d / r_, Z), eid="lm", dyn=True, length=r_ + 0.45, tbar=0.0 if single else r_)
+        return E("landmine_bar", pivot, frame3(d / r_, Z), eid="lm", dyn=True, length=r_ + (0.50 if single else 0.45), tbar=0.0 if single else r_)
     return c.stand(legs, hk=0.86 if single else 0.84, pel=(c.said.get("trunk", 56), 0, 0), spine=(4, 0, 0), neck=(-25, 0, 0), arms=arms, equip=[bar], balance="com")
 
 

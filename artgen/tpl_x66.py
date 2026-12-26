@@ -412,7 +412,7 @@ def landmine_catch(c, t, L, row):
 
     def bar(D, Hp, c_, ex):
         d = end(D, Hp) - piv
-        return E("landmine_bar", piv, frame3(d, Z), eid="lm", dyn=True, length=float(np.linalg.norm(d)) + 0.33)
+        return E("landmine_bar", piv, frame3(d, Z), eid="lm", dyn=True, length=float(np.linalg.norm(d)) + 0.065)
     return c.stand(c.feet(w=c.hw * 1.7, toe=10), hk=0.975 - 0.035 * dip, pel=(11 + 4 * dip, 0, -s * 5 * (1 - w)), spine=(2, 0, -s * 5 * (1 - w)), neck=(-8, 0, s * 8 * (1 - w)), arms={"L": hand("L"), "R": hand("R")},
                    equip=[bar, E("landmine_base", piv * np.array([1, 1, 0]), eid="lbase")], balance="com", load=0.2)
 
