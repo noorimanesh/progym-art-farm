@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 0.10355579748228674,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.292242884635925
+  },
+  "L": {
+   "slide": 2.7336071744532854e-13,
+   "gap_min": -2.1568464748561382,
+   "gap_max": -2.1568464748561382
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "5e42e1a06ae09ae7",
+ "view": [
+  -60.0,
+  22.0
+ ],
+ "key": "suspension-curtsy-lunge",
+ "name_en": "Suspension Curtsy Lunge",
+ "template": "curtsy_lunge",
+ "gender": "f",
+ "seconds": 202.5,
+ "pose_seconds": 4.2,
+ "quality": 27,
+ "bytes": 99284,
+ "frames": 48,
+ "unique": 25
+}

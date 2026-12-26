@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.1,
+ "floor_mm": 564.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "e2deeabfd1a302db",
+ "view": [
+  -2.0,
+  22.0
+ ],
+ "key": "lying-leg-curl",
+ "name_en": "Lying Leg Curl",
+ "template": "lying_leg_curl",
+ "gender": "m",
+ "seconds": 215.3,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 91683,
+ "frames": 48,
+ "unique": 25
+}
