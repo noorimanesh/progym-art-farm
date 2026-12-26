@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.5265566588595902e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.5265566588595902e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "e4a04e52ed38eb5d",
+ "view": [
+  62,
+  8
+ ],
+ "key": "medicine-ball-squat",
+ "name_en": "Medicine Ball Squat",
+ "template": "squat",
+ "gender": "f",
+ "seconds": 152.0,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 81646,
+ "frames": 48,
+ "unique": 25
+}

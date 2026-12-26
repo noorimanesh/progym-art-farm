@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:153mm"
+ ],
+ "grip_mm": 152.8,
+ "feet": {
+  "L": {
+   "slide": 3.925231146709438e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 3.925231146709438e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.75,
+ "thumb": "end@1.00",
+ "pose_hash": "4193fc05aa2f0f2f",
+ "bar_moved_mm": 153.1,
+ "view": [
+  30.0,
+  8.0
+ ],
+ "key": "finger-curl",
+ "name_en": "Finger Curl",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 331.9,
+ "pose_seconds": 10.2,
+ "quality": 27,
+ "bytes": 85112,
+ "frames": 48,
+ "unique": 25
+}

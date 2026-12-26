@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "e5353fa261f39030",
+ "bar_moved_mm": 26.7,
+ "view": [
+  15.0,
+  8.0
+ ],
+ "key": "overhead-carry",
+ "name_en": "Overhead Carry",
+ "template": "farmer_walk",
+ "gender": "f",
+ "seconds": 149.6,
+ "pose_seconds": 4.9,
+ "quality": 27,
+ "bytes": 65470,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,36 @@
+{
+ "issues": [
+  "grip:palmR:177mm"
+ ],
+ "grip_mm": 177.1,
+ "feet": {
+  "L": {
+   "slide": 1.3947004136484322e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "791d082c582562ca",
+ "bar_moved_mm": 84.6,
+ "view": [
+  80.0,
+  8.0
+ ],
+ "key": "single-leg-straight-forward-bend",
+ "name_en": "Single-Leg Straight Forward Bend",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 180.1,
+ "pose_seconds": 14.5,
+ "quality": 27,
+ "bytes": 80729,
+ "frames": 48,
+ "unique": 25
+}
