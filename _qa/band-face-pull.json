@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:94mm"
+ ],
+ "grip_mm": 94.5,
+ "feet": {
+  "L": {
+   "slide": 6.206335383118183e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 8.326672684688674e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "535f70f734ad6088",
+ "view": [
+  60,
+  10
+ ],
+ "key": "band-face-pull",
+ "name_en": "Band Face Pull",
+ "template": "face_pull",
+ "gender": "m",
+ "seconds": 123.3,
+ "pose_seconds": 5.4,
+ "quality": 27,
+ "bytes": 80533,
+ "frames": 48,
+ "unique": 25
+}

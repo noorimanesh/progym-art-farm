@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:42mm"
+ ],
+ "grip_mm": 42.1,
+ "feet": {
+  "L": {
+   "slide": 1.0408340855860843e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 8.326672684688674e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "74d7aeaee8bb736f",
+ "view": [
+  58.0,
+  10.0
+ ],
+ "key": "landmine-rotation",
+ "name_en": "Landmine Rotation",
+ "template": "standing_twist",
+ "gender": "f",
+ "seconds": 123.9,
+ "pose_seconds": 1.2,
+ "quality": 27,
+ "bytes": 128218,
+ "frames": 48,
+ "unique": 25
+}

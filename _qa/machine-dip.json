@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:61mm"
+ ],
+ "grip_mm": 61.4,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.2,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "199c9b56c6ac55b6",
+ "view": [
+  54.0,
+  16.0
+ ],
+ "key": "machine-dip",
+ "name_en": "Machine Dip",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 142.0,
+ "pose_seconds": 1.0,
+ "quality": 27,
+ "bytes": 71106,
+ "frames": 48,
+ "unique": 25
+}

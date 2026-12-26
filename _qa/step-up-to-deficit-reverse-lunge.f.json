@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 4.4,
+ "feet": {
+  "L": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.000002143769274,
+   "gap_max": 1.0000021437693296
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.82,
+ "thumb": "end@1.00",
+ "pose_hash": "83220ae413e5f496",
+ "view": [
+  81.0,
+  16.0
+ ],
+ "key": "step-up-to-deficit-reverse-lunge",
+ "name_en": "Step Up to Deficit Reverse Lunge",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 96.1,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 81731,
+ "frames": 48,
+ "unique": 25
+}

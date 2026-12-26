@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 580.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.67,
+ "thumb": "end@1.00",
+ "pose_hash": "2ba61439f3bf2a55",
+ "line_moved_mm": 56.2,
+ "view": [
+  140,
+  10
+ ],
+ "key": "band-negative-pull-up",
+ "name_en": "Band Negative Pull-up",
+ "template": "pull_up",
+ "gender": "f",
+ "seconds": 96.3,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 63072,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "25d65b587fc6af1b",
+ "view": [
+  35.0,
+  30.0
+ ],
+ "key": "plank-jack",
+ "name_en": "Plank Jack",
+ "template": "plank",
+ "gender": "m",
+ "seconds": 211.0,
+ "pose_seconds": 41.1,
+ "quality": 27,
+ "bytes": 139513,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:gripL:69mm"
+ ],
+ "grip_mm": 69.1,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": 400.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.85,
+ "thumb": "start@0.00",
+ "pose_hash": "f70d7966c6125b60",
+ "bar_moved_mm": 42.3,
+ "view": [
+  84.0,
+  16.0
+ ],
+ "key": "dumbbell-larson-press",
+ "name_en": "Dumbbell Larson Press",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 171.3,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 81217,
+ "frames": 48,
+ "unique": 25
+}

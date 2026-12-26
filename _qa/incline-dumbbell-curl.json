@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "e49aa8a3dfdf8c4e",
+ "bar_moved_mm": 155.1,
+ "view": [
+  93.0,
+  16.0
+ ],
+ "key": "incline-dumbbell-curl",
+ "name_en": "Incline Dumbbell Curl",
+ "template": "db_curl",
+ "gender": "m",
+ "seconds": 152.1,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 94174,
+ "frames": 48,
+ "unique": 25
+}
