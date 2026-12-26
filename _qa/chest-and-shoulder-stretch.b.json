@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 8.326672684688674e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "787813d9c83a7a8c",
+ "view": [
+  80.0,
+  8.0
+ ],
+ "key": "chest-and-shoulder-stretch",
+ "name_en": "Chest and Shoulder Stretch",
+ "template": "arm_stretch",
+ "gender": "m",
+ "seconds": 291.7,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 59910,
+ "frames": 48,
+ "unique": 25
+}
