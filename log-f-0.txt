@@ -1,0 +1,7 @@
+[f] burpee 14.7s  {"pop": [1, 0.28, "lowerarm01.L", 14], "amp": 1.421, "rot": [16, 0.073, "lowerarm02.R", 31], "lost": [], "ej": 0}
+[f] decline-dumbbell-bench-press 3.0s  {"pop": 0, "amp": 0.448, "rot": [0, 0.962, "upperarm01.L", 3], "lost": [], "ej": 0}
+[f] dumbbell-floor-press 3.1s  {"pop": 0, "amp": 0.421, "rot": [0, 0.897, "wrist.L", 1], "lost": [], "ej": 0}
+[f] incline-push-up 4.7s  {"pop": [0, 0.629, "finger3-3.L", 0], "amp": 0.389, "rot": 0, "lost": [], "ej": 0}
+[f] band-assisted-pull-up 3.2s  {"pop": [0, 0.75, "wrist.L", 0], "amp": 0.421, "rot": 0, "lost": [], "ej": 0}
+[f] spider-curl 3.9s  {"pop": [1, 0.25, "root", 1], "amp": 0.524, "rot": [0, 0.25, "upperleg01.L", 0], "lost": [], "ej": 0}
+done 6 in 33s

@@ -1,0 +1,5 @@
+[f] close-grip-incline-push-up 5.0s  {"pop": [4, 0.983, "lowerarm01.L", 11], "amp": 0.39, "rot": [1, 0.983, "lowerarm02.L", 3], "lost": [], "ej": 0}
+[f] cable-pull-through 3.7s  {"pop": 0, "amp": 0.563, "rot": 0, "lost": [], "ej": 0}
+[f] hanging-pike 3.3s  {"pop": [0, 0.038, "wrist.L", 0], "amp": 1.886, "rot": 0, "lost": [], "ej": 0}
+[f] landmine-rotation 1.8s  {"pop": [0, 0.854, "toe1-1.L", 0], "amp": 0.806, "rot": 0, "lost": [], "ej": 0}
+done 4 in 14s
