@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:56mm"
+ ],
+ "grip_mm": 55.7,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "b832e2e5abbe575e",
+ "view": [
+  80.0,
+  10.0
+ ],
+ "key": "leg-raise-with-dumbbell-pull-over",
+ "name_en": "Leg Raise With Dumbbell Pull Over",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 246.1,
+ "pose_seconds": 4.8,
+ "quality": 27,
+ "bytes": 127097,
+ "frames": 48,
+ "unique": 25
+}
