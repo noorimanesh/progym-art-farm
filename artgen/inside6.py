@@ -27,12 +27,17 @@ void wn(const float*q,int n,const float*t,int m,float*o){
       float den=la*lb*lc+(ax*bx+ay*by+az*bz)*lc+(bx*cx+by*cy+bz*cz)*la+(cx*ax+cy*ay+cz*az)*lb;
       if(den>4.f*fabsf(num)) { float x=num/den; s+=x*(1.f-x*x*(0.3333333f-0.2f*x*x)); } else s+=atan2f(num,den); }
     o[i]=(float)(2*s/(4*M_PI)); } }
+"""
+_D = r"""
+#include <math.h>
 static inline float d3(const float*a,const float*b){ return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
 /* distance from each point to the nearest triangle (exact) */
 void pt(const float*q,int n,const float*t,int m,float*o){
   for(int i=0;i<n;i++){ float best=1e30f; const float*p=q+3*i;
     for(int j=0;j<m;j++){ const float*a=t+9*j,*b=a+3,*c=a+6; float ab[3],ac[3],ap[3],bp[3],cp[3],r[3];
       for(int k=0;k<3;k++){ ab[k]=b[k]-a[k]; ac[k]=c[k]-a[k]; ap[k]=p[k]-a[k]; bp[k]=p[k]-b[k]; cp[k]=p[k]-c[k]; }
+      float g=d3(ab,ac),ar=d3(ab,ab)*d3(ac,ac)-g*g;
+      if(!(ar>1e-13f)){ float e=fminf(d3(ap,ap),fminf(d3(bp,bp),d3(cp,cp))); if(e<best) best=e; continue; }   /* a sliver: its corners */
       float d1=d3(ab,ap),d2=d3(ac,ap),d3_=d3(ab,bp),d4=d3(ac,bp),d5=d3(ab,cp),d6=d3(ac,cp); float v,w;
       float vc=d1*d4-d3_*d2,vb=d5*d2-d1*d6,va=d3_*d6-d5*d4;
       if(d1<=0&&d2<=0){v=0;w=0;} else if(d3_>=0&&d4<=d3_){v=1;w=0;} else if(vc<=0&&d1>=0&&d3_<=0){v=d1/(d1-d3_);w=0;}
@@ -50,9 +55,11 @@ def _lib():
     global _LIB
     if _LIB is None:
         d = tempfile.mkdtemp()
-        with open(os.path.join(d, "wn.c"), "w") as f:
-            f.write(_C)
-        subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", "-o", os.path.join(d, "wn.so"), os.path.join(d, "wn.c"), "-lm"], check=True)
+        for n, code, how in (("wn", _C, ["-ffast-math"]), ("pt", _D, [])):
+            with open(os.path.join(d, n + ".c"), "w") as f:
+                f.write(code)
+            subprocess.run(["gcc", "-O3", "-march=native", *how, "-c", "-fPIC", "-o", os.path.join(d, n + ".o"), os.path.join(d, n + ".c")], check=True)
+        subprocess.run(["gcc", "-shared", "-o", os.path.join(d, "wn.so"), os.path.join(d, "wn.o"), os.path.join(d, "pt.o"), "-lm"], check=True)
         _LIB = ctypes.CDLL(os.path.join(d, "wn.so"))
         F = np.ctypeslib.ndpointer(np.float32, flags="C")
         _LIB.wn.argtypes = _LIB.pt.argtypes = [F, ctypes.c_int, F, ctypes.c_int, F]
