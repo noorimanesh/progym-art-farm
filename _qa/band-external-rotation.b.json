@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 4.163336342344337e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 4.163336342344337e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "f548bb21f76766c4",
+ "view": [
+  140.0,
+  22.0
+ ],
+ "key": "band-external-rotation",
+ "name_en": "Band External Rotation",
+ "template": "external_rotation",
+ "gender": "m",
+ "seconds": 185.5,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 57622,
+ "frames": 48,
+ "unique": 25
+}

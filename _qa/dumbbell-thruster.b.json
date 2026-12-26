@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:81mm"
+ ],
+ "grip_mm": 81.0,
+ "feet": {
+  "L": {
+   "slide": 1.5515838457795457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.5515838457795457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.93,
+ "thumb": "end@1.00",
+ "pose_hash": "8dcce6e9053e3773",
+ "view": [
+  -45.0,
+  8.0
+ ],
+ "key": "dumbbell-thruster",
+ "name_en": "Dumbbell Thruster",
+ "template": "thruster",
+ "gender": "m",
+ "seconds": 126.7,
+ "pose_seconds": 7.1,
+ "quality": 27,
+ "bytes": 102126,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:108mm"
+ ],
+ "grip_mm": 108.1,
+ "feet": {
+  "L": {
+   "slide": 8.326672684688674e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 8.326672684688674e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "b8642340d5cab6bf",
+ "bar_moved_mm": 108.3,
+ "view": [
+  218.0,
+  22.0
+ ],
+ "key": "smith-machine-shrug",
+ "name_en": "Smith Machine Shrug",
+ "template": "shrug",
+ "gender": "f",
+ "seconds": 260.5,
+ "pose_seconds": 5.6,
+ "quality": 27,
+ "bytes": 77577,
+ "frames": 48,
+ "unique": 25
+}
