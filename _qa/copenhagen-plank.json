@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -7.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "end@1.00",
+ "pose_hash": "2885ee7054671922",
+ "view": [
+  20.0,
+  12.0
+ ],
+ "key": "copenhagen-plank",
+ "name_en": "Copenhagen Plank",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 188.5,
+ "pose_seconds": 4.3,
+ "quality": 27,
+ "bytes": 108383,
+ "frames": 48,
+ "unique": 25
+}

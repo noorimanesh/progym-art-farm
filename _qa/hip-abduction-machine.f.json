@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": 107.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "7e74aea1e78427a5",
+ "view": [
+  14.0,
+  14.0
+ ],
+ "key": "hip-abduction-machine",
+ "name_en": "Hip Abduction Machine",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 143.8,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 78920,
+ "frames": 48,
+ "unique": 25
+}

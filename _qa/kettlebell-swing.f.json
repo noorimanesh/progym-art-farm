@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:20mm"
+ ],
+ "grip_mm": 19.8,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "9761e9f6f6420c2a",
+ "view": [
+  90,
+  7
+ ],
+ "key": "kettlebell-swing",
+ "name_en": "Kettlebell Swing",
+ "template": "kb_swing",
+ "gender": "f",
+ "seconds": 109.0,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 90499,
+ "frames": 48,
+ "unique": 25
+}

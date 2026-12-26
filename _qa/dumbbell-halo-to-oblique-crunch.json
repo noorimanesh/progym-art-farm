@@ -1,0 +1,35 @@
+{
+ "issues": [
+  "grip:gripL:21mm"
+ ],
+ "grip_mm": 21.0,
+ "feet": {
+  "L": {
+   "slide": 8.777083671441753e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -6.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.79@0.79",
+ "pose_hash": "4b7e0b21b5e59464",
+ "view": [
+  20.0,
+  8.0
+ ],
+ "key": "dumbbell-halo-to-oblique-crunch",
+ "name_en": "Dumbbell Halo To Oblique Crunch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 437.7,
+ "pose_seconds": 7.2,
+ "quality": 27,
+ "bytes": 186508,
+ "frames": 115,
+ "unique": 115
+}
