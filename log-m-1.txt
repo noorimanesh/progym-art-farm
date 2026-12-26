@@ -1,0 +1,28 @@
+[m] seated-dumbbell-calf-raise 4.3s  {"pop": [1, 0.565, "root", 1], "amp": 0.094, "rot": 0, "lost": [], "ej": 0}
+[m] pogo-hops 2.2s  {"pop": 0, "amp": 0.291, "rot": 0, "lost": [], "ej": 0}
+[m] thread-the-needle 2.5s  {"pop": [0, 0.565, "foot.L", 0], "amp": 1.243, "rot": 0, "lost": [], "ej": 0}
+[m] couch-stretch 27.0s  {"pop": [3, 0.371, "wrist.R", 8], "amp": 0.382, "rot": [1, 0.067, "upperarm01.R", 4], "lost": [], "ej": 0}
+[m] frog-stretch 3.1s  {"pop": 0, "amp": 0.164, "rot": [0, 0.017, "upperarm01.L", 0], "lost": [], "ej": 0}
+[m] deep-squat-hold 6.7s  {"pop": [0, 0.146, "lowerleg01.L", 1], "amp": 0.017, "rot": 0, "lost": [], "ej": 0}
+[m] knee-to-wall-ankle-mobilization 2.9s  {"pop": [0, 0.103, "toe1-1.L", 0], "amp": 0.15, "rot": 0, "lost": [], "ej": 0}
+[m] sleeper-stretch 2.4s  {"pop": [4, 0.017, "lowerarm01.R", 13], "amp": 0.49, "rot": [2, 0.017, "lowerarm02.R", 3], "lost": [], "ej": 0}
+[m] kneeling-lat-stretch 2.3s  {"pop": 0, "amp": 0.007, "rot": 0, "lost": [], "ej": 0}
+[m] foam-roll-thoracic-spine 1.9s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.24, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] foam-roll-quads 1.9s  {"pop": 0, "amp": 0.24, "rot": 0, "lost": [], "ej": 0}
+[m] foam-roll-glutes 6.8s  {"pop": [7, 0.5, "lowerarm01.L", 25], "amp": 0.21, "rot": [6, 0.5, "upperarm01.L", 8], "lost": [], "ej": 0}
+[m] foam-roll-calves 9.1s  {"pop": 0, "amp": 0.24, "rot": [6, 0.435, "upperarm01.L", 7], "lost": [], "ej": 0}
+[m] seated-spinal-twist 8.7s  {"pop": [97, 0.962, "lowerarm01.L", 141], "amp": 0.289, "rot": [62, 0.962, "upperarm01.L", 81], "lost": [], "ej": 0}
+[m] supine-spinal-twist 2.5s  {"pop": [1, 0.854, "root", 1], "amp": 0.53, "rot": [0, 0.017, "upperarm01.L", 0], "lost": [], "ej": 0}
+[m] shoulder-cars 6.1s  {"pop": [0, 0.188, "foot.L", 0], "amp": 1.395, "rot": 0, "lost": [], "ej": 0}
+[m] hip-cars 2.1s  {"pop": [0, 0.996, "head", 0], "amp": 0.693, "rot": 0, "lost": [], "ej": 0}
+[m] adductor-rockback 2.5s  {"pop": [0, 0.691, "foot.R", 0], "amp": 0.283, "rot": 0, "lost": [], "ej": 0}
+[m] jefferson-curl 4.8s  {"pop": [0, 0.067, "foot.L", 0], "amp": 1.013, "rot": [2, 0.309, "upperarm01.L", 3], "lost": [], "ej": 0}
+[m] reverse-snow-angel 2.2s  {"pop": 0, "amp": 1.434, "rot": 0, "lost": [], "ej": 0}
+[m] landmine-press 2.0s  {"pop": [1, 0.983, "lowerleg01.R", 1], "amp": 0.684, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] z-press 2.8s  {"pop": 0, "amp": 0.659, "rot": 0, "lost": [], "ej": 0}
+[m] plate-front-raise 1.2s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.725, "rot": 0, "lost": [], "ej": 0}
+[m] cable-front-raise 3.2s  {"pop": 0, "amp": 0.826, "rot": 0, "lost": [], "ej": 0}
+[m] incline-y-raise 2.8s  {"pop": [1, 0.996, "root", 1], "amp": 1.204, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] prone-y-t-w-raise 2.7s  {"pop": 0, "amp": 0.723, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-upright-row 2.9s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.63, "rot": 0, "lost": [], "ej": 0}
+done 27 in 120s
