@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.16,
+ "thumb": "end@1.00",
+ "pose_hash": "c9644a3d2a8ab385",
+ "view": [
+  -18.0,
+  24.0
+ ],
+ "key": "dumbbell-wrist-curl",
+ "name_en": "Dumbbell Wrist Curl",
+ "template": "wrist_curl",
+ "gender": "m",
+ "seconds": 267.7,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 93663,
+ "frames": 48,
+ "unique": 25
+}
