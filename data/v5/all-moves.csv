@@ -188,7 +188,7 @@ barbell-step-up,Barbell Step-up,x54,barbell (back rack) + box ; box ; standing ;
 band-squat,Band Squat,squat,band under feet ; standing ; hands at shoulders holding band,{},rep,ecc,,,end,quads,glutes;hamstrings,ok,high
 double-kettlebell-front-squat,Double Kettlebell Front Squat,front_squat,"kettlebell pair ; standing ; neutral, rack","{""grip"": ""neutral""}",rep,ecc,"100,8",,end,quads,glutes;abs,ok,high
 jumping-lunge,Jumping Lunge,x54,lunge,{},cycle,even,"76,8",,0.0,quads,glutes;hamstrings;calves,wrong_motion,medium
-stability-ball-leg-curl,Stability Ball Leg Curl,glute_bridge,stability ball ; supine ; arms on floor,{},rep,con,,,end,hamstrings,glutes;abs,ok,high
+stability-ball-leg-curl,Stability Ball Leg Curl,x54,stability ball ; supine ; arms on floor,{},rep,con,"78,10",,end,hamstrings,glutes;abs,ok,high
 band-good-morning,Band Good Morning,x54,band under feet (over upper back) ; standing ; hands hold band at shoulders,{},rep,ecc,"52,8",,end,hamstrings,glutes,ok,high
 hamstring-slide,Hamstring Slide,x54,sliders or towels ; supine ; arms on floor,{},rep,ecc,"78,8",,end,hamstrings,glutes;abs,wrong_motion,high
 stability-ball-hip-bridge,Stability Ball Hip Bridge,x54,stability ball ; ball (upper back) ; supine ; hands on hips or across chest,{},rep,con,"84,8",,end,glutes,hamstrings;abs,wrong_support,high
@@ -470,9 +470,9 @@ suspension-reverse-plank,Suspension Reverse Plank,reverse_plank,suspension strap
 plank-body-saw,Plank Body Saw,plank,mat ; plank_elbows,{},rep,even,,,end,abs,front_delts;lats,stiff,medium
 suspension-bodysaw,Suspension Bodysaw,x54,suspension straps trx ; floor (forearms) + straps (toes) ; plank_elbows,{},rep,even,"80,10",,end,abs,front_delts;lats,wrong_implement,high
 plank-hip-dip,Plank Hip Dip,x54,mat ; plank_elbows,{},alt,even,"35,14",,end,obliques,abs,wrong_motion,high
-stability-ball-plank,Stability Ball Plank,plank,stability ball ; floor (hands) + ball (shins) ; plank_hands,{},hold,even,,,end,abs,front_delts;triceps;quads,wrong_position,high
+stability-ball-plank,Stability Ball Plank,x54,stability ball ; floor (hands) + ball (shins) ; plank_hands,{},hold,even,"65,12",,end,abs,front_delts;triceps;quads,wrong_position,high
 forward-stability-ball-plank,Forward Stability Ball Plank,plank,stability ball ; ball (forearms) + floor (toes) ; plank_elbows,{},hold,even,,,end,abs,front_delts,ok,high
-stability-ball-plank-on-balance-trainer,Stability Ball Plank on Balance Trainer,plank,stability ball ; bosu (dome down) ; bosu (hands) + ball (shins) ; plank_hands ; neutral (edges),"{""grip"": ""neutral""}",hold,even,,,end,abs,front_delts;triceps,wrong_implement,medium
+stability-ball-plank-on-balance-trainer,Stability Ball Plank on Balance Trainer,x54,stability ball ; bosu (dome down) ; bosu (hands) + ball (shins) ; plank_hands ; neutral (edges),"{""grip"": ""neutral""}",hold,even,"65,12",,end,abs,front_delts;triceps,wrong_implement,medium
 balance-trainer-leg-crossover-plank,Balance Trainer Leg Crossover Plank,x54,bosu (dome down) ; bosu (flat side) ; plank_hands ; neutral (edges),"{""grip"": ""neutral""}",alt,even,"35,18",,end,obliques;abs,front_delts,wrong_position,high
 plank-with-dumbbell-pull-through,Plank With Dumbbell Pull Through,plank,dumbbell single ; plank_hands,{},rep,even,,,end,abs;obliques,front_delts;lats,wrong_implement,high
 mini-band-plank-with-straight-leg-kickback,Mini Band Plank with Straight Leg Kickback,x54,mini band_ankles ; plank_elbows or plank_hands,{},alt,con,"75,12",,end,glutes,abs,wrong_position,high
@@ -514,8 +514,8 @@ suspension-resisted-rotation,Suspension Resisted Rotation,x54,suspension straps 
 partner-lying-leg-throw-down,Partner Lying Leg Throw Down,x54,none (partner) ; supine ; none (hands hold partner's ankles above head),"{""fit_margin"": 0.09}",rep,con,"82,9",,end,abs,quads,wrong_grip,high
 partner-leg-toss-windshields,Partner Leg Toss Windshields,x54,none (partner) ; supine ; none (hands hold partner's ankles),{},alt,even,"55,12",,0.5,obliques;abs,quads,wrong_grip,high
 stance-jack,Stance Jack,x54,standing ; none (hands at chest),{},rep,even,"12,8",,end,quads;calves;side_delts,glutes;abs,wrong_motion,medium
-exercise-ball-pull-in,Exercise Ball Pull In,pike,stability ball ; floor (hands) + ball (shins) ; plank_hands,{},rep,even,,,end,abs,front_delts;quads,wrong_motion,medium
-balance-trainer-stability-ball-knee-tuck,Balance Trainer Stability Ball Knee Tuck,pike,stability ball ; bosu (dome down) ; bosu (hands) + ball (shins) ; plank_hands ; neutral (edges),"{""grip"": ""neutral""}",rep,even,,,end,abs,front_delts;triceps,wrong_implement,high
+exercise-ball-pull-in,Exercise Ball Pull In,x54,stability ball ; floor (hands) + ball (shins) ; plank_hands,{},rep,even,"75,10",,end,abs,front_delts;quads,wrong_motion,medium
+balance-trainer-stability-ball-knee-tuck,Balance Trainer Stability Ball Knee Tuck,x54,stability ball ; bosu (dome down) ; bosu (hands) + ball (shins) ; plank_hands ; neutral (edges),"{""grip"": ""neutral""}",rep,even,"75,10",,end,abs,front_delts;triceps,wrong_implement,high
 cable-wood-chop-low-to-high,Cable Wood Chop (Low to High),woodchop,cable low pulley ; d-handle ; standing ; neutral,"{""attach"": ""d"", ""grip"": ""neutral"", ""pulley"": ""low""}",rep,even,,,end,obliques,front_delts;glutes;abs,ok,high
 balance-trainer-wood-chopper,Balance Trainer Wood Chopper,woodchop,bosu ; medicine ball ; bosu ; standing ; neutral,"{""grip"": ""neutral""}",rep,even,"38,8",,end,obliques,quads;glutes;front_delts,ok,high
 high-butt-bear-crawl,High Butt Bear Crawl,x54,quadruped (hips high),{},cycle,even,"70,8",,0.50,front_delts,hamstrings;abs;calves,ok,medium
@@ -704,7 +704,7 @@ band-single-arm-incline-chest-press,Band Single-Arm Incline Chest Press,x54,band
 band-push-up,Band Push-up,x54,band (across back) ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,ecc,"35,16",,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_implement,medium
 medicine-ball-push-up,Medicine Ball Push-up,x54,medicine ball ; floor + ball ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,ecc,"-48,12",,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_position,high
 alternating-medicine-ball-push-up,Alternating Medicine Ball Push-up,x54,medicine ball ; floor + ball ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,ecc,"35,12",,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_position,high
-exercise-ball-push-up,Exercise Ball Push-up,push_up,stability ball ; floor (hands) + ball (shins) ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,ecc,,,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_implement,high
+exercise-ball-push-up,Exercise Ball Push-up,x54,stability ball ; floor (hands) + ball (shins) ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,ecc,"70,10",,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_implement,high
 hand-release-push-up,Hand Release Push-up,x54,plank_hands to prone ; pronated,"{""grip"": ""pro"", ""slow"": 1.25}",cycle,ecc,"74,10",,0.50,mid_chest;upper_chest;lower_chest,triceps;front_delts;upper_back,wrong_motion,medium
 triceps-push-up,Triceps Push-up,push_up,plank_hands ; pronated narrow (under shoulders),"{""grip"": ""pro"", ""width"": ""close""}",rep,ecc,,,end,triceps;mid_chest,front_delts,ok,high
 single-arm-push-up,Single-Arm Push-up,push_up,plank_hands (wide feet) ; pronated,"{""grip"": ""pro""}",rep,ecc,"15,8",,end,mid_chest;triceps,front_delts;obliques;abs,wrong_sides,high
@@ -721,7 +721,7 @@ balance-trainer-spiderman-push-up,Balance Trainer Spiderman Push-up,push_up,"bal
 balance-trainer-stability-ball-push-up,Balance Trainer Stability Ball Push-up,x54,"balance trainer bosu;stability ball ; plank_hands ; neutral, gripping platform edges","{""grip"": ""neutral""}",rep,ecc,"78,10",,end,mid_chest;upper_chest;lower_chest,front_delts;triceps;abs,wrong_implement,high
 around-the-worlds,Around the Worlds,x54,"dumbbell pair;bench ; flat bench ; supine ; supinated, light dumbbells","{""bench"": ""flat"", ""grip"": ""sup""}",rep,ecc,"78,28",,start,mid_chest,front_delts;lats,wrong_motion,high
 leg-raise-with-dumbbell-pull-over,Leg Raise With Dumbbell Pull Over,x54,"dumbbell single;bench ; flat bench ; supine ; neutral, both hands on one dumbbell","{""grip"": ""neutral""}",rep,ecc,"80,10",,end,abs;lats,mid_chest,wrong_motion,medium
-hug-a-ball,Hug A Ball,db_fly,"medicine ball ; standing ; none, ball hugged with forearms",{},hold,even,"109,10",,start,mid_chest,front_delts;biceps,wrong_exercise,high
+hug-a-ball,Hug A Ball,x54,"medicine ball ; standing ; none, ball hugged with forearms",{},hold,even,"109,10",,start,mid_chest,front_delts;biceps,wrong_exercise,high
 crab-pose,Crab Pose,reverse_plank,"seated ; none, hands behind hips, fingers toward the feet",{},rep,even,,,end,glutes;triceps,hamstrings;front_delts;mid_chest,ok,high
 foam-roll-chest,Foam Roll Chest,x54,foam roller ; supine,{},rep,even,"58,22",,end,mid_chest,front_delts;upper_back,wrong_position,high
 partner-medicine-ball-chest-pass,Partner Medicine Ball Chest Pass,x54,medicine ball ; split_stance ; both hands on the sides of the ball,"{""slow"": 1.25}",cycle,even,"80,8",,0.45,mid_chest;triceps,front_delts;abs,ok,high

@@ -298,19 +298,19 @@ def bench(length=1.2, height=0.44, incline=0.0, decline=0.0, seat=True, **_):
         g.box(PAD, c, (w, back_len, th), R)
         top = piv + R @ np.array([0, -back_len * 0.75, -th])
         g.cyl(FRAME, top, (0, top[1], 0.05), 0.025)
-        g.box(FRAME, (0, 0.05, 0.03), (0.06, 0.95, 0.06))
-        g.box(FRAME, (0, 0.42, 0.03), (0.42, 0.06, 0.06))
+        g.box(FRAME, (0, -0.105, 0.03), (0.06, 0.75, 0.06))
+        g.box(FRAME, (0, 0.24, 0.03), (0.42, 0.06, 0.06))
         g.box(FRAME, (0, -0.45, 0.03), (0.42, 0.06, 0.06))
     elif decline > 0:
         R = rx(decline)
         c = np.array([0, 0.0, height])
-        g.box(PAD, c + R @ np.array([0, 0, -th / 2]), (w, length, th), R)
+        g.box(PAD, c + R @ np.array([0, -0.022, -th / 2]), (w, length - 0.044, th), R)                  # it ends before the bent knees
         high = c + R @ np.array([0, length / 2, -th])
         low = c + R @ np.array([0, -length / 2, -th])
         g.cyl(FRAME, high, (0, high[1], 0.05), 0.03)
         g.cyl(FRAME, low, (0, low[1], 0.05), 0.03)
         g.box(FRAME, (0, 0, 0.03), (0.06, length, 0.06))
-        roll = c + R @ np.array([0, length / 2 + 0.12, 0.05])
+        roll = c + R @ np.array([0, length / 2 + 0.050, 0.044])                                         # under the knees that hang over the end
         g.cyl(FRAME, high, roll + np.array([0, 0, -0.04]), 0.022)
         g.cyl(PAD, roll + np.array([-0.18, 0, 0]), roll + np.array([0.18, 0, 0]), 0.055, n=20)
     else:
@@ -465,15 +465,17 @@ def cable_tower(pulley_h=1.0, **_):
     return g
 
 
-def lat_station(**_):
+def lat_station(pad=0.034, **_):
     """Seat at local origin top z=0.5, user faces +Y... knee pads above thighs."""
     g = Geo()
     g.box(PAD, (0, 0, 0.48), (0.36, 0.38, 0.08))
     g.cyl(FRAME, (0, 0, 0.44), (0, 0, 0.05), 0.04)
-    g.box(FRAME, (0, -0.1, 0.03), (0.6, 0.9, 0.06))
+    g.box(FRAME, (0, 0.06, 0.03), (0.08, 1.16, 0.06))                       # one beam between the feet, a cross beam at each end
+    g.box(FRAME, (0, -0.48, 0.03), (0.60, 0.08, 0.06))
+    g.box(FRAME, (0, 0.62, 0.03), (0.60, 0.10, 0.06))
     for x in (-0.13, 0.13):
-        g.cyl(PAD, (x - 0.08, 0.2, 0.69), (x + 0.08, 0.2, 0.69), 0.05, n=18)
-    g.cyl(FRAME, (0, 0.2, 0.69), (0, 0.5, 0.69), 0.025)
+        g.cyl(PAD, (x - 0.08, 0.2, 0.69 + pad), (x + 0.08, 0.2, 0.69 + pad), 0.05, n=18)
+    g.cyl(FRAME, (0, 0.2, 0.69 + pad), (0, 0.5, 0.69 + pad), 0.025)
     upright(g, 0, 0.5, 2.3, 0.09)
     g.cyl(FRAME, (0, 0.5, 2.28), (0, 0.15, 2.28), 0.035)
     g.cyl(STEEL, (-0.025, 0.12, 2.25), (0.025, 0.12, 2.25), 0.05, n=20)
@@ -495,7 +497,7 @@ def smith(height=2.2, **_):
         g.box(DARKSTEEL, (x, 0, 0.075), (0.07, 0.09, 0.03))
         g.box(DARKSTEEL, (x, 0, height - 0.085), (0.07, 0.09, 0.03))
     g.box(FRAME, (0, yb, height - 0.035), (1.42, 0.07, 0.07))
-    g.box(FRAME, (0, yb, 0.03), (1.42, 0.07, 0.06))
+    g.box(FRAME, (0, yb, 0.006), (1.42, 0.07, 0.012))                                     # flat on the floor: one steps and lies over it
     return g
 
 
@@ -566,8 +568,11 @@ def leg_machine(front=0.0, **_):
     Local origin: knee axis at (0,0,0.5).  front: how much earlier the seat ends."""
     g = Geo()
     g.box(PAD, (0, -0.255 - front / 2, 0.47), (0.42, 0.43 - front, 0.08))
-    g.box(PAD, (0, -0.5, 0.82), (0.42, 0.08, 0.6), rx(-12))
-    g.box(FRAME, (0, -0.25, 0.03), (0.7, 0.9, 0.06))
+    g.box(PAD, (0, -0.513, 0.82), (0.42, 0.08, 0.6), rx(-12))
+    for x in (-0.32, 0.32):
+        g.box(FRAME, (x, -0.32, 0.03), (0.07, 0.76, 0.06))
+    g.box(FRAME, (0, -0.28, 0.03), (0.64, 0.09, 0.06))
+    g.box(FRAME, (0, -0.66, 0.03), (0.64, 0.08, 0.06))
     g.cyl(FRAME, (0, -0.28, 0.43), (0, -0.28, 0.06), 0.045)
     upright(g, -0.32, -0.05, 1.1, 0.07)
     g.cyl(DARKSTEEL, (-0.33, 0, 0.5), (-0.25, 0, 0.5), 0.07, n=24)
@@ -601,18 +606,23 @@ def lying_curl(**_):
     return g
 
 
-def seat_machine(seat_h=0.5, back=True, frame=True, **_):
+def seat_machine(seat_h=0.5, back=True, frame=True, back_y=-0.24, **_):
     """Generic plate-loaded / selectorised upper-body machine frame.  User sits
     facing +Y, seat centre at origin."""
     g = Geo()
     g.box(PAD, (0, 0, seat_h - 0.04), (0.42, 0.42, 0.08))
     if back:
-        g.box(PAD, (0, -0.24, seat_h + 0.38), (0.42, 0.08, 0.66), rx(-8))
+        g.box(PAD, (0, back_y, seat_h + 0.33), (0.42, 0.08, 0.56), rx(-8))
     g.cyl(FRAME, (0, 0, seat_h - 0.08), (0, 0, 0.06), 0.045)
-    if not frame:           # only the seat on its foot
-        g.box(FRAME, (0, 0.10, 0.03), (0.5, 0.9, 0.06))
+    if not frame:           # only the seat on its foot; the feet stand on the floor beside it
+        g.box(FRAME, (0, -0.01, 0.03), (0.44, 0.09, 0.06))
+        g.box(FRAME, (0, -0.24, 0.03), (0.08, 0.44, 0.06))
+        g.box(FRAME, (0, -0.42, 0.03), (0.44, 0.08, 0.06))
         return g
-    g.box(FRAME, (0, 0.05, 0.03), (0.9, 1.1, 0.06))
+    for x in (-0.42, 0.42):
+        g.box(FRAME, (x, -0.04, 0.03), (0.08, 0.90, 0.06))
+    g.box(FRAME, (0, -0.45, 0.03), (0.92, 0.08, 0.06))
+    g.box(FRAME, (0, -0.21, 0.03), (0.08, 0.50, 0.06))
     for x in (-0.42, 0.42):
         upright(g, x, -0.3, 1.9, 0.08)
     g.box(FRAME, (0, -0.3, 1.9), (0.92, 0.08, 0.08))
@@ -643,7 +653,9 @@ def hip_machine(grip_z=0.52, **_):
     g = Geo()
     g.box(PAD, (0, 0, 0.5), (0.45, 0.42, 0.08))
     g.box(PAD, (0, -0.323, 0.865), (0.45, 0.08, 0.6), rx(19.3))
-    g.box(FRAME, (0, 0.1, 0.03), (0.9, 1.1, 0.06))
+    g.box(FRAME, (0, -0.19, 0.03), (0.09, 0.50, 0.06))
+    g.box(FRAME, (0, -0.42, 0.03), (0.80, 0.08, 0.06))
+    g.box(FRAME, (0, 0.03, 0.03), (0.50, 0.08, 0.06))
     g.cyl(FRAME, (0, 0, 0.46), (0, 0, 0.06), 0.045)
     for s in (-1, 1):                                               # the grips beside the seat
         g.cyl(FRAME, (s * 0.20, -0.115, 0.485), (s * 0.27, -0.125, grip_z), 0.013)
@@ -909,11 +921,13 @@ def press_machine(seat_h=0.46, back_angle=10, **_):
     behind.  Moving arms are drawn as segments by the template."""
     g = Geo()
     g.box(PAD, (0, 0.02, seat_h - 0.04), (0.42, 0.4, 0.08))
-    g.box(PAD, (0, -0.24, seat_h + 0.42), (0.42, 0.08, 0.72), rx(-back_angle))
+    g.box(PAD, np.array([0, -0.250, seat_h + 0.42]) + rx(-back_angle) @ np.array([0, 0, -0.07]), (0.42, 0.08, 0.58), rx(-back_angle))      # up to the neck
     g.cyl(FRAME, (0, 0, seat_h - 0.08), (0, 0, 0.06), 0.045)
-    g.box(FRAME, (0, -0.1, 0.03), (1.0, 1.1, 0.06))
     for x in (-0.46, 0.46):
+        g.box(FRAME, (x, -0.16, 0.03), (0.08, 0.96, 0.06))
         upright(g, x, -0.38, 1.75, 0.08)
+    g.box(FRAME, (0, -0.60, 0.03), (1.0, 0.08, 0.06))
+    g.box(FRAME, (0, -0.27, 0.03), (0.08, 0.66, 0.06))
     g.box(FRAME, (0, -0.38, 1.75), (1.0, 0.08, 0.08))
     g.box(DARKSTEEL, (0, -0.52, 0.65), (0.26, 0.12, 0.9))
     return g
@@ -963,9 +977,11 @@ def pec_frame(seat_h=0.46, **_):
     arm pivots above the shoulders."""
     g = Geo()
     g.box(PAD, (0, 0.02, seat_h - 0.04), (0.42, 0.4, 0.08))
-    g.box(PAD, (0, -0.22, seat_h + 0.42), (0.36, 0.08, 0.76), rx(-6))
+    g.box(PAD, np.array([0, -0.228, seat_h + 0.42]) + rx(-6) @ np.array([0, 0, -0.08]), (0.36, 0.08, 0.60), rx(-6))
     g.cyl(FRAME, (0, 0, seat_h - 0.08), (0, 0, 0.06), 0.045)
-    g.box(FRAME, (0, -0.15, 0.03), (0.9, 1.0, 0.06))
+    g.box(FRAME, (0, -0.28, 0.03), (0.10, 0.70, 0.06))
+    g.box(FRAME, (0, -0.60, 0.03), (0.90, 0.08, 0.06))
+    g.box(FRAME, (0, 0.03, 0.03), (0.46, 0.08, 0.06))
     upright(g, 0, -0.42, 2.0, 0.1)
     g.box(FRAME, (0, -0.25, 1.98), (0.12, 0.42, 0.08))
     g.box(DARKSTEEL, (0, -0.56, 0.7), (0.26, 0.12, 1.0))
@@ -996,9 +1012,9 @@ def leg_curl_seated(**_):
     """Seated leg curl frame (user faces +Y, knee axis at local (0,0,0.5)):
     seat, back pad, thigh hold-down pad above the knees."""
     g = leg_machine(front=0.075)
-    g.cyl(PAD, (-0.2, 0.0, 0.66), (0.2, 0.0, 0.66), 0.05, n=20)
-    g.cyl(DARKSTEEL, (-0.32, 0.0, 0.66), (-0.2, 0.0, 0.66), 0.02)
-    g.cyl(DARKSTEEL, (-0.32, 0.0, 0.66), (-0.32, -0.02, 0.5), 0.022)
+    g.cyl(PAD, (-0.2, 0.0, 0.678), (0.2, 0.0, 0.678), 0.05, n=20)
+    g.cyl(DARKSTEEL, (-0.32, 0.0, 0.678), (-0.2, 0.0, 0.678), 0.02)
+    g.cyl(DARKSTEEL, (-0.32, 0.0, 0.678), (-0.32, -0.02, 0.5), 0.022)
     return g
 
 
@@ -1201,8 +1217,10 @@ def shrug_machine(**_):
     """Standing shrug machine: foot platform, two posts behind the athlete with a top beam, a weight stack
     behind; the lever arms come forward to handles at the sides of the thighs (drawn as segments)."""
     g = Geo()
-    g.box(FRAME, (0, 0.05, 0.03), (1.0, 0.8, 0.06))
+    g.box(DARKSTEEL, (0, 0.05, 0.006), (0.94, 0.80, 0.012))                 # a thin plate to stand on, a beam on each side
+    g.box(FRAME, (0, -0.42, 0.03), (1.08, 0.08, 0.06))
     for x in (-0.5, 0.5):
+        g.box(FRAME, (x, 0.03, 0.03), (0.07, 0.86, 0.06))
         g.cyl(FRAME, (x, -0.42, 0.06), (x, -0.42, 1.55), 0.035)
         g.cyl(FRAME, (x, -0.42, 1.2), (x * 0.86, -0.32, 1.2), 0.03)
     g.box(FRAME, (0, -0.42, 1.57), (1.08, 0.08, 0.08))

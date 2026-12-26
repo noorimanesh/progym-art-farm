@@ -437,7 +437,8 @@ def thruster(c, t, L, row):
         def tgt(D, Hp, c_, sd):
             lo = c.lmk(D, Hp, "goblet") + Y * 0.04
             hi = fam.sh_mid(D, Hp, c) + Z * c.Lp * 0.9 + Y * 0.1
-            return lo * (1 - L(0, 1)) + hi * L(0, 1) + X * SIDES[sd] * 0.12
+            m = L(0, 1)
+            return lo * (1 - m) + hi * m + Y * 0.17 * c.S * math.sin(math.pi * m) ** 0.8 + X * SIDES[sd] * 0.12
         arms = arm_ik(tgt, (0, 0, 1), (1, -0.5, -0.5), key="palm", curl=0.2, fing=(0, 0.3, 1))
         eq = [H("medball", "C", "ball", eid="mb", off=(0, 0, 0))]
         if "wall" in n:

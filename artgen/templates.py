@@ -197,6 +197,7 @@ from . import tpl_x66  # noqa: E402,F401  (6.0: whole movements)
 from . import tpl_x67  # noqa: E402,F401  (6.0: the picture says what the text says)
 from . import tpl_x68  # noqa: E402,F401  (6.0: every cable, strap and rope is fastened)
 from . import tpl_x69  # noqa: E402,F401  (6.0: straight where the steps say straight)
+from . import tpl_x70  # noqa: E402,F401  (6.0: what touches what)
 
 # explosive / ballistic archetypes: fast limb whips are part of the movement
 for _n in ("leg_swing", "jump_squat", "high_knees", "mountain_climber", "burpee", "broad_jump", "skater_jump", "jumping_jack",

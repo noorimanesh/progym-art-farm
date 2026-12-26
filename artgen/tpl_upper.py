@@ -734,7 +734,7 @@ def wrist_curl(c, t, L, row):
             return dict(ua=ua, elbow=ang, bend=Y + Z * 0.3, thumb=th, curl=0.88, fing=fing)
         arms[sd] = f
     eq = [H("barbell", "C", "bar", eid="bar")] if "barbell" in n else [] if "band" in n else [H("dumbbell", "L"), H("dumbbell", "R")]
-    return fam.seated(c, seat_h=BENCH_H, seat_y=0.0, pitch=30, arms=arms, equip=eq + [E("bench", (0, -0.1, 0),
+    return fam.seated(c, seat_h=BENCH_H, seat_y=0.0, pitch=30, arms=arms, equip=eq + [E("bench", (0, -0.135, 0),
                                                                                      eid="bench", length=0.9)],
                       spine=(20, 0, 0), neck=(-10, 0, 0))
 
@@ -962,7 +962,7 @@ def lat_pulldown(c, t, L, row):
         return c.stand(c.feet(w=c.hw * 1.2), pz=c.pz * 0.55, pel=(-8, 0, 0), arms=arms, equip=eq,
                        settle=[("floor_kneel", 0)], balance=None) if False else \
             fam.seated(c, seat_h=BENCH_H, seat_y=0.0, pitch=L(-6, -16), arms=arms,
-                       equip=eq + [E("bench", (0, 0.0, 0), eid="bench", length=0.8)])
+                       equip=eq + [E("bench", (0, -0.25, 0), eid="bench", length=0.8)])
     return fam.seated(c, seat_h=0.52, seat_y=0.0, pitch=L(-6, -16), arms=arms, legs=lg, equip=eq)
 
 

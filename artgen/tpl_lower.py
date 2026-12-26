@@ -599,9 +599,9 @@ def seated_calf_raise(c, t, L, row):
     eq = [E("calf_block", (0, 0.5 * c.S + c.ball_y - 0.05, 0), eid="block")]
     n = eqw(row)
     if "machine" in n:
-        eq.append(E("seat_machine", (0, 0, 0), eid="mach", back=False))
+        eq.append(E("seat_machine", (0, 0, 0), eid="mach", back=False, seat_h=fam.BENCH_H))
     else:
-        eq.append(E("bench", (0, -0.05, 0), eid="bench", length=0.7))
+        eq.append(E("bench", (0, -0.085, 0), eid="bench", length=0.7))
     if "single-leg" in n:                # one foot on the step with the dumbbell on that thigh, the other foot flat on the floor
         eq.append(H("dumbbell", "R"))
         legs["L"] = dict(ball=np.array([-0.16 * c.S, 0.46 * c.S, SOLE]), yaw=8, heel=0)
@@ -763,7 +763,7 @@ def leg_extension(c, t, L, row):
         arms = arm_ik(edge, (0, 1, 0), (0.5, -1, 0.1), curl=0.62, fing=(0, 0, -1))
         lean = -fam.reach_by(c, lambda a: dict(pelvis=np.array([0.0, -0.22, fam.BENCH_H + 0.100 * c.S]), pel=(-a, 0, 0)), lambda D, Hp, sd: edge(D, Hp, c, sd), 5.0, 16.0, k=c.Lh / c.Lpf * 0.985)
         fr = fam.seated(c, seat_h=fam.BENCH_H, seat_y=-0.2, pitch=lean, neck=(-0.5 * lean, 0, 0), legs=legs, arms=arms,
-                        equip=[E("bench", (0, -0.25, 0), eid="bench", length=0.8)], planted=())
+                        equip=[E("bench", (0, -0.285, 0), eid="bench", length=0.8)], planted=())
         return fr
     return fam.seated(c, seat_h=0.51, seat_y=seat_y, legs=legs, arms=arms, equip=eq, planted=(),
                       back=(np.array([0, -0.48, 0.82]), np.array([0, 1, 0.2])))

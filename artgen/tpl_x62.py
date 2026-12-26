@@ -544,7 +544,8 @@ def _rt(c, tw, ball=None, mat=True, reach=0.34):
     def tgt(D, Hp, c_, sd):
         Rt = D[c.r.bi("spine01")]
         return c.lmk(D, Hp, "goblet") + Rt @ Y * reach * c.S - Z * 0.16 + Rt @ X * SIDES[sd] * 0.118
-    arms = arm_ik(tgt, (0, 0, 1), (1, -0.4, -0.6), key="palm", curl=0.3, fing=(0, 1, 0.3))
+    at = lambda v: (lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * v[0], v[1], v[2]]))      # the hands turn with the chest
+    arms = arm_ik(tgt, at((0, 0, 1)), at((1, -0.4, -0.6)), key="palm", curl=0.3, fing=at((0, 1, 0.3)))
     return fam.floor_body(c, pitch=-40, yaw=tw * 0.22, legs=legs, arms=arms, spine=(8, 0, tw * 0.78), neck=(0, 0, tw * 0.1), equip=([MAT(0.1)] if mat else []) + (ball or []))
 
 

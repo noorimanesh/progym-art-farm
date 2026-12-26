@@ -268,6 +268,10 @@ def russian_twist(c, t, L, row):
         return c.lmk(D, Hp, "goblet") + Rt @ Y * reach - Z * 0.05 + Rt @ X * SIDES[sd] * 0.08
     arms = arm_ik(tgt, (0, 0, 1), (1, -0.4, -0.6), key="palm", curl=0.3, fing=(0, 1, 0.3))
     eq = [H("medball", "C", "ball", eid="mb", off=(0, 0.0, 0))] if "medicine" in n or "weighted" in n or "plate" in n or "dumbbell" in n else []
+    if any(e["kind"] == "medball" for e in eq) and "decline" not in n:            # the hands turn with the chest, the ball passes over the thighs
+        at = lambda v: (lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * v[0], v[1], v[2]]))
+        over = 0.045 * c.S * (1.0 - min(1.0, abs(tw) / 38.0) ** 2)
+        arms = arm_ik(lambda D, Hp, c_, sd: tgt(D, Hp, c_, sd) + D[c.r.bi("spine01")] @ X * SIDES[sd] * 0.036 + Z * over, at((0, 0, 1)), at((1, -0.4, -0.6)), key="palm", curl=0.3, fing=at((0, 1, 0.3)))
     if not eq and "cable" not in n and "band" not in n and "ball" not in n:       # nothing to hold: the hands are clasped
         from .tpl_x64 import _clasp
         arms = _clasp(c, 0.29, -0.10)

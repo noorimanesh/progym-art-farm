@@ -372,20 +372,21 @@ def bench_row(c, t, L, row):
     bx = -0.155 * c.S
     hj = float(c.r.joint("upperleg01.L")[2])
     T1 = c.r.dims["L"]["T1"] if "T1" in c.r.dims["L"] else 0.43 * c.S
-    H_ = min(hj * 0.955, BENCH_H + 0.055 * c.S + T1 * 0.985)
-    ca = min(0.985, (H_ - BENCH_H - 0.055 * c.S) / T1)
+    up = 0.074 * c.S                                                     # the knee joint over the pad
+    H_ = min(hj * 0.975, BENCH_H + up + T1 * 0.985)
+    ca = min(0.985, (H_ - BENCH_H - up) / T1)
     a = math.acos(ca)
-    legs = {"R": c.foot(0.175 * c.S, -0.10 * c.S, 14), "L": dict(thigh=np.array([-0.02, math.sin(a), -math.cos(a)]), knee=90 - math.degrees(a) + 2, kbend=np.array([0, -1, 0]), fdir=np.array([0.0, -1.0, -0.12]))}
+    legs = {"R": c.foot(0.175 * c.S, -0.10 * c.S, 14), "L": dict(thigh=np.array([-0.02, math.sin(a), -math.cos(a)]), knee=90 + math.degrees(a) - 2.5, kbend=np.array([0, -1, 0]), fdir=np.array([0.0, -1.0, -0.12]))}
     legs["R"]["pole"] = np.array([0.35, 1.0, 0.0])
 
     def pull(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, "R")
         R0 = D[c.r.bi("spine01")]
         lo = sh + np.array([0.0, 0.045, 0.0]) - Z * math.sqrt((c.Lh * 0.985) ** 2 - 0.045 ** 2)
-        hi = sh + R0 @ (np.array([0.055, 0.02, -0.335]) * c.S)
+        hi = sh + R0 @ (np.array([0.055, 0.02, -0.335] if not kb else [0.135 if c.g == "f" else 0.095, 0.03, -0.300]) * c.S)       # a kettlebell hangs under the hand: beside the thigh
         return lo + (hi - lo) * k + np.array([0.0, 0.05 * math.sin(math.pi * k), 0.0])
     arms = arm_ik(pull, (0, 1, 0), lambda D, Hp, c_, sd: np.array([0.28, -0.9, 0.9]), curl=0.9, sides="R")
-    arms.update(arm_ik(lambda D, Hp, c_, sd: np.array([bx - 0.005, fam.shoulder(D, Hp, c, "L")[1] + 0.055 * c.S, BENCH_H + 0.004]), (1, 0.12, 0), (-0.9, -0.5, 0.2), curl=0.05, sides="L", key="palm", fing=(0.05, 1, 0)))
+    arms.update(fam.palm_stays(arm_ik(lambda D, Hp, c_, sd: np.array([bx - 0.005, fam.shoulder(D, Hp, c, "L")[1] + 0.055 * c.S, BENCH_H + 0.014]), (1, 0.12, 0), (-0.9, -0.5, 0.2), curl=0.05, sides="L", key="palm", fing=(0.05, 1, 0)), 110.0))
     fr = c.stand(legs, pz=c.pz * 0.94, px=0.03 * c.S, py=-0.16 * c.S, pel=(80, 0, 0), spine=(2, 0, 0), neck=(-26, 0, 0), arms=arms, balance=None, reach=False, planted=("R",),
                  equip=[H("kettlebell", "R", "kb_hang") if kb else H("dumbbell", "R"), E("bench", (bx, 0.20 * c.S, 0), eid="bench", length=1.15)])
     fr.cons.append(("joint", "upperleg01.L", 2, H_))
@@ -477,7 +478,7 @@ def cable_shrug(c, t, L, row):
 # ================================================================== machines with their levers
 def _seat(c, arms, back=True, pitch=-6, spine=(0, 0, 0), neck=(0, 0, 0), legs=None, equip=(), R=None):
     kw = dict(back=(np.array([0, -0.2, 0.88]), np.array([0, 1, 0.14]))) if back else {}
-    return fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=pitch, arms=arms, legs=legs, spine=spine, neck=neck, equip=[E("seat_machine", (0, 0, 0), eid="mach", back=back)] + list(equip), **kw)
+    return fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=pitch, arms=arms, legs=legs, spine=spine, neck=neck, equip=[E("seat_machine", (0, 0, 0), eid="mach", seat_h=round(0.47 * c.S, 3), back=back, back_y=-0.248 if c.g == "f" else -0.268)] + list(equip), **kw)
 
 
 @x("machine-dip")
@@ -543,7 +544,7 @@ def machine_lateral(c, t, L, row):
             q = np.array([-s * math.cos(a), 0.0, -math.sin(a)])
             return _bend(c, D, Hp, sd, u, f_, unit(s * np.cross(f_, q)))
         return f
-    fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=3, arms={sd: mk(sd) for sd in "LR"}, equip=[E("seat_machine", (0, 0, 0), eid="mach", back=False, frame=False)])
+    fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=3, arms={sd: mk(sd) for sd in "LR"}, equip=[E("seat_machine", (0, 0, 0), eid="mach", seat_h=round(0.47 * c.S, 3), back=False, frame=False)])
 
     def rig(spec, eq, ex):
         D, Hp = c.torso(spec)
@@ -575,7 +576,7 @@ def ab_machine(c, t, L, row):
         R0 = D[c.r.bi("spine01")]
         return fam.shoulder(D, Hp, c, sd) + R0 @ (np.array([SIDES[sd] * 0.02, 0.235, 0.300]) * c.S)
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([-SIDES[sd], 0.0, 0.0]), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.5, 0.8, -0.8]), curl=0.9)
-    fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=-5 + 9 * k, spine=(46 * k, 0, 0), neck=(4 + 8 * k, 0, 0), arms=arms, legs=legs, equip=[E("seat_machine", (0, 0, 0), eid="mach", back=True)])
+    fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=-5 + 9 * k, spine=(46 * k, 0, 0), neck=(4 + 8 * k, 0, 0), arms=arms, legs=legs, equip=[E("seat_machine", (0, 0, 0), eid="mach", seat_h=round(0.47 * c.S, 3), back=True)])
 
     def rig(spec, eq, ex):
         out = []
@@ -637,7 +638,7 @@ def back_machine(c, t, L, row):
         return fam.shoulder(D, Hp, c, o) + R0 @ (np.array([SIDES[sd] * 0.045, 0.152 + (0.035 if sd == "R" else 0.0), -0.070]) * c.S)
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([0.0, 0.2, 1.0]), lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.7, 0.8, -1.0]), curl=0.15, key="palm", fing=lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([-SIDES[sd], 0.15, 0.35])))
     legs = {sd: dict(ball=np.array([SIDES[sd] * 0.13 * c.S, 0.56 * c.S, 0.055 + SOLE]), yaw=6, heel=0, surf=0.055, pole=np.array([SIDES[sd] * 0.15, 1.0, 0.6])) for sd in "LR"}
-    fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=34 - 40 * k, spine=(22 - 24 * k, 0, 0), neck=(-8 * (1 - k), 0, 0), arms=arms, legs=legs, equip=[E("seat_machine", (0, 0, 0), eid="mach", back=False), E("plyo_box", (0, 0.60 * c.S, 0), eid="fp", size=(0.52, 0.30, 0.055))])
+    fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=34 - 40 * k, spine=(22 - 24 * k, 0, 0), neck=(-8 * (1 - k), 0, 0), arms=arms, legs=legs, equip=[E("seat_machine", (0, 0, 0), eid="mach", seat_h=round(0.47 * c.S, 3), back=False), E("plyo_box", (0, 0.60 * c.S, 0), eid="fp", size=(0.52, 0.30, 0.055))])
 
     def rig(spec, eq, ex):
         D, Hp = c.torso(spec)

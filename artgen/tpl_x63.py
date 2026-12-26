@@ -1022,7 +1022,7 @@ def ball_seated_twist(c, t, L, row):
         R0 = D[c.r.bi("spine01")]
         return c.lmk(D, Hp, "chest") + R0 @ np.array([SIDES[sd] * 0.018, 0.20 * c.S, 0.02])
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: Z, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 1.0, -0.2, -0.7]), key="palm", curl=0.35, fing=lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([-SIDES[sd] * 0.2, 1.0, 0.3]))
-    return fam.seated(c, seat_h=0.50, seat_y=0.0, pitch=-3, arms=arms, spine=(2, 0, 42 * s), neck=(0, 0, -8 * s), feet_y=0.52 * c.S, feet_w=0.44 * c.S, equip=[_ball(0.0, 0.28)])
+    return fam.seated(c, seat_h=0.505 if c.g == "f" else 0.538, seat_y=0.0, pitch=-3, arms=arms, spine=(2, 0, 42 * s), neck=(0, 0, -8 * s), feet_y=0.52 * c.S, feet_w=0.44 * c.S, equip=[_ball(0.0, 0.28)])
 
 
 @x("hand-release-push-up")

@@ -207,7 +207,7 @@ def copenhagen(c, t, L, row):
     for _ in range(4):
         f0 = side_plank_x(c, 0.0, lambda a, b: a, feet_h=fh)
         an = f0.sp_S + f0.sp_R @ (r.joint("foot.L") - r.joint("upperarm01.R"))
-        fh += bh + 0.050 - an[2]
+        fh += bh + (0.066 if c.g == "f" else 0.076) - an[2]
     an = an + np.array([0.0, 0.03, 0.0])
     fr = side_plank_x(c, t, L, feet_h=fh, drop=L(12.0, 0.0), elev=0.0, equip=[E("bench", (an[0] + 0.02, 0.02, 0), eid="bench", height=bh, length=0.9)])
     el = np.array([0.0, 0.0, _elbow_flesh(c)])
@@ -1816,7 +1816,7 @@ def ball_v_pass(c, t, L, row):
     """On the back, the ball in both hands on the floor behind the head: arms and legs rise together into a V, the ball goes between the
     ankles, and the legs lower with it while the arms go back overhead (the next rep brings it back the same way)."""
     t = min(max(t, 0.0), 1.0)
-    S, r = c.S, 0.27
+    S, r = c.S, 0.235 * c.S
     k = math.sin(math.pi * t) ** 1.15
     own = t < 0.5                                                        # the ball is in the hands
     sp = _ez(0.10, 0.42, t)                                              # the legs open for the ball and hold it from then on
@@ -1831,10 +1831,12 @@ def ball_v_pass(c, t, L, row):
         hip = 0.5 * (c.J(D, Hp, "upperleg01.L") + c.J(D, Hp, "upperleg01.R"))
         return hip + np.array([0.0, th[1], th[2]]) * (leg_ - 0.035)
 
+    grip = lambda q: 0.80 + (1.12 - 0.80) * _ez(0.45, 0.95, q)           # how far the hands are on the near side of the ball
+
     def way(D, Hp):                                                      # middle of the ball on its way in the hands
         sh = fam.sh_mid(D, Hp, c)
         P = feet(D, Hp)
-        r1 = math.sqrt(max((c.Lpf * 0.965) ** 2 - (r - 0.5 * c.sw) ** 2, 0.01))
+        r1 = math.sqrt(max((c.Lpf * 0.965) ** 2 - (r * math.cos(grip(k)) - 0.5 * c.sw) ** 2, 0.01)) + r * math.sin(grip(k)) * (1.0 - _ez(0.45, 0.95, k))
         lo = math.asin(max(-1.0, min(1.0, (r - sh[2]) / r1)))            # on the floor behind the head
         d = P - sh
         a0, a1 = math.pi - lo, math.atan2(d[2], d[1])
@@ -1846,7 +1848,7 @@ def ball_v_pass(c, t, L, row):
     def hand(D, Hp, sd):
         m, sh = way(D, Hp)
         back = unit(sh - m)
-        w = 0.62 * _ez(0.45, 0.95, k)                                    # at the ankles the hands are on the near side of the ball
+        w = grip(k)
         h = unit(np.array([math.cos(w), 0.0, 0.0]) + back * math.sin(w))
         wide = r if own else r * (0.60 + 0.40 * _ez(0.62, 1.0, k))
         p = m + h * (wide + 0.004)
