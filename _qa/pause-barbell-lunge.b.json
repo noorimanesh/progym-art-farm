@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.5133742693021535e-13,
+   "gap_min": -0.8555811531841756,
+   "gap_max": 1.7831923738121984
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.31@0.31",
+ "pose_hash": "f8e6ad97dd91a06e",
+ "view": [
+  138.0,
+  8.0
+ ],
+ "key": "pause-barbell-lunge",
+ "name_en": "Pause Barbell Lunge",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 461.8,
+ "pose_seconds": 18.9,
+ "quality": 27,
+ "bytes": 155646,
+ "frames": 70,
+ "unique": 70
+}

@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 1.9,
+ "feet": {
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "ceb3e092260e8a21",
+ "view": [
+  -32.0,
+  8.0
+ ],
+ "key": "dumbbell-reverse-lunge",
+ "name_en": "Dumbbell Reverse Lunge",
+ "template": "reverse_lunge",
+ "gender": "m",
+ "seconds": 115.3,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 108366,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.136525142507617,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -5.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "0fc390351fc1f0a2",
+ "view": [
+  -65.0,
+  8.0
+ ],
+ "key": "balance-trainer-leg-crossover-plank",
+ "name_en": "Balance Trainer Leg Crossover Plank",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 198.8,
+ "pose_seconds": 20.5,
+ "quality": 27,
+ "bytes": 117030,
+ "frames": 48,
+ "unique": 25
+}
