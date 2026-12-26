@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.0,
+ "thumb": "end@1.00",
+ "pose_hash": "1487b7757e3cd0e2",
+ "view": [
+  -78.0,
+  8.0
+ ],
+ "key": "dumbbell-reverse-wrist-curl",
+ "name_en": "Dumbbell Reverse Wrist Curl",
+ "template": "wrist_curl",
+ "gender": "f",
+ "seconds": 255.3,
+ "pose_seconds": 2.0,
+ "quality": 27,
+ "bytes": 62767,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 7.5,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 1444.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.75@0.75",
+ "pose_hash": "26dd1fbe9dbbf9fc",
+ "view": [
+  165.0,
+  8.0
+ ],
+ "key": "hanging-windshield-wiper",
+ "name_en": "Hanging Windshield Wiper",
+ "template": "hanging_leg_raise",
+ "gender": "m",
+ "seconds": 527.3,
+ "pose_seconds": 8.7,
+ "quality": 27,
+ "bytes": 159432,
+ "frames": 48,
+ "unique": 48
+}

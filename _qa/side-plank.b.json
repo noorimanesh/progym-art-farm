@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "54b6cb478a49b24b",
+ "view": [
+  140.0,
+  8.0
+ ],
+ "key": "side-plank",
+ "name_en": "Side Plank",
+ "template": "side_plank",
+ "gender": "m",
+ "seconds": 342.0,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 82555,
+ "frames": 48,
+ "unique": 25
+}

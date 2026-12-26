@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 528.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "862639db825bbb2a",
+ "view": [
+  -25.0,
+  8.0
+ ],
+ "key": "chest-dip",
+ "name_en": "Chest Dip",
+ "template": "dip",
+ "gender": "f",
+ "seconds": 198.2,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 92054,
+ "frames": 48,
+ "unique": 25
+}

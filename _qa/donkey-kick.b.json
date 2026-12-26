@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "b8e669d7a2b27064",
+ "view": [
+  270.0,
+  8.0
+ ],
+ "key": "donkey-kick",
+ "name_en": "Donkey Kick",
+ "template": "donkey_kick",
+ "gender": "m",
+ "seconds": 308.9,
+ "pose_seconds": 6.9,
+ "quality": 27,
+ "bytes": 85459,
+ "frames": 48,
+ "unique": 25
+}

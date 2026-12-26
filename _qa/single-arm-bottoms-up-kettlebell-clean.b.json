@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "grip:gripR:31mm"
+ ],
+ "grip_mm": 31.4,
+ "feet": {
+  "L": {
+   "slide": 0.05228963438526094,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.2391658797860143
+  },
+  "R": {
+   "slide": 0.05228963438526094,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.2391658797860143
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerleg01.L@0.31:29mm",
+  "lowerleg01.R@0.31:29mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "d253aa32122cf647",
+ "bar_moved_mm": 37.8,
+ "view": [
+  -45.0,
+  8.0
+ ],
+ "key": "single-arm-bottoms-up-kettlebell-clean",
+ "name_en": "Single-Arm Bottoms-up Kettlebell Clean",
+ "template": "kb_clean",
+ "gender": "m",
+ "seconds": 184.3,
+ "pose_seconds": 6.1,
+ "quality": 27,
+ "bytes": 100259,
+ "frames": 48,
+ "unique": 25
+}
