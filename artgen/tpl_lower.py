@@ -746,6 +746,7 @@ def leg_extension(c, t, L, row):
         eq = []
         # seat height leaves the feet just clear of the floor at the start
         legs = {"R": lg("R", L(66, 5)), "L": lg("L", 66 if single else L(66, 5))}
+        arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.092, -0.475, fam.BENCH_H + 0.004]), (0, 1, 0), (0.35, -1, 0.1), key="palm", curl=0.45, fing=(1, 0.05, -0.05))
         fr = fam.seated(c, seat_h=fam.BENCH_H, seat_y=-0.2, legs=legs, arms=arms,
                         equip=[E("bench", (0, -0.25, 0), eid="bench", length=0.8)], planted=())
         return fr

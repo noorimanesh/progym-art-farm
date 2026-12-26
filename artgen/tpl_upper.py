@@ -391,6 +391,11 @@ def upright_row(c, t, L, row):
     return c.stand(legs, pel=(2, 0, 0), arms=arms, equip=eq + peq, load=0.15)
 
 
+def trap_grip(c):
+    """Half the distance of the two grips of the trap bar."""
+    return 0.29 if c.g == "m" else 0.245
+
+
 @tpl("shrug", (40, 8))
 def shrug(c, t, L, row):
     n = eqw(row)
@@ -401,7 +406,11 @@ def shrug(c, t, L, row):
     if "smith" not in n and ("dumbbell" in n or "kettlebell" in n or "cable" in n or "machine" in n or "trap" in n):
         arms = arm_fk((0.17, 0.0, -1), elbow=6, thumb="fwd", curl=0.9)
         eq = [H("kettlebell" if "kettlebell" in n else "dumbbell", sd, "kb" if "kettlebell" in n else "db")
-              for sd in "LR"] if "trap" not in n else [H("trapbar", "C", "bar", eid="trap")]
+              for sd in "LR"] if "trap" not in n else [H("trapbar", "C", "bar", eid="trap", grip=trap_grip(c))]
+        if "trap" in n:
+            tg = trap_grip(c)
+            arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * tg, 0, 0]) + fam.shoulder(D, Hp, c, sd) * np.array([0, 1, 1]) -
+                          Z * math.sqrt((c.Lh * 0.985) ** 2 - (tg - c.sw / 2) ** 2), (0, 1, 0), (0.4, -1, 0), curl=0.9, fing=(0, 0, -1))
     else:
         arms = arm_fk((0.12, -0.12 if behind else 0.1, -1), elbow=6, thumb="pro", curl=0.9)
         eq = [H("barbell", "C", "bar", eid="bar")]
@@ -716,12 +725,12 @@ def barbell_row(c, t, L, row):
 
         def side(D, Hp, c_, sd):
             sh = fam.shoulder(D, Hp, c, sd)
-            lo = sh - Z * c.Lh * 0.97 + X * SIDES[sd] * 0.03
-            hi = np.array([SIDES[sd] * (c.sw / 2 + 0.05), sh[1] - 0.24 * c.S, sh[2] - 0.30 * c.S])
+            lo = np.array([SIDES[sd] * trap_grip(c), sh[1], sh[2] - c.Lh * 0.965])
+            hi = np.array([SIDES[sd] * trap_grip(c), sh[1] - 0.24 * c.S, sh[2] - 0.30 * c.S])
             return lo * (1 - k) + hi * k
         arms = arm_ik(side, (0, 1, 0), (0.35, -1.0, 0.5), curl=0.9, fing=(0, 0, -1))
         return c.stand(legs, hk=0.9, pel=(46, 0, 0), spine=(4, 0, 0), neck=(-22, 0, 0), arms=arms,
-                       equip=[H("trapbar", "C", "bar", eid="trap")] + peq, balance="com", load=0.25)
+                       equip=[H("trapbar", "C", "bar", eid="trap", grip=trap_grip(c))] + peq, balance="com", load=0.25)
     if "band" in n:
         eq = band_to_feet(c, legs)
     if "smith" in n:         # the bar goes straight up: straighter legs keep the knees out of its way
@@ -1033,7 +1042,7 @@ def machine_chest_press(c, t, L, row):
             a = c.lmk(D, Hp, "chest") + Y * 0.06 + X * SIDES[sd] * c.sw * 0.7
             b = m + unit(np.array([0, 1, up])) * c.Lh * 0.95 + X * SIDES[sd] * c.sw * 0.4
         return a * (1 - L(0, 1)) + b * L(0, 1)
-    arms = arm_ik(tgt, (0, 0, 1) if not shoulder_press else (0, 1, 0), (1, -0.6, -0.4), curl=0.88)
+    arms = arm_ik(tgt, (0, 0, 1) if not shoulder_press else (-1, 0, 0), (1, -0.6, -0.4), curl=0.88)
     eq = [E("seat_machine", (0, 0, 0), eid="mach", back=True)]
     fr = fam.seated(c, seat_h=0.47 * c.S, seat_y=0.0, pitch=-6, arms=arms, equip=eq,
                     back=(np.array([0, -0.2, 0.88]), np.array([0, 1, 0.14])))

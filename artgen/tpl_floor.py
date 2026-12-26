@@ -1293,8 +1293,7 @@ def reverse_hyper(c, t, L, row):
     lift = L(0, 1)
     legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.06, -0.8 - 0.2 * lift, -0.5 + 0.6 * lift]), knee=4,
                      kbend=np.array([0, 0, 1])) for sd in "LR"}
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2, 0.62, BENCH_H - 0.02]), (-1, 0, 0),
-                  (0.3, -1, 0.5), curl=0.9, fing=(0, 0, -1))
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.144, 0.60, BENCH_H - 0.034]), (0, 0.15, 1), (1, -0.4, -0.35), key="palm", curl=0.42, fing=(0, 1, -0.15))
     sup = [("plane", np.array([0, 0.3, BENCH_H]), Z, X, 0.14, Y, 0.6, PAD_SINK)]
     return c.stand(legs, pz=BENCH_H + 0.1, py=-0.15, pel=(90, 0, 0), arms=arms, balance=None, reach=False,
                    equip=[E("bench", (0, 0.3, 0), eid="bench")], settle=sup, planted=())

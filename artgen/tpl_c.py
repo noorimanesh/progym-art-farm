@@ -411,11 +411,11 @@ def hip_adduction_standing(c, t, L, row, prev):
         eq = column(pul, (1, 0, 0), eid="a") + kit.ankle_cable(pul, "L", eid="a")
         up = np.array([-0.62 - 0.12 - 0.05, 0.16])        # front upright of the column
 
-        def hold(D, Hp, c_, sd):
-            sh = fam.shoulder(D, Hp, c, sd)
-            return reach(c, sh, np.array([up[0] + 0.05, up[1], sh[2] - 0.18]), 0.97)
-        arms = arm_ik(hold, (0, 0, 1), (0.3, -1, -0.5), curl=0.9, sides="L")
-        arms.update(arm_fk((0.3, 0.1, -1), elbow=95, bend=(0, 0.2, 1), thumb="fwd", curl=0.5, sides="R"))
+        gp = np.array([-0.655 if c.g == "m" else -0.56, up[1], 1.12 * c.S])      # an upright grip on the front upright
+        eq += [seg("tg", gp - Z * 0.11, gp + Z * 0.11, 0.0165, "rubber")] + \
+              [seg(f"tb{q}", gp + Z * z_, np.array([up[0], gp[1], gp[2] + z_]), 0.013, "frame") for q, z_ in enumerate((-0.10, 0.10))]
+        arms = arm_ik(lambda D, Hp, c_, sd: gp, (0, 0, 1), (0.3, -1, -0.5), curl=0.9, sides="L")
+        arms.update(fam.hand_on_hip(c, sides="R"))
         fr = one_leg_stand(c, t, L, row, leg, hold="none", arms=arms, pel=(2, L(-4, 0), 0), equip=eq)
         return fr
     anchor = np.array([-0.85, 0.05, 0.2])
@@ -637,6 +637,7 @@ def elliptical(c, t, L, row, prev):
         roller = np.array([sg * 0.18, 0.56, 0.16])
         eq += [seg(f"elr{sd}a", pin, ped - np.array([0, 0.12, 0.02]), 0.022, "frame"),
                seg(f"elr{sd}b", ped - np.array([0, 0.12, 0.02]), roller, 0.022, "frame"),
+               seg(f"elc{sd}", np.array([sg * 0.115, -0.72, 0.38]), pin - np.array([sg * 0.015, 0, 0]), 0.018, "darksteel"),
                E("pedal", ped, eid=f"elp{sd}", w=0.13, length=0.36),
                seg(f"elh{sd}", np.array([sg * 0.12, 0.74, 0.62]), f"grip{sd}", 0.02, "frame"),
                seg(f"elx{sd}", np.array([sg * 0.02, 0.74, 0.62]), np.array([sg * 0.145, 0.74, 0.62]), 0.030, "darksteel")]

@@ -892,7 +892,7 @@ def susp_rot(c, t, L, row):
 def lean_away_raise(c, t, L, row):
     """Standing beside a post, the left hand holding it and the body leaning away to the right; the right hand
     raises a dumbbell out to the side until the upper arm is level."""
-    post = np.array([-0.62 * c.S, 0.04, 0.0])
+    post = np.array([-0.62 if c.g == "m" else -0.515, 0.04, 0.0])
     lean = 14.0
 
     def hold_post(D, Hp, c_, sd):
@@ -1599,7 +1599,7 @@ def cable_kickback(c, t, L, row):
     """Facing the cable machine holding its frame with both hands, an ankle strap on the right ankle from the low
     pulley: hinged slightly forward, the right leg drives back and up."""
     u = L(0.0, 1.0)
-    tower_y = 0.72 * c.S
+    tower_y = 0.65 * c.S
     leg = dict(thigh=unit(np.array([0.05, -0.75 * u + 0.05, -1])), knee=8 + 6 * u, kbend=np.array([0, -1, 0]), fdir=np.array([0, 0.3, -1]))
     gy, gz = tower_y - 0.10, 1.13 * c.S                                   # two upright grips on the uprights of the column
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.16, gy, gz]), (0, 0, 1), (0.5, -0.4, -1), curl=0.9)

@@ -191,6 +191,7 @@ def in_fists(ctx, pose, row):
     tube = lambda e, sd: e["kind"] == "_seg" and e.get("mat") in ("rubber", "pad") and 0.008 < e["r"] < 0.03 and \
         np.linalg.norm(0.5 * (np.asarray(e["p0"]) + np.asarray(e["p1"])) - G[sd]) < 0.12      # noqa: E731
     held = {sd for sd in "LR" if any(tube(e, sd) for e in eq)}
+    hung = "suspension" in (row.get("equipment") or "").lower() or "trx" in (row.get("equipment") or "").lower()
     for i, e in enumerate(eq):
         if e["kind"] != "_seg" or e["id"].startswith(("mb", "jr", "nh", "ph", "cr")):
             continue
@@ -204,7 +205,12 @@ def in_fists(ctx, pose, row):
         u = unit(o - g)
         out = unit(u - 0.5 * t * float(u @ t))                            # where the triangle over the handle points: along the line, off the fist
         ln = float(np.linalg.norm(o - g))
-        if mat == "strap" and ln > 0.12:
+        if mat == "strap" and not hung and ln > 0.12:                      # a strap or a towel round the foot: it runs through the fist and its end hangs down
+            s = 1.0 if float(u @ t) >= 0 else -1.0
+            eq[i] = dict(e, **{k: g + t * s * 0.048})
+            add += [_seg(f"rg{sd}{i}", g + t * s * 0.048, g - t * s * 0.050, float(e["r"]), mat),
+                    _seg(f"rt{sd}{i}", g - t * s * 0.050, g - t * s * 0.062 + np.array([0, 0, -0.11]), float(e["r"]), mat)]
+        elif mat == "strap" and ln > 0.12:
             top = g + out * min(0.125, 0.6 * ln)
             add += [_seg(f"hg{sd}", g - t * 0.066, g + t * 0.066, 0.0165, "rubber")]
             add += [_seg(f"hw{sd}{j}", g + t * w, top, 0.0075, "strap") for j, w in enumerate((-0.060, 0.060))]

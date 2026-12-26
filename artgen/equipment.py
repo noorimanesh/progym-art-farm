@@ -229,14 +229,14 @@ def pvc(length=1.5, **_):
     return g
 
 
-def trapbar(**_):
+def trapbar(grip=0.29, **_):
     g = Geo()
     hexr = 0.42
     pts = [np.array([hexr * math.cos(math.radians(a)), hexr * 0.62 * math.sin(math.radians(a)), 0])
            for a in range(0, 361, 60)]
     g.tube(STEEL, pts, 0.016)
     for s in (-1, 1):
-        g.cyl(STEEL, (s * 0.29, -0.12, 0), (s * 0.29, 0.12, 0), 0.017, n=12)  # handles along Y
+        g.cyl(STEEL, (s * grip, -0.18, 0), (s * grip, 0.18, 0), 0.017, n=12)  # handles along Y, from edge to edge of the frame
         g.cyl(STEEL, (s * hexr, 0, 0), (s * 0.85, 0, 0), 0.025, n=14)
         g.cyl(RUBBER, (s * 0.5, 0, 0), (s * 0.56, 0, 0), PLATE_R, n=40)
     return g
@@ -629,7 +629,7 @@ def calf_block(**_):
     return g
 
 
-def hip_machine(**_):
+def hip_machine(grip_z=0.52, **_):
     """Seated abductor/adductor: user sits facing +Y on seat at origin."""
     g = Geo()
     g.box(PAD, (0, 0, 0.5), (0.45, 0.42, 0.08))
@@ -637,9 +637,9 @@ def hip_machine(**_):
     g.box(FRAME, (0, 0.1, 0.03), (0.9, 1.1, 0.06))
     g.cyl(FRAME, (0, 0, 0.46), (0, 0, 0.06), 0.045)
     for s in (-1, 1):                                               # the grips beside the seat
-        g.cyl(FRAME, (s * 0.20, -0.115, 0.485), (s * 0.27, -0.125, 0.52), 0.013)
-        g.cyl(FRAME, (s * 0.20, 0.035, 0.485), (s * 0.27, 0.030, 0.52), 0.013)
-        g.cyl(RUBBER, (s * 0.27, -0.13, 0.52), (s * 0.27, 0.035, 0.52), 0.016)
+        g.cyl(FRAME, (s * 0.20, -0.115, 0.485), (s * 0.27, -0.125, grip_z), 0.013)
+        g.cyl(FRAME, (s * 0.20, 0.035, 0.485), (s * 0.27, 0.030, grip_z), 0.013)
+        g.cyl(RUBBER, (s * 0.27, -0.13, grip_z), (s * 0.27, 0.035, grip_z), 0.016)
     return g
 
 

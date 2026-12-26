@@ -458,7 +458,7 @@ def hip_cars(c, t, L, row):
     return _hold_rail(c, fr)
 
 
-_BESIDE = {"bodyweight-calf-raise": ("calf_raise", "R", 1.06), "single-leg-standing-calf-raise": ("calf_raise", "R", 1.06), "standing-quad-stretch": ("quad_stretch_standing", "R", 1.06),
+_BESIDE = {"bodyweight-calf-raise": ("calf_raise", "R", 1.15), "single-leg-standing-calf-raise": ("calf_raise", "R", 1.15), "standing-quad-stretch": ("quad_stretch_standing", "R", 1.06),
            "standing-side-leg-raise": ("hip_abduction_standing", "R", 1.0), "band-standing-hip-abduction": ("hip_abduction_standing", "R", 1.0), "mini-band-standing-hip-extension": ("standing_kickback", "R", 1.0),
            "standing-hip-adduction": ("hip_adduction_standing", "R", 1.0), "band-standing-hip-adduction": ("hip_adduction_standing", "R", 1.0), "mini-band-standing-hip-flexion": ("standing_knee_raise", "R", 1.0)}
 
@@ -938,10 +938,12 @@ def hip_machine(c, t, L, row):
         d = np.array([s * math.sin(an), math.cos(an), -0.05])
         return dict(thigh=d, knee=88, kbend=np.array([0, 0, -1]), fdir=np.array([s * math.sin(an) * 0.8, 1.0, 0.15]))
 
+    gz = 0.53 if c.g == "m" else 0.615                                    # the grips where the hands reach them
+
     def handle(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, sd)
-        return fam.within(c, sh, np.array([SIDES[sd] * 0.27, -0.05, 0.52]) - sh, 0.95)
-    fr = fam.seated(c, seat_h=0.54, seat_y=0.0, legs={sd: lg(sd) for sd in "LR"}, arms=arm_ik(handle, (0, 1, 0), (1, -0.3, 0), curl=0.85), equip=[E("hip_machine", (0, 0, 0), eid="hm")], planted=(), pitch=-12,
+        return fam.within(c, sh, np.array([SIDES[sd] * 0.27, -0.05, gz]) - sh, 0.98)
+    fr = fam.seated(c, seat_h=0.54, seat_y=0.0, legs={sd: lg(sd) for sd in "LR"}, arms=arm_ik(handle, (0, 1, 0), (1, -0.3, 0), curl=0.85), equip=[E("hip_machine", (0, 0, 0), eid="hm", grip_z=gz)], planted=(), pitch=-12,
                     back=(np.array([0, -0.28, 0.85]), np.array([0, 1, 0.35])))
 
     def pads(spec, eq, ex):
@@ -953,6 +955,9 @@ def hip_machine(c, t, L, row):
             n = np.array([s * d[1], -s * d[0], 0.0]) * (-1.0 if add else 1.0)      # towards the pad: the inner side (adduction) or the outer side of the thigh
             p = c.J(D, Hp, f"upperleg01.{sd}") + d * 0.345 * c.S + n * (0.070 * c.S + 0.035)
             o.append(E("hip_pad", (p[0], p[1], p[2] + 0.01), R=rz(-s * math.degrees(an)), eid=f"pad{sd}", dyn=True))
+            q = np.array([p[0], p[1], 0.435])                              # the arm of the pad: it turns under the hip, runs under the seat and comes up to the pad
+            o += [seg(f"ha{sd}", np.array([s * 0.10, 0.0, 0.435]), q, 0.021, "frame"), seg(f"hb{sd}", q, np.array([p[0], p[1], p[2] - 0.04]), 0.021, "frame"),
+                  seg(f"hx{sd}", np.array([s * 0.10, 0.0, 0.40]), np.array([s * 0.10, 0.0, 0.47]), 0.032, "darksteel")]
         return o
     return _with_eq(fr, pads)
 

@@ -381,7 +381,8 @@ def lever_pulldown(c, t, L, row):
             return piv[sd] + unit(piv[sd] - np.asarray(p[f"grip{sd}"], float)) * 0.34
         eq.append(seg(f"tail{sd}", piv[sd], back, 0.022, "frame"))
         eq.append(lambda D, Hp, cx, ex, sd=sd, b=back: E("plate_held", b({f"grip{sd}": tgt(D, Hp, cx, sd)}, D, Hp, cx) + X * SIDES[sd] * 0.045, fam.rz(90), eid=f"plate{sd}", dyn=True, r=0.20, th=0.05))
-    eq += [seg("beam", piv["L"], piv["R"], 0.026, "frame"), seg("post", np.array([0, 1.02, 1.86]), np.array([0, 1.02, 0.05]), 0.035, "frame")]
+    eq += [seg("beam", piv["L"], piv["R"], 0.026, "frame"), seg("post", np.array([0, 1.02, 1.86]), np.array([0, 1.02, 0.02]), 0.035, "frame"), seg("pfoot", np.array([-0.32, 1.02, 0.03]), np.array([0.32, 1.02, 0.03]), 0.03, "frame"),
+           seg("prail", np.array([0, 0.50, 0.03]), np.array([0, 1.02, 0.03]), 0.03, "frame")]
     return fam.seated(c, seat_h=0.52, seat_y=0.0, pitch=L(-3, -10), arms=arms, legs=lg, equip=eq)
 
 
