@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "end@1.00",
+ "pose_hash": "d17c2e711731e486",
+ "view": [
+  85.0,
+  10.0
+ ],
+ "key": "balance-trainer-rear-glute-raise",
+ "name_en": "Balance Trainer Rear Glute Raise",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 251.3,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 78535,
+ "frames": 48,
+ "unique": 25
+}

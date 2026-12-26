@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "3771fad4bf3958d2",
+ "view": [
+  88.0,
+  12.0
+ ],
+ "key": "toe-touch-crunch",
+ "name_en": "Toe Touch Crunch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 258.2,
+ "pose_seconds": 7.6,
+ "quality": 27,
+ "bytes": 118297,
+ "frames": 48,
+ "unique": 25
+}
