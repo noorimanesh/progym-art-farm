@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:24mm"
+ ],
+ "grip_mm": 24.4,
+ "feet": {},
+ "support_mm": 0.3,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "13a9e8393dcbd856",
+ "view": [
+  70.0,
+  12.0
+ ],
+ "key": "seated-point-and-flex",
+ "name_en": "Seated Point And Flex",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 345.6,
+ "pose_seconds": 4.0,
+ "quality": 27,
+ "bytes": 114511,
+ "frames": 48,
+ "unique": 25
+}

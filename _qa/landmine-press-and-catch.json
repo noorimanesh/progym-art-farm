@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:78mm"
+ ],
+ "grip_mm": 78.0,
+ "feet": {
+  "L": {
+   "slide": 1.0103182026100663e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.0103182026100663e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": ".25@0.25",
+ "pose_hash": "63384ed770d9e29e",
+ "bar_moved_mm": 28.9,
+ "view": [
+  35.0,
+  9.0
+ ],
+ "key": "landmine-press-and-catch",
+ "name_en": "Landmine Press and Catch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 556.9,
+ "pose_seconds": 6.2,
+ "quality": 27,
+ "bytes": 162412,
+ "frames": 60,
+ "unique": 60
+}

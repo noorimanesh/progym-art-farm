@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 3.37661150723213e-13,
+   "gap_min": -0.8555811531841756,
+   "gap_max": -0.8555811531841756
+  },
+  "R": {
+   "slide": 3.37661150723213e-13,
+   "gap_min": -0.8555811531841756,
+   "gap_max": -0.8555811531841756
+  }
+ },
+ "support_mm": 0.5,
+ "floor_mm": 6.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.82,
+ "thumb": "end@1.00",
+ "pose_hash": "1f78c6edcf6776fe",
+ "view": [
+  80.0,
+  12.0
+ ],
+ "key": "incline-y-raise",
+ "name_en": "Incline Y-Raise",
+ "template": "chest_supported",
+ "gender": "m",
+ "seconds": 326.9,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 103998,
+ "frames": 48,
+ "unique": 25
+}
