@@ -1,0 +1,2 @@
+[f] snatch-pull-to-low-hang-snatch 20.8s  {"pop": [42, 0.835, "finger3-3.R", 193], "amp": 1.65, "rot": [8, 0.679, "wrist.L", 18], "lost": [], "ej": [43, 0.835, "barbell", "bar", 197]}
+done 1 in 21s

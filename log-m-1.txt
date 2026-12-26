@@ -1,0 +1,2 @@
+[m] snatch-pull-to-low-hang-snatch 20.4s  {"pop": [22, 0.854, "lowerarm01.L", 129], "amp": 1.849, "rot": [3, 0.679, "wrist.L", 15], "lost": [], "ej": 0}
+done 1 in 20s

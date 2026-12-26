@@ -1,0 +1,3 @@
+[f] clean-pull-to-hang-clean 21.2s  {"pop": [4, 0.772, "wrist.R", 123], "amp": 1.158, "rot": [10, 0.679, "wrist.R", 24], "lost": [], "ej": 0}
+[f] clean-deadlift 4.9s  {"pop": [0, 0.75, "foot.L", 0], "amp": 0.671, "rot": 0, "lost": [], "ej": 0}
+done 2 in 26s
