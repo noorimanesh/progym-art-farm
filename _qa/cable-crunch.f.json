@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "frame:0.53"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.53,
+ "thumb": "end@1.00",
+ "pose_hash": "e4b5a29f8d1955fe",
+ "view": [
+  90,
+  16
+ ],
+ "key": "cable-crunch",
+ "name_en": "Cable Crunch",
+ "template": "crunch",
+ "gender": "f",
+ "seconds": 260.5,
+ "pose_seconds": 3.1,
+ "quality": 27,
+ "bytes": 75280,
+ "frames": 48,
+ "unique": 25
+}

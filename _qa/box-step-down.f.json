@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.000001228055436,
+   "gap_max": 1.000001228055436
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 65.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "6c728dd8adbf4892",
+ "view": [
+  42.0,
+  8.0
+ ],
+ "key": "box-step-down",
+ "name_en": "Box Step Down",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 132.4,
+ "pose_seconds": 1.2,
+ "quality": 27,
+ "bytes": 89449,
+ "frames": 48,
+ "unique": 25
+}
