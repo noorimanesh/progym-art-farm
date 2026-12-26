@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 3.3306690738754696e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "fb60bd130b430c2c",
+ "view": [
+  -70.0,
+  8.0
+ ],
+ "key": "stability-ball-hip-thrust",
+ "name_en": "Stability Ball Hip Thrust",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 229.1,
+ "pose_seconds": 11.5,
+ "quality": 27,
+ "bytes": 104184,
+ "frames": 48,
+ "unique": 25
+}

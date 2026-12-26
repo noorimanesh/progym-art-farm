@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 7.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.02@0.02",
+ "pose_hash": "cfc184d4478b4366",
+ "view": [
+  112.0,
+  8.0
+ ],
+ "key": "skater-jump",
+ "name_en": "Skater Jump",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 226.0,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 117015,
+ "frames": 48,
+ "unique": 48
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "347211d1a1240651",
+ "view": [
+  215.0,
+  8.0
+ ],
+ "key": "handstand-push-up",
+ "name_en": "Handstand Push-up",
+ "template": "handstand",
+ "gender": "f",
+ "seconds": 193.5,
+ "pose_seconds": 2.2,
+ "quality": 27,
+ "bytes": 56303,
+ "frames": 48,
+ "unique": 25
+}

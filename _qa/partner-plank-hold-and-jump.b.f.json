@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "frame:0.36"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7853113301098347
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7853113301098347
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.36,
+ "thumb": "0.71@0.71",
+ "pose_hash": "e3c9dcd248e571f8",
+ "view": [
+  -40.0,
+  8.0
+ ],
+ "key": "partner-plank-hold-and-jump",
+ "name_en": "Partner Plank Hold And Jump",
+ "template": "x54f",
+ "gender": "f",
+ "seconds": 326.0,
+ "pose_seconds": 6.1,
+ "quality": 27,
+ "bytes": 110363,
+ "frames": 48,
+ "unique": 48
+}
