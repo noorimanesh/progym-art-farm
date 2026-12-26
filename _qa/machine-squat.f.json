@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.21742724274995373,
+   "gap_min": -10.759158849716204,
+   "gap_max": -10.400800824165362
+  },
+  "R": {
+   "slide": 0.21742724274995373,
+   "gap_min": -10.759158849716204,
+   "gap_max": -10.400800824165362
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 144.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "end@1.00",
+ "pose_hash": "d27f2ad0f97c0318",
+ "view": [
+  80.0,
+  10.0
+ ],
+ "key": "machine-squat",
+ "name_en": "Machine Squat",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 173.4,
+ "pose_seconds": 1.1,
+ "quality": 27,
+ "bytes": 124686,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "1c3c24dfe16b9bfa",
+ "view": [
+  20.0,
+  8.0
+ ],
+ "key": "side-plank-hip-dip",
+ "name_en": "Side Plank Hip Dip",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 173.0,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 143606,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 3.736708725176135e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 3.736708725176135e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.54,
+ "thumb": "end@1.00",
+ "pose_hash": "0969c3c53ba023fb",
+ "view": [
+  80.0,
+  6.0
+ ],
+ "key": "standing-band-neck-extension",
+ "name_en": "Standing Band Neck Extension",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 128.2,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 82786,
+ "frames": 48,
+ "unique": 25
+}

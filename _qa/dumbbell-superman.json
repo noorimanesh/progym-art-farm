@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "800e0706cbc4a88c",
+ "view": [
+  78.0,
+  24.0
+ ],
+ "key": "dumbbell-superman",
+ "name_en": "Dumbbell Superman",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 148.7,
+ "pose_seconds": 3.6,
+ "quality": 27,
+ "bytes": 109263,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 3.925231146709438e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 3.925231146709438e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "ce827dc83bdb21f0",
+ "view": [
+  10.0,
+  10.0
+ ],
+ "key": "dowel-shoulder-external-rotation",
+ "name_en": "Dowel Shoulder External Rotation",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 107.3,
+ "pose_seconds": 1.3,
+ "quality": 27,
+ "bytes": 57118,
+ "frames": 48,
+ "unique": 25
+}
