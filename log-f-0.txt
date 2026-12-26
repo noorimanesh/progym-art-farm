@@ -1,0 +1,3 @@
+[f] balance-trainer-stability-ball-knee-tuck 9.9s  {"pop": 0, "amp": 0.466, "rot": [1, 0.146, "upperarm01.L", 2], "lost": [], "ej": 0}
+[f] cable-wood-chop-low-to-high 5.5s  {"pop": [0, 0.25, "foot.R", 0], "amp": 0.683, "rot": 0, "lost": [], "ej": 0}
+done 2 in 15s

@@ -1,0 +1,4 @@
+[m] decline-overhead-weighted-sit-up 3.6s  {"pop": [1, 0.038, "lowerleg01.L", 1], "amp": 1.929, "rot": 0, "lost": [], "ej": 0}
+[m] suspension-scapular-push-up 6.6s  {"pop": [0, 0.435, "foot.L", 0], "amp": 0.088, "rot": 0, "lost": [], "ej": 0}
+[m] balance-trainer-braced-frog-kick 8.4s  {"pop": [12, 0.309, "lowerarm01.L", 19], "amp": 0.399, "rot": [6, 0.309, "upperarm01.L", 8], "lost": [], "ej": 0}
+done 3 in 19s
