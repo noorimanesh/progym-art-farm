@@ -137,13 +137,15 @@ def bench_dip(c, t, L, row):
     down = L(0, 1)
     edge = 0.46                                                           # the seat passes just in front of the bench
     front = edge - 0.055                                                  # the front edge of the pad (0.28 deep, across)
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.215 * c.S, front - 0.050, BENCH_H + 0.004]), (-1, 0.05, 0),
-                  (0.12, -1, 0.1), key="palm", curl=0.42, fing=(0.05, 1, -0.10))
+    # the heels of the hands on the edge, the fingers over it: the wrists stay bent far back, and the hands never turn aside for that
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.215 * c.S, front - 0.040, BENCH_H + 0.006]), (-1, 0.05, 0),
+                  (0.12, -1, 0.1), key="palm", curl=0.45, fing=(0.05, 1, -0.20))
+    arms = {sd: (lambda f: lambda D, Hp, c_: dict(f(D, Hp, c_), wrist_max=118.0))(f) for sd, f in arms.items()}
     legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.12, edge + 0.80 * c.S, 0.075]), fdir=np.array([0, 0.3, 1]),
                      fup=np.array([0, -1, 0.1]), pole=np.array([0, 0.3, 1])) for sd in "LR"}
     if "wall sit" in eqw(row):
         pass
-    fr = c.stand(legs, pz=BENCH_H - 0.05 - 0.25 * down, py=edge + 0.12, pel=(-6, 0, 0), arms=arms, balance=None,
+    fr = c.stand(legs, pz=BENCH_H - 0.05 - 0.25 * down, py=edge + 0.10, pel=(-6, 0, 0), arms=arms, balance=None,
                  reach=False, planted=(), equip=[E("bench", (0, front - 0.14, 0), R=fam.rz(90), eid="bench")])
     # straight arms at the top; level upper arms at the bottom
     fr.cons.append(("joint", "upperarm01.R", 2, BENCH_H + (c.Lh * 0.985 - 0.03) * (1 - down) + 0.31 * c.S * down))
@@ -789,14 +791,17 @@ def ninety_ninety(c, t, L, row):
 
 def figure_four(c, t, L, row):
     if "seated" in (row.get("name_en") or "").lower():
-        # on a chair: left ankle over the right knee, chest leans forward over the shin
-        legs = {"R": dict(ball=np.array([0.12 * c.S, 0.5 * c.S, SOLE]), yaw=8, heel=0, pole=np.array([0.2, 1, 0.6])),
-                "L": dict(thigh=unit(np.array([-0.55, 0.8, 0.12])), knee=105, kbend=np.array([1.0, 0.15, 0.0]),
-                          fdir=np.array([0.3, 0.3, 1.0]))}
-        arms = arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "lowerleg01.L") + Z * 0.06 if sd == "L"
-                      else c.J(D, Hp, "foot.L") + Z * 0.06, (0, 1, 0), (1, -0.3, -0.2), key="palm", curl=0.4,
-                      fing=(0, 0.3, -1))
-        return fam.seated(c, seat_h=0.46, seat_y=-0.1, pitch=L(5, 32), legs=legs, arms=arms, planted=("R",),
+        # on a chair: the right ankle lies on the left knee; one hand on the bent knee, the other one on the shin above the ankle;
+        # the chest leans forward over the shin with a straight back
+        legs = {"L": dict(ball=np.array([-0.12 * c.S, 0.5 * c.S, SOLE]), yaw=8, heel=0, pole=np.array([-0.2, 1, 0.6])),
+                "R": dict(thigh=unit(np.array([0.55, 0.8, 0.12])), knee=105, kbend=np.array([-1.0, 0.15, 0.0]),
+                          fdir=np.array([-0.3, 0.3, 1.0]))}
+
+        def palm(D, Hp, c_, sd):
+            kn, an = c.J(D, Hp, "lowerleg01.R"), c.J(D, Hp, "foot.R")
+            return kn + np.array([0.0, -0.03, 0.075]) if sd == "R" else an + 0.24 * (kn - an) + Z * 0.065
+        arms = arm_ik(palm, (-1, 0, 0), (0.8, -0.7, 0.1), key="palm", curl=0.3, fing=(0.12, 1, -0.25))
+        return fam.seated(c, seat_h=0.46, seat_y=-0.1, pitch=L(5, 32), legs=legs, arms=arms, planted=("L",),
                           equip=[E("bench", (0, -0.15, 0), eid="chair", length=0.45)])
     legs = {"L": dict(ball=np.array([-0.15, 0.55 * c.S, SOLE]), yaw=4, heel=0, pole=np.array([0, 0.2, 1])),
             "R": dict(thigh=np.array([0.6, 0.4, 0.75]), knee=110, kbend=np.array([-1, 0, -0.2]),

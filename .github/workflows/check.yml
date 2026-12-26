@@ -1,7 +1,7 @@
 name: Check the library
 
 # Solves every loop of the library without rendering it (artgen/check6.py): smoothness of every movement, and a compact record of
-# each loop, so that only clips in which something changed are rendered again.  Results: artifact check-<slice>.
+# each loop, so that only clips in which something changed are rendered again.  Results: branch chk/<run id>/slice-<n>.
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ on:
         default: ''
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
@@ -47,9 +47,17 @@ jobs:
           done
           wait
           grep -h -E '^\[|^done|Error|Traceback' log-*.txt | tail -n 400
-      - uses: actions/upload-artifact@v4
+      - name: Publish to chk/<run id>/slice-N
         if: always()
-        with:
-          name: check-${{ matrix.slice }}
-          path: chk
-          retention-days: 10
+        shell: bash
+        run: |
+          mkdir -p chk && cp log-*.txt chk/ 2>/dev/null || true
+          cd chk
+          git init -q
+          git config user.name "progym-farm"
+          git config user.email "build@progym.ir"
+          B="chk/${{ github.run_id }}/slice-${{ matrix.slice }}"
+          git checkout -q -b "$B"
+          git add -A
+          git commit -q -m "Check ${{ matrix.slice }} of $GITHUB_SHA" || exit 0
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"

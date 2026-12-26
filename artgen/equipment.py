@@ -782,12 +782,12 @@ def v_handle(**_):
     return g
 
 
-def d_handle(**_):
-    """Single stirrup handle.  Grip along local X, +Y toward the cable."""
+def d_handle(w=0.06, **_):
+    """Single stirrup handle.  Grip along local X (w: half its length, 0.092 for both hands), +Y toward the cable."""
     g = Geo()
-    g.cyl(RUBBER, (-0.06, 0, 0), (0.06, 0, 0), 0.016, n=14)
+    g.cyl(RUBBER, (-w, 0, 0), (w, 0, 0), 0.016, n=14)
     for s in (-1, 1):
-        g.cyl(STRAP, (s * 0.065, 0, 0), (0, 0.12, 0), 0.008, n=8)
+        g.cyl(STRAP, (s * (w + 0.005), 0, 0), (0, 0.12, 0), 0.008, n=8)
     g.torus(DARKSTEEL, (0, 0.135, 0), 0.016, 0.004, axis=(0, 0, 1), seg=16, sides=6)
     return g
 
@@ -875,18 +875,18 @@ def hack_sled(top=0.05, hx=0.22, hy=0.2, hz=0.1, **_):
     return g
 
 
-def row_station(pulley_h=0.42, seat_h=0.42, **_):
+def row_station(pulley_h=0.42, seat_h=0.42, plate_y=0.78, **_):
     """Seated cable row: long low seat (user faces +Y, seat centre at the
-    origin), foot plate at +Y and the pulley in front."""
+    origin), foot plate at +Y (plate_y: as far as the legs reach) and the pulley in front."""
     g = Geo()
     g.box(PAD, (0, -0.23, seat_h - 0.035), (0.32, 0.62, 0.07))                            # ends before the bent knees
     g.box(FRAME, (0, 0.25, 0.04), (0.14, 1.9, 0.08))
     g.cyl(FRAME, (0, -0.2, seat_h - 0.07), (0, -0.2, 0.06), 0.035)
     for y in (-0.62, 0.9):
         g.box(FRAME, (0, y, 0.03), (0.44, 0.08, 0.06))
-    fp = np.array([0, 0.78, 0.2])
+    fp = np.array([0, plate_y, 0.2])
     g.box(DARKSTEEL, fp, (0.48, 0.03, 0.28), rx(-25))
-    g.cyl(FRAME, fp + np.array([0, 0.05, -0.12]), (0, 0.85, 0.06), 0.03)
+    g.cyl(FRAME, fp + np.array([0, 0.05, -0.12]), (0, plate_y + 0.07, 0.06), 0.03)
     g.box(FRAME, (0, 1.22, 1.05), (0.12, 0.12, 2.1))
     g.box(DARKSTEEL, (0, 1.36, 0.6), (0.24, 0.12, 0.8))
     g.box(DARKSTEEL, (0, 1.12, pulley_h), (0.1, 0.1, 0.14))

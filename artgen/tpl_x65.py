@@ -452,6 +452,7 @@ def core_twist(c, t, L, row):
         dx = float(np.linalg.norm(np.cross(R0 @ Y, m - sh)))
         return m + R0 @ Y * math.sqrt(max(q * q - dx * dx, 0.02))
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ Z, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ np.array([SIDES[sd] * 0.8, -0.2, -1.0]), curl=0.9)
+    arms = fam.stacked(arms, an)
     fr = c.stand(legs, hk=0.955, pel=(4, 0, tw * 0.45), spine=(2, 0, tw * 0.55), neck=(0, 0, 0), arms=arms, balance=None)
     if band:
         return _with_eq(fr, [E("band_anchor", an * np.array([1, 1, 0]), eid="post", h=z), seg("band", an, "gripC", 0.009, "band")])
@@ -703,7 +704,7 @@ def supine_pallof(c, t, L, row):
         dx = float(np.linalg.norm((hi - sh)[:2]))
         hi[2] = sh[2] + math.sqrt((c.Lh * 0.98) ** 2 - dx * dx)
         return lo + (hi - lo) * k
-    arms = arm_ik(tgt, (0, -1, 0), (0.9, 0.55, -0.35), curl=0.9)
+    arms = fam.stacked(arm_ik(tgt, (0, -1, 0), (0.9, 0.55, -0.35), curl=0.9), an)
     from .tpl_floor import supine_knees
     fr = supine_knees(c, t, L, row, arms=arms)
 

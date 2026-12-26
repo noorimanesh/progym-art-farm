@@ -240,15 +240,30 @@ def in_fists(ctx, pose, row):
     if shut["L"] and shut["R"] and not has and 0.03 < np.linalg.norm(G["R"] - G["L"]) < 0.17:
         c = 0.5 * (G["L"] + G["R"])
         for i, e in enumerate(eq):
-            if e["kind"] != "_seg" or e.get("mat") != "darksteel" or e["r"] >= 0.01 or any(x["kind"] in ("cable_bar", "lat_bar") for x in eq):
+            loop = e["kind"] == "_seg" and e.get("mat") == "band" and abs(float(unit(G["R"] - G["L"]) @ T["R"])) > 0.8      # a band round both fists, one above the other
+            if not loop and (e["kind"] != "_seg" or e.get("mat") != "darksteel" or e["r"] >= 0.01 or any(x["kind"] in ("cable_bar", "lat_bar") for x in eq)):
                 continue
             for k, q in (("p0", "p1"), ("p1", "p0")):
-                if np.linalg.norm(np.asarray(e[k], float) - c) < 0.03:
-                    x = unit(G["R"] - G["L"])
-                    y = _orth(np.asarray(e[q], float) - c, x)
+                if np.linalg.norm(np.asarray(e[k], float) - c) < 0.06:
+                    x, u = unit(G["R"] - G["L"]), unit(np.asarray(e[q], float) - c)
+                    if abs(float(u @ x)) > 0.72:              # the cable comes from the side: the grip stands across it, in the fists that lie over each other
+                        x = unit(T["R"] + T["L"] * (1.0 if float(T["L"] @ T["R"]) >= 0 else -1.0))
+                    y = _orth(u, x)
+                    if loop:
+                        h, r = 0.5 * float(np.linalg.norm(G["R"] - G["L"])) + 0.047, float(e["r"])
+                        n = sum(a["id"].startswith("bC") for a in add)
+                        if not n:
+                            add += [_seg("bC", c - x * h, c + x * h, r, "band")]
+                        if any(a["id"] == "bCw0" for a in add):                      # the second strand of a doubled band
+                            eq[i] = dict(e, **{k: c - x * h})
+                        else:
+                            top = c + u * 0.17
+                            add += [_seg(f"bCw{j}", c + x * w_, top, r, "band") for j, w_ in enumerate((-h, h))]
+                            eq[i] = dict(e, **{k: top})
+                        continue
                     if np.linalg.norm(y) > 0.05:
                         y = unit(y)
-                        add += [dict(kind="d_handle", M=Mx(c, np.stack([x, y, np.cross(x, y)], axis=1)), id="gdC", shape={}, hand="C")]
+                        add += [dict(kind="d_handle", M=Mx(c, np.stack([x, y, np.cross(x, y)], axis=1)), id="gdC", shape=dict(w=round(0.5 * float(np.linalg.norm(G["R"] - G["L"])) + 0.049, 3)), hand="C")]
                         eq[i] = dict(e, **{k: c + y * 0.135})
     pose.equip = [e for i, e in enumerate(eq) if i not in drop] + add
     return pose

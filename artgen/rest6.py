@@ -9,6 +9,7 @@ from scipy.spatial import cKDTree
 
 from .clear6 import _back, _rot
 from .look6 import tri_normals
+from .rig import slerp_rot
 
 # key -> which hands.  Only hands that hold nothing and carry no weight.
 HANDS = {
@@ -20,9 +21,9 @@ HANDS = {
     "one-arm-lat-pulldown": "L", "single-arm-landmine-row": "L", "seated-spinal-twist": "L", "seated-back-extension": "LR", "standing-side-leg-raise": "LR",
     "bodyweight-lunge": "LR", "reverse-lunge": "LR", "pulse-lunge": "LR", "balance-trainer-alternating-lunge": "LR", "balance-trainer-hesitation-lunge": "LR", "balance-trainer-curtsy-lunge": "LR",
     "suspension-lunge": "LR", "suspension-pulse-lunge": "LR", "lunge-to-lateral-reach": "R", "cable-knee-drive": "L", "banded-leg-drive": "L", "mini-band-standing-hip-flexion": "L",
-    "mini-band-alternating-leg-raise": "LR", "bulgarian-split-jump": "R", "worlds-greatest-stretch": "R",
+    "mini-band-alternating-leg-raise": "LR", "bulgarian-split-jump": "R",
     "split-squat": "R", "suspension-split-squat": "R", 
-    "shin-box-hip-flexor": "R", "lunge-with-ankle-grab": "LR", "lateral-step-up-with-knee-drive": "R",
+    "shin-box-hip-flexor": "R", "lunge-with-ankle-grab": "L", "lateral-step-up-with-knee-drive": "R",
 }
 LIFT = 0.007            # the palm's distance from the cloth
 
@@ -34,6 +35,55 @@ def _u(v):
 def _ss(x, a, b):
     t = np.clip((x - a) / (b - a), 0, 1)
     return t * t * (3 - 2 * t)
+
+
+def _chain(seq, m):
+    """The pictures of a loop in the order in which they follow each other, each once; True when the last meets the first."""
+    nb = {i: [] for i in range(m)}
+    s = [int(i) for i in seq]
+    for a, b in zip(s, s[1:] + s[:1]):
+        if a != b and b not in nb[a]:
+            nb[a].append(b)
+            nb[b].append(a)
+    if any(len(v) > 2 for v in nb.values()):
+        return list(range(m)), False
+    ends = [i for i in nb if len(nb[i]) == 1]
+    at, out, seen = (ends[0] if ends else 0), [], set()
+    while at is not None:
+        out.append(at)
+        seen.add(at)
+        at = next((j for j in nb[at] if j not in seen), None)
+    out += [i for i in range(m) if i not in seen]
+    return out, not ends
+
+
+def _track(C, G, lam, cyc):
+    """One value of G per picture: as cheap as possible (C: pictures x values) without swinging from one side to the other
+    (lam: the price of one step of G between two pictures); a cycle ends where it began."""
+    m, n = C.shape
+    G = np.asarray(G, float)
+    step = lam * np.abs(G[:, None] - G[None])
+    best, way = np.inf, np.zeros(m, int)
+    for first in (range(n) if cyc and m > 2 else (None,)):
+        a = C[0].copy()
+        if first is not None:
+            a = np.where(np.arange(n) == first, a, np.inf)
+        back = np.zeros((m, n), int)
+        for i in range(1, m):
+            q = a[:, None] + step
+            back[i] = np.argmin(q, axis=0)
+            a = q[back[i], np.arange(n)] + C[i]
+        if first is not None:
+            a = a + step[:, first]
+        j = int(np.argmin(a))
+        if a[j] < best - 1e-12:
+            best = float(a[j])
+            w = np.zeros(m, int)
+            w[-1] = j
+            for i in range(m - 1, 0, -1):
+                w[i - 1] = back[i][w[i]]
+            way = w
+    return G[way]
 
 
 class Rest:
@@ -94,15 +144,39 @@ class Rest:
         D, Hp, old = p.D.copy(), p.Hp.copy(), p.D
         ic = rg.bi(f"clavicle.{sd}")
         Dl = {ic: D[ic]}
+        A = dict({"swing": 0.0}, **A)                    # the elbow goes where it is told to (loop() has looked for its place)
+        rg.__dict__.setdefault("_twist", {})[sd] = self.wound(p, sd)       # the forearm stays wound the way it was
         rg._solve_arm(sd, A, D, Hp, Dl, p.D[rg.bi("spine01")], {"ik_err": 0.0})
+        arm = set(Dl)
         if A.get("curl") is not None:
             rg._curl(sd, A["curl"], D, Dl, -0.25)
+        w = float(A.get("part", 1.0))                    # the fingers open or close as the hand comes to rest
         for i in sorted(self.chain[sd]):
             q = rg.P[i]
             Hp[i] = Hp[q] + D[q] @ (rg.H[i] - rg.H[q])
-            D[i] = Dl[i] if i in Dl else D[q] @ (old[q].T @ old[i])
+            was = old[q].T @ old[i]
+            if i in Dl and (i in arm or w > 0.999):
+                D[i] = Dl[i]
+            elif i in Dl:
+                D[i] = D[q] @ slerp_rot(D[q].T @ Dl[i] @ was.T, w) @ was
+            else:
+                D[i] = D[q] @ was
         p.D, p.Hp = D, Hp
         p.verts = rg.skin(D, Hp)
+
+    def wound(self, p, sd):
+        """How far the forearm of a solved pose is turned about itself (degrees, with its sign and past half a turn)."""
+        rg = self.rg
+        a, b = p.D[rg.bi(f"lowerarm01.{sd}")], p.D[rg.bi(f"lowerarm02.{sd}")]
+        f = _u(p.Hp[rg.bi(f"wrist.{sd}")] - p.Hp[rg.bi(f"lowerarm01.{sd}")])
+        M = b @ a.T
+        w = 0.5 * np.array([M[2, 1] - M[1, 2], M[0, 2] - M[2, 0], M[1, 0] - M[0, 1]])
+        return 2.0 * math.degrees(math.atan2(float(w @ f), (float(np.trace(M)) - 1) / 2))      # (the two halves lie 0.3 and 0.8 of the way)
+
+    def fresh(self):
+        """The arms forget what they did in the picture before."""
+        for k in ("_twist", "_laid", "_swing", "_phase_el"):
+            self.rg.__dict__.pop(k, None)
 
     def state(self, p, sd):
         """Where this arm is: palm, frame of the hand (fingers, thumb side, out of the palm), shoulder, elbow, wrist."""
@@ -187,7 +261,10 @@ class Rest:
             # the hand itself: tipped up or down about the palm until neither fingers nor heel go into the surface
             keep = [(p.D.copy(), p.Hp.copy(), p.verts) for p in poses]
             hand = getattr(self, "hand" + sd)
+            line, cyc = _chain(seq, m)
             tip = np.zeros(m)
+            TIP = (0, 8, 16, 26, 38, 52, -8, -16, -26)
+            C = np.tile(np.abs(np.array(TIP, float)) / 900.0, (m, 1))
             for i, p in enumerate(poses):
                 q, y, t, pole, k = goal[i]
                 if k < 0.02:
@@ -195,20 +272,19 @@ class Rest:
                 ax = np.cross(y, t)                      # out of the back of the hand or of the palm, by side
                 ax = _u(np.cross(ax, y))                 # across the hand
                 nn = _u(p.D[root] @ Nn[i])
-                best = (9.0, 0.0)
-                for dg in (0, 8, 16, 26, 38, 52, -8, -16, -26):
+                for j, dg in enumerate(TIP):
                     rot_ = _rot(ax, math.radians(dg) * (1.0 if np.cross(ax, y) @ nn > 0 else -1.0))
-                    self.rg.__dict__.pop("_twist", None)
+                    self.fresh()
                     p.D, p.Hp, p.verts = keep[i]
                     self.rearm(p, sd, dict(palm=q, thumb=rot_ @ t, fing=rot_ @ y, pole=pole, curl=0.12 if k > 0.6 else None))
                     s = self.signed(T[i], S[i][1], S[i][0], np.asarray(p.verts)[hand])
                     c = float(np.clip(-s - 0.004, 0, None).mean()) * 60 + float(np.clip(-s, 0, None).max()) * 4 + abs(dg) / 900.0
-                    if c < best[0] - 1e-6:
-                        best = (c, dg)
-                    if dg == 0 and c < 0.03:
+                    C[i, j] = c
+                    if dg == 0 and c < 0.03:             # lies well as it is: the others need no look
+                        C[i, 1:] = c + np.abs(np.array(TIP[1:], float)) / 300.0
                         break
-                tip[i] = best[1]
                 p.D, p.Hp, p.verts = keep[i]
+            tip[line] = _track(C[line], TIP, 1 / 500.0, cyc)
             a = tip[seq]
             a = sum(b * np.roll(a, k) for b, k in zip(ker / ker.sum(), range(-2 * h, 2 * h + 1)))
             tip = _back(a, seq, m)
@@ -219,35 +295,38 @@ class Rest:
                 rot_ = _rot(ax, math.radians(tip[i]) * (1.0 if np.cross(ax, y) @ nn > 0 else -1.0))
                 goal[i] = (q, rot_ @ y, rot_ @ t, pole, k)
             # the elbow: the least turn about the line shoulder - wrist that keeps the forearm out of the body
-            turn = np.zeros(m)
+            TURN = (0, 12, -12, 24, -24, 38, -38, 54, -54, 72, -72, 90, -90)
+            C = np.tile(np.abs(np.array(TURN, float)) / 400.0, (m, 1))
             low = getattr(self, "low" + sd)
             for i, p in enumerate(poses):
                 q, y, t, pole, k = goal[i]
                 if k < 0.02:
                     continue
                 ax = _u(q - info[i][2])
-                best = (9.0, 0.0)
-                for dg in (0, 12, -12, 24, -24, 38, -38, 54, -54, 72, -72, 90, -90):
-                    self.rg.__dict__.pop("_twist", None)
+                for j, dg in enumerate(TURN):
+                    self.fresh()
                     p.D, p.Hp, p.verts = keep[i]
                     self.rearm(p, sd, dict(palm=q, thumb=t, fing=y, pole=_rot(ax, math.radians(dg)) @ pole, curl=None))
                     s = self.signed(T[i], S[i][1], S[i][0], np.asarray(p.verts)[low])
                     c = float(np.clip(-s, 0, None).max()) * 10 + abs(dg) / 400.0
-                    if c < best[0] - 1e-6:
-                        best = (c, dg)
+                    C[i, j] = c
                     if dg == 0 and c < 0.05:
+                        C[i, 1:] = c + np.abs(np.array(TURN[1:], float)) / 150.0
                         break
-                turn[i] = best[1]
+                p.D, p.Hp, p.verts = keep[i]
+            turn = np.zeros(m)
+            turn[line] = _track(C[line], TURN, 1 / 250.0, cyc)
             a = turn[seq]
             a = sum(b * np.roll(a, k) for b, k in zip(ker / ker.sum(), range(-2 * h, 2 * h + 1)))
             turn = _back(a, seq, m)
-            self.rg.__dict__.pop("_twist", None)
-            for i, p in enumerate(poses):
+            self.fresh()
+            for i in (line + line if cyc else line):     # one after the other, as they are played: each arm remembers the one before
+                p = poses[i]
                 p.D, p.Hp, p.verts = keep[i]
                 q, y, t, pole, k = goal[i]
                 if k < 0.02:
                     continue
                 ax = _u(q - info[i][2])
-                self.rearm(p, sd, dict(palm=q, thumb=t, fing=y, pole=_rot(ax, math.radians(turn[i])) @ pole, curl=0.12 if k > 0.6 else None))
+                self.rearm(p, sd, dict(palm=q, thumb=t, fing=y, pole=_rot(ax, math.radians(turn[i])) @ pole, curl=0.12, part=float(k)))
                 big = max(big, float(np.linalg.norm(q - info[i][0])))
         return round(big * 1000, 1)

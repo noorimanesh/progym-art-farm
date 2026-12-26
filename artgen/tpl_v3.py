@@ -156,15 +156,17 @@ def cable_row(c, t, L, row):
                   curl=0.9, fing=lambda D, Hp, c_, sd: -Z * 0.2 + Y * 0.3 - X * SIDES[sd] * 0.1 if attach in ("v", "d")
                   else Y - Z * 0.30, sides=sides)
     if single:
-        arms.update(arm_ik(lambda D, Hp, c_, sd: 0.4 * c.J(D, Hp, "upperleg02.L") + 0.6 * c.J(D, Hp, "lowerleg01.L")
-                           + Z * 0.075,
-                           (0, 1, 0), (-1, -0.3, -0.3), key="palm", curl=0.3, sides="L"))
+        # the free hand lies on its thigh, not far from the knee, the elbow outside
+        arms.update(arm_ik(lambda D, Hp, c_, sd: 0.30 * c.J(D, Hp, "upperleg02.L") + 0.70 * c.J(D, Hp, "lowerleg01.L")
+                           + Z * 0.075, (-1, 0.1, 0), (0.7, -0.7, -0.1), key="palm", curl=0.2, fing=(-0.1, 1, -0.4), sides="L"))
     lg = {}
+    dm = c.r.dims["R"]
+    ay = -0.17 + math.sqrt((0.975 * (dm["T1"] + dm["T2"])) ** 2 - 0.305 ** 2)            # knees a little bent, the plate where these legs reach it
     for sd in "LR":
         s = SIDES[sd]
-        lg[sd] = dict(ankle=np.array([s * 0.13, 0.7, 0.24]), fdir=np.array([0, 0.42, 0.9]),
+        lg[sd] = dict(ankle=np.array([s * 0.13, ay, 0.24]), fdir=np.array([0, 0.42, 0.9]),
                       fup=np.array([0, -0.9, 0.42]), pole=np.array([s * 0.15, 0.3, 1.0]))
-    eq = [E("row_station", (0, 0, 0), eid="rs", pulley_h=pul[2], seat_h=seat_h)]
+    eq = [E("row_station", (0, 0, 0), eid="rs", pulley_h=pul[2], seat_h=seat_h, plate_y=round(ay + 0.104, 3))]
     eq += kit.cable_kit(pul, attach, sides="R" if single else "C", tower=False, length=gw + 0.17 if attach == "bar" else None)
     fr = fam.seated(c, seat_h=seat_h, seat_y=-0.15, pitch=L(14, -4), arms=arms, legs=lg, equip=eq, planted=(),
                     spine=(L(6, -4), 0, 0), neck=(L(-6, 2), 0, 0))

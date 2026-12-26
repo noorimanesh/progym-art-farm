@@ -305,8 +305,8 @@ def front_raise(c, t, L, row):
                           (1, 0, -0.5), key="palm", curl=0.3,
                           fing=(0, math.sin(math.radians(L(5, 95))), -math.cos(math.radians(L(5, 95)))))
         return c.stand(legs, pel=(3, 0, 0), arms=arms, equip=eq + peq, load=0.1)
-    th = "sup" if sup else ("up" if "hammer" in n else "pro")
-    arms = arm_fk((0.15, L(0.1, 1.0), L(-1, 0.05)), elbow=10, thumb=th, curl=0.85)
+    th = (1.0, 0.0, 0.0) if sup else ("up" if "hammer" in n else "pro")        # underhand: palms forward at the thighs, up at the top, the dumbbells lie across
+    arms = arm_fk((0.15, L(0.1, 1.0), L(-1, 0.05)), elbow=10, thumb=th, curl=0.85, bend=(0, L(1.0, -0.05), L(0.1, 1.0)) if sup else (0, 1, 0))
     if "y-raise" in n or "y raise" in n:      # arms rise in a Y: up and out, thumbs up
         arms = arm_fk((L(0.15, 0.55), L(0.1, 0.45), L(-1, 0.75)), elbow=8, thumb="up", curl=0.85)
         th = "up"
@@ -1080,6 +1080,8 @@ def woodchop(c, t, L, row):
     arms = arm_ik(tgt, (0, 0, 1), (1, -0.2, -0.6), curl=0.9)
     tw = L(35, -30) if not low_high else L(30, -30)
     pul = np.array([1.2, 0.35, (1.9 if not low_high else 0.2) * c.S])
+    if "cable" in n:
+        arms = fam.stacked(arms, pul)
     eq = [E("cable_tower", pul * [1, 1, 0] + np.array([0.12, 0, 0]), R=fam.rz(90), eid="tower", pulley_h=pul[2]),
           seg("cable", pul, "gripC", 0.006, "darksteel")]
     if "medicine" in n or "dumbbell" in n or "balance" in n:
@@ -1101,6 +1103,7 @@ def pallof_press(c, t, L, row):
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ Z, (1, -0.5, -0.4), curl=0.9)
     sup_ = "supine" in n
     pul = np.array([-1.3 if sup_ else 1.3, 0.1 if sup_ else 0.35, 0.55 if sup_ else (1.15 * c.S if not kneel else 0.8)])
+    arms = fam.stacked(arms, pul)
     eq = [E("cable_tower", pul * [1, 1, 0] + np.array([-0.12 if sup_ else 0.12, 0, 0]), R=fam.rz(-90 if sup_ else 90),
             eid="tower", pulley_h=pul[2]),
           seg("cable", pul, "gripC", 0.006, "darksteel" if "band" not in n else "band")]

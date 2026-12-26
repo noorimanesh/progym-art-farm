@@ -3,7 +3,7 @@ an end that the steps do not have, or straps, bars and hands in the wrong place.
 from .templates import E, H, seg, X, Y, Z, np, math, SIDES, REG
 from .equipment import rx
 from .poses import SOLE, frame3, SKIN_FLOOR
-from .rig import unit
+from .rig import unit, orth
 from . import fam
 from .fam import arm_fk, arm_ik, legs_fk, BENCH_H
 from .tpl_v3 import keyed_stand, _interp
@@ -385,7 +385,7 @@ def _stick(c, sag=0.0):
 def dowel_flexion(c, t, L, row):
     """On the back with bent knees, a stick at shoulder width on the thighs in straight arms: it rises in an arc over the head."""
     a = math.radians(L(34, 172))
-    arms = arm_fk((0.05, math.sin(a), -math.cos(a)), elbow=4, thumb="in", curl=0.9, world=False)
+    arms = arm_fk((0.05, math.sin(a), -math.cos(a)), elbow=4, thumb="in", curl=0.9, world=False, bend=(0, math.cos(a), math.sin(a)))
     return supine_knees(c, t, L, row, arms=arms, equip=[_stick(c)])
 
 
@@ -624,6 +624,7 @@ def lunge_pallof(c, t, L, row):
         return near * (1 - m) + far * m
     arms = arm_ik(tgt, (0, 0, 1), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.9, -0.3, -0.7]), curl=0.88)
     pul = np.array([-1.25 * c.S, 0.12, 1.02 * c.S])
+    arms = fam.stacked(arms, pul)
     return c.stand(legs, pz=c.pz * (0.985 - 0.40 * k), py=0.22 * c.S - 0.40 * c.S * k * 0.72, pel=(3 + 3 * k, 0, 0), arms=arms, balance=None, reach=False, planted=("R", "L") if k < 0.02 or k > 0.98 else ("R",),
                    equip=[E("cable_tower", pul * np.array([1, 1, 0]) - np.array([0.12, 0, 0]), R=fam.rz(-90), eid="tower", pulley_h=float(pul[2])), seg("cable", pul, "gripC", 0.006, "darksteel")])
 
@@ -669,24 +670,26 @@ def greatest(c, t, L, row):
     and that arm opens to the ceiling."""
     u = L(0.0, 1.0)
     k = _ez(0.12, 1.0, u)
-    legs = {"R": c.foot(0.21 * c.S, 0.42 * c.S, 10), "L": c.foot(-0.10 * c.S, -0.92 * c.S, 4, 66)}
-    legs["R"]["pole"] = np.array([0.30, 1.0, 0.35])
+    legs = {"R": c.foot(0.25 * c.S, 0.42 * c.S, 12), "L": c.foot(-0.13 * c.S, -0.92 * c.S, 4, 66)}
+    legs["R"]["pole"] = np.array([0.42, 1.0, 0.35])
 
     def left(D, Hp, c_, sd):
-        return fam.floor_palm(c, D, Hp, "L", -0.13 * c.S, 0.46 * c.S)
+        return fam.floor_palm(c, D, Hp, "L", -0.19 * c.S, 0.46 * c.S)
 
     def right(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, "R")
-        base = fam.floor_palm(c, D, Hp, "R", 0.055 * c.S, 0.46 * c.S)
+        base = fam.floor_palm(c, D, Hp, "R", 0.045 * c.S, 0.48 * c.S)
         d0, l0 = unit(base - sh), float(np.linalg.norm(base - sh))
         d1 = unit(np.array([0.28, -0.05, 1.0]))
         a = math.pi * k
         d = unit(d0 * (0.5 + 0.5 * math.cos(a)) + d1 * (0.5 - 0.5 * math.cos(a)) + np.array([0.75, 0.55, 0.0]) * math.sin(a))
         return sh + d * (l0 * (1 - k) + c.Lpf * 0.93 * k)
-    arms = arm_ik(left, (1, 0.2, 0), (0.3, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0), sides="L")
+    arms = arm_ik(left, (-1, 0.2, 0), (0.3, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0), sides="L")
     fg, th = unit(np.array([0.0, 1.0, 0.0]) * (1 - k) + np.array([0.25, 0.0, 1.0]) * k), unit(np.array([-1.0, 0.2, 0.0]) * (1 - k) + np.array([0.0, 1.0, 0.0]) * k)
     arms.update(arm_ik(right, tuple(th), (0.6, -1, 0.1), key="palm", curl=0.05 + 0.1 * k, fing=tuple(fg), sides="R"))
-    return c.stand(legs, pz=0.50 * c.S, py=-0.05 * c.S, px=-0.03 * c.S, pel=(64, 0, 14 * k), spine=(6, 0, 50 * k), neck=(-14, 0, 30 * k), arms=arms, balance=None, reach=False)
+    fr = c.stand(legs, pz=0.50 * c.S, py=-0.05 * c.S, px=-0.08 * c.S, pel=(68, 0, 14 * k), spine=(10, 0, 50 * k), neck=(-14, 0, 30 * k), arms=arms, balance=None, reach=False)
+    fr.cons.append(("reach_arms", -Z, ["L"] if k > 0.0 else ["L", "R"]))           # the hips sink until the hands are on the floor
+    return fr
 
 
 @x("plate-front-raise")
@@ -790,7 +793,13 @@ def knee_across(c, t, L, row):
         hip = Hp[R.bi("upperleg01.R")]
         th = unit(np.asarray(legs["R"]["thigh"], float))
         kn = hip + th * R.dims["R"]["T1"]
-        spec["arm"] = {"L": dict(palm=kn + np.array([0.02, -0.015, 0.075]) * c.S - X * 0.02, thumb=np.array([0, -1.0, 0.1]), fing=np.array([0.9, 0.25, -0.2]), pole=np.array([-1.0, 0.0, 0.2]), curl=0.35),
+        # the hand comes over the front of the thigh, just above the knee, the fingers hold its outer side
+        lat = orth(np.array([1.0, 0.0, 0.25 * k]), th)
+        front = orth(np.array([0.0, -1.0, 0.35]), th)
+        front = unit(front - lat * float(front @ lat))
+        n = -unit(0.45 * lat + front)
+        fg = orth(lat, n)
+        spec["arm"] = {"L": dict(palm=kn - th * 0.045 * c.S - n * 0.075 * c.S, thumb=np.cross(n, fg), fing=fg, pole=np.array([-1.0, -0.25, -0.1]), curl=0.45),
                        "R": arm_fk((1.0, 0.0, 0.0), elbow=6, thumb="up", bend=(0, 1, 0), sides="R")["R"](D, Hp, c)}
         return spec, eq, ex
     fr.build = build

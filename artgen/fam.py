@@ -78,6 +78,24 @@ def arm_ik(target_fn, thumb, pole, curl=0.85, key="grip", fing=None, sides="LR")
     return {sd: mk(sd) for sd in sides}
 
 
+def stacked(arms, pul, gap=0.043):
+    """Both hands on one handle whose cable (or band) comes from the point `pul`: the grip stands across the line, in both
+    fists, the left one above the right one."""
+    pul = np.asarray(pul, float)
+
+    def mk(sd):
+        def f(D, Hp, c):
+            A = {s: arms[s](D, Hp, c) for s in "LR"}
+            m = 0.5 * (np.asarray(A["L"]["grip"], float) + np.asarray(A["R"]["grip"], float))
+            t = unit(np.asarray(A["R"]["thumb"], float)) if not isinstance(A["R"]["thumb"], str) else np.array([0.0, 0.0, 1.0])
+            u = unit(pul - m)
+            a = t - u * float(t @ u)
+            a = unit(a) if np.linalg.norm(a) > 0.25 else t
+            return dict(A[sd], grip=m - a * SIDES[sd] * gap, thumb=a)
+        return f
+    return {sd: mk(sd) for sd in "LR"}
+
+
 def elbow_at(c, sh, hand, pole, sd="R"):
     """Where the elbow of an arm is (two bones, hand point at the wrist side of the fist)."""
     dm = c.r.dims[sd]

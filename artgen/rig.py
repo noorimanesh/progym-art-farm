@@ -344,7 +344,7 @@ class Rig:
                     else:
                         Fh = self.hand_axes(fing if fing is not None else fa_guess, thumb, sd)
                         if fing is not None:
-                            Fh = self._wrist(Fh, fa_guess, key, sd, A.get("wrist_to", 60.0))
+                            Fh = self._wrist(Fh, fa_guess, key, sd, A.get("wrist_to", 60.0), A.get("wrist_max", WRIST + 6))
                     Rh = Fh @ hr["F"].T
                     Wt = target - (Rh @ hr[key] if key != "wrist" else 0) - (Rh @ (hr["palm"] - hr["grip"]) * A["flat"] if "flat" in A else 0)     # flat: a fist that opens to a palm
                     E, Wc, err = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
@@ -390,7 +390,7 @@ class Rig:
         Dloc[self.bi(f"wrist.{sd}")] = Rh
         return a1
 
-    def _wrist(self, Fh, fa, key, sd, to=60.0):
+    def _wrist(self, Fh, fa, key, sd, to=60.0, most=WRIST + 6):
         """The hand as asked for, within the reach of the wrist.  A fist round a handle may turn about the handle: at most 60
         degrees away from the line of the forearm.  A flat palm may turn on its surface: until the wrist bends no more than it can."""
         y, t, n = Fh[:, 0], Fh[:, 1], Fh[:, 2]
@@ -407,7 +407,7 @@ class Rig:
             return self.hand_axes(rot(t, math.copysign(lim, a)) @ q, t, sd)
         if key == "palm":
             be = math.degrees(math.acos(max(-1.0, min(1.0, float(fa @ y)))))
-            if be <= WRIST + 6:
+            if be <= most:
                 return Fh
             q = fa - n * float(fa @ n)
             m = float(np.linalg.norm(q))
@@ -415,7 +415,7 @@ class Rig:
                 return Fh
             q = q / m
             a = math.degrees(math.atan2(float(np.dot(np.cross(y, q), n)), float(y @ q)))
-            c = math.cos(math.radians(WRIST + 6)) / m                      # the turn at which the bend is just allowed
+            c = math.cos(math.radians(most)) / m                      # the turn at which the bend is just allowed
             lim = math.degrees(math.acos(max(-1.0, min(1.0, c))))
             w = min(1.0, max(0.0, (m - 0.12) / 0.22))                      # (hardly any turn while the forearm stands upright on the hand, all of it when it leans)
             turn = max(0.0, abs(a) - lim) * w * w * (3 - 2 * w)

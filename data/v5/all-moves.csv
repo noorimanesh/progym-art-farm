@@ -745,7 +745,7 @@ foam-roll-glute-bridge,Foam Roll Glute Bridge,glute_bridge,"foam roller;mat ; su
 banded-glute-bridge-with-alternating-leg-raise,Banded Glute Bridge with Alternating Leg Raise,glute_bridge,mini band_knees;mat ; supine,{},alt,even,,,end,glutes;abductors,quads;abs,wrong_motion,high
 single-leg-glute-bridge-with-external-rotation,Single-Leg Glute Bridge with External Rotation,x54,mat ; supine,{},rep,con,,,end,glutes,hamstrings;abductors,wrong_position,high
 elevated-hip-bridge,Elevated Hip Bridge,glute_bridge,bench ; supine,"{""fit_equip"": [""bench""]}",rep,con,,,end,glutes;hamstrings,abs,ok,high
-seated-figure-four,Seated Figure Four,pigeon_pose,chair ; chair ; seated,{},hold,even,"90,8",,end,glutes,lower_back,wrong_position,high
+seated-figure-four,Seated Figure Four,pigeon_pose,chair ; chair ; seated,{},hold,even,"40,14",,end,glutes,lower_back,wrong_position,high
 standing-leg-side-circle,Standing Leg Side Circle,x54,"standing ; none, one hand on wall/chair","{""slow"": 1.2}",cycle,con,"30,8",,0.58,abductors,glutes;abs,wrong_motion,high
 standing-leg-side-hold,Standing Leg Side Hold,hip_abduction_standing,standing,{},hold,even,,,end,abductors,glutes;abs,ok,high
 side-leg-hip-circle,Side Leg Hip Circle,side_leg_raise,mat ; side_lying,{},rep,con,,,end,abductors,glutes,wrong_position,high

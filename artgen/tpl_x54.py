@@ -1394,7 +1394,9 @@ def lunge_ankle(c, t, L, row):
     flex = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(d, shin))))))
     legs = {"L": dict(ball=np.array([-c.hw * 0.45, fy + c.ball_y, SOLE]), yaw=4, heel=0, surf=0.0),
             "R": dict(thigh=d, knee=flex, kbend=shin, fdir=np.array([0, -0.3, 1]), fup=np.array([0, -1, 0.2]))}
-    armR = arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "foot.R") + np.array([0.05, 0.02, 0.02]), (0, 0, 1), (1, -0.3, -0.2), curl=0.9, sides="R")
+    # the hand takes the ankle from outside: the fingers go round behind it, the thumb round in front of it
+    armR = arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "foot.R") - shin * 0.045 * c.S + np.array([0.050 * c.S, -0.012, 0.0]), (0.0, 0.62, -0.78), (0.8, -0.2, 0.3), key="palm", curl=0.72,
+                  fing=(-0.10, -0.80, -0.60), sides="R")
     def on_thigh(k_, dx=0.0):        # the palm lies on the front thigh, k_ of the way from the knee to the hip
         def f(D, Hp, c_, sd):
             kn, hp = np.array([-c.hw * 0.45, fy - 0.02, 0.0]), c.J(D, Hp, "upperleg01.L")
@@ -1413,7 +1415,9 @@ def lunge_ankle(c, t, L, row):
     eq = [MAT(0.1)]
     if couch:
         eq.append(E("wall", (0, py - 0.36 - 0.12, 0), eid="wall"))
-        armR = arm_ik(on_thigh(0.42, 0.03), (-1, 0.2, 0), (0.6, -1, 0.1), key="palm", curl=0.12, fing=(-0.35, 1, -0.2), sides="R")
+        # both hands on the front knee: the left one a little higher on the thigh, the right one at the knee
+        armL = arm_ik(on_thigh(0.33, -0.028), (1, 0.2, 0), (-0.5, -1, 0.1), key="palm", curl=0.12, fing=(0.1, 1, -0.25), sides="L")
+        armR = arm_ik(on_thigh(0.06, 0.028), (-1, 0.1, 0), (0.7, -1, 0.1), key="palm", curl=0.14, fing=(-0.15, 1, -0.25), sides="R")
     fr = c.stand(legs, pz=pz, py=py, pel=(L(28, 2), 0, 0), spine=(L(10, -6), 0, 0), arms=dict(armR, **armL), balance=None, reach=True,
                  planted=("L",), equip=eq)
     return fr

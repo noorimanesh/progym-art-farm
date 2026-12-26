@@ -102,38 +102,39 @@ def motion_of(both, tl, bi, names):
     tr = np.einsum("ijkl,ijkl->ij", D, np.roll(D, -1, axis=0))
     x, i, j, s = steps(np.degrees(np.arccos(np.clip((tr - 1) / 2, -1, 1))), True)
     out["rot"] = [round(x), at(i), jr[j], round(s)] if i is not None else 0
-    sets = [set((e["kind"], str(e.get("id"))) for e in p.equip) for p in both]
+    base = lambda e: str(e.get("id")).split("~")[0]                    # a line laid over the body is cut in pieces a~0, a~1 ...
+    sets = [set((e["kind"], base(e)) for e in p.equip) for p in both]
     al = set().union(*sets)
-    out["lost"] = [[a, b, round(sum((a, b) not in q for q in sets) / len(sets), 2)] for a, b in sorted(al) if any((a, b) not in q for q in sets)][:6]
-    # the implements: points of the same mesh, a thing may take over the name of its twin (mirrored sides)
+    out["lost"] = [[a, b, round(sum((a, b) not in q for q in sets) / len(sets), 2)] for a, b in sorted(al) if any((a, b) not in q for q in sets)][:8]
+    # the implements: points of the same mesh, a line as a row of points along its pieces; a thing may take over the name of its
+    # twin (mirrored sides)
     EQ = []
     for i in seq:
-        m = {}
+        m, line = {}, {}
         for n, e in enumerate(both[i].equip):
             if e["kind"] == "_seg":
-                v, k = np.array([e["p0"], e["p1"]], float), "_seg:" + str(e.get("mat"))
+                line.setdefault(("_seg:" + str(e.get("mat")), base(e)), []).append((np.asarray(e["p0"], float), np.asarray(e["p1"], float)))
             else:
-                v, k = np.asarray(equip_mesh(e)[0], float), e["kind"]
-                v = v[::max(1, len(v) // 160)]
-            m[(k, str(e.get("id") or n))] = v
+                v = np.asarray(equip_mesh(e)[0], float)
+                m[(e["kind"], str(e.get("id") or n))] = v[::max(1, len(v) // 160)]
+        for k, q in line.items():
+            m[k] = np.concatenate([a + (b - a) * np.linspace(0, 1, max(2, int(np.linalg.norm(b - a) / 0.015) + 1))[:, None] for a, b in q])
         EQ.append(m)
 
-    def far(a, b, seg):
+    def far(a, b):
         if a.shape == b.shape:
             q = np.linalg.norm(a - b, axis=1).max()
             if q < 0.02:
                 return float(q)
-        if seg:
-            return min(float(np.linalg.norm(a - b, axis=1).max()), float(np.linalg.norm(a - b[::-1], axis=1).max()))
         return max(float(cKDTree(b).query(a)[0].max()), float(cKDTree(a).query(b)[0].max()))
     N, W = len(seq), []
     for i in range(N):
         A, B = EQ[i], EQ[(i + 1) % N]
         w = {}
         for k, v in A.items():
-            own = far(v, B[k], len(v) == 2) if k in B else 9.0
+            own = far(v, B[k]) if k in B else 9.0
             if own > 0.03:
-                own = min([own] + [far(v, u, len(v) == 2) for q, u in B.items() if q[0] == k[0] and len(u) == len(v)])
+                own = min([own] + [far(v, u) for q, u in B.items() if q[0] == k[0] and q != k])
             w[k] = own
         W.append(w)
     ej, ea = 0.0, 0

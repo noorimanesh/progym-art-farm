@@ -237,7 +237,7 @@ def tower_kit(pul, face, eid="t", frame=True):
 
 def one_handle(pul, eid="p"):
     """Both hands on one D handle, cable from the pulley to the handle."""
-    return [dict(H("d_handle", "C", "aim", eid=f"{eid}d"), aim=np.asarray(pul, float)),
+    return [dict(H("d_handle", "C", "aim", eid=f"{eid}d", w=0.092), aim=np.asarray(pul, float)),
             seg(f"{eid}cable", np.asarray(pul, float), ("toward", "gripC", 0.135), kit.CABLE_R, "darksteel")]
 
 
@@ -267,6 +267,7 @@ def pallof_press(c, t, L, row, prev):
         return a * (1 - tp) + b * tp + Rt @ X * SIDES[sd] * 0.03
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ Z, (1, -0.5, -0.4), curl=0.9)
     pul = np.array([0.95, 0.35, 1.15 * c.S])
+    arms = fam.stacked(arms, pul)
     eq = column(pul, (-1, 0, 0)) + one_handle(pul)
     legs = c.feet(w=c.hw * 1.5, toe=8)
     if walk:
@@ -460,6 +461,7 @@ def russian_twist(c, t, L, row, prev):
         return c.lmk(D, Hp, "goblet") + Rt @ Y * ext + Z * 0.015 + Rt @ X * SIDES[sd] * 0.03
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ Z, (1, -0.4, -0.6), curl=0.9)
     pul = np.array([-1.0, 0.25, 0.3])
+    arms = fam.stacked(arms, pul)
     eq = column(pul, (1, 0, 0), eid="r") + one_handle(pul, eid="r")
     from .tpl_floor import MAT
     fr = fam.floor_body(c, pitch=-48, yaw=tw * 0.25, legs=legs, arms=arms, spine=(10, 0, tw * 0.75), py=0.0,
@@ -530,7 +532,7 @@ def _cable_row_squat(c, t, L, row):
         far = m + unit(pul - m) * c.Lh * 0.95
         near = c.lmk(D, Hp, "chest") - Z * 0.16 + Y * 0.12
         return far * (1 - rw) + near * rw + X * SIDES[sd] * 0.03
-    arms = arm_ik(tgt, (0, 0, 1), (0.6, -1, -0.3), curl=0.9)
+    arms = fam.stacked(arm_ik(tgt, (0, 0, 1), (0.6, -1, -0.3), curl=0.9), pul)
     legs = c.feet(w=c.hw * 1.3 + 0.08, toe=18)
     eq = tower_kit(pul, (0, -1, 0), eid="q") + one_handle(pul, eid="q")
     return c.stand(legs, hk=0.985 - 0.4 * sq, pel=(3 + 24 * sq, 0, 0), spine=(4 * sq, 0, 0), neck=(-14 * sq, 0, 0),

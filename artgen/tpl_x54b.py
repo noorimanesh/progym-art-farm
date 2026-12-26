@@ -809,7 +809,7 @@ def partner_pallof(c, t, L, row):
         a = c.lmk(D, Hp, "chest") + Rt @ Y * 0.1
         b = fam.within(c, fam.sh_mid(D, Hp, c), Rt @ Y * c.Lh * 0.95 - Rt @ Z * 0.12, 0.9)
         return a * (1 - L(0, 1)) + b * L(0, 1) + Rt @ X * SIDES[sd] * 0.03
-    arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ Z, (1, -0.5, -0.4), curl=0.9)
+    arms = fam.stacked(arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ Z, (1, -0.5, -0.4), curl=0.9), np.array([1.55, 0.25, 1.15 * c.S]))
     legs = c.feet(w=c.hw * 1.5, toe=8)
     return c.stand(legs, hk=0.94, pel=(6, 0, 0), arms=arms)
 
@@ -822,12 +822,12 @@ def _p_pallof(c, t, L, row):
 
     def tgt(D, Hp, c_, sd):
         return c.lmk(D, Hp, "chest") + Y * 0.3 + X * SIDES[sd] * 0.03 - Z * 0.05
-    arms = arm_ik(tgt, (0, 0, 1), (1, -0.4, -0.6), curl=0.9)
+    arms = fam.stacked(arm_ik(tgt, (0, 0, 1), (1, -0.4, -0.6), curl=0.9), hm)
     legs = c.feet(w=c.hw * 1.4, toe=8)
     for sd in legs:
         legs[sd]["ball"] = np.asarray(legs[sd]["ball"]) + np.array([0, -0.1 if sd == "L" else 0.12, 0])
     fr = c.stand(legs, hk=0.93, pel=(-4, 0, 0), arms=arms,
-                 equip=[seg("band", ("gripR", (0, 0, 0)), hm, 0.008, "band")])
+                 equip=[seg("band", "gripC", hm, 0.008, "band")])
     return fr, yaw, off
 
 
