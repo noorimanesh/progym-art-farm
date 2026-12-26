@@ -1,0 +1,28 @@
+[m] elliptical-trainer 2.1s  {"pop": 0, "amp": 0.47, "rot": 0, "lost": [], "ej": 0}
+[m] stair-climber 15.9s  {"pop": [0, 0.042, "root", 0], "amp": 0.36, "rot": [0, 0.292, "upperarm01.R", 0], "lost": [], "ej": 0}
+[m] box-jump 3.3s  {"pop": [0, 0.458, "foot.L", 0], "amp": 1.432, "rot": [13, 0.208, "upperarm01.L", 83], "lost": [], "ej": 0}
+[m] farmers-walk 6.3s  {"pop": [0, 0.629, "head", 0], "amp": 0.416, "rot": 0, "lost": [], "ej": 0}
+[m] bayesian-cable-curl 4.2s  {"pop": [1, 0.565, "root", 1], "amp": 0.662, "rot": [0, 0.565, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] dumbbell-preacher-curl 5.4s  {"pop": 0, "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+[m] barbell-21s 14.7s  {"pop": [1, 0.919, "root", 1], "amp": 0.663, "rot": [0, 0.919, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] kettlebell-curl 4.7s  {"pop": [1, 0.435, "root", 1], "amp": 0.674, "rot": [0, 0.435, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] waiter-curl 7.8s  {"pop": [1, 0.996, "root", 1], "amp": 0.401, "rot": [0, 0.309, "upperarm01.L", 8], "lost": [], "ej": 0}
+[m] suspension-biceps-curl 3.6s  {"pop": [0, 0.804, "foot.L", 0], "amp": 0.501, "rot": 0, "lost": [], "ej": 0}
+[m] jm-press 5.3s  {"pop": [1, 0.962, "root", 1], "amp": 0.29, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] rope-triceps-pushdown 4.1s  {"pop": [1, 0.983, "root", 1], "amp": 0.533, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] cable-triceps-kickback 3.8s  {"pop": [1, 0.75, "lowerleg01.R", 1], "amp": 0.533, "rot": [0, 0.75, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] single-arm-overhead-dumbbell-extension 5.2s  {"pop": [1, 0.983, "root", 1], "amp": 0.683, "rot": [0, 0.435, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] band-triceps-pushdown 3.8s  {"pop": [1, 0.983, "root", 1], "amp": 0.537, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] suspension-triceps-extension 3.8s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.547, "rot": 0, "lost": [], "ej": 0}
+[m] pendlay-row 5.3s  {"pop": [1, 0.933, "root", 1], "amp": 0.335, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] seal-row 5.4s  {"pop": [1, 0.854, "root", 1], "amp": 0.266, "rot": 0, "lost": [], "ej": 0}
+[m] meadows-row 5.3s  {"pop": [0, 0.038, "lowerarm01.L", 2], "amp": 0.686, "rot": [0, 0.038, "wrist.R", 4], "lost": [], "ej": 0}
+[m] chest-supported-t-bar-row 2.7s  {"pop": [1, 0.996, "root", 1], "amp": 0.319, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] plate-loaded-lat-pulldown 2.4s  {"pop": 0, "amp": 0.613, "rot": 0, "lost": [], "ej": 0}
+[m] wide-grip-seated-cable-row 6.6s  {"pop": [0, 0.996, "toe1-1.L", 0], "amp": 0.448, "rot": 0, "lost": [], "ej": 0}
+[m] renegade-row 5.6s  {"pop": [0, 0.038, "wrist.L", 0], "amp": 0.442, "rot": 0, "lost": [], "ej": 0}
+[m] weighted-pull-up 4.7s  {"pop": [0, 0.146, "finger3-3.R", 0], "amp": 0.571, "rot": 0, "lost": [], "ej": 0}
+[m] muscle-up 4.7s  {"pop": [0, 0.117, "wrist.L", 51], "amp": 1.15, "rot": 0, "lost": [], "ej": 0}
+[m] snatch-grip-deadlift 3.7s  {"pop": 0, "amp": 0.782, "rot": [0, 0.5, "wrist.L", 0], "lost": [], "ej": 0}
+[m] deficit-deadlift 3.6s  {"pop": [0, 0.691, "foot.L", 0], "amp": 0.829, "rot": 0, "lost": [], "ej": 0}
+done 27 in 144s
