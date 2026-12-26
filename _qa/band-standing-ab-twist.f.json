@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1295700899707568e-13,
+   "gap_min": -0.25700476765632646,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 8.886119947416683e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "2fa6857b004e5b4d",
+ "view": [
+  20.0,
+  10.0
+ ],
+ "key": "band-standing-ab-twist",
+ "name_en": "Band Standing Ab Twist",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 193.3,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 98165,
+ "frames": 48,
+ "unique": 25
+}

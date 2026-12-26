@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:palmL:47mm"
+ ],
+ "grip_mm": 47.2,
+ "feet": {
+  "L": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "a1c67da9f681a6ee",
+ "view": [
+  90,
+  7
+ ],
+ "key": "dumbbell-glute-bridge",
+ "name_en": "Dumbbell Glute Bridge",
+ "template": "glute_bridge",
+ "gender": "f",
+ "seconds": 244.7,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 129630,
+ "frames": 48,
+ "unique": 25
+}

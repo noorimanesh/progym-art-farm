@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "0.0@0.00",
+ "pose_hash": "792a47c6400d9c62",
+ "view": [
+  8.0,
+  6.0
+ ],
+ "key": "balance-trainer-lateral-cross-over-jump",
+ "name_en": "Balance Trainer Lateral Cross Over Jump",
+ "template": "x54f",
+ "gender": "f",
+ "seconds": 252.6,
+ "pose_seconds": 2.2,
+ "quality": 27,
+ "bytes": 107064,
+ "frames": 48,
+ "unique": 48
+}

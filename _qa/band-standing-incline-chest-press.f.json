@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:34mm"
+ ],
+ "grip_mm": 34.0,
+ "feet": {
+  "L": {
+   "slide": 1.1188630228279524e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "start@0.00",
+ "pose_hash": "33e999e7665b71f8",
+ "view": [
+  62.0,
+  10.0
+ ],
+ "key": "band-standing-incline-chest-press",
+ "name_en": "Band Standing Incline Chest Press",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 202.1,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 93083,
+ "frames": 48,
+ "unique": 25
+}
