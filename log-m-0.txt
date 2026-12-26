@@ -1,0 +1,29 @@
+[m] kettlebell-gorilla-row 3.2s  {"pop": [0, 0.983, "lowerleg01.R", 1], "amp": 0.478, "rot": [0, 0.983, "upperleg01.R", 0], "lost": [], "ej": 0}
+[m] dumbbell-deadlift 4.9s  {"pop": [0, 0.897, "toe1-1.L", 0], "amp": 0.524, "rot": 0, "lost": [], "ej": 0}
+[m] suspension-row 4.4s  {"pop": [0, 0.962, "toe1-1.L", 0], "amp": 0.436, "rot": 0, "lost": [], "ej": 0}
+[m] cable-pull-over 3.0s  {"pop": [0, 0.75, "foot.L", 0], "amp": 1.075, "rot": 0, "lost": [], "ej": 0}
+[m] svend-press 2.2s  {"pop": [1, 0.565, "lowerleg01.L", 2], "amp": 0.327, "rot": [0, 0.565, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] dumbbell-squeeze-press 4.7s  {"pop": [1, 0.996, "root", 1], "amp": 0.497, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] archer-push-up 8.4s  {"pop": [0, 0.691, "foot.L", 0], "amp": 0.333, "rot": [0, 0.897, "lowerarm02.L", 8], "lost": [], "ej": 0}
+[m] deficit-push-up 5.0s  {"pop": [13, 0.996, "lowerarm01.L", 27], "amp": 0.552, "rot": [3, 0.996, "lowerarm02.L", 6], "lost": [], "ej": 0}
+[m] single-arm-cable-fly 3.6s  {"pop": [1, 0.196, "lowerleg01.L", 1], "amp": 1.024, "rot": [1, 0.962, "wrist.R", 3], "lost": [], "ej": 0}
+[m] decline-machine-chest-press 1.7s  {"pop": 0, "amp": 0.455, "rot": 0, "lost": [], "ej": 0}
+[m] barbell-floor-press 3.9s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.384, "rot": 0, "lost": [], "ej": 0}
+[m] kettlebell-floor-press 4.8s  {"pop": [0, 0.75, "root", 0], "amp": 0.444, "rot": [0, 0.75, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] suspension-chest-press 11.0s  {"pop": [0, 0.629, "foot.L", 0], "amp": 0.396, "rot": 0, "lost": [], "ej": 0}
+[m] air-bike 3.5s  {"pop": [1, 0.0, "root", 1], "amp": 0.34, "rot": 0, "lost": [], "ej": 0}
+[m] ski-ergometer 3.2s  {"pop": 0, "amp": 1.555, "rot": 0, "lost": [], "ej": 0}
+[m] running 2.8s  {"pop": [0, 0.479, "lowerleg01.R", 132], "amp": 1.113, "rot": [0, 0.5, "foot.R", 5], "lost": [], "ej": 0}
+[m] brisk-walking 2.3s  {"pop": [7, 0.729, "lowerleg01.L", 21], "amp": 0.694, "rot": [1, 0.729, "upperleg01.L", 3], "lost": [], "ej": 0}
+[m] swimming 1.8s  {"pop": 0, "amp": 0.242, "rot": 0, "lost": [], "ej": 0}
+[m] sprint-intervals 2.9s  {"pop": 0, "amp": 1.195, "rot": [4, 0.083, "foot.R", 28], "lost": [], "ej": 0}
+[m] lateral-shuffle 2.2s  {"pop": [0, 0.0, "foot.L", 0], "amp": 0.6, "rot": 0, "lost": [], "ej": 0}
+[m] plank-jack 64.0s  {"pop": 0, "amp": 0.415, "rot": [2, 0.435, "upperarm01.L", 2], "lost": [], "ej": 0}
+[m] dumbbell-thruster 6.4s  {"pop": 0, "amp": 1.252, "rot": 0, "lost": [], "ej": 0}
+[m] barbell-thruster 6.5s  {"pop": [3, 0.038, "lowerarm01.R", 25], "amp": 1.207, "rot": 0, "lost": [], "ej": 0}
+[m] wall-ball 5.0s  {"pop": [0, 0.435, "foot.L", 0], "amp": 1.368, "rot": 0, "lost": [], "ej": 0}
+[m] man-maker 14.4s  {"pop": [1, 0.104, "lowerleg01.L", 17], "amp": 1.999, "rot": [3, 0.776, "wrist.L", 13], "lost": [], "ej": 0}
+[m] devil-press 12.3s  {"pop": [1, 0.083, "lowerleg01.L", 23], "amp": 2.013, "rot": [1, 0.917, "lowerarm02.R", 10], "lost": [], "ej": 0}
+[m] dumbbell-snatch 2.6s  {"pop": [13, 0.565, "root", 56], "amp": 1.848, "rot": [10, 0.5, "lowerarm02.R", 32], "lost": [], "ej": 0}
+[m] kettlebell-clean 2.8s  {"pop": [22, 0.565, "lowerleg01.L", 42], "amp": 0.952, "rot": [4, 0.565, "upperleg01.L", 9], "lost": [], "ej": 0}
+done 28 in 194s
