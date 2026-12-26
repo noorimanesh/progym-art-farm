@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.29@0.29",
+ "pose_hash": "f309f4185b9c8422",
+ "view": [
+  50.0,
+  14.0
+ ],
+ "key": "dumbbell-fire-hydrant-circle",
+ "name_en": "Dumbbell Fire Hydrant Circle",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 463.9,
+ "pose_seconds": 14.7,
+ "quality": 27,
+ "bytes": 162116,
+ "frames": 62,
+ "unique": 62
+}

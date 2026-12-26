@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 5.051591013050332e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.051591013050332e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.49,
+ "thumb": "end@1.00",
+ "pose_hash": "8fb1613f8a956a8f",
+ "bar_moved_mm": 54.1,
+ "view": [
+  75.0,
+  8.0
+ ],
+ "key": "dumbbell-radial-deviation",
+ "name_en": "Dumbbell Radial Deviation",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 91.7,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 65185,
+ "frames": 48,
+ "unique": 25
+}
