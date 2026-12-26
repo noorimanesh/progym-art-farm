@@ -959,7 +959,7 @@ def lateral_walk(c, t, L, row):
 def leg_circle(c, t, L, row):
     """One hand on the wall, the outside leg straight and a little out to the side: it draws small circles (cycle)."""
     a = 2 * math.pi * t
-    th = np.array([0.40 + 0.11 * math.cos(a), 0.10 * math.sin(a) + 0.02, -1.0])
+    th = np.array([0.53 + 0.11 * math.cos(a), 0.11 * math.sin(a) + 0.02, -1.0])
     legs = _one_leg(c, dict(thigh=th, knee=3, kbend=np.array([0, -1, 0]), fdir=np.array([0.12, 1.0, -0.15])), side="L")
     return _wall_hand(c, legs, px=-0.05, roll=0.0)
 

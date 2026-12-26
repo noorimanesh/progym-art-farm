@@ -1,0 +1,55 @@
+name: Check the library
+
+# Solves every loop of the library without rendering it (artgen/check6.py): smoothness of every movement, and a compact record of
+# each loop, so that only clips in which something changed are rendered again.  Results: artifact check-<slice>.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'comma-separated keys (empty = whole library)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        slice: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: farm/requirements.txt
+      - name: Install Blender (bpy)
+        run: pip install -q -r farm/requirements.txt
+      - name: Solve and check
+        shell: bash
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -uo pipefail
+          TOTAL=$(($(wc -l < data/v5/all-moves.csv) - 1)); M=40
+          for K in 0 1; do
+            P=$(( ${{ matrix.slice }} * 2 + K )); S=$(( TOTAL * P / M )); E=$(( TOTAL * (P + 1) / M ))
+            for G in m f; do
+              python -m artgen.check6 --moves data/v5/all-moves.csv --gender $G --out chk --start $S --end $E --only "${{ github.event.inputs.only }}" > log-$G-$K.txt 2>&1 &
+            done
+          done
+          wait
+          grep -h -E '^\[|^done|Error|Traceback' log-*.txt | tail -n 400
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check-${{ matrix.slice }}
+          path: chk
+          retention-days: 10

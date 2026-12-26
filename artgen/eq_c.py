@@ -85,10 +85,11 @@ def preacher_pad(length=0.36, width=0.44, th=0.07, **_):
 def pulley_block(h=0.15, **_):
     """The pulley housing and wheel of a cable column (local frame as
     cable_tower: wheel at (0, 0.12, h)); used as the in-picture marker of a
-    column whose top may leave the frame."""
+    column whose top may leave the frame.  A little smaller than the column's own
+    block, so it stays inside it: two faces in one place turn black in the picture."""
     g = Geo()
-    g.box(DARKSTEEL, (0, 0.08, h), (0.1, 0.08, 0.14))
-    g.cyl(STEEL, (-0.025, 0.12, h), (0.025, 0.12, h), 0.045, n=20)
+    g.box(DARKSTEEL, (0, 0.08, h), (0.094, 0.074, 0.134))
+    g.cyl(STEEL, (-0.022, 0.12, h), (0.022, 0.12, h), 0.042, n=20)
     return g
 
 

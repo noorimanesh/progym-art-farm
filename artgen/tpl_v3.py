@@ -1060,7 +1060,7 @@ def burpee(c, t, L, row):
         a = math.radians(pitch)
         return dict(py=hy - tor * math.sin(a), pz=sh_z - tor * math.cos(a), pitch=pitch)
     squat = dict(fL=(-w, y0, 0), fR=(w, y0, 0), hw=1.0, ua=(0.1, 0.6, -0.8), el=10, neck=-25, hL=30, hR=30,
-                 **over_hands(76, c.straight(k=0.95)))
+                 **over_hands(76, c.straight(k=1.0) + (0.036 if c.g == "m" else 0.014)))      # straight arms: as high as their reach allows
     straight = lambda dn: key_of(c, fam.plank(c, down=dn, hand_y=hy, hand_w=c.sw * 1.2, feet_w=2 * w * 0.8, hands_on=True))
     plank = dict(hw=1.0, ua=(0.1, 0.3, -1), el=5, neck=-15, **straight(0.0))        # one straight line from the head to the heels
     bottom = dict(plank, **straight(0.95))

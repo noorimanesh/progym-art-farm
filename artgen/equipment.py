@@ -1246,10 +1246,71 @@ KINDS = {k: v for k, v in globals().items()
 _MATS = {}
 
 
+def _overlap(P, Q):
+    """Area that two convex polygons (2D, counter-clockwise) share."""
+    for i in range(len(Q)):
+        a, b = Q[i], Q[(i + 1) % len(Q)]
+        n = len(P)
+        if n < 3:
+            return 0.0
+        h = [(b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) for p in P]
+        N = []
+        for j in range(n):
+            k = (j + 1) % n
+            if h[j] >= 0:
+                N.append(P[j])
+            if (h[j] >= 0) != (h[k] >= 0):
+                N.append(P[j] + (P[k] - P[j]) * (h[j] / (h[j] - h[k])))
+        P = N
+    if len(P) < 3:
+        return 0.0
+    P = np.asarray(P)
+    return 0.5 * float(np.sum(P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1]))
+
+
+def apart(g, gap=0.0006):
+    """Two parts whose faces lie in one plane and look the same way (the corner of a frame, a plate set flush) shade each
+    other: the place turns black in the picture.  The larger face of such a pair goes back by half a millimetre."""
+    pol = []
+    for mat, (vs, fs, _) in g.parts.items():
+        start = np.cumsum([0] + [len(v) for v in vs])
+        vs[:] = [np.array(v, float) for v in vs]
+        for f in fs:
+            k = int(np.searchsorted(start, f[0], side="right")) - 1
+            pol.append((vs[k], np.asarray(f) - start[k], (mat[0], k)))
+    for _ in range(8):
+        P = [v[i] for v, i, _ in pol]
+        nw = np.array([0.5 * np.cross(q, np.roll(q, -1, axis=0)).sum(0) for q in P])
+        A = np.linalg.norm(nw, axis=1)
+        big = np.where(A > 5e-5)[0]
+        if len(big) < 2:
+            return g
+        N = nw[big] / A[big][:, None]
+        D = np.array([N[n] @ P[i].mean(0) for n, i in enumerate(big)])
+        I, J = np.where(np.triu((N @ N.T > 0.9999) & (np.abs(D[:, None] - D[None]) < 0.8 * gap), 1))
+        moved = set()
+        for a, b in zip(I, J):
+            i, j = big[a], big[b]
+            if pol[i][2] == pol[j][2] or i in moved or j in moved:
+                continue
+            w = N[a]
+            u = np.cross(w, [0, 0, 1.0] if abs(w[2]) < 0.9 else [1.0, 0, 0])
+            u /= np.linalg.norm(u)
+            F = np.stack([u, np.cross(w, u)], axis=1)
+            if _overlap(list(P[i] @ F), list(P[j] @ F)) < 5e-5:
+                continue
+            k = i if A[i] > A[j] * 1.001 else j
+            pol[k][0][pol[k][1]] -= gap * N[a if k == i else b]
+            moved.add(k)
+        if not moved:
+            break
+    return g
+
+
 def build(kind, name, **shape):
     import bpy
     from .scene import flat_material
-    g = KINDS[kind](**shape)
+    g = apart(KINDS[kind](**shape))
     root = bpy.data.objects.new(name, None)
     bpy.context.scene.collection.objects.link(root)
     for mat, (vs, fs, n) in g.parts.items():
