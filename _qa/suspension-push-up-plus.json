@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 3.3422138886441676e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 3.3422138886441676e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.58,
+ "thumb": "end@1.00",
+ "pose_hash": "28beae9e96c26162",
+ "view": [
+  80.0,
+  8.0
+ ],
+ "key": "suspension-push-up-plus",
+ "name_en": "Suspension Push-up Plus",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 190.3,
+ "pose_seconds": 6.1,
+ "quality": 27,
+ "bytes": 74976,
+ "frames": 48,
+ "unique": 25
+}
