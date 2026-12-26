@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:85mm"
+ ],
+ "grip_mm": 85.3,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": -0.09864360839128508,
+   "gap_max": 1.2639073953032491
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": ".59@0.58",
+ "pose_hash": "5a6a0b2d606121ae",
+ "view": [
+  35.0,
+  8.0
+ ],
+ "key": "dumbbell-punches",
+ "name_en": "Dumbbell Punches",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 312.7,
+ "pose_seconds": 7.9,
+ "quality": 27,
+ "bytes": 112507,
+ "frames": 48,
+ "unique": 48
+}
