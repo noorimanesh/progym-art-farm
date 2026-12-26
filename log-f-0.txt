@@ -1,0 +1,29 @@
+[f] balance-trainer-suspension-squat-jump 7.2s  {"pop": [0, 0.229, "foot.L", 0], "amp": 0.407, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-sumo-squat-jump 3.3s  {"pop": [0, 0.062, "foot.R", 0], "amp": 0.789, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-lateral-jump 4.4s  {"pop": 0, "amp": 1.689, "rot": [9, 0.968, "foot.L", 17], "lost": [], "ej": 0}
+[f] balance-trainer-lateral-cross-over-jump 3.5s  {"pop": 0, "amp": 0.571, "rot": [0, 0.208, "upperleg01.L", 5], "lost": [], "ej": 0}
+[f] balance-trainer-front-back-cross-jump 4.4s  {"pop": 0, "amp": 1.972, "rot": [9, 0.968, "foot.L", 17], "lost": [], "ej": 0}
+[f] balance-trainer-toe-tap 3.5s  {"pop": [30, 0.854, "finger3-3.R", 128], "amp": 0.488, "rot": [43, 0.667, "wrist.R", 172], "lost": [], "ej": 0}
+[f] balance-trainer-lateral-floor-toe-tap 2.9s  {"pop": [0, 0.5, "foot.R", 0], "amp": 0.402, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-alternating-lunge 4.6s  {"pop": [7, 0.5, "toe1-1.L", 40], "amp": 0.884, "rot": [2, 0.629, "upperleg01.L", 15], "lost": [], "ej": 0}
+[f] balance-trainer-alternating-lunge-jump 3.5s  {"pop": [11, 0.333, "finger3-3.L", 94], "amp": 0.848, "rot": [43, 0.833, "wrist.R", 172], "lost": [], "ej": 0}
+[f] balance-trainer-curtsy-lunge 6.7s  {"pop": [0, 0.103, "foot.R", 0], "amp": 0.329, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-hesitation-lunge 10.1s  {"pop": [30, 0.833, "toe1-1.L", 36], "amp": 0.884, "rot": [1, 0.812, "upperleg01.L", 14], "lost": [], "ej": 0}
+[f] balance-trainer-rear-lunge-kick 3.5s  {"pop": [5, 0.833, "lowerleg01.L", 10], "amp": 0.899, "rot": [10, 0.604, "foot.L", 22], "lost": [], "ej": 0}
+[f] balance-trainer-single-leg-suspension-lunge 20.1s  {"pop": [0, 0.5, "foot.R", 0], "amp": 0.438, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-suspension-front-to-back-lunge 5.4s  {"pop": 0, "amp": 0.905, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-burpee 13.3s  {"pop": [13, 0.493, "lowerarm01.L", 51], "amp": 1.687, "rot": [14, 0.09, "wrist.L", 108], "lost": [], "ej": 0}
+[f] balance-trainer-burpee-with-push-up 14.4s  {"pop": [21, 0.701, "lowerarm01.L", 55], "amp": 1.683, "rot": [134, 0.09, "wrist.L", 180], "lost": [], "ej": 0}
+[f] balance-trainer-single-leg-kneeling-good-morning 12.7s  {"pop": [0, 0.5, "toe1-1.L", 0], "amp": 0.547, "rot": 0, "lost": [], "ej": 0}
+[f] partner-hook-squat 5.5s  {"pop": [0, 0.854, "foot.L", 0], "amp": 0.455, "rot": [0, 0.854, "upperarm01.L", 0], "lost": [], "ej": 0}
+[f] partner-squat-and-throw 17.3s  {"pop": [1, 0.451, "root", 1], "amp": 0.604, "rot": [0, 0.451, "upperleg01.L", 0], "lost": [["medball", "mb", 0.5], ["medball", "p_mb", 0.5]], "ej": 0}
+[f] partner-band-jump 3.4s  {"pop": [0, 0.435, "foot.L", 0], "amp": 1.363, "rot": 0, "lost": [], "ej": 0}
+[f] partner-band-sprint 10.6s  {"pop": 0, "amp": 1.306, "rot": 0, "lost": [], "ej": 0}
+[f] partner-back-to-back-wall-sit 4.1s  {"pop": 0, "amp": 0.2, "rot": 0, "lost": [], "ej": 0}
+[f] partner-wall-sit-and-triceps-dip 10.4s  {"pop": [1, 0.962, "lowerleg01.L", 1], "amp": 0.012, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] partner-plank-hold-and-jump 6.0s  {"pop": 0, "amp": 0.007, "rot": 0, "lost": [], "ej": 0}
+[f] pause-bench-press 13.7s  {"pop": 0, "amp": 0.387, "rot": 0, "lost": [], "ej": 0}
+[f] pause-barbell-incline-bench-press 13.6s  {"pop": 0, "amp": 0.387, "rot": 0, "lost": [], "ej": 0}
+[f] pause-barbell-decline-bench-press 14.0s  {"pop": 0, "amp": 0.387, "rot": 0, "lost": [], "ej": 0}
+[f] reverse-grip-bench-press 10.6s  {"pop": 0, "amp": 0.402, "rot": 0, "lost": [], "ej": 0}
+done 28 in 233s
