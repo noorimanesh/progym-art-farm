@@ -1,0 +1,38 @@
+{
+ "issues": [
+  "grip:gripL:111mm"
+ ],
+ "grip_mm": 111.1,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.6,
+ "pops": [
+  "wrist.L@0.67:207mm",
+  "wrist.R@0.67:207mm"
+ ],
+ "twists": [
+  "wrist.L@0.63:68deg",
+  "wrist.L@0.72:166deg",
+  "wrist.R@0.63:68deg",
+  "wrist.R@0.72:166deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "0.74@0.72",
+ "pose_hash": "28b28fdc7a88cd91",
+ "bar_moved_mm": 114.7,
+ "view": [
+  62,
+  8
+ ],
+ "key": "split-clean",
+ "name_en": "Split Clean",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 223.0,
+ "pose_seconds": 5.7,
+ "quality": 27,
+ "bytes": 143778,
+ "frames": 62,
+ "unique": 32
+}

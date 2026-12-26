@@ -1,0 +1,43 @@
+{
+ "issues": [
+  "twist:wrist.R@0.37:172deg,lowerarm01.R@0.37:61deg"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": -2.5023396760225296,
+   "gap_max": -2.5023396760225296
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": -2.5023396760225296,
+   "gap_max": -2.5023396760225296
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [
+  "wrist.R@0.37:172deg",
+  "lowerarm01.R@0.37:61deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "5fefd28d4018ee23",
+ "view": [
+  15.0,
+  8.0
+ ],
+ "key": "plank-shoulder-tap",
+ "name_en": "Plank Shoulder Tap",
+ "template": "plank",
+ "gender": "m",
+ "seconds": 280.1,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 127273,
+ "frames": 48,
+ "unique": 25
+}
