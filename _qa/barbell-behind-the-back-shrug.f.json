@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.5018537765542005e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.5018537765542005e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "3e16e211b140095b",
+ "bar_moved_mm": 62.3,
+ "view": [
+  50.0,
+  8.0
+ ],
+ "key": "barbell-behind-the-back-shrug",
+ "name_en": "Barbell Behind The Back Shrug",
+ "template": "shrug",
+ "gender": "f",
+ "seconds": 128.2,
+ "pose_seconds": 2.1,
+ "quality": 27,
+ "bytes": 64757,
+ "frames": 48,
+ "unique": 25
+}
