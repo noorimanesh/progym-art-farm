@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": 224.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "0.0@0.00",
+ "pose_hash": "8cc086c9104c9eff",
+ "view": [
+  80.0,
+  8.0
+ ],
+ "key": "air-bike",
+ "name_en": "Air Bike",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 265.9,
+ "pose_seconds": 4.2,
+ "quality": 27,
+ "bytes": 101675,
+ "frames": 48,
+ "unique": 48
+}
