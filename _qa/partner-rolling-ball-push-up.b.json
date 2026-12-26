@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "frame:0.38"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.15421004027921825,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.4731175675988197
+  },
+  "R": {
+   "slide": 0.15421004027921825,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.4731175675988197
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.38,
+ "thumb": "0.17@0.17",
+ "pose_hash": "09e8296b67fb25c9",
+ "view": [
+  -35.0,
+  8.0
+ ],
+ "key": "partner-rolling-ball-push-up",
+ "name_en": "Partner Rolling Ball Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 387.7,
+ "pose_seconds": 17.9,
+ "quality": 27,
+ "bytes": 98916,
+ "frames": 48,
+ "unique": 48
+}

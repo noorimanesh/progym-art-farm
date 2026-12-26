@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.3669186276149087,
+   "gap_min": -2.8734834194183434,
+   "gap_max": -2.792033672332772
+  },
+  "R": {
+   "slide": 0.3669186276149087,
+   "gap_min": -2.8734834194183434,
+   "gap_max": -2.792033672332772
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "e58c8614c7535bd9",
+ "view": [
+  -50.0,
+  8.0
+ ],
+ "key": "decline-push-up",
+ "name_en": "Decline Push-up",
+ "template": "push_up",
+ "gender": "f",
+ "seconds": 254.5,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 154984,
+ "frames": 48,
+ "unique": 25
+}

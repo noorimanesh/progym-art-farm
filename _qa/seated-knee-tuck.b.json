@@ -1,0 +1,33 @@
+{
+ "issues": [
+  "grip:palmR:120mm",
+  "pop:lowerarm01.L@0.02:20mm,lowerarm01.R@0.02:20mm"
+ ],
+ "grip_mm": 120.1,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [
+  "lowerarm01.L@0.02:20mm",
+  "lowerarm01.R@0.02:20mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "e7f7a99a5035cdab",
+ "view": [
+  2.0,
+  22.0
+ ],
+ "key": "seated-knee-tuck",
+ "name_en": "Seated Knee Tuck",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 170.5,
+ "pose_seconds": 9.4,
+ "quality": 27,
+ "bytes": 115824,
+ "frames": 48,
+ "unique": 25
+}
