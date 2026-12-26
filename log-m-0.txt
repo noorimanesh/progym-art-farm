@@ -1,0 +1,29 @@
+[m] belt-squat 6.2s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.413, "rot": 0, "lost": [], "ej": 0}
+[m] safety-bar-squat 5.0s  {"pop": [0, 0.691, "foot.L", 0], "amp": 0.533, "rot": 0, "lost": [], "ej": 0}
+[m] heel-elevated-goblet-squat 5.0s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.642, "rot": 0, "lost": [], "ej": 0}
+[m] zercher-squat 4.4s  {"pop": 0, "amp": 0.654, "rot": 0, "lost": [], "ej": 0}
+[m] overhead-squat 8.0s  {"pop": 0, "amp": 0.466, "rot": [1, 0.371, "wrist.L", 3], "lost": [], "ej": 0}
+[m] pause-squat 62.7s  {"pop": [1, 0.457, "lowerleg01.L", 1], "amp": 0.598, "rot": [0, 0.457, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] reverse-nordic 3.8s  {"pop": 0, "amp": 0.894, "rot": 0, "lost": [], "ej": 0}
+[m] spanish-squat 7.4s  {"pop": [0, 0.196, "foot.L", 0], "amp": 0.652, "rot": 0, "lost": [], "ej": [9, 0.691, "_seg:band", "bandB", 26]}
+[m] single-leg-leg-press 5.3s  {"pop": [2, 0.962, "root", 2], "amp": 0.234, "rot": [0, 0.962, "wrist.L", 0], "lost": [], "ej": 0}
+[m] smith-machine-split-squat 22.3s  {"pop": [0, 0.103, "toe1-1.R", 0], "amp": 0.284, "rot": 0, "lost": [], "ej": 0}
+[m] cossack-squat 3.1s  {"pop": 0, "amp": 0.786, "rot": 0, "lost": [], "ej": 0}
+[m] bodyweight-lunge 10.2s  {"pop": 0, "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+[m] broad-jump 8.9s  {"pop": [0, 0.521, "foot.L", 0], "amp": 2.183, "rot": 0, "lost": [], "ej": 0}
+[m] tuck-jump 5.4s  {"pop": 0, "amp": 1.517, "rot": [5, 0.333, "upperleg01.L", 10], "lost": [], "ej": 0}
+[m] copenhagen-plank 12.4s  {"pop": [5, 0.146, "foot.R", 7], "amp": 0.124, "rot": [0, 0.146, "upperleg01.R", 1], "lost": [], "ej": 0}
+[m] suspension-pistol-squat 6.2s  {"pop": [0, 0.067, "foot.R", 0], "amp": 0.737, "rot": 0, "lost": [], "ej": 0}
+[m] smith-machine-reverse-lunge 17.2s  {"pop": [0, 0.038, "toe1-1.R", 0], "amp": 0.7, "rot": 0, "lost": [], "ej": 0}
+[m] band-leg-curl 7.6s  {"pop": 0, "amp": 0.746, "rot": [0, 0.691, "upperleg01.R", 0], "lost": [], "ej": 0}
+[m] single-leg-romanian-deadlift 7.4s  {"pop": [0, 0.017, "foot.R", 0], "amp": 1.009, "rot": 0, "lost": [], "ej": 0}
+[m] kettlebell-deadlift 5.2s  {"pop": [0, 0.103, "foot.L", 0], "amp": 0.743, "rot": 0, "lost": [], "ej": 0}
+[m] suspension-hamstring-curl 11.8s  {"pop": 0, "amp": 0.43, "rot": 0, "lost": [], "ej": [1, 0.146, "_seg:strap", "cr00_13", 36]}
+[m] dumbbell-hip-thrust 5.6s  {"pop": [5, 0.103, "head", 17], "amp": 0.237, "rot": [0, 0.103, "upperarm01.L", 1], "lost": [], "ej": 0}
+[m] machine-hip-thrust 6.3s  {"pop": [8, 0.038, "lowerarm01.L", 11], "amp": 0.232, "rot": [0, 0.038, "lowerarm02.L", 1], "lost": [], "ej": 0}
+[m] b-stance-hip-thrust 8.5s  {"pop": [7, 0.038, "lowerarm01.L", 11], "amp": 0.233, "rot": [0, 0.038, "lowerarm02.L", 1], "lost": [], "ej": 0}
+[m] smith-machine-hip-thrust 9.7s  {"pop": [9, 0.038, "lowerarm01.L", 11], "amp": 0.234, "rot": [0, 0.038, "upperarm01.L", 1], "lost": [], "ej": 0}
+[m] kettlebell-sumo-deadlift 4.8s  {"pop": 0, "amp": 0.641, "rot": [0, 0.038, "wrist.L", 2], "lost": [], "ej": 0}
+[m] 45-degree-glute-hyperextension 12.5s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.793, "rot": 0, "lost": [], "ej": 0}
+[m] deficit-reverse-lunge 7.0s  {"pop": [0, 0.25, "foot.R", 0], "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+done 28 in 280s
