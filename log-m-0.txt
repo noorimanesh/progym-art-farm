@@ -1,0 +1,61 @@
+[m] childs-pose 2.3s  {"pop": 0, "amp": 0.66, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> childs-pose {"arm": {}, "line": [], "bar": [], "solid": []}
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[m] kneeling-hip-flexor-stretch 9.8s  {"pop": [0, 0.804, "lowerleg01.R", 0], "amp": 0.117, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> kneeling-hip-flexor-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lying-hamstring-stretch 7.1s  {"pop": 0, "amp": 0.434, "rot": [1, 0.75, "upperarm01.R", 3], "lost": [], "ej": 0, "far": {}}
+<m> lying-hamstring-stretch {"arm": {}, "line": [[60, 22, 0.43, "strap"]], "bar": [], "solid": []}
+[m] worlds-greatest-stretch 3.9s  {"pop": [0, 0.565, "toe1-1.R", 0], "amp": 1.537, "rot": 0, "lost": [], "ej": 0, "far": {"handR": [13, 0.371]}}
+<m> worlds-greatest-stretch {"arm": {"R": [0.002, 2, 0.31, "lowerarm02.R", "foot.R"]}, "line": [], "bar": [], "solid": []}
+[m] standing-quad-stretch 6.5s  {"pop": [0, 0.983, "root", 1], "amp": 0.107, "rot": [0, 0.897, "upperleg01.R", 0], "lost": [], "ej": 0, "far": {}}
+<m> standing-quad-stretch {"arm": {"L": [0.046, 18, 0.85, "finger1-1.L", "foot.L"]}, "line": [], "bar": [], "solid": []}
+[m] chest-and-shoulder-stretch 2.1s  {"pop": [0, 0.038, "wrist.R", 1], "amp": 0.09, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> chest-and-shoulder-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cross-body-shoulder-stretch 8.5s  {"pop": [1, 0.854, "root", 1], "amp": 0.644, "rot": [1, 0.435, "upperarm01.L", 8], "lost": [], "ej": 0, "far": {"handL": [22, 0.0]}}
+<m> cross-body-shoulder-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] standing-toe-touch 2.0s  {"pop": [1, 0.983, "lowerleg01.L", 2], "amp": 0.947, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> standing-toe-touch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dynamic-chest-stretch 2.1s  {"pop": [1, 0.067, "root", 1], "amp": 1.19, "rot": [0, 0.067, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> dynamic-chest-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] shoulder-dislocates 35.3s  {"pop": [1, 0.542, "root", 1], "amp": 1.079, "rot": [0, 0.625, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {"handL": [62, 0.771], "handR": [62, 0.229]}}
+<m> shoulder-dislocates {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] neck-stretch 5.2s  {"pop": [1, 0.962, "root", 1], "amp": 0.192, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> neck-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-bench-press 3.7s  {"pop": [5, 0.933, "lowerarm01.L", 16], "amp": 0.498, "rot": [2, 0.933, "upperarm01.L", 3], "lost": [], "ej": 0, "far": {}}
+<m> smith-machine-bench-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-incline-press 4.1s  {"pop": [2, 0.25, "lowerleg01.L", 2], "amp": 0.538, "rot": [0, 0.25, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> smith-machine-incline-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] incline-cable-fly 3.7s  {"pop": [2, 0.983, "lowerleg01.L", 2], "amp": 0.702, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> incline-cable-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] standing-cable-chest-press 4.1s  {"pop": [0, 0.629, "foot.R", 0], "amp": 0.46, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> standing-cable-chest-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-side-bend 8.4s  {"pop": [0, 0.804, "lowerleg01.L", 0], "amp": 0.394, "rot": [0, 0.804, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-side-bend {"arm": {"R": [0.004, 1, 0.0, "finger1-3.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] cable-wood-chop 4.1s  {"pop": [0, 0.038, "foot.R", 0], "amp": 1.069, "rot": [2, 0.854, "upperarm01.L", 6], "lost": [], "ej": 0, "far": {}}
+<m> cable-wood-chop {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-reverse-crunch 5.0s  {"pop": 0, "amp": 0.263, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> cable-reverse-crunch {"arm": {}, "line": [[23, 25, 0.0, "strap"]], "bar": [], "solid": [[18, 20, 0.0, "ankle_cuff", "lowerleg02.L"], [17, 20, 0.0, "ankle_cuff", "lowerleg02.R"]]}
+[m] seated-knee-tuck 4.2s  {"pop": [10, 0.983, "finger3-3.L", 21], "amp": 0.461, "rot": [5, 0.983, "wrist.L", 10], "lost": [], "ej": 0, "far": {}}
+<m> seated-knee-tuck {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] standing-side-leg-raise 11.3s  {"pop": [2, 0.371, "wrist.R", 4], "amp": 0.431, "rot": [1, 0.371, "wrist.R", 2], "lost": [], "ej": 0, "far": {}}
+<m> standing-side-leg-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] machine-preacher-curl 2.5s  {"pop": 0, "amp": 0.496, "rot": [0, 0.804, "upperarm01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> machine-preacher-curl {"arm": {}, "line": [], "bar": [], "solid": [[10, 2, 0.0, "preacher_pad", "upperleg02.L"], [10, 2, 0.0, "preacher_pad", "upperleg02.R"], [7, 17, 0.0, "preacher_base", "foot.L"], [7, 16, 0.0, "preacher_base", "foot.R"]]}
+[m] cable-preacher-curl 7.5s  {"pop": [0, 0.309, "lowerarm01.L", 4], "amp": 0.495, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> cable-preacher-curl {"arm": {}, "line": [], "bar": [], "solid": [[10, 2, 0.0, "preacher_pad", "upperleg02.L"], [10, 2, 0.0, "preacher_pad", "upperleg02.R"], [7, 17, 0.0, "preacher_base", "foot.L"], [7, 16, 0.0, "preacher_base", "foot.R"]]}
+[m] machine-biceps-curl 2.7s  {"pop": 0, "amp": 0.496, "rot": [0, 0.804, "upperarm01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> machine-biceps-curl {"arm": {}, "line": [], "bar": [], "solid": [[10, 2, 0.0, "preacher_pad", "upperleg02.L"], [10, 2, 0.0, "preacher_pad", "upperleg02.R"], [7, 17, 0.0, "preacher_base", "foot.L"], [7, 16, 0.0, "preacher_base", "foot.R"]]}
+[m] standing-barbell-calf-raise 8.3s  {"pop": 0, "amp": 0.107, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> standing-barbell-calf-raise {"arm": {"L": [0.002, 2, 0.0, "lowerarm01.L", "spine02"], "R": [0.002, 2, 0.0, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-calf-raise 5.6s  {"pop": 0, "amp": 0.104, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> smith-machine-calf-raise {"arm": {"L": [0.002, 2, 0.0, "lowerarm01.L", "spine02"], "R": [0.002, 2, 0.0, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] standing-dumbbell-calf-raise 2.0s  {"pop": 0, "amp": 0.108, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> standing-dumbbell-calf-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-wrist-curl 1.8s  {"pop": 0, "amp": 0.147, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-wrist-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-reverse-wrist-curl 2.3s  {"pop": 0, "amp": 0.145, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-reverse-wrist-curl {"arm": {"L": [0.004, 1, 0.37, "lowerarm01.L", "upperleg02.L"], "R": [0.004, 1, 0.37, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+done 28 in 166s
