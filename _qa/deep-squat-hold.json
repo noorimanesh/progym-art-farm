@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "foot_slideL:13mm",
+  "foot_slideR:13mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 13.440597743874322,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 13.440597743874322,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "522ead2869735a7a",
+ "view": [
+  24.0,
+  8.0
+ ],
+ "key": "deep-squat-hold",
+ "name_en": "Deep Squat Hold",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 212.7,
+ "pose_seconds": 7.5,
+ "quality": 27,
+ "bytes": 78275,
+ "frames": 48,
+ "unique": 25
+}
