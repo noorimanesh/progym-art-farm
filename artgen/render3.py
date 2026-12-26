@@ -489,6 +489,10 @@ def solve_loop(tpl, ctx, tl, row, mirror):
     ctx.r._phase_el, ctx.r._held_el = None, set()
     _calm_elbows(tpl, ctx, tl, row, mirror, order, poses, fast, memo)
     _calm_turns(tpl, ctx, tl, row, mirror, order, poses, memo)
+    if (row.get("_p") or {}).get("mirror"):                    # drawn with the other side than the written steps begin with: seen in the mirror, camera too
+        v = row.get("_view") or tpl.view_angles()
+        row["_view"] = (-float(v[0]),) + tuple(v[1:])
+        poses = [mirror.pose(p) for p in poses]
     return poses
 
 

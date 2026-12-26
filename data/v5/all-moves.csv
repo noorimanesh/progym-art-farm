@@ -226,7 +226,7 @@ plank-shoulder-tap,Plank Shoulder Tap,plank,plank_hands ; pronated,"{""grip"": "
 bear-crawl,Bear Crawl,x54,quadruped ; pronated,"{""grip"": ""pro""}",cycle,even,"58,12",,0.22,quads;glutes;upper_back,front_delts;abs,wrong_motion,high
 wall-sit,Wall Sit,wall_sit,wall ; wall ; seated,{},hold,even,,,end,quads,glutes,ok,high
 lateral-lunge,Lateral Lunge,x54,standing ; hands clasped at chest,{},rep,ecc,"10,8",,end,quads,glutes;hamstrings,ok,high
-curtsy-lunge,Curtsy Lunge,curtsy_lunge,lunge ; hands on hips,{},rep,ecc,,,end,glutes,quads,ok,medium
+curtsy-lunge,Curtsy Lunge,curtsy_lunge,lunge ; hands on hips,"{""mirror"": true}",rep,ecc,,,end,glutes,quads,ok,medium
 fire-hydrant,Fire Hydrant,fire_hydrant,mat ; quadruped,{},rep,con,"15,8",,end,abductors;glutes,,wrong_motion,high
 clamshell,Clamshell,clam,mat ; side_lying ; head on lower arm,{},rep,con,,,end,abductors;glutes,,wrong_motion,high
 glute-kickback-machine,Glute Kickback Machine,x54,glute_kickback_machine ; machine (chest/forearm pad) ; standing ; hands on handles,{},rep,con,"80,8",,end,glutes,hamstrings,wrong_implement,high
@@ -298,7 +298,7 @@ bicycle-crunch,Bicycle Crunch,bicycle_crunch,mat ; supine ; hands by head,{},rep
 side-plank,Side Plank,side_plank,mat ; side_plank ; forearm on floor,{},hold,even,,,end,obliques;abs,,wrong_position,high
 ab-wheel-rollout,Ab Wheel Rollout,x54,ab_wheel ; kneeling ; pronated on wheel handles,"{""grip"": ""pro""}",rep,ecc,"80,10",,end,abs,,wrong_implement,high
 flutter-kicks,Flutter Kicks,x54,mat ; supine ; hands by sides or under hips,{},cycle,even,"74,14",,0.08,abs,,ok,high
-dead-bug,Dead Bug,dead_bug,mat ; supine,{},rep,even,,,end,abs,,ok,high
+dead-bug,Dead Bug,dead_bug,mat ; supine,"{""mirror"": true}",rep,even,,,end,abs,,ok,high
 rowing-machine,Rowing Machine,x54,rower ; machine seat (sliding) ; seated ; pronated on handle,"{""grip"": ""pro"", ""slow"": 1.25}",cycle,even,"60,9",,0.44,lats;upper_back;quads,,ok,high
 elliptical-trainer,Elliptical Trainer,elliptical,elliptical ; elliptical pedals ; standing ; hands on moving handles,{},rep,even,,,end,quads;glutes;calves,,ok,medium
 stair-climber,Stair Climber,x54,stair_climber ; stair_climber ; standing ; light hold on rails,"{""slow"": 1.2}",cycle,con,"60,8",,0.0,quads;glutes;calves,,wrong_implement,high
@@ -754,7 +754,7 @@ kettlebell-swing-american,Kettlebell Swing American,kb_swing,"kettlebell single 
 prone-flutter-kick,Prone Flutter Kick,x54,"mat ; prone ; none, forehead on hands",{},cycle,even,"70,12",,.12,glutes;lower_back,hamstrings,wrong_position,high
 mini-band-fire-hydrant,Mini Band Fire Hydrant,fire_hydrant,mini band_knees;mat ; quadruped,{},rep,con,"15,8",,end,abductors;glutes,abs,wrong_motion,high
 knee-to-chest-stretch,Knee to Chest Stretch,knee_to_chest,mat ; supine ; hands behind thigh or on shin,{},hold,even,,,end,glutes;lower_back,hamstrings,ok,high
-medicine-ball-curtsy-lunge,Medicine Ball Curtsy Lunge,curtsy_lunge,medicine ball ; lunge ; both hands on ball at chest,{},rep,ecc,,,end,glutes;quads,adductors;abductors,ok,high
+medicine-ball-curtsy-lunge,Medicine Ball Curtsy Lunge,curtsy_lunge,medicine ball ; lunge ; both hands on ball at chest,"{""mirror"": true}",rep,ecc,,,end,glutes;quads,adductors;abductors,ok,high
 medicine-ball-reverse-lunge,Medicine Ball Reverse Lunge,reverse_lunge,medicine ball ; lunge ; both hands on ball at chest,{},rep,ecc,,,end,quads;glutes,hamstrings,ok,high
 balance-trainer-lying-toe-tap,Balance Trainer Lying Toe Tap,dead_bug,"balance trainer bosu;mat ; supine ; none, arms on floor",{},rep,even,,,end,glutes,abs;hamstrings,wrong_exercise,high
 balance-trainer-reverse-hyperextension,Balance Trainer Reverse Hyperextension,x54,balance trainer bosu;mat ; prone ; hands or forearms on the floor,{},rep,con,"80,10",,end,glutes;lower_back,hamstrings,wrong_implement,high
@@ -871,16 +871,16 @@ lunge-twist,Lunge Twist,x54,lunge ; hands at chest or arms straight forward,"{""
 lunge-with-ankle-grab,Lunge with Ankle Grab,x54,mat ; half_kneeling ; back-side hand holding the back ankle/foot,{},rep,even,"75,8",,end,quads,glutes,wrong_position,high
 mini-band-lunge,Mini Band Lunge,x54,mini band_knees ; lunge,{},rep,ecc,"30,8",,end,quads;glutes;abductors,hamstrings,wrong_implement,high
 mini-band-lunge-kickback,Mini Band Lunge Kickback,x54,mini band_ankles ; lunge,"{""slow"": 1.25}",cycle,ecc,"75,8",,.70,glutes;quads,hamstrings,wrong_implement,high
-banded-curtsy-lunge,Banded Curtsy Lunge,x54,mini band_knees ; lunge,{},rep,ecc,"20,8",,end,glutes;quads;abductors,adductors,wrong_implement,high
-dumbbell-curtsy-lunge,Dumbbell Curtsy Lunge,curtsy_lunge,dumbbell pair ; lunge ; neutral at sides,"{""grip"": ""neutral""}",rep,ecc,,,end,glutes;quads,adductors;abductors,ok,high
-barbell-curtsy-lunge,Barbell Curtsy Lunge,curtsy_lunge,"barbell ; lunge ; pronated, bar on upper back","{""grip"": ""pro""}",rep,ecc,,,end,glutes;quads,adductors;abductors,ok,high
+banded-curtsy-lunge,Banded Curtsy Lunge,x54,mini band_knees ; lunge,"{""mirror"": true}",rep,ecc,"20,8",,end,glutes;quads;abductors,adductors,wrong_implement,high
+dumbbell-curtsy-lunge,Dumbbell Curtsy Lunge,curtsy_lunge,dumbbell pair ; lunge ; neutral at sides,"{""grip"": ""neutral"", ""mirror"": true}",rep,ecc,,,end,glutes;quads,adductors;abductors,ok,high
+barbell-curtsy-lunge,Barbell Curtsy Lunge,curtsy_lunge,"barbell ; lunge ; pronated, bar on upper back","{""grip"": ""pro"", ""mirror"": true}",rep,ecc,,,end,glutes;quads,adductors;abductors,ok,high
 pulse-lunge,Pulse Lunge,x54,split_stance,"{""slow"": 1.45}",cycle,ecc,"88,6",,0.66,quads;glutes,hamstrings,ok,high
 band-pulse-lunge,Band Pulse Lunge,x54,band under feet ; split_stance ; band ends at shoulders or in hands,"{""slow"": 1.45}",cycle,ecc,"88,6",,0.23,quads;glutes,hamstrings,ok,high
 suspension-lunge,Suspension Lunge,x54,suspension straps trx ; lunge,{},rep,ecc,"78,8",,end,quads;glutes,hamstrings;adductors,wrong_implement,high
 suspension-pulse-lunge,Suspension Pulse Lunge,x54,suspension straps trx ; lunge,{},rep,ecc,"78,8",,end,quads;glutes,hamstrings,wrong_implement,high
 suspension-balance-lunge,Suspension Balance Lunge,x54,suspension straps trx ; lunge ; neutral on handles at chest,"{""grip"": ""neutral"", ""slow"": 1.8}",cycle,ecc,"70,8",,0.52,quads;glutes,hamstrings;calves,wrong_implement,high
 suspension-crossing-balance-lunge,Suspension Crossing Balance Lunge,x54,suspension straps trx ; lunge ; neutral on handles,"{""grip"": ""neutral"", ""slow"": 1.25}",cycle,ecc,"30,8",,.38,glutes;quads,abductors;adductors,wrong_implement,high
-suspension-curtsy-lunge,Suspension Curtsy Lunge,curtsy_lunge,suspension straps trx ; lunge ; neutral on handles,"{""grip"": ""neutral""}",rep,ecc,,,end,glutes;quads,adductors;abductors,wrong_implement,high
+suspension-curtsy-lunge,Suspension Curtsy Lunge,curtsy_lunge,suspension straps trx ; lunge ; neutral on handles,"{""grip"": ""neutral"", ""mirror"": true}",rep,ecc,,,end,glutes;quads,adductors;abductors,wrong_implement,high
 suspension-lateral-lunge,Suspension Lateral Lunge,x54,suspension straps trx ; lunge ; neutral on handles,"{""grip"": ""neutral""}",rep,ecc,"38,8",,end,quads;adductors;glutes,hamstrings,ok,high
 suspension-forward-lunge-with-chest-stretch,Suspension Forward Lunge with Chest Stretch,x54,suspension straps trx ; lunge ; handles held with arms out at shoulder height,{},rep,ecc,"55,8",,end,mid_chest;quads,front_delts;glutes,wrong_implement,high
 suspension-reverse-lunge-to-knee-drive,Suspension Reverse Lunge to Knee Drive,x54,suspension straps trx ; lunge ; neutral on handles,"{""grip"": ""neutral"", ""slow"": 1.4}",cycle,ecc,"70,8",,0.54,quads;glutes,hamstrings;calves,wrong_implement,high

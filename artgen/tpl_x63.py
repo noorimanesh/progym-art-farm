@@ -733,7 +733,7 @@ def straight_kick(c, t, L, row):
 def prone_calf(c, t, L, row):
     """A straight-arm plank with the right foot resting on the left heel: that heel pushes back and down."""
     k = L(0.0, 1.0)
-    fr = fam.plank(c, down=0.0, hand_y=0.02, equip=[MAT(-0.4)], hip_raise=0.10 + 0.05 * k, foot_heel=64 - 26 * k, feet_w=0.02, neck=(-8, 0, 0))
+    fr = fam.plank(c, down=0.0, hand_y=0.02, equip=[MAT(-0.4)], hip_raise=0.10 + 0.05 * k, foot_heel=64 - 26 * k, feet_w=0.02, neck=(-8, 0, 0), hands_on=True)
     b0 = fr.build
 
     def build():
@@ -902,10 +902,12 @@ def seated_tuck(c, t, L, row):
     """Sitting with the hands behind the hips and the feet off the floor: the legs stretch forward while the body leans back, then
     the knees come to the chest."""
     k = L(0.0, 1.0)
-    legs = legs_fk((0.05, 0.62 + 0.30 * (1 - k), 0.34 + 0.55 * k - 0.05), knee=24 + 96 * k, kbend=(0, 0, -1), fdir=(0, 0.6, 0.6))
-    back = -0.41 if c.g == "m" else -0.43
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.30 * c.S, c.J(D, Hp, "root")[1] + back, 0.004]), (-1, 0.2, 0), (0.35, -1.0, 0.15), key="palm", curl=0.05, fing=(0.25, 1, 0))
-    fr = fam.floor_body(c, pitch=-43 + 18 * k, legs=legs, arms=arms, spine=(4 + 12 * k, 0, 0), neck=(8, 0, 0), equip=[MAT(0.1)], pz=0.14)
+    el = math.radians(18.0 + 48.0 * k)                             # the thighs rise as the knees bend: the shins stay nearly level, the feet off the floor
+    legs = legs_fk((0.05, math.cos(el), math.sin(el)), knee=24 + 72 * k, kbend=(0, math.sin(el), -math.cos(el)), fdir=(0, 0.6, 0.6))
+    a0, ys = fam.lean_on_hands(c, back=0.08)                    # as far up as straight arms on the floor let the body come
+    back = ys - 0.08 - c.r.pc_rest[1] * 0.0
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.27 * c.S, c.J(D, Hp, "root")[1] + back, 0.012]), (-1, 0.2, 0), (0.35, -1.0, 0.15), key="palm", curl=0.05, fing=(0.25, 1, 0))
+    fr = fam.floor_body(c, pitch=-46 + (46 - a0 - 6) * k, legs=legs, arms=arms, spine=(4 + 12 * k, 0, 0), neck=(8, 0, 0), equip=[MAT(0.1)], pz=0.14)
     return fr
 
 
@@ -970,7 +972,7 @@ def ball_ab_twist(c, t, L, row):
     legs = {sd: dict(thigh=unit(np.array([kx + SIDES[sd] * 0.10, 0.06, kz])), knee=90, kbend=np.array([0, -0.1, -1.0]) + X * 0.0, fdir=unit(np.array([0.35 * s, 0.35, 1.0]))) for sd in "LR"}
     for sd in "LR":
         legs[sd]["kbend"] = np.array([0.0, 1.0, 0.0])
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.68 * c.S, fam.shoulder(D, Hp, c, sd)[1] + 0.10, 0.012]), (0, -1, 0), (0.1, -0.3, 1.0), key="palm", curl=0.08, fing=(1, 0.1, 0))
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.68 * c.S, fam.shoulder(D, Hp, c, sd)[1] + 0.10, 0.012]), (0, 1, 0), (0.1, -0.3, 1.0), key="palm", curl=0.08, fing=(1, 0.1, 0))
     T1 = c.r.dims["R"]["T1"]
     ball = np.array([kx * T1 * 1.22, 0.30 * c.S, 0.0])
     return supine_legs(c, legs, arms=arms, spine=(0, 0, -14 * s), equip=[_ball(float(ball[1]), rb, float(ball[0]))])

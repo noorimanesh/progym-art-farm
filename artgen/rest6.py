@@ -18,7 +18,7 @@ HANDS = {
     "leg-swings": "LR", "sissy-squat": "L", "single-arm-push-up": "L", "couch-stretch": "LR",
         "seated-forward-bend": "LR", "kneeling-hamstring-stretch": "LR", "knee-across-the-body-stretch": "L",
     "windmill": "L", "kettlebell-windmill": "L", "dowel-windmill": "L", "foam-roll-hip-abductors": "L", "seated-figure-four": "LR", "single-leg-straight-forward-bend": "LR",
-    "one-arm-lat-pulldown": "L", "single-arm-landmine-row": "L", "seated-spinal-twist": "L", "seated-back-extension": "LR", "standing-side-leg-raise": "LR",
+    "one-arm-lat-pulldown": "L", "single-arm-landmine-row": "L", "seated-back-extension": "LR", "standing-side-leg-raise": "LR",
     "bodyweight-lunge": "LR", "reverse-lunge": "LR", "pulse-lunge": "LR", "balance-trainer-alternating-lunge": "LR", "balance-trainer-hesitation-lunge": "LR", "balance-trainer-curtsy-lunge": "LR",
     "suspension-lunge": "LR", "suspension-pulse-lunge": "LR", "lunge-to-lateral-reach": "R", "cable-knee-drive": "L", "banded-leg-drive": "L", "mini-band-standing-hip-flexion": "L",
     "mini-band-alternating-leg-raise": "LR", "bulgarian-split-jump": "R",

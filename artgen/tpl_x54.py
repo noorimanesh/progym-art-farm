@@ -1186,15 +1186,15 @@ def seated_twist(c, t, L, row):
     the left elbow outside the right knee and the right hand behind on the floor."""
     k = L(0.0, 1.0)
     legs = {"L": legs_fk((-0.04, 1.0, -0.02), knee=3, kbend=(0, 0, -1), fdir=(0, -0.1, 1), sides="L")["L"],
-            "R": legs_fk((-0.12, 0.6, 0.78), knee=125, kbend=(0, 0.2, -1), sides="R")["R"]}
+            "R": dict(ankle=np.array([-0.235, 0.385, 0.080]) * np.array([c.S, c.S, 1.0]), pole=np.array([0.35, 0.1, 1.0]), fdir=np.array([-0.1, 1.0, 0.0]), fup=np.array([0.0, 0.0, 1.0]))}      # the foot stands outside the left knee
 
-    def elbow(D, Hp, c_, sd):
-        return c.J(D, Hp, "lowerleg01.R") + np.array([0.12, 0.02, 0.0])
-    armL = arm_ik(elbow, (0, 0, 1), (0, 1, 0), curl=0.6, sides="L")
+    def on_knee(D, Hp, c_):                                    # the left arm goes round the raised knee from the front and holds its outer side
+        kn = c.J(D, Hp, "lowerleg01.R")
+        tb, fg = fam.lay(np.array([1.0, 0.22, 0.05]), np.array([0.05, -1.0, 0.10]), "L")
+        return dict(palm=kn + np.array([0.066, 0.030, -0.050]) * c.S, thumb=tb, fing=fg, pole=np.array([-0.75, 1.0, -0.25]), curl=0.30)
+    armL = {"L": on_knee}
 
-    def behind(D, Hp, c_, sd):
-        return np.array([0.18, -0.38, 0.004])
-    armR = arm_ik(behind, (-1, 0, 0), (1, -0.3, 0.3), key="palm", curl=0.05, fing=(0.3, -1, 0), sides="R")
+    armR = fam.tented(c, 0.16 if c.g == "f" else 0.21, -0.27 if c.g == "f" else -0.35, to=(0.10, -0.50), sides="R", z=0.012)
     return fam.floor_body(c, pitch=-4, legs=legs, arms=dict(armL, **armR), spine=(0, 0, -45 * k), neck=(0, 0, -25 * k), py=0.0, pz=0.12,
                           equip=[MAT(0.1)])
 
@@ -1791,9 +1791,10 @@ def shin_box_quad(c, t, L, row):
     """Sitting in a 90/90, hands on the floor behind: the hips push forward and the torso leans back a little so the
     front of the back hip stretches."""
     k = L(0.0, 1.0)
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.22, -0.32, 0.004]), (-1, 0, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.3, 0.3]),
-                  key="palm", curl=0.05, fing=(0, -1, 0))
-    return fam.floor_body(c, pitch=-12 - 14 * k, legs=_ninety("R"), arms=arms, py=0.04 * k, pz=0.12 + 0.06 * k, equip=[MAT(0.1)])
+    a0, ys = fam.lean_on_hands(c, back=0.13)
+    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * c.sw * 0.56, ys - 0.13, 0.012]), (1, 0.4, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.6, 0.2]),
+                  key="palm", curl=0.05, fing=(0.4, -1, 0))
+    return fam.floor_body(c, pitch=-a0 - 15 * k, legs=_ninety("R"), arms=arms, spine=(-5 * k, 0, 0), neck=(6 * k, 0, 0), py=0.0, pz=0.12, equip=[MAT(0.1)])
 
 
 @x("hip-flow")
@@ -1817,10 +1818,20 @@ def hip_flow(c, t, L, row):
 
 # ================================================================== balance trainer seated, straps (part J)
 def _dome_seat(c, legs, k_lean=0.0):
-    """Sitting on the top of a balance trainer, leaning back with the hands on its edge behind the hips."""
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2, -0.24, 0.05]), (-1, 0, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.3, 0.3]),
-                  key="palm", curl=0.1, fing=(0, -1, 0))
-    return fam.floor_body(c, pitch=-30 - 8 * k_lean, legs=legs, arms=arms, py=0.0, pz=DOME + 0.1,
+    """Sitting on the top of a balance trainer, leaning back on straight arms, the hands on the dome behind the hips."""
+    def hand(sd):
+        s = SIDES[sd]
+        P = np.array([s * 0.155, -0.205, 0.0])
+        q = np.array([P[0], P[1] + 0.04]) / 0.32
+        P[2] = 0.03 + 0.192 * math.sqrt(1.0 - float(q @ q)) + 0.004
+        n = np.array([q[0] / 0.32, q[1] / 0.32, (P[2] - 0.034) / 0.192 ** 2])
+        t, f = fam.lay(n, np.array([s * 0.35, -1.0, -0.4]), sd)
+
+        def g(D, Hp, c_):
+            return dict(palm=P, thumb=t, fing=f, pole=np.array([s * 0.8, -0.7, 0.2]), curl=0.12)
+        return g
+    lean = 31.0 if c.g == "m" else 42.0
+    return fam.floor_body(c, pitch=-lean - 5 * k_lean, legs=legs, arms={sd: hand(sd) for sd in "LR"}, py=0.0, pz=DOME + 0.1,
                           equip=[E("bosu", (0, -0.04, 0), eid="bosu")],
                           settle=[("plane", np.array([0, -0.02, DOME]), Z, X, 0.15, Y, 0.15, 0.01, "pelvis")])
 

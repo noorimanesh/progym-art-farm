@@ -13,6 +13,7 @@ A move row describes one exercise as data:
              width ("close" | "shoulder" | "wide" or a factor of shoulder width),
              sides ("both" | "one" | "alt"), stance, pulley ("low" | "mid" | "high"),
              attach ("rope" | "bar" | "v" | "d" | "ankle" | "lat"), depth, ...
+             mirror (true: the drawing begins with the left side, the written steps with the right one: shown in the mirror)
   tempo      rep | alt | cycle | hold | flight
   first      ecc (first half lowers the load) | con | even
   view       camera: name from templates.VIEWS or "azimuth,elevation"

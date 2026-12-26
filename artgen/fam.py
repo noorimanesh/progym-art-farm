@@ -194,6 +194,52 @@ def floor_palm(c, D, Hp, sd, x, y, z=0.004, k=0.97):
     return np.array([sh[0] + v[0], sh[1] + v[1], z])
 
 
+def hand_length(c, sd="R"):
+    """From the middle of the palm to the tips of straight fingers."""
+    ch = c.__dict__.setdefault("_hand_len", {})
+    if sd not in ch:
+        hr, v = c.r.hand_rest[sd], np.asarray(c.r.verts)
+        w = c.r.joint(f"wrist.{sd}")
+        q = (v - w) @ hr["F"]
+        near = np.linalg.norm(v - w, axis=1) < 0.30
+        ch[sd] = float((q[near, 0]).max() - hr["palm"] @ hr["F"][:, 0])
+    return ch[sd]
+
+
+def lay(n, f, sd):
+    """(thumb, fingers) of a flat hand on a surface whose outside is n, the fingers along f."""
+    n = unit(np.asarray(n, float))
+    f = np.asarray(f, float)
+    f = unit(f - n * float(f @ n))
+    return SIDES[sd] * np.cross(n, f), f
+
+
+def tented(c, x, y, to=(0.12, -0.42), sides="LR", z=0.002, curl=0.10, pole=(0.55, -1.0, 0.1)):
+    """Fingertips on the floor at (x, y) (right side; mirrored for the left): the hand stands on them, a little inclined towards
+    `to`.  So somebody who sits tall reaches the floor."""
+    def mk(sd):
+        s = SIDES[sd]
+
+        def f(D, Hp, c_):
+            q = np.array([x * s, y, z]) if not callable(x) else np.asarray(x(D, Hp, c, sd), float)
+            fg = unit(np.array([to[0] * s, to[1], -0.88]))
+            th = np.array([-0.55 * s, 0.85, 0.0])
+            th = unit(th - fg * float(th @ fg))
+            return dict(palm=q - fg * (hand_length(c, sd) * (1 - 0.12 * curl) - 0.004), thumb=th, fing=fg, pole=np.array([pole[0] * s, pole[1], pole[2]]), curl=curl)
+        return f
+    return {sd: mk(sd) for sd in sides}
+
+
+def lean_on_hands(c, z0=0.105, back=0.10, spine=0.0):
+    """How far (degrees) somebody who sits on the floor leans back until the palms of straight arms lie on it, `back` behind the
+    shoulders.  Returns (lean, where the shoulders are then: y seen from the hips)."""
+    v = c.r.joint("upperarm01.R") - c.r.pc_rest
+    d = math.hypot(float(v[1]), float(v[2]))
+    top = math.sqrt((c.Lpf * 0.985 + 0.012) ** 2 - back ** 2) + 0.004
+    a = math.degrees(math.acos(max(-1.0, min(1.0, (top - z0) / d)))) - 0.45 * spine
+    return a, -d * math.sin(math.radians(a + 0.45 * spine))
+
+
 def sh_mid(D, Hp, c):
     return 0.5 * (c.J(D, Hp, "upperarm01.L") + c.J(D, Hp, "upperarm01.R"))
 
@@ -549,7 +595,14 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
         return pel, pitch
 
     pel, pitch = solve_body(down)
-    pel = pel + np.array([0, 0, hip_raise])
+    if hip_raise:                       # the hips rise, the shoulders stay over the hands: the trunk turns about the shoulders
+        S = np.array([0.0, py_piv + math.sqrt(max(blen ** 2 - (shoulder_h(down) - piv_z) ** 2, 0.01)), shoulder_h(down)])
+        v = pel - S
+        r0, z0 = float(np.linalg.norm(v[1:])), float(v[2])
+        a0 = math.asin(max(-1.0, min(1.0, z0 / r0)))
+        a1 = math.asin(max(-1.0, min(0.95, (z0 + hip_raise) / r0)))
+        pel = S + np.array([0.0, -r0 * math.cos(a1), r0 * math.sin(a1)])
+        pitch += math.degrees(a1 - a0)
     # hands
     def hand_tgt(D, Hp, c_, sd):
         return np.array([SIDES[sd] * hand_w / 2, hand_y, hands_h + 0.004])
