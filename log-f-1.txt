@@ -1,0 +1,57 @@
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[f] band-curl 7.0s  {"pop": [1, 0.962, "root", 1], "amp": 0.542, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> band-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] triceps-pushdown 7.7s  {"pop": [1, 0.854, "root", 1], "amp": 0.344, "rot": [0, 0.854, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> triceps-pushdown {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] skull-crusher 5.4s  {"pop": 0, "amp": 0.439, "rot": 0, "lost": [], "ej": 0}
+<f> skull-crusher {"arm": {}, "line": [], "bar": [], "solid": [[9, 1, 0.0, "bench", "foot.L"], [8, 2, 0.0, "bench", "pelvis.L"], [7, 3, 0.0, "bench", "pelvis.R"]]}
+[f] overhead-dumbbell-extension 4.0s  {"pop": [1, 0.983, "root", 1], "amp": 0.544, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> overhead-dumbbell-extension {"arm": {}, "line": [], "bar": [], "solid": [[47, 27, 1.0, "dumbbell", "head"]]}
+[f] bench-dip 4.5s  {"pop": [0, 0.804, "toe1-1.L", 0], "amp": 0.188, "rot": 0, "lost": [], "ej": 0}
+<f> bench-dip {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] diamond-push-up 10.1s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.35, "rot": 0, "lost": [], "ej": 0}
+<f> diamond-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] barbell-squat 4.2s  {"pop": [0, 0.103, "foot.L", 0], "amp": 0.534, "rot": 0, "lost": [], "ej": 0}
+<f> barbell-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] goblet-squat 5.5s  {"pop": [0, 0.854, "foot.L", 0], "amp": 0.553, "rot": 0, "lost": [], "ej": 0}
+<f> goblet-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] leg-press 4.4s  {"pop": [2, 0.103, "root", 4], "amp": 0.217, "rot": [1, 0.017, "wrist.L", 2], "lost": [], "ej": 0}
+<f> leg-press {"arm": {}, "line": [], "bar": [], "solid": [[13, 3, 0.1, "leg_press", "pelvis.R"], [11, 2, 0.1, "leg_press", "spine04"], [10, 3, 0.0, "leg_press", "pelvis.L"], [10, 5, 0.31, "leg_press", "spine05"], [10, 8, 0.93, "leg_press", "spine01"]]}
+[f] leg-extension 6.8s  {"pop": [0, 0.962, "lowerleg01.L", 0], "amp": 0.616, "rot": 0, "lost": [], "ej": 0}
+<f> leg-extension {"arm": {}, "line": [], "bar": [], "solid": [[12, 22, 0.0, "leg_machine", "spine01"], [11, 4, 0.02, "leg_machine", "lowerleg01.R"], [9, 4, 0.0, "leg_machine", "lowerleg01.L"], [9, 1, 0.0, "leg_machine", "upperleg01.R"]]}
+[f] dumbbell-lunge 5.9s  {"pop": [0, 0.996, "foot.L", 0], "amp": 0.886, "rot": 0, "lost": [], "ej": 0}
+<f> dumbbell-lunge {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] bulgarian-split-squat 5.5s  {"pop": [0, 0.897, "toe1-1.L", 0], "amp": 0.371, "rot": 0, "lost": [], "ej": 0}
+<f> bulgarian-split-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] bodyweight-squat 3.9s  {"pop": [0, 0.103, "toe1-1.L", 0], "amp": 0.583, "rot": 0, "lost": [], "ej": 0}
+<f> bodyweight-squat {"arm": {"L": [0.074, 15, 0.0], "R": [0.074, 15, 0.0]}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-romanian-deadlift 7.6s  {"pop": [0, 0.897, "foot.L", 0], "amp": 0.627, "rot": 0, "lost": [], "ej": 0}
+<f> dumbbell-romanian-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] lying-leg-curl 2.5s  {"pop": [1, 0.854, "root", 1], "amp": 0.813, "rot": [0, 0.804, "upperarm01.L", 0], "lost": [], "ej": 0}
+<f> lying-leg-curl {"arm": {}, "line": [], "bar": [], "solid": [[13, 26, 0.02, "lying_curl", "breast.L"], [12, 28, 0.04, "lying_curl", "breast.R"]]}
+[f] romanian-deadlift 7.1s  {"pop": [0, 0.371, "foot.L", 0], "amp": 0.628, "rot": 0, "lost": [], "ej": 0}
+<f> romanian-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] hip-thrust 4.9s  {"pop": [0, 0.996, "foot.L", 0], "amp": 0.244, "rot": 0, "lost": [], "ej": 0}
+<f> hip-thrust {"arm": {}, "line": [], "bar": [], "solid": [[11, 17, 0.69, "bench", "spine01"], [8, 5, 0.15, "bench", "spine02"]]}
+[f] glute-bridge 4.0s  {"pop": [0, 0.691, "toe1-1.L", 0], "amp": 0.298, "rot": 0, "lost": [], "ej": 0}
+<f> glute-bridge {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] band-kickback 19.2s  {"pop": 0, "amp": 0.931, "rot": 0, "lost": [], "ej": [14, 0.933, "_seg:band", "mb0_25", 72]}
+<f> band-kickback {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] standing-calf-raise 2.1s  {"pop": 0, "amp": 0.103, "rot": 0, "lost": [], "ej": 0}
+<f> standing-calf-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] bodyweight-calf-raise 4.0s  {"pop": 0, "amp": 0.09, "rot": 0, "lost": [], "ej": 0}
+<f> bodyweight-calf-raise {"arm": {"L": [0.007, 16, 0.9]}, "line": [], "bar": [], "solid": []}
+[f] plank 1.6s  {"pop": [0, 0.435, "foot.L", 0], "amp": 0.021, "rot": 0, "lost": [], "ej": 0}
+<f> plank {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] crunch 6.3s  {"pop": [0, 0.565, "toe1-1.L", 0], "amp": 0.495, "rot": 0, "lost": [], "ej": 0}
+<f> crunch {"arm": {"L": [0.167, 24, 0.5], "R": [0.167, 24, 0.5]}, "line": [], "bar": [], "solid": []}
+[f] lying-leg-raise 3.6s  {"pop": 0, "amp": 1.09, "rot": 0, "lost": [], "ej": 0}
+<f> lying-leg-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] cable-crunch 3.9s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.646, "rot": 0, "lost": [], "ej": 0}
+<f> cable-crunch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] mountain-climber 21.0s  {"pop": [0, 0.067, "finger3-3.L", 0], "amp": 0.662, "rot": [1, 0.565, "upperleg01.R", 3], "lost": [], "ej": 0}
+<f> mountain-climber {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] treadmill 3.4s  {"pop": [6, 0.479, "lowerleg01.R", 18], "amp": 0.611, "rot": [1, 0.229, "upperleg01.L", 2], "lost": [], "ej": 0}
+<f> treadmill {"arm": {}, "line": [], "bar": [], "solid": [[34, 96, 0.42, "treadmill", "foot.L"], [34, 51, 0.02, "treadmill", "toe1-2.L"], [33, 51, 0.29, "treadmill", "toe1-2.R"], [32, 12, 0.48, "treadmill", "toe1-1.L"], [30, 74, 0.04, "treadmill", "foot.R"], [30, 33, 0.4, "treadmill", "toe2-1.L"], [29, 26, 0.4, "treadmill", "toe3-1.L"], [29, 36, 0.0, "treadmill", "toe3-3.L"], [29, 32, 0.27, "treadmill", "toe2-1.R"], [29, 42, 0.1, "treadmill", "toe2-3.R"]]}
+done 27 in 166s

@@ -1,0 +1,57 @@
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[f] barbell-bench-press 5.0s  {"pop": [2, 0.962, "lowerarm01.L", 12], "amp": 0.425, "rot": [1, 0.962, "upperarm01.L", 3], "lost": [], "ej": 0}
+<f> barbell-bench-press {"arm": {}, "line": [], "bar": [], "solid": [[10, 21, 0.0, "barbell", "breast.L"], [10, 21, 0.0, "barbell", "breast.R"], [9, 1, 0.0, "bench", "foot.L"], [8, 2, 0.0, "bench", "pelvis.L"], [7, 3, 0.0, "bench", "pelvis.R"]]}
+[f] dumbbell-bench-press 4.9s  {"pop": 0, "amp": 0.448, "rot": [0, 0.962, "upperarm01.L", 3], "lost": [], "ej": 0}
+<f> dumbbell-bench-press {"arm": {}, "line": [], "bar": [], "solid": [[9, 1, 0.0, "bench", "foot.L"], [8, 2, 0.0, "bench", "pelvis.L"], [7, 3, 0.0, "bench", "pelvis.R"]]}
+[f] incline-dumbbell-press 4.9s  {"pop": 0, "amp": 0.448, "rot": [0, 0.962, "upperarm01.L", 3], "lost": [], "ej": 0}
+<f> incline-dumbbell-press {"arm": {}, "line": [], "bar": [], "solid": [[7, 1, 0.0, "bench", "upperleg01.L"]]}
+[f] dumbbell-fly 4.6s  {"pop": 0, "amp": 0.601, "rot": 0, "lost": [], "ej": 0}
+<f> dumbbell-fly {"arm": {}, "line": [], "bar": [], "solid": [[9, 1, 0.0, "bench", "foot.L"], [8, 2, 0.0, "bench", "pelvis.L"], [7, 3, 0.0, "bench", "pelvis.R"]]}
+[f] cable-crossover 4.3s  {"pop": [0, 0.75, "lowerleg01.L", 0], "amp": 0.925, "rot": [0, 0.804, "upperleg01.R", 0], "lost": [], "ej": 0}
+<f> cable-crossover {"arm": {}, "line": [], "bar": [], "solid": [[8, 4, 0.9, "d_handle", "lowerarm02.L"], [7, 2, 0.8, "d_handle", "lowerarm02.R"], [7, 1, 0.85, "d_handle", "lowerarm01.L"], [7, 1, 0.85, "d_handle", "lowerarm01.R"]]}
+[f] machine-chest-press 2.1s  {"pop": 0, "amp": 0.374, "rot": 0, "lost": [], "ej": 0}
+<f> machine-chest-press {"arm": {}, "line": [], "bar": [], "solid": [[34, 90, 0.0, "press_machine", "foot.L"], [32, 88, 0.0, "press_machine", "foot.R"], [30, 27, 0.0, "press_machine", "head"], [8, 1, 0.0, "press_machine", "upperleg01.R"]]}
+[f] push-up 4.3s  {"pop": [0, 0.5, "foot.L", 0], "amp": 0.348, "rot": 0, "lost": [], "ej": 0}
+<f> push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] decline-push-up 4.4s  {"pop": [0, 0.371, "wrist.L", 0], "amp": 0.351, "rot": 0, "lost": [], "ej": 0}
+<f> decline-push-up {"arm": {}, "line": [], "bar": [], "solid": [[24, 5, 1.0, "bench", "upperleg02.R"], [23, 5, 1.0, "bench", "upperleg02.L"], [20, 6, 1.0, "bench", "lowerleg01.L"], [19, 3, 0.98, "bench", "lowerleg01.R"]]}
+[f] band-chest-press 5.3s  {"pop": [0, 0.565, "foot.L", 0], "amp": 0.48, "rot": 0, "lost": [], "ej": 0}
+<f> band-chest-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] deadlift 8.9s  {"pop": [0, 0.983, "foot.L", 0], "amp": 0.698, "rot": [0, 0.996, "lowerarm02.L", 0], "lost": [], "ej": 0}
+<f> deadlift {"arm": {"L": [0.026, 24, 0.2], "R": [0.026, 24, 0.2]}, "line": [], "bar": [], "solid": []}
+[f] pull-up 2.3s  {"pop": [0, 0.75, "wrist.L", 0], "amp": 0.491, "rot": 0, "lost": [], "ej": 0}
+<f> pull-up {"arm": {}, "line": [], "bar": [], "solid": [[8, 10, 0.85, "pullup_station", "head"], [7, 4, 0.9, "pullup_station", "levator06.L"]]}
+[f] lat-pulldown 3.6s  {"pop": [0, 0.309, "lowerleg01.L", 0], "amp": 0.553, "rot": 0, "lost": [], "ej": 0}
+<f> lat-pulldown {"arm": {}, "line": [], "bar": [], "solid": [[39, 9, 0.0, "lat_station", "upperleg02.R"], [39, 9, 0.0, "lat_station", "upperleg02.L"], [29, 32, 0.0, "lat_station", "foot.L"], [27, 32, 0.0, "lat_station", "foot.R"], [10, 1, 0.0, "lat_station", "upperleg01.L"], [7, 1, 0.15, "lat_station", "upperleg01.R"]]}
+[f] barbell-row 6.5s  {"pop": [7, 0.103, "lowerarm01.L", 14], "amp": 0.24, "rot": [2, 0.103, "upperarm01.L", 3], "lost": [], "ej": 0}
+<f> barbell-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-row 16.5s  {"pop": 0, "amp": 0.618, "rot": 0, "lost": [], "ej": 0}
+<f> dumbbell-row {"arm": {}, "line": [], "bar": [], "solid": [[32, 24, 0.0, "bench", "lowerleg01.L"], [31, 21, 0.31, "bench", "lowerarm02.L"], [12, 1, 0.2, "bench", "lowerarm01.L"], [11, 2, 0.0, "bench", "lowerleg02.L"]]}
+[f] seated-cable-row 4.8s  {"pop": [1, 0.897, "root", 1], "amp": 0.478, "rot": [0, 0.854, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> seated-cable-row {"arm": {}, "line": [], "bar": [], "solid": [[6, 3, 0.0, "row_station", "upperleg01.R"]]}
+[f] band-row 3.8s  {"pop": [0, 0.933, "head", 1], "amp": 0.335, "rot": 0, "lost": [], "ej": 0}
+<f> band-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] band-lat-pulldown 5.2s  {"pop": [0, 0.5, "root", 1], "amp": 0.547, "rot": [0, 0.038, "upperarm01.L", 2], "lost": [], "ej": 0}
+<f> band-lat-pulldown {"arm": {}, "line": [], "bar": [], "solid": [[27, 12, 0.0, "bench", "lowerleg01.L"], [27, 12, 0.0, "bench", "lowerleg01.R"], [9, 1, 0.57, "bench", "upperleg01.L"], [8, 1, 0.5, "bench", "upperleg01.R"]]}
+[f] superman 2.0s  {"pop": 0, "amp": 0.218, "rot": 0, "lost": [], "ej": 0}
+<f> superman {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] overhead-press 4.5s  {"pop": [0, 0.309, "head", 1], "amp": 0.562, "rot": [3, 0.435, "lowerarm02.L", 4], "lost": [], "ej": 0}
+<f> overhead-press {"arm": {}, "line": [], "bar": [], "solid": [[13, 17, 0.25, "barbell", "oris01"], [12, 15, 0.25, "barbell", "jaw"], [10, 7, 0.25, "barbell", "oris07.L"], [10, 5, 0.25, "barbell", "oris07.R"], [9, 2, 0.25, "barbell", "levator05.L"]]}
+[f] dumbbell-shoulder-press 4.8s  {"pop": 0, "amp": 0.505, "rot": 0, "lost": [], "ej": 0}
+<f> dumbbell-shoulder-press {"arm": {}, "line": [], "bar": [], "solid": [[24, 18, 0.0, "bench", "foot.L"], [24, 18, 0.0, "bench", "foot.R"], [14, 14, 0.57, "dumbbell", "head"], [9, 4, 0.0, "bench", "pelvis.R"], [7, 3, 0.0, "bench", "pelvis.L"]]}
+[f] lateral-raise 5.1s  {"pop": [1, 0.067, "root", 1], "amp": 0.682, "rot": [0, 0.067, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> lateral-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] face-pull 9.7s  {"pop": [0, 0.5, "foot.L", 0], "amp": 0.406, "rot": 0, "lost": [], "ej": 0}
+<f> face-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] band-pull-apart 3.0s  {"pop": [0, 0.565, "toe1-1.L", 0], "amp": 0.667, "rot": 0, "lost": [], "ej": 0}
+<f> band-pull-apart {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] rear-delt-fly 3.7s  {"pop": [1, 0.933, "root", 1], "amp": 0.722, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> rear-delt-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] barbell-curl 5.3s  {"pop": [1, 0.983, "root", 1], "amp": 0.532, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> barbell-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-curl 4.0s  {"pop": [1, 0.962, "root", 1], "amp": 0.56, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> dumbbell-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] hammer-curl 4.2s  {"pop": [1, 0.962, "root", 1], "amp": 0.543, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> hammer-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 138s
