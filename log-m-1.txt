@@ -1,0 +1,55 @@
+[m] box-shuffle 6.2s  {"pop": [6, 0.74, "head", 30], "amp": 0.494, "rot": [1, 0.494, "wrist.R", 2], "lost": [], "ej": 0}
+<m> box-shuffle {"arm": {}, "line": [], "bar": [], "solid": [[12, 16, 0.62, "plyo_box", "toe1-2.L"], [11, 8, 0.38, "plyo_box", "toe1-2.R"], [10, 12, 0.62, "plyo_box", "toe2-3.L"], [7, 5, 0.38, "plyo_box", "toe2-3.R"]]}
+[m] bulgarian-split-jump 7.4s  {"pop": [0, 0.309, "toe1-1.L", 0], "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+<m> bulgarian-split-jump {"arm": {"L": [0.152, 32, 0.07]}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-bulgarian-split-jump 3.6s  {"pop": [0, 0.309, "toe1-1.L", 0], "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+<m> dumbbell-bulgarian-split-jump {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] barbell-bulgarian-split-jump 5.5s  {"pop": [0, 0.309, "toe1-1.L", 0], "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+<m> barbell-bulgarian-split-jump {"arm": {"L": [0.002, 11, 0.0], "R": [0.002, 11, 0.0]}, "line": [], "bar": [], "solid": []}
+[m] burpee-high-jump 12.4s  {"pop": [7, 0.268, "lowerarm01.R", 26], "amp": 1.484, "rot": [16, 0.134, "upperarm01.R", 23], "lost": [], "ej": 0}
+<m> burpee-high-jump {"arm": {"L": [0.059, 22, 0.07], "R": [0.05, 22, 0.07]}, "line": [], "bar": [], "solid": []}
+[m] burpee-broad-jump 12.7s  {"pop": [18, 0.698, "lowerleg01.L", 104], "amp": 1.483, "rot": [23, 0.698, "upperarm01.L", 35], "lost": [], "ej": 0}
+<m> burpee-broad-jump {"arm": {"L": [0.002, 11, 0.08], "R": [0.002, 9, 0.08]}, "line": [], "bar": [], "solid": []}
+[m] suspension-jump-squat 5.8s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.782, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-jump-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mini-band-jump-squat 6.5s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.952, "rot": 0, "lost": [], "ej": [59, 0.196, "_seg:band", "mb0_12", 108]}
+<m> mini-band-jump-squat {"arm": {}, "line": [[80, 47, 0.0, "band"]], "bar": [], "solid": []}
+[m] suspension-ice-skater 5.1s  {"pop": [7, 0.688, "foot.L", 58], "amp": 0.853, "rot": [2, 0.688, "foot.L", 20], "lost": [], "ej": 0}
+<m> suspension-ice-skater {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-sprinter-start 22.3s  {"pop": 0, "amp": 1.024, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-sprinter-start {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-knee-drive 9.6s  {"pop": [0, 0.017, "foot.R", 0], "amp": 0.679, "rot": 0, "lost": [], "ej": 0}
+<m> cable-knee-drive {"arm": {"R": [0.158, 36, 0.0]}, "line": [[60, 25, 0.0, "darksteel"]], "bar": [], "solid": [[23, 22, 0.0, "ankle_cuff", "lowerleg02.R"]]}
+[m] banded-leg-drive 10.2s  {"pop": [0, 0.017, "foot.R", 0], "amp": 0.679, "rot": 0, "lost": [], "ej": 0}
+<m> banded-leg-drive {"arm": {"R": [0.158, 36, 0.0]}, "line": [[40, 18, 0.37, "band"]], "bar": [], "solid": []}
+[m] wall-knee-drive 1.8s  {"pop": [0, 0.103, "wrist.L", 0], "amp": 0.715, "rot": 0, "lost": [], "ej": 0}
+<m> wall-knee-drive {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] wall-triple-knee-drive 5.7s  {"pop": [8, 0.915, "toe1-1.L", 14], "amp": 0.715, "rot": [8, 0.744, "foot.L", 18], "lost": [], "ej": 0}
+<m> wall-triple-knee-drive {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] duck-walk 2.7s  {"pop": 0, "amp": 0.373, "rot": 0, "lost": [], "ej": 0}
+<m> duck-walk {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] sled-pull 7.8s  {"pop": 0, "amp": 0.629, "rot": 0, "lost": [], "ej": 0}
+<m> sled-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mini-band-alternating-leg-raise 10.8s  {"pop": 0, "amp": 0.632, "rot": [4, 0.017, "foot.R", 4], "lost": [], "ej": [22, 0.75, "_seg:band", "mb0_2", 26]}
+<m> mini-band-alternating-leg-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mini-band-standing-hip-flexion 7.8s  {"pop": [1, 0.962, "root", 1], "amp": 0.678, "rot": [0, 0.933, "upperarm01.R", 0], "lost": [], "ej": [41, 0.435, "_seg:band", "mb0_24", 45]}
+<m> mini-band-standing-hip-flexion {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mini-band-hip-flexor 4.7s  {"pop": [0, 0.5, "lowerarm01.L", 1], "amp": 0.449, "rot": [0, 0.5, "upperarm01.L", 0], "lost": [], "ej": [13, 0.5, "_seg:band", "mb1_12", 98]}
+<m> mini-band-hip-flexor {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-mountain-climber 19.9s  {"pop": [0, 0.103, "finger3-3.L", 0], "amp": 0.818, "rot": [1, 0.854, "upperarm01.L", 3], "lost": [], "ej": 0}
+<m> suspension-mountain-climber {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-mountain-climber 16.4s  {"pop": [0, 0.067, "wrist.R", 0], "amp": 0.839, "rot": [1, 0.146, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> balance-trainer-mountain-climber {"arm": {}, "line": [], "bar": [], "solid": [[16, 2, 0.07, "bosu", "lowerleg01.L"], [15, 2, 0.93, "bosu", "lowerleg01.R"], [11, 2, 0.0, "bosu", "lowerleg02.L"], [10, 2, 1.0, "bosu", "lowerleg02.R"]]}
+[m] hip-flow 3.8s  {"pop": [9, 0.5, "foot.R", 13], "amp": 1.11, "rot": [0, 0.017, "upperarm01.L", 3], "lost": [], "ej": 0}
+<m> hip-flow {"arm": {"R": [0.02, 22, 0.5], "L": [0.02, 22, 0.5]}, "line": [], "bar": [], "solid": []}
+[m] butt-scoot 1.5s  {"pop": 0, "amp": 0.622, "rot": 0, "lost": [], "ej": 0}
+<m> butt-scoot {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] shin-box-quad-stretch 3.2s  {"pop": [0, 0.996, "lowerleg01.L", 0], "amp": 0.149, "rot": 0, "lost": [], "ej": 0}
+<m> shin-box-quad-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-front-press 4.3s  {"pop": 0, "amp": 0.597, "rot": 0, "lost": [], "ej": 0}
+<m> dumbbell-front-press {"arm": {}, "line": [], "bar": [], "solid": [[26, 13, 0.0, "bench", "foot.L"], [23, 14, 0.0, "bench", "foot.R"], [8, 4, 0.0, "bench", "spine05"], [8, 2, 0.0, "bench", "pelvis.R"], [7, 2, 0.0, "bench", "spine04"], [7, 2, 0.0, "bench", "pelvis.L"]]}
+[m] single-arm-dumbbell-front-press 2.9s  {"pop": 0, "amp": 0.597, "rot": 0, "lost": [], "ej": 0}
+<m> single-arm-dumbbell-front-press {"arm": {}, "line": [], "bar": [], "solid": [[26, 13, 0.0, "bench", "foot.L"], [23, 14, 0.0, "bench", "foot.R"], [8, 4, 0.0, "bench", "spine05"], [8, 2, 0.0, "bench", "pelvis.R"], [7, 2, 0.0, "bench", "spine04"], [7, 2, 0.0, "bench", "pelvis.L"]]}
+[m] single-arm-dumbbell-shoulder-press 1.8s  {"pop": 0, "amp": 0.604, "rot": 0, "lost": [], "ej": 0}
+<m> single-arm-dumbbell-shoulder-press {"arm": {}, "line": [], "bar": [], "solid": [[26, 13, 0.0, "bench", "foot.L"], [23, 14, 0.0, "bench", "foot.R"], [8, 4, 0.0, "bench", "spine05"], [8, 2, 0.0, "bench", "pelvis.R"], [7, 2, 0.0, "bench", "spine04"], [7, 2, 0.0, "bench", "pelvis.L"]]}
+done 27 in 202s
