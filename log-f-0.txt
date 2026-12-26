@@ -1,0 +1,55 @@
+[f] band-standing-hip-abduction 15.3s  {"pop": [0, 0.067, "lowerleg01.R", 0], "amp": 0.391, "rot": [0, 0.067, "upperleg01.R", 0], "lost": [], "ej": [8, 0.25, "_seg:band", "mb0_11", 30]}
+<f> band-standing-hip-abduction {"arm": {"L": [0.219, 31, 0.0]}, "line": [], "bar": [], "solid": []}
+[f] mini-band-lateral-walk 16.1s  {"pop": [0, 0.15, "foot.L", 0], "amp": 0.243, "rot": 0, "lost": [], "ej": [30, 0.633, "_seg:band", "mb1_11", 61]}
+<f> mini-band-lateral-walk {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] fire-hydrant-circle 31.0s  {"pop": 0, "amp": 0.384, "rot": 0, "lost": [], "ej": 0}
+<f> fire-hydrant-circle {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-fire-hydrant-circle 32.8s  {"pop": [0, 0.935, "wrist.R", 0], "amp": 0.214, "rot": 0, "lost": [], "ej": 0}
+<f> dumbbell-fire-hydrant-circle {"arm": {}, "line": [], "bar": [], "solid": [[8, 1, 0.0, "dumbbell", "lowerleg01.R"], [6, 2, 0.0, "dumbbell", "upperleg02.R"]]}
+[f] mini-band-fire-hydrant-circle 38.1s  {"pop": 0, "amp": 0.384, "rot": 0, "lost": [], "ej": [89, 0.017, "_seg:band", "mb0_11", 90]}
+<f> mini-band-fire-hydrant-circle {"arm": {}, "line": [[80, 53, 0.69, "band"]], "bar": [], "solid": []}
+[f] prone-hip-circle 4.3s  {"pop": 0, "amp": 0.271, "rot": 0, "lost": [], "ej": 0}
+<f> prone-hip-circle {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] hurdle-step-over 7.4s  {"pop": [6, 0.269, "lowerleg01.R", 43], "amp": 0.823, "rot": [1, 0.269, "upperleg01.R", 7], "lost": [], "ej": 0}
+<f> hurdle-step-over {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] standing-hip-flexor-stretch 8.1s  {"pop": [0, 0.933, "foot.R", 0], "amp": 0.163, "rot": 0, "lost": [], "ej": 0}
+<f> standing-hip-flexor-stretch {"arm": {"L": [0.223, 34, 0.15], "R": [0.215, 31, 0.57]}, "line": [], "bar": [], "solid": []}
+[f] shin-box-hip-flexor 10.9s  {"pop": [0, 0.691, "lowerleg01.R", 0], "amp": 0.302, "rot": 0, "lost": [], "ej": 0}
+<f> shin-box-hip-flexor {"arm": {"L": [0.824, 74, 0.43]}, "line": [], "bar": [], "solid": []}
+[f] seated-point-and-flex 9.0s  {"pop": 0, "amp": 0.177, "rot": 0, "lost": [], "ej": 0}
+<f> seated-point-and-flex {"arm": {}, "line": [[20, 11, 0.02, "band"]], "bar": [], "solid": []}
+[f] single-leg-standing-calf-raise 7.5s  {"pop": 0, "amp": 0.09, "rot": 0, "lost": [], "ej": 0}
+<f> single-leg-standing-calf-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-calf-raise 5.8s  {"pop": 0, "amp": 0.062, "rot": 0, "lost": [], "ej": 0}
+<f> suspension-calf-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] barbell-seated-calf-raise 12.6s  {"pop": [1, 0.067, "root", 1], "amp": 0.079, "rot": 0, "lost": [], "ej": 0}
+<f> barbell-seated-calf-raise {"arm": {}, "line": [], "bar": [], "solid": [[25, 3, 0.0, "bench", "lowerleg01.L"], [24, 3, 0.0, "bench", "lowerleg01.R"], [16, 2, 0.37, "bench", "lowerleg02.L"], [14, 2, 0.31, "bench", "lowerleg02.R"], [8, 2, 0.31, "bench", "upperleg01.R"], [6, 4, 0.69, "bench", "spine05"]]}
+[f] smith-machine-reverse-calf-raise 6.2s  {"pop": [1, 0.996, "root", 1], "amp": 0.093, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> smith-machine-reverse-calf-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-calf-raise-to-shrug 30.1s  {"pop": [1, 0.958, "root", 1], "amp": 0.062, "rot": [0, 0.958, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> dumbbell-calf-raise-to-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] calf-raise-to-shrug 28.9s  {"pop": [1, 0.958, "root", 1], "amp": 0.062, "rot": [0, 0.958, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> calf-raise-to-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-calf-raise-to-high-pull 10.7s  {"pop": 0, "amp": 0.443, "rot": [0, 0.017, "lowerarm02.L", 1], "lost": [], "ej": 0}
+<f> dumbbell-calf-raise-to-high-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-toe-walk 13.4s  {"pop": 0, "amp": 0.243, "rot": 0, "lost": [], "ej": 0}
+<f> dumbbell-toe-walk {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] deficit-calf-stretch 8.8s  {"pop": [5, 0.017, "lowerleg01.R", 10], "amp": 0.181, "rot": [1, 0.017, "upperleg01.R", 2], "lost": [], "ej": 0}
+<f> deficit-calf-stretch {"arm": {"L": [0.067, 20, 0.96]}, "line": [], "bar": [], "solid": [[8, 5, 1.0, "plyo_box", "foot.R"]]}
+[f] prone-calf-stretch 135.1s  {"pop": [0, 0.897, "finger3-3.L", 0], "amp": 0.078, "rot": [0, 0.691, "upperarm01.L", 1], "lost": [], "ej": 0}
+<f> prone-calf-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] stability-ball-back-extension 5.4s  {"pop": 0, "amp": 0.521, "rot": 0, "lost": [], "ej": 0}
+<f> stability-ball-back-extension {"arm": {"L": [0.165, 24, 0.0], "R": [0.165, 24, 0.0]}, "line": [], "bar": [], "solid": [[144, 59, 0.0, "stability_ball", "breast.L"], [144, 59, 0.0, "stability_ball", "breast.R"], [141, 79, 0.0, "stability_ball", "spine02"], [93, 43, 0.0, "stability_ball", "spine01"], [86, 22, 0.0, "stability_ball", "spine03"], [67, 43, 0.0, "stability_ball", "spine04"], [66, 111, 0.0, "stability_ball", "jaw"], [61, 11, 0.0, "stability_ball", "upperarm01.L"], [61, 11, 0.0, "stability_ball", "upperarm01.R"], [58, 40, 0.0, "stability_ball", "oris01"]]}
+[f] weighted-ball-hyperextension 6.5s  {"pop": [0, 0.565, "lowerleg01.L", 0], "amp": 0.334, "rot": 0, "lost": [], "ej": 0}
+<f> weighted-ball-hyperextension {"arm": {}, "line": [], "bar": [], "solid": [[86, 61, 0.0, "stability_ball", "lowerarm01.R"], [83, 61, 0.0, "stability_ball", "lowerarm01.L"], [74, 56, 0.0, "stability_ball", "upperarm02.L"], [74, 53, 0.0, "stability_ball", "upperarm02.R"], [66, 44, 0.0, "stability_ball", "spine02"], [61, 51, 0.0, "stability_ball", "breast.L"], [61, 51, 0.0, "stability_ball", "breast.R"], [60, 16, 0.0, "stability_ball", "spine03"], [51, 43, 0.0, "stability_ball", "spine04"], [23, 5, 0.04, "stability_ball", "spine05"]]}
+[f] seated-back-extension 9.7s  {"pop": [0, 0.196, "lowerleg01.L", 0], "amp": 0.623, "rot": [0, 0.196, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> seated-back-extension {"arm": {"L": [0.03, 11, 0.07], "R": [0.004, 3, 0.1]}, "line": [], "bar": [], "solid": [[41, 39, 0.0, "seat_machine", "spine05"], [40, 26, 0.2, "seat_machine", "upperleg01.L"], [40, 6, 1.0, "seat_machine", "pelvis.R"], [40, 25, 0.25, "seat_machine", "upperleg01.R"], [39, 3, 0.37, "seat_machine", "pelvis.L"], [38, 9, 0.0, "seat_machine", "upperleg02.L"], [38, 9, 0.0, "seat_machine", "upperleg02.R"], [8, 1, 0.0, "seat_machine", "spine04"]]}
+[f] band-superman-press 5.4s  {"pop": 0, "amp": 0.538, "rot": 0, "lost": [], "ej": 0}
+<f> band-superman-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] superman-with-scaption 1.9s  {"pop": 0, "amp": 0.216, "rot": 0, "lost": [], "ej": 0}
+<f> superman-with-scaption {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] medicine-ball-superman 1.9s  {"pop": 0, "amp": 0.218, "rot": 0, "lost": [], "ej": 0}
+<f> medicine-ball-superman {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-superman 4.4s  {"pop": 0, "amp": 0.218, "rot": 0, "lost": [], "ej": 0}
+<f> dumbbell-superman {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 467s
