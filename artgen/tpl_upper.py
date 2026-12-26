@@ -716,14 +716,21 @@ def wrist_curl(c, t, L, row):
     down = "down" in n or "extension" in n
     turn = "rotation" in (row.get("key") or "")
     arms = {}
+    over = 0.085 if "dumbbell" in n else 0.055                       # the wrists hang over just past the knees
     for sd in "LR":
         s = SIDES[sd]
 
         def f(D, Hp, c_, sd=sd, s=s):
             k = c.J(D, Hp, f"lowerleg01.{sd}")
-            el = k + np.array([-s * 0.02, -0.33, 0.1])
-            wr = k + np.array([-s * 0.02, 0.06 if "dumbbell" not in n else 0.150, 0.075])
-            ua = unit(el - fam.shoulder(D, Hp, c, sd))
+            wr = k + np.array([-s * 0.02, over, 0.075 * c.S])
+            sh = fam.shoulder(D, Hp, c, sd)
+            L1, L2 = c.r.dims[sd]["L1"], c.r.dims[sd]["L2"]
+            v = wr - sh
+            m = min(float(np.linalg.norm(v)), 0.999 * (L1 + L2))
+            v = unit(v)
+            e = (L1 * L1 - L2 * L2 + m * m) / (2 * m)
+            el = sh + v * e + unit(orth(np.array([0, -1.0, -0.4]), v)) * math.sqrt(max(L1 * L1 - e * e, 0.0))
+            ua = unit(el - sh)
             ang = math.degrees(math.acos(np.clip(np.dot(ua, unit(wr - el)), -1, 1)))
             # palm up: the thumb points outward; palm down: inward.  Both rise from a lowered to a lifted hand
             th, wf = s * X * (-1 if down else 1), L(-45, 38) if down else L(-40, 45)
@@ -731,12 +738,12 @@ def wrist_curl(c, t, L, row):
                 a = math.radians(L(12, 168))
                 th, wf = s * X * math.cos(a) + Z * math.sin(a), 0
             fing = unit(Y * math.cos(math.radians(wf)) + Z * math.sin(math.radians(wf)))
-            return dict(ua=ua, elbow=ang, bend=Y + Z * 0.3, thumb=th, curl=0.88, fing=fing)
+            return dict(ua=ua, elbow=ang, bend=unit(wr - el), thumb=th, curl=0.88, fing=fing)
         arms[sd] = f
     eq = [H("barbell", "C", "bar", eid="bar")] if "barbell" in n else [] if "band" in n else [H("dumbbell", "L"), H("dumbbell", "R")]
-    return fam.seated(c, seat_h=BENCH_H, seat_y=0.0, pitch=30, arms=arms, equip=eq + [E("bench", (0, -0.135, 0),
+    return fam.seated(c, seat_h=BENCH_H, seat_y=0.0, pitch=19 if c.g == "f" else 9, arms=arms, equip=eq + [E("bench", (0, -0.175, 0),
                                                                                      eid="bench", length=0.9)],
-                      spine=(20, 0, 0), neck=(-10, 0, 0))
+                      spine=(16, 0, 0), neck=(6, 0, 0))
 
 
 # ================================================================== rows

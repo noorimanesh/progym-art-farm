@@ -368,14 +368,17 @@ def kb_halo(c, t, L, row):
     q = math.radians(-58 * sa)                          # the handle turns with the bell: the near hand goes behind, the far one in front
     ax = np.array([math.cos(q), math.sin(q), 0.0])
     plate, db = "plate" in eqw(row), "dumbbell" in eqw(row)
-    w = min(1.0, max(0.0, (back - 0.22) / 0.78))
+    bell_ = not plate and not db
+    w = min(1.0, max(0.0, (back - (0.40 if bell_ else 0.22)) / (0.60 if bell_ else 0.78)))
     tilt = math.radians(26 + 168 * w * w * (3 - 2 * w))                                 # the bell goes with the forearms: up, over the back, down
     d = unit(np.array([0.30 * sa, -math.sin(tilt), math.cos(tilt)]))                    # where the bell points
     d = unit(d - ax * float(d @ ax))
 
     def mid(D, Hp):
         hd = c.lmk(D, Hp, "head_top")
-        return hd + np.array([(0.205 if not plate else 0.24) * sa, 0.255 * ca if ca > 0 else 0.215 * ca, -0.125 - 0.065 * back]) * c.S
+        if bell_:                                                                       # a light bell goes round at the height of the crown and sinks behind the neck
+            return hd + np.array([0.232 * sa, 0.262 * ca if ca > 0 else 0.222 * ca, -0.115 + 0.095 * abs(sa) ** 1.5 - 0.060 * back ** 3]) * c.S
+        return hd + np.array([(0.205 if not plate else 0.24) * sa, 0.255 * ca if ca > 0 else (0.228 if db else 0.215) * ca, -0.125 - 0.065 * back]) * c.S
 
     def tgt(D, Hp, c_, sd):
         return mid(D, Hp) + ax * SIDES[sd] * (0.042 if not plate else 0.15)
@@ -383,7 +386,7 @@ def kb_halo(c, t, L, row):
     def pole(D, Hp, c_, sd):
         s = SIDES[sd]
         near, far = max(0.0, s * sa), max(0.0, -s * sa)                                 # the bell is on the side of this arm, or on the other one
-        return unit((1 - back) ** 2 * np.array([0.60 * s, 0.20, -1.0]) + near * np.array([1.0 * s, -0.05, -0.55]) + far * np.array([0.15 * s, 1.0, 0.10])
+        return unit((1 - back) ** 2 * np.array([0.60 * s, 0.20, -1.0]) + near * np.array([1.0 * s, -0.05, -0.55]) + far * np.array([0.15 * s, 1.0, 0.9])
                     + back ** 2 * np.array([0.40 * s, 0.50, 1.0]))
 
     def thumb(D, Hp, c_, sd):                                                           # round the horn, as far as the wrist lets the fist lean
@@ -406,8 +409,10 @@ def kb_halo(c, t, L, row):
     elif db:                # by one end: the handle hangs from both palms
         eq = [lambda D, Hp, c_, ex: E("dumbbell", mid(D, Hp) + d * 0.02, np.stack([d, np.cross(ax, d) * -1.0, ax], axis=1), eid="db", dyn=True)]
     else:
-        eq = [lambda D, Hp, c_, ex: E("kettlebell", mid(D, Hp), M, eid="kb", dyn=True)]
-    return c.stand(legs, arms=arms, equip=eq)
+        eq = [lambda D, Hp, c_, ex: E("kettlebell", mid(D, Hp), M, eid="kb", dyn=True, k=0.84)]
+    ov = max(0.0, abs(sa)) ** 1.5 * back ** 0.5                                         # while a forearm goes over the crown: the head ducks away from it and that shoulder lifts
+    return c.stand(legs, arms=arms, equip=eq, neck=(-10 * ov, 0, 0),
+                   clav={"L": (14 * ov * (sa > 0), 0), "R": (14 * ov * (sa < 0), 0)})
 
 
 @tpl("thruster", (55, 8))

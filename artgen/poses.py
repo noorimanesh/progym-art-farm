@@ -528,6 +528,8 @@ class Ctx:
                         e[k] = g0 + unit(np.asarray(other) - g0) * tw[1]
                 out.append(e)
                 continue
+            if e["kind"] == "dumbbell" and self.g == "f":              # lighter, shorter dumbbells: two of them fit side by side at shoulder width
+                e = dict(e, shape=dict({"out": 0.135}, **(e.get("shape") or {})))
             if e.get("bone"):          # attached to a body part (ankle cuff, ...)
                 i = self.r.bi(e["bone"])
                 Rb = D[i] @ np.asarray(e.get("bone_R", np.eye(3))) if not e.get("bone_level") else np.eye(3)      # level: carried by the body, square to the room
@@ -565,14 +567,14 @@ class Ctx:
                     R = np.stack([t, np.cross(-y, t), -y], axis=1)
                 elif h in "LR" and isinstance(loc, (str, tuple)) and (loc == "kb_up" or loc[0] == "kbr"):
                     # one bell by its handle: it hangs from the fist as its weight wants, until it lies on the back of the forearm
-                    # ("kbr", angle): turned that far from "in line with the arm" (0) to "on the forearm" (118 degrees)
+                    # ("kbr", angle): turned that far from "in line with the arm" (0) to "on the forearm" (110 degrees)
                     back = SIDES[h] * np.cross(y, t)
                     if isinstance(loc, tuple):
                         a = float(loc[1])
                     else:
                         gp = -Z + t * float(Z @ t)
-                        a = math.degrees(math.atan2(float(gp @ back), float(gp @ y))) if np.linalg.norm(gp) > 0.15 else 118.0
-                        a = 118.0 if a > 118.0 or a < -90.0 else a
+                        a = math.degrees(math.atan2(float(gp @ back), float(gp @ y))) if np.linalg.norm(gp) > 0.15 else 110.0
+                        a = 110.0 if a > 110.0 or a < -90.0 else a
                     d = y * math.cos(math.radians(a)) + back * math.sin(math.radians(a))
                     R = np.stack([t, np.cross(-d, t), -d], axis=1)
                 elif loc == "kb_up":  # held by the horns upside down
@@ -885,7 +887,7 @@ class Ctx:
         elif name in ("db_shoulder", "kb_rack"):
             for sd in "LR":
                 s = SIDES[sd]
-                p = sh[sd] + (fwd * 0.125 + up * 0.04 + lat * s * 0.055 if name == "db_shoulder" else fwd * 0.155 - up * 0.01 - lat * s * 0.03)     # elbow not folded past ~155 deg
+                p = sh[sd] + (fwd * 0.188 + up * 0.056 + lat * s * 0.055 if name == "db_shoulder" else fwd * 0.155 - up * 0.01 - lat * s * 0.03)     # elbow not folded past ~155 deg
                 arms[sd] = dict(grip=p, thumb=-lat * s * 0.35 - fwd * 1.0, fing=up, pole=-up + fwd * 0.6 + lat * s * 0.2,      # palms in
                                 curl=0.85)
                 eq.append(H("dumbbell", sd) if name == "db_shoulder" else H("kettlebell", sd, "kb_up"))

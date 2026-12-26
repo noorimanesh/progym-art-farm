@@ -292,9 +292,47 @@ class Clear:
                     big = max(big, float(out[i]) * n)
         return round(big * 1000, 1)
 
+    # -------------------------------------------------------------------------------------------- two bells, one in each hand
+    def loop_pair(self, poses, seq):
+        """Two bells that would run into each other: both arms open a little about the shoulders until the bells just touch."""
+        at = lambda e: self.grain(e) @ np.asarray(e["M"], float)[:3, :3].T + np.asarray(e["M"], float)[:3, 3]
+        ang = {sd: np.zeros(len(poses)) for sd in "LR"}
+        for i, p in enumerate(poses):
+            e = {sd: self.bell(p, sd) for sd in "LR"}
+            if e["L"] is None or e["R"] is None:
+                return 0.0
+            J = {sd: p.Hp[self.rg.bi("upperarm01." + sd)] for sd in "LR"}
+            o = (J["R"] - J["L"]) / np.linalg.norm(J["R"] - J["L"])
+            Q = {sd: at(e[sd]) for sd in "LR"}
+            up = np.array([0.0, 0.0, 1.0]) if abs(o[2]) < 0.8 else np.array([0.0, 1.0, 0.0])
+            a = np.cross(o, up)
+            x = self.apart(Q["L"], Q["R"], a / np.linalg.norm(a), o)
+            if x < 0.006:
+                continue
+            for sd in "LR":
+                d = np.asarray(e[sd]["M"], float)[:3, 3] - J[sd]
+                n = float(np.linalg.norm(d))
+                k = math.sqrt(max(0.0, 1.0 - float(d @ o / max(n, 1e-6)) ** 2))
+                if n > 0.12 and k > 0.35:
+                    ang[sd][i] = min(math.asin(min(1.0, (0.5 * x + 0.002) / max(n * k, 0.16))), 0.5)
+        big, seq = 0.0, np.array(seq)
+        for sd in "LR":
+            if ang[sd].max() < 0.008:
+                continue
+            out = _back(_soft(ang[sd][seq], len(poses)), seq, len(poses))
+            for i, p in enumerate(poses):
+                if out[i] > 1e-4:
+                    e, J = self.bell(p, sd), p.Hp[self.rg.bi("upperarm01." + sd)].copy()
+                    o = p.Hp[self.rg.bi("upperarm01.R")] - p.Hp[self.rg.bi("upperarm01.L")]
+                    d = np.asarray(e["M"], float)[:3, 3] - J
+                    ax = np.cross(d, o if sd == "R" else -o)
+                    self.swing(p, sd, e, float(out[i]), ax / np.linalg.norm(ax), J)
+                    big = max(big, float(out[i]) * float(np.linalg.norm(d)))
+        return round(big * 1000, 1)
+
     def loop(self, poses, seq, front=False):
         """poses: the unique poses of an exercise; seq: their order in the video.  The largest move in millimetres."""
-        return max(self.loop_bar(poses, seq), self.loop_bells(poses, seq, front))
+        return max(self.loop_bar(poses, seq), self.loop_bells(poses, seq, front), self.loop_pair(poses, seq))
 
 
 # ------------------------------------------------------------------------------------------------ bands, straps, ropes and cables

@@ -11,7 +11,7 @@ from .tpl_x63 import x, _run, _swap_arms, _elbow_of, _knee
 from .tpl_x64 import _drop_gear, _at, _clasp, _legpts
 from .tpl_floor import MAT
 
-RACK = 118.0        # degrees a bell turns over the hand until it lies on the back of the forearm
+RACK = 110.0        # degrees a bell turns over the hand until it lies on the back of the forearm
 
 
 def _pch(u, keys):
@@ -93,26 +93,30 @@ def kb_clean(c, t, L, row):
     elif single:
         lo = lambda D, Hp, sd: np.array([0.0, c.ball_y * 0.55, 0.066])
     else:
-        lo = lambda D, Hp, sd: np.array([SIDES[sd] * (c.hw * 1.30 + 0.15), c.ball_y * 0.35, 0.066])
+        lo = lambda D, Hp, sd: np.array([SIDES[sd] * (c.hw * 1.30 + 0.15), c.ball_y * 0.35 if not snatch else c.ball_y + 0.085, 0.066])
     w0 = 1.0 if (not single and not snatch) or "neutral" in (row.get("equipment") or "") and not single else 0.0
     bell = [(0.0, 0.0), (1.0, 0.0)]
     P0 = 52 if kb else (40 if hang else 50)
     H0 = 0.80 if kb else (0.88 if hang else 0.64)
+    ft = (xh, 0.10, -0.96 * R_)                                         # at full stretch: one dumbbell passes in front of the thighs
+    if single or snatch:
+        yf = 0.175 if kb else 0.225
+        ft = (xh, yf, -math.sqrt((0.975 * R_) ** 2 - xh * xh - yf ** 2))
     if jerk:
-        rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.20, (xh, 0.10, -0.96 * R_)), (0.31, (xh * 0.6, 0.25, -0.34)), (0.42, ((-0.03, 0.165, -0.005) if kb else (0.030, 0.165, 0.030))), (0.60, ((-0.03, 0.165, -0.005) if kb else (0.030, 0.165, 0.030))), (0.70, (0.02, 0.12, 0.26)), (0.80, (0.02, 0.0, 0.97 * R_)), (1.0, (0.02, 0.0, 0.975 * R_))]
+        rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.20, ft), (0.31, (xh * 0.6, 0.25, -0.34)), (0.42, ((-0.03, 0.165, -0.005) if kb else (0.030, 0.212, 0.056))), (0.60, ((-0.03, 0.165, -0.005) if kb else (0.030, 0.212, 0.056))), (0.70, (0.02, 0.12, 0.26)), (0.80, (0.02, 0.0, 0.97 * R_)), (1.0, (0.02, 0.0, 0.975 * R_))]
         pole = [(0.0, (0.7, -0.7, 0.0)), (0.20, (0.7, -0.7, 0.0)), (0.31, (0.9, -0.5, -0.1)), (0.42, (0.22, 0.20, -1.0)), (0.60, (0.22, 0.20, -1.0)), (0.74, (0.75, 0.2, -0.5)), (1.0, (0.8, -0.3, 0.0))]
         palm = [(0.0, w0), (0.20, w0), (0.42, 0.95), (0.62, 0.95), (0.80, 0.5), (1.0, 0.5)]
         bell = [(0.0, 0.0), (0.33, 0.0), (0.44, RACK), (1.0, RACK)]
         body = [(0.0, (P0, H0, 0)), (0.10, (P0 - 8, H0 + 0.55 * (0.985 - H0), 0)), (0.20, (-2, 1.0, 14)), (0.34, (6, 0.93, 0)), (0.46, (1, 0.985, 0)), (0.57, (2, 0.905, 0)), (0.67, (0, 1.0, 20)), (0.79, (2, 0.89, 0)), (0.95, (1, 0.985, 0)), (1.0, (1, 0.985, 0))]
     elif snatch:
-        rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.42, (xh, 0.10, -0.96 * R_)), (0.58, (xh * 0.55 + 0.02, 0.24, -0.20)), (0.70, (0.0, 0.30, 0.12)), (0.84, (0.02, 0.03, 0.965 * R_)), (1.0, (0.02, 0.0, 0.975 * R_))]
+        rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.42, ft), (0.58, (xh * 0.55 + 0.02, 0.24, -0.20)), (0.70, (0.045, 0.30, 0.12)), (0.84, (0.03, 0.03, 0.965 * R_)), (1.0, (0.02, 0.0, 0.975 * R_))]
         pole = [(0.0, (0.7, -0.7, 0.0)), (0.40, (0.7, -0.7, 0.0)), (0.58, (1.0, -0.25, 0.45)), (0.72, (1.0, -0.1, 0.05)), (0.86, (0.8, -0.3, -0.2)), (1.0, (0.8, -0.3, 0.0))]
         palm = [(0.0, w0), (0.42, w0), (0.62, 0.15), (0.84, 0.5), (1.0, 0.5)]
         bell = [(0.0, 0.0), (0.66, 0.0), (0.88, RACK), (1.0, RACK)]
         body = [(0.0, (P0, H0, 0)), (0.21, (P0 - 9, H0 + 0.55 * (0.985 - H0), 0)), (0.42, (-3, 1.0, 18)), (0.60, (4, 0.95, 0)), (0.82, (5, 0.90 if not kb else 0.95, 0)), (1.0, (1, 0.985, 0))]
     else:
-        end = (-0.030, 0.165, -0.005) if kb and not up_ else ((0.0, 0.205, 0.035) if up_ else (0.030, 0.150, 0.035))
-        rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.42, (xh, 0.10, -0.96 * R_)), (0.62, (xh * 0.5 + 0.01, 0.255, -0.33)), (0.84, (end[0], end[1] + 0.03, end[2] - 0.02)), (1.0, end)]
+        end = (-0.030, 0.165, -0.005) if kb and not up_ else ((0.0, 0.205, 0.035) if up_ else (0.030, 0.212, 0.056))
+        rel = [(0.0, (xh, 0.05, -0.97 * R_)), (0.42, ft), (0.62, (xh * 0.5 + 0.01, 0.255, -0.33)), (0.84, (end[0], end[1] + 0.03, end[2] - 0.02)), (1.0, end)]
         hi = (0.9, -0.4, 0.1) if not kb else (0.7, -0.6, -0.4)
         pole = [(0.0, (0.7, -0.7, 0.0)), (0.40, (0.7, -0.7, 0.0)), (0.62, hi), (0.84, (0.30, 0.10, -1.0)), (1.0, (0.22, 0.20, -1.0))]
         palm = [(0.0, w0), (0.42, w0), (0.80, 0.95), (1.0, 0.95)]
@@ -125,8 +129,8 @@ def kb_clean(c, t, L, row):
         arms.update(arm_fk((0.30, 0.10 + 0.25 * _ez(0.0, 0.4, 1 - u), -1), elbow=14, sides="L"))
     a = _pch(u, bell)
     eq = [H("kettlebell", sd, ("kbr", a)) if kb else H("dumbbell", sd) for sd in sides]
-    w = c.hw * (1.55 if single else 1.15)
-    legs = {sd: c.foot(SIDES[sd] * w, 0.0, 16 if single else 8, heel) for sd in "LR"}
+    w = c.hw * (1.80 if single else 1.15)
+    legs = {sd: c.foot(SIDES[sd] * w, 0.0, 22 if single else 8, heel) for sd in "LR"}
     return c.stand(legs, hk=hk, pel=(pitch, 0, 0), spine=(4 * pitch / 50, 0, 0), neck=(-0.45 * max(pitch, 0), 0, 0), arms=arms, equip=eq, balance="com", load=0.15)
 
 

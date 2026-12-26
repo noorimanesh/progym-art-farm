@@ -180,12 +180,12 @@ def ezbar(plates=1, **_):
     return g
 
 
-def dumbbell(head=0.062, **_):
-    """Hex dumbbell, handle along X centred on the origin (the grip point)."""
+def dumbbell(head=0.062, out=0.165, **_):
+    """Hex dumbbell, handle along X centred on the origin (the grip point).  out: from the middle of the handle to the end of a head."""
     g = Geo()
     g.cyl(STEEL, (-0.075, 0, 0), (0.075, 0, 0), 0.0155, n=14)
     for s in (-1, 1):
-        g.cyl(RUBBER, (s * 0.068, 0, 0), (s * 0.165, 0, 0), head, n=6)
+        g.cyl(RUBBER, (s * 0.068, 0, 0), (s * out, 0, 0), head, n=6)
         g.cyl(STEEL, (s * 0.066, 0, 0), (s * 0.072, 0, 0), 0.024, n=14)
     return g
 
