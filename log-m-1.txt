@@ -1,0 +1,55 @@
+[m] standing-leg-curl 7.7s  {"pop": [0, 0.196, "lowerleg01.R", 0], "amp": 0.572, "rot": 0, "lost": [], "ej": 0}
+<m> standing-leg-curl {"arm": {}, "line": [[40, 18, 0.25, "pad"]], "bar": [], "solid": []}
+[m] reverse-hyperextension 4.5s  {"pop": [6, 0.103, "root", 16], "amp": 0.571, "rot": [1, 0.103, "lowerarm02.L", 3], "lost": [], "ej": 0}
+<m> reverse-hyperextension {"arm": {}, "line": [], "bar": [], "solid": [[13, 1, 0.25, "bench", "upperleg02.L"], [10, 9, 0.31, "bench", "head"], [8, 5, 0.37, "bench", "levator06.R"], [7, 5, 0.31, "bench", "levator06.L"], [6, 1, 0.07, "bench", "upperleg02.R"]]}
+[m] kettlebell-single-leg-deadlift 9.1s  {"pop": [0, 0.5, "foot.R", 0], "amp": 1.017, "rot": 0, "lost": [], "ej": 0}
+<m> kettlebell-single-leg-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] wide-grip-lat-pulldown 4.7s  {"pop": 0, "amp": 0.616, "rot": 0, "lost": [], "ej": 0}
+<m> wide-grip-lat-pulldown {"arm": {}, "line": [], "bar": [], "solid": [[39, 7, 0.0, "lat_station", "upperleg02.L"], [38, 7, 0.0, "lat_station", "upperleg02.R"], [30, 33, 0.0, "lat_station", "foot.R"], [28, 31, 0.0, "lat_station", "foot.L"]]}
+[m] one-arm-lat-pulldown 12.8s  {"pop": 0, "amp": 0.623, "rot": [0, 0.103, "upperarm01.R", 3], "lost": [], "ej": 0}
+<m> one-arm-lat-pulldown {"arm": {"R": [0.002, 4, 0.57]}, "line": [], "bar": [], "solid": [[39, 7, 0.0, "lat_station", "upperleg02.L"], [38, 7, 0.0, "lat_station", "upperleg02.R"], [30, 33, 0.0, "lat_station", "foot.R"], [28, 31, 0.0, "lat_station", "foot.L"]]}
+[m] one-arm-seated-cable-row 15.0s  {"pop": [0, 0.565, "lowerleg01.L", 0], "amp": 0.576, "rot": [0, 0.565, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> one-arm-seated-cable-row {"arm": {"L": [0.011, 15, 0.98]}, "line": [], "bar": [], "solid": [[7, 5, 0.25, "row_station", "spine05"]]}
+[m] smith-machine-bent-over-row 6.3s  {"pop": [1, 0.196, "lowerarm01.R", 12], "amp": 0.374, "rot": [1, 0.196, "lowerarm02.L", 2], "lost": [], "ej": 0}
+<m> smith-machine-bent-over-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] chest-supported-dumbbell-row 8.1s  {"pop": [3, 0.067, "lowerarm01.R", 19], "amp": 0.535, "rot": [2, 0.067, "lowerarm02.L", 3], "lost": [], "ej": 0}
+<m> chest-supported-dumbbell-row {"arm": {}, "line": [], "bar": [], "solid": [[9, 9, 0.04, "bench", "head"], [9, 6, 0.02, "bench", "levator06.L"], [7, 9, 0.0, "bench", "oris05"], [7, 2, 0.02, "bench", "oris01"], [7, 1, 0.02, "bench", "oris03.L"], [7, 1, 0.43, "bench", "oris03.R"]]}
+[m] barbell-lunge 16.8s  {"pop": 0, "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+<m> barbell-lunge {"arm": {"L": [0.002, 11, 0.0], "R": [0.002, 11, 0.0]}, "line": [], "bar": [], "solid": []}
+[m] wide-stance-barbell-squat 15.4s  {"pop": [0, 0.25, "foot.L", 0], "amp": 0.591, "rot": 0, "lost": [], "ej": 0}
+<m> wide-stance-barbell-squat {"arm": {"L": [0.002, 12, 0.31], "R": [0.002, 12, 0.31]}, "line": [], "bar": [], "solid": []}
+[m] single-leg-leg-extension 7.3s  {"pop": [0, 0.804, "lowerleg01.R", 0], "amp": 0.657, "rot": 0, "lost": [], "ej": 0}
+<m> single-leg-leg-extension {"arm": {}, "line": [], "bar": [], "solid": [[33, 63, 0.0, "leg_machine", "spine01"], [32, 19, 0.02, "leg_machine", "foot.R"], [30, 20, 0.0, "leg_machine", "foot.L"], [8, 4, 0.0, "leg_machine", "spine05"], [8, 2, 0.31, "leg_machine", "spine02"]]}
+[m] barbell-hack-squat 4.4s  {"pop": 0, "amp": 0.597, "rot": 0, "lost": [], "ej": 0}
+<m> barbell-hack-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-shoulder-press 5.5s  {"pop": 0, "amp": 0.61, "rot": [2, 0.983, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> smith-machine-shoulder-press {"arm": {}, "line": [], "bar": [], "solid": [[26, 13, 0.0, "bench", "foot.L"], [23, 14, 0.0, "bench", "foot.R"], [8, 4, 0.0, "bench", "spine05"], [8, 2, 0.0, "bench", "pelvis.R"], [7, 2, 0.0, "bench", "spine04"], [7, 2, 0.0, "bench", "pelvis.L"]]}
+[m] cable-rear-delt-fly 5.4s  {"pop": [1, 0.146, "root", 1], "amp": 1.042, "rot": [0, 0.146, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> cable-rear-delt-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] reverse-machine-fly 3.7s  {"pop": 0, "amp": 0.782, "rot": 0, "lost": [], "ej": 0}
+<m> reverse-machine-fly {"arm": {}, "line": [], "bar": [], "solid": [[9, 1, 0.0, "rear_fly_frame", "breast.R"], [8, 1, 0.0, "rear_fly_frame", "breast.L"], [7, 4, 0.0, "rear_fly_frame", "spine05"]]}
+[m] cable-shrug 7.4s  {"pop": [1, 0.962, "root", 1], "amp": 0.085, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> cable-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] smith-machine-upright-row 6.6s  {"pop": [1, 0.983, "root", 1], "amp": 0.469, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> smith-machine-upright-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] machine-triceps-extension 3.9s  {"pop": 0, "amp": 0.617, "rot": 0, "lost": [], "ej": 0}
+<m> machine-triceps-extension {"arm": {}, "line": [], "bar": [], "solid": [[34, 43, 0.0, "preacher_pad", "spine02"], [22, 14, 1.0, "preacher_pad", "upperarm02.L"], [21, 13, 1.0, "preacher_pad", "upperarm02.R"], [19, 5, 0.25, "preacher_pad", "breast.R"], [18, 6, 0.5, "preacher_pad", "breast.L"], [9, 2, 0.04, "preacher_pad", "spine01"], [9, 17, 0.0, "preacher_base", "foot.L"], [9, 16, 0.0, "preacher_base", "foot.R"], [9, 1, 0.0, "preacher_base", "toe5-3.R"], [8, 10, 0.0, "preacher_base", "toe1-2.L"]]}
+[m] one-arm-cable-triceps-extension 7.2s  {"pop": [1, 0.25, "root", 1], "amp": 0.625, "rot": [0, 0.25, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> one-arm-cable-triceps-extension {"arm": {"L": [0.161, 35, 0.0]}, "line": [], "bar": [], "solid": []}
+[m] lying-dumbbell-triceps-extension 6.6s  {"pop": 0, "amp": 0.597, "rot": 0, "lost": [], "ej": 0}
+<m> lying-dumbbell-triceps-extension {"arm": {}, "line": [], "bar": [], "solid": [[10, 3, 0.0, "bench", "pelvis.L"], [9, 3, 0.0, "bench", "pelvis.R"]]}
+[m] kettlebell-sumo-high-pull 16.2s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.837, "rot": [23, 0.5, "lowerarm02.R", 50], "lost": [], "ej": 0}
+<m> kettlebell-sumo-high-pull {"arm": {"L": [0.013, 17, 0.63], "R": [0.013, 18, 0.63]}, "line": [], "bar": [], "solid": [[29, 20, 0.69, "kettlebell", "spine04"], [16, 4, 0.8, "kettlebell", "spine03"], [15, 2, 0.57, "kettlebell", "spine05"], [11, 1, 0.93, "kettlebell", "spine02"]]}
+[m] side-lying-groin-stretch 21.4s  {"pop": [0, 0.962, "foot.R", 0], "amp": 0.328, "rot": [1, 0.017, "wrist.L", 1], "lost": [], "ej": 0}
+<m> side-lying-groin-stretch {"arm": {"L": [0.124, 36, 0.0]}, "line": [], "bar": [], "solid": []}
+[m] standing-calf-stretch 9.5s  {"pop": [0, 0.5, "toe1-1.L", 0], "amp": 0.083, "rot": [1, 0.25, "upperarm01.L", 3], "lost": [], "ej": 0}
+<m> standing-calf-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] seated-hamstring-stretch 14.9s  {"pop": [0, 0.996, "foot.L", 0], "amp": 0.784, "rot": 0, "lost": [], "ej": 0}
+<m> seated-hamstring-stretch {"arm": {"R": [0.226, 31, 0.9], "L": [0.217, 28, 0.98]}, "line": [], "bar": [], "solid": []}
+[m] standing-biceps-stretch 3.7s  {"pop": [1, 0.996, "root", 1], "amp": 0.244, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> standing-biceps-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] decline-dumbbell-fly 4.3s  {"pop": [1, 0.933, "lowerleg01.L", 1], "amp": 0.702, "rot": 0, "lost": [], "ej": 0}
+<m> decline-dumbbell-fly {"arm": {}, "line": [], "bar": [], "solid": [[12, 1, 0.0, "bench", "lowerleg01.L"], [12, 1, 0.0, "bench", "lowerleg01.R"], [7, 1, 0.0, "bench", "spine01"], [7, 3, 0.0, "bench", "pelvis.L"]]}
+[m] wide-push-up 3.6s  {"pop": [0, 0.996, "foot.L", 0], "amp": 0.389, "rot": 0, "lost": [], "ej": 0}
+<m> wide-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 232s
