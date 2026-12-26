@@ -242,11 +242,20 @@ def trapbar(**_):
     return g
 
 
-def landmine_bar(length=1.9, **_):
-    """Bar from origin (pivot end) along +X; sleeve with plate at the far end."""
+def landmine_bar(length=1.9, tbar=None, **_):
+    """Bar from origin (pivot end) along +X; sleeve with plate at the far end.  tbar: distance of the hands from the pivot - a close handle
+    there, one grip on either side of the bar, and two plates in front of it (0: the plates alone)."""
     g = Geo()
     g.cyl(STEEL, (0, 0, 0), (length - 0.35, 0, 0), 0.0145, n=12)
     g.cyl(STEEL, (length - 0.35, 0, 0), (length, 0, 0), 0.025, n=14)
+    if tbar is not None:
+        for s in (-1, 1) if tbar else ():
+            g.cyl(STEEL, (tbar - 0.07, s * 0.048, 0), (tbar + 0.07, s * 0.048, 0), 0.0135, n=14)
+            for e in (-0.07, 0.07):
+                g.cyl(STEEL, (tbar + e, s * 0.048, 0), (tbar + e, 0, 0), 0.008, n=10)
+        for x0 in (length - 0.17, length - 0.115):
+            g.cyl(RUBBER, (x0, 0, 0), (x0 + 0.05, 0, 0), 0.130, n=48)
+        return g
     g.cyl(RUBBER, (length - 0.33, 0, 0), (length - 0.28, 0, 0), 0.115, n=32)
     return g
 

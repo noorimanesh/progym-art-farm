@@ -484,7 +484,7 @@ suspension-side-plank,Suspension Side Plank,side_plank,suspension straps trx ; f
 side-plank-with-knees-bent,Side Plank With Knees Bent,x54,mat ; side_plank (knees),{},rep,even,"20,8",,end,obliques,abductors,wrong_position,high
 band-side-plank-row,Band Side Plank Row,x54,band_low (in front) ; side_plank ; neutral,"{""grip"": ""neutral""}",rep,even,"35,10",,end,obliques,lats;upper_back;rear_delts,wrong_implement,high
 band-plank-row,Band Plank Row,plank,band_low (in front) ; plank_hands ; neutral,"{""grip"": ""neutral""}",rep,even,,,end,abs,lats;upper_back;obliques,wrong_implement,high
-plank-surrender,Plank Surrender,x54,mat ; plank_elbows to kneeling,{},alt,even,"70,10",,end,abs,triceps;front_delts,wrong_motion,medium
+plank-surrender,Plank Surrender,x54,mat ; plank_elbows to kneeling,"{""slow"": 1.8}",cycle,even,"70,10",,0.46,abs,triceps;front_delts,wrong_motion,medium
 plank-jack-on-elbows,Plank Jack on Elbows,plank,mat ; plank_elbows,{},rep,even,,,end,abs,abductors;front_delts,wrong_motion,high
 quadruped-plank-with-leg-extensions,Quadruped Plank With Leg Extensions,x54,mat ; quadruped (knees hovering),{},rep,even,"66,10",,end,abs,glutes;front_delts;hamstrings,wrong_motion,high
 mini-band-around-the-world-plank,Mini Band Around the World Plank,x54,mini band_ankles ; plank_hands or plank_elbows,{},alt,even,"30,22",,end,abs;abductors,glutes;front_delts,wrong_motion,high

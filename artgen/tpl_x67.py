@@ -1874,3 +1874,51 @@ def strap_lunge(c, t, L, row):
         return spec, eq, ex
     fr.build = build
     return fr
+
+
+# ================================================================== from the forearm plank down to the knees
+@x("plank-surrender")
+def plank_surrender(c, t, L, row):
+    """Forearm plank: one knee goes down to the floor, then the other one; the first one presses back up, then the other, into the plank
+    (cycle)."""
+    t = t % 1.0
+    k = {"R": _ez(0.05, 0.24, t) - _ez(0.52, 0.71, t), "L": _ez(0.24, 0.43, t) - _ez(0.72, 0.92, t)}
+    m = 0.5 * (k["L"] + k["R"])
+    kw = dict(elbows=True, feet_w=0.18 * c.S, hands_on=True)
+    fr, low = fam.plank(c, equip=[E("mat", (0, -0.4, 0), eid="mat")], **kw), fam.plank(c, knees=True, **kw)
+    a, c.adj = c.adj, np.zeros(3)
+    s1 = low.build()[0]
+    c.adj = a
+    b0 = fr.build
+    fr.cons = [q for q in fr.cons if q[0] != "reach_legs"]
+
+    def build():
+        spec, eq, ex = b0()
+        spec["pelvis"] = np.asarray(spec["pelvis"], float) * (1 - m) + np.asarray(s1["pelvis"], float) * m
+        spec["pel"] = tuple(np.asarray(spec["pel"], float) * (1 - m) + np.asarray(s1["pel"], float) * m)
+        D, Hp = c.torso(spec)
+        for sd in "LR":
+            G = dict(spec["leg"][sd])
+            H0 = c.J(D, Hp, f"upperleg01.{sd}")
+            T1, T2 = c.r.dims[sd]["T1"], c.r.dims[sd]["T2"]
+
+            def knee(dy):
+                A = fam.planted_ankle(c, dict(G, ball=np.asarray(G["ball"], float) + Y * dy), sd)[0]
+                v = A - H0
+                n = min(float(np.linalg.norm(v)), (T1 + T2) * 0.9995)
+                e = (T1 * T1 - T2 * T2 + n * n) / (2 * n)
+                u = v / float(np.linalg.norm(v))
+                dn = unit(-Z - u * float(-Z @ u))
+                return float((H0 + u * e + dn * math.sqrt(max(T1 * T1 - e * e, 0.0)))[2])
+            want = knee(0.0) * (1 - k[sd]) + 0.062 * k[sd]                # how high the knee is now
+            lo, hi = 0.0, 0.16
+            if want < knee(0.0) - 1e-4:
+                for _ in range(24):
+                    q = 0.5 * (lo + hi)
+                    lo, hi = (q, hi) if knee(q) > want else (lo, q)
+            G["ball"] = np.asarray(G["ball"], float) + Y * (0.5 * (lo + hi) if want < knee(0.0) - 1e-4 else 0.0)
+            G["pole"] = np.array([0.0, 0.0, -1.0])
+            spec["leg"][sd] = G
+        return spec, eq, ex
+    fr.build = build
+    return fr

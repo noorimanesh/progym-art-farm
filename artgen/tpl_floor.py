@@ -1077,22 +1077,24 @@ def child_pose(c, t, L, row):
     T1 = c.r.dims["R"]["T1"]
     if "adductor" in (row.get("name_en") or "").lower():
         return adductor_rockback(c, t, L, row)
-    th = np.array([0, L(0.0, 0.78), L(-1, -0.62)])
+    k = L(0.0, 1.0)
+    a = math.radians(66.0 * k)                       # the thighs fold back until the hips sit on the heels
+    th = np.array([0, math.sin(a), -math.cos(a)])
 
     def kn(sd):
-        ang = math.degrees(math.acos(np.clip(np.dot(unit(th), np.array([0, -1, 0.05])), -1, 1)))
+        v = unit(th + np.array([SIDES[sd] * (0.12 + 0.16 * k), 0, 0]))
+        ang = math.degrees(math.acos(np.clip(np.dot(v, np.array([0, -1, 0.05])), -1, 1)))
         # shins stay flat on the floor: the knee angle follows the thigh
-        return dict(thigh=th + np.array([SIDES[sd] * 0.12, 0, 0]), knee=ang,
-                    kbend=np.array([0, -1, 0.0]), fdir=np.array([0, -1, -0.1]), fup=np.array([0, 0.1, 1]))
+        return dict(thigh=v, knee=ang, kbend=np.array([0, -1, 0.0]), fdir=np.array([0, -1, -0.1]), fup=np.array([0, 0.1, 1]))
     legs = {sd: kn(sd) for sd in "LR"}
-    hy = 0.5 * c.S             # the hands stay where they were planted
+    hy = (0.5 + 0.20 * k) * c.S                      # the hands slide forward until the arms are long
     arms = arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.5, hy),
-                  (-1, 0, 0), (0.2, 0, 1), key="palm", curl=0.0, fing=(0, 1, 0))
+                  (-1, 0, 0), (0.6, -0.3, 1), key="palm", curl=0.0, fing=(0, 1, 0))
     sh_r = c.r.joint("upperarm01.R")
     d = np.linalg.norm((sh_r - c.r.pc_rest)[[1, 2]])
     p0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=0.95) - T1 - 0.06) / d))))   # all-fours start
-    return c.stand(legs, pz=L(T1 + 0.06, 0.3), py=L(0.0, -0.32), pel=(L(p0, 80), 0, 0), spine=(L(0, 26), 0, 0),
-                   neck=(L(0, 15), 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.1)],
+    return c.stand(legs, pz=0.065 + T1 * math.cos(a), py=-T1 * math.sin(a), pel=(L(p0, 82), 0, 0), spine=(24 * k, 0, 0),
+                   neck=(6 * k, 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.1)],
                    settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)], planted=())
 
 

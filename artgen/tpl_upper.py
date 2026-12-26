@@ -1,7 +1,7 @@
 """Upper-body templates: bench work, presses, raises, curls, triceps, rows,
 pulldowns, cable work and upper-body machines."""
 from .templates import tpl, E, H, seg, PLATE_R, X, Y, Z, np, math, SIDES
-from .poses import SOLE, PAD_SINK
+from .poses import SOLE, PAD_SINK, frame3
 from .rig import unit, orth, rot
 from . import fam
 from .fam import arm_fk, arm_ik, press_bar, press_db, row_bar, row_db, supine_on_bench, BENCH_H
@@ -763,25 +763,38 @@ def db_row(c, t, L, row):
 
 @tpl("tbar_row", "side")
 def tbar_row(c, t, L, row):
+    """The end of an anchored bar comes from behind: between the legs with a close handle in both hands (T-bar), or beside one leg in one hand.
+    The plates are in front of the hands; the elbows pull back along the trunk."""
     n = eqw(row)
-    legs, peq = stand_feet(c, row, w=c.hw * 1.3, toe=12)
     single = "single" in n or "meadow" in n
-    pivot = np.array([0, 1.35, 0.06]) if not single else np.array([0.45, 1.3, 0.06])
+    k = L(0.0, 1.0)
+    if single:                                                           # the near foot is back, the other hand rests on the thigh in front
+        legs = {"L": c.foot(-c.hw * 0.75, 0.17 * c.S, 6), "R": c.foot(c.hw * 0.60, -0.26 * c.S, 10)}
+    else:
+        legs, _ = stand_feet(c, row, w=c.hw * 1.5, toe=12)
+    side = 0.275 * c.S
+    pivot = np.array([side if single else 0.0, -1.25, 0.06])
 
     def tgt(D, Hp, c_, sd):
-        m = fam.sh_mid(D, Hp, c)
-        lo = m - Z * c.Lh * 0.97
-        hi = c.lmk(D, Hp, "chest") - Z * 0.105
-        return lo * (1 - L(0, 1)) + hi * L(0, 1) + X * SIDES[sd] * 0.035
+        s, S3 = SIDES[sd], c.r.joint("spine03")
+        lo = fam.shoulder(D, Hp, c, "R") if single else fam.sh_mid(D, Hp, c)
+        lo = lo - Z * c.Lh * 0.965
+        hi = c.bp(D, Hp, "spine03", np.array([0.0, S3[1] + (0.05 if single else 0.215) * c.S, S3[2] - (0.05 * c.S if single else 0.0)]))
+        p = lo * (1 - k) + hi * k
+        p[0] = side if single else s * 0.048
+        return p
     sides = "R" if single else "LR"
-    arms = arm_ik(tgt, (0, 1, 0), (0.3, -0.5, 1), curl=0.9, sides=sides)
+    arms = arm_ik(tgt, (0, 1, 0.25 * k), (0.3 if single else 0.45, -0.6, 1), curl=0.9, sides=sides)
     if single:
-        arms.update(arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "lowerleg01.L") + Z * 0.12 + Y * 0.04, (0, 1, 0),
-                           (-1, -0.3, 0), key="palm", curl=0.3, sides="L"))
-    fr = c.stand(legs, hk=0.82, pel=(58, 0, 0), spine=(4, 0, 0), neck=(-25, 0, 0), arms=arms, equip=peq,
-                 balance="com")
-    fr.build = _with_landmine(fr.build, pivot, "R" if single else "C")
-    return fr
+        arms.update(arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, "lowerleg01.L") * 0.62 + c.J(D, Hp, "upperleg01.L") * 0.38 + np.array([0.0, 0.058, 0.062]) * c.S, (-1, 0.2, 0.2),
+                           (1, -0.5, 0.3), key="palm", curl=0.25, sides="L", fing=(0.1, 0.75, -0.65)))
+
+    def bar(D, Hp, c_, ex_):
+        m = tgt(D, Hp, c, "R") if single else 0.5 * (tgt(D, Hp, c, "L") + tgt(D, Hp, c, "R"))
+        d = m - pivot
+        r_ = float(np.linalg.norm(d))
+        return E("landmine_bar", pivot, frame3(d / r_, Z), eid="lm", dyn=True, length=r_ + 0.45, tbar=0.0 if single else r_)
+    return c.stand(legs, hk=0.86 if single else 0.84, pel=(56, 0, 0), spine=(4, 0, 0), neck=(-25, 0, 0), arms=arms, equip=[bar], balance="com")
 
 
 @tpl("cable_row", "side")
