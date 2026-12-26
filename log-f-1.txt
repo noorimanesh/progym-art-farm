@@ -1,0 +1,7 @@
+[f] burpee-high-jump 13.9s  {"pop": [1, 0.28, "lowerarm01.L", 14], "amp": 1.39, "rot": [15, 0.073, "lowerarm02.R", 30], "lost": [], "ej": 0}
+[f] burpee-broad-jump 14.3s  {"pop": [16, 0.698, "lowerleg01.L", 111], "amp": 1.389, "rot": [20, 0.698, "upperarm01.L", 32], "lost": [], "ej": 0}
+[f] wall-knee-drive 1.8s  {"pop": 0, "amp": 0.618, "rot": 0, "lost": [], "ej": 0}
+[f] wall-triple-knee-drive 4.4s  {"pop": [0, 0.661, "wrist.L", 0], "amp": 0.618, "rot": [15, 0.145, "foot.L", 23], "lost": [], "ej": 0}
+[f] suspension-mountain-climber 42.1s  {"pop": [4, 0.565, "lowerleg01.R", 22], "amp": 0.719, "rot": [1, 0.804, "upperarm01.L", 2], "lost": [], "ej": [5, 0.629, "_seg:strap", "cr10_9", 153]}
+[f] balance-trainer-mountain-climber 34.7s  {"pop": [16, 0.565, "lowerleg01.L", 31], "amp": 0.739, "rot": [3, 0.565, "upperleg01.L", 4], "lost": [], "ej": 0}
+done 6 in 111s
