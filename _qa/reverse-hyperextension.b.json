@@ -1,0 +1,34 @@
+{
+ "issues": [
+  "pop:head@0.07:17mm,upperarm01.L@0.07:16mm,upperarm01.R@0.07:16mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": 9.6,
+ "pops": [
+  "head@0.07:17mm",
+  "upperarm01.L@0.07:16mm",
+  "upperarm01.R@0.07:16mm",
+  "root@0.07:16mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.82,
+ "thumb": "end@1.00",
+ "pose_hash": "e0bba9475031c655",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "reverse-hyperextension",
+ "name_en": "Reverse Hyperextension",
+ "template": "back_extension",
+ "gender": "m",
+ "seconds": 166.0,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 89625,
+ "frames": 48,
+ "unique": 25
+}

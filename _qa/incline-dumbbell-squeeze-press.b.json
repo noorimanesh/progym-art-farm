@@ -1,0 +1,45 @@
+{
+ "issues": [
+  "grip:gripL:83mm",
+  "pop:lowerarm01.L@0.85:24mm,lowerarm01.R@0.85:24mm"
+ ],
+ "grip_mm": 83.3,
+ "feet": {
+  "L": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.L@0.85:24mm",
+  "lowerarm01.R@0.85:24mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "start@0.00",
+ "pose_hash": "ccb3c6b41cfcd9e4",
+ "bar_moved_mm": 45.8,
+ "view": [
+  -80.0,
+  22.0
+ ],
+ "key": "incline-dumbbell-squeeze-press",
+ "name_en": "Incline Dumbbell Squeeze Press",
+ "template": "db_bench_press",
+ "gender": "m",
+ "seconds": 166.4,
+ "pose_seconds": 3.5,
+ "quality": 27,
+ "bytes": 89904,
+ "frames": 48,
+ "unique": 25
+}

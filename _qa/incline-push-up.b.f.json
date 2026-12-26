@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 4.4430599737083416e-13,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7853113301098347
+  },
+  "R": {
+   "slide": 4.4430599737083416e-13,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7853113301098347
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "end@1.00",
+ "pose_hash": "bf3f26c04fa42047",
+ "view": [
+  -10.0,
+  8.0
+ ],
+ "key": "incline-push-up",
+ "name_en": "Incline Push-up",
+ "template": "push_up",
+ "gender": "f",
+ "seconds": 183.4,
+ "pose_seconds": 5.3,
+ "quality": 27,
+ "bytes": 113585,
+ "frames": 48,
+ "unique": 25
+}
