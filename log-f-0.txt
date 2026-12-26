@@ -1,0 +1,9 @@
+[f] dumbbell-squeeze-press 5.2s  {"pop": [11, 0.933, "lowerarm01.L", 20], "amp": 0.392, "rot": [2, 0.933, "upperarm01.L", 4], "lost": [], "ej": 0}
+[f] archer-push-up 11.4s  {"pop": [0, 0.629, "foot.L", 0], "amp": 0.299, "rot": 0, "lost": [], "ej": 0}
+[f] deficit-push-up 5.5s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.462, "rot": 0, "lost": [], "ej": 0}
+[f] barbell-floor-press 4.9s  {"pop": 0, "amp": 0.377, "rot": [0, 0.962, "lowerarm02.L", 2], "lost": [], "ej": 0}
+[f] kettlebell-floor-press 6.1s  {"pop": 0, "amp": 0.418, "rot": [0, 0.897, "lowerarm02.R", 2], "lost": [], "ej": 0}
+[f] plank-jack 63.9s  {"pop": [0, 0.565, "wrist.L", 0], "amp": 0.387, "rot": [1, 0.196, "upperarm01.L", 2], "lost": [], "ej": 0}
+[f] man-maker 16.9s  {"pop": [2, 0.992, "finger3-3.L", 9], "amp": 1.765, "rot": [6, 0.536, "upperarm01.L", 12], "lost": [], "ej": 0}
+[f] devil-press 15.2s  {"pop": [2, 0.219, "finger3-3.R", 11], "amp": 1.778, "rot": [3, 0.885, "lowerarm02.L", 14], "lost": [], "ej": 0}
+done 8 in 129s

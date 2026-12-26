@@ -1,0 +1,5 @@
+[f] plank-up-down 5.0s  {"pop": [0, 0.804, "foot.L", 0], "amp": 0.219, "rot": 0, "lost": [], "ej": 0}
+[f] stir-the-pot 6.4s  {"pop": 0, "amp": 0.145, "rot": [0, 0.387, "upperarm01.L", 0], "lost": [], "ej": 0}
+[f] suspension-atomic-push-up 53.5s  {"pop": [10, 0.958, "lowerarm01.R", 23], "amp": 0.793, "rot": [3, 0.958, "lowerarm02.R", 6], "lost": [], "ej": [0, 0.542, "_seg:strap", "cr01_13", 33]}
+[f] pendulum-squat 2.2s  {"pop": [1, 0.017, "toe1-1.L", 5], "amp": 0.39, "rot": 0, "lost": [], "ej": 0}
+done 4 in 67s
