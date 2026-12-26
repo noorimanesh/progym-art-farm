@@ -946,6 +946,7 @@ def main():
     if v6:
         from . import look6, rest6, room6
         from .clear6 import Clear, Taut
+        from .finger6 import Fingers
         make_body = lambda r_, second=False: look6.Athlete(r_, args.gender, partner=second)
     else:
         make_body = lambda r_, second=False: scene.BodyObjects(r_, args.gender)
@@ -955,10 +956,10 @@ def main():
     t_all = time.time()
     n_done = 0
     left = {"made": {}}
-    clear = rest = taut = None
+    clear = rest = taut = fingers = None
 
     def work(row):
-        nonlocal body2, n_done, clear, rest, taut
+        nonlocal body2, n_done, clear, rest, taut, fingers
         key = row["key"]
         webp = os.path.join(args.out, f"{key}{sfx}.webp")
         mp4 = os.path.join(args.out, f"{key}{sfx}.mp4")
@@ -984,6 +985,10 @@ def main():
                 moved = max(moved, rest.loop(poses, [u for u, _ in tl.frames], rest6.HANDS[key]))
             taut = taut or Taut(clear)          # bands, straps and cables lie on the body, not in it
             laid = taut.loop(poses)
+        if v6 and os.environ.get("ARTGEN_CLEAR", "1") == "1":
+            clear = clear or Clear(body)
+            fingers = fingers or Fingers(clear)      # fingers that would sink into the clothes lie on them
+            moved = max(moved, fingers.loop(poses, [u for u, _ in tl.frames]))
         c2, pposes = solve_partner(row, poses, tl, args.gender)
         if pposes and body2 is None:
             body2 = make_body(c2.r, True)

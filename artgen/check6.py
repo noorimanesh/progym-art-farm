@@ -163,6 +163,7 @@ def main():
     from . import scene, templates, motion, spec3, paint, muscles, look6, rest6
     from . import render3 as R
     from .clear6 import Clear, Taut
+    from .finger6 import Fingers
     from .inside6 import Inside
     from .mirror import Mirror
     from .poses import Ctx
@@ -178,7 +179,7 @@ def main():
     ctx = Ctx(a.gender)
     body = look6.Athlete(ctx.r, a.gender, partner=False)
     mirror = Mirror(ctx.r)
-    clear, taut, rest = Clear(body), None, None
+    clear, taut, rest, fingers = Clear(body), None, None, Fingers(Clear(body))
     within = Inside(ctx.r)
     bi, names = ctx.r.bi, set(ctx.r.names)
     os.makedirs(a.out, exist_ok=True)
@@ -202,6 +203,7 @@ def main():
                     rest.loop(poses, order, rest6.HANDS[key])
                 taut = taut or Taut(clear)
                 taut.loop(poses)
+            rec["fing"] = [fingers.loop(poses, order), fingers.was]              # how far the finger tips moved, how deep they were (mm)
             c2, pp = R.solve_partner(row, poses, tl, a.gender)
             both = [R._Both(p, pp[i] if pp else None) for i, p in enumerate(poses)]
             hk, hw = muscles.highlight(row)
