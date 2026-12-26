@@ -1,0 +1,57 @@
+[m] kettlebell-gorilla-row 8.4s  {"pop": [0, 0.983, "lowerleg01.R", 1], "amp": 0.478, "rot": [0, 0.983, "upperleg01.R", 0], "lost": [], "ej": 0}
+<m> kettlebell-gorilla-row {"arm": {"L": [0.497, 57, 1.0, "finger1-3.L", "spine02"], "R": [0.471, 56, 1.0, "finger1-3.R", "spine02"]}, "line": [], "bar": [], "solid": [[12, 8, 0.93, "kettlebell", "breast.L"], [11, 8, 0.93, "kettlebell", "breast.R"], [6, 1, 0.98, "kettlebell", "spine02"]]}
+[m] dumbbell-deadlift 4.3s  {"pop": [0, 0.897, "toe1-1.L", 0], "amp": 0.524, "rot": 0, "lost": [], "ej": 0}
+<m> dumbbell-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-row 6.0s  {"pop": [0, 0.962, "toe1-1.L", 0], "amp": 0.436, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-pull-over 4.0s  {"pop": [0, 0.75, "foot.L", 0], "amp": 1.075, "rot": 0, "lost": [], "ej": 0}
+<m> cable-pull-over {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] svend-press 3.3s  {"pop": [1, 0.565, "lowerleg01.L", 2], "amp": 0.327, "rot": [0, 0.565, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> svend-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-squeeze-press 4.9s  {"pop": [13, 0.897, "lowerarm01.L", 24], "amp": 0.482, "rot": [2, 0.897, "upperarm01.L", 4], "lost": [], "ej": 0}
+<m> dumbbell-squeeze-press {"arm": {"L": [0.002, 1, 0.1, "lowerarm01.L", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] archer-push-up 10.9s  {"pop": [0, 0.691, "foot.L", 0], "amp": 0.331, "rot": 0, "lost": [], "ej": 0}
+<m> archer-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] deficit-push-up 6.6s  {"pop": [0, 0.854, "foot.L", 0], "amp": 0.549, "rot": 0, "lost": [], "ej": 0}
+<m> deficit-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] single-arm-cable-fly 5.0s  {"pop": [1, 0.196, "lowerleg01.L", 1], "amp": 1.024, "rot": [1, 0.962, "wrist.R", 3], "lost": [], "ej": 0}
+<m> single-arm-cable-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] decline-machine-chest-press 2.2s  {"pop": 0, "amp": 0.455, "rot": 0, "lost": [], "ej": 0}
+<m> decline-machine-chest-press {"arm": {}, "line": [], "bar": [], "solid": [[15, 21, 0.0, "press_machine", "spine01"]]}
+[m] barbell-floor-press 5.2s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.404, "rot": [0, 0.933, "upperarm01.L", 3], "lost": [], "ej": 0}
+<m> barbell-floor-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-floor-press 5.3s  {"pop": [0, 0.629, "root", 0], "amp": 0.465, "rot": [0, 0.933, "upperarm01.R", 3], "lost": [], "ej": 0}
+<m> kettlebell-floor-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-chest-press 12.3s  {"pop": [0, 0.629, "foot.L", 0], "amp": 0.396, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-chest-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] air-bike 9.6s  {"pop": [1, 0.0, "root", 1], "amp": 0.34, "rot": 0, "lost": [], "ej": 0}
+<m> air-bike {"arm": {}, "line": [[40, 18, 0.35, "darksteel"]], "bar": [], "solid": [[12, 2, 0.19, "bike", "spine05"]]}
+[m] ski-ergometer 5.5s  {"pop": 0, "amp": 1.555, "rot": 0, "lost": [], "ej": 0}
+<m> ski-ergometer {"arm": {"L": [0.056, 27, 1.0, "finger1-3.L", "upperleg02.L"], "R": [0.056, 27, 1.0, "finger1-3.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] running 5.4s  {"pop": [0, 0.479, "lowerleg01.R", 132], "amp": 1.113, "rot": [0, 0.5, "foot.R", 5], "lost": [], "ej": 0}
+<m> running {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] brisk-walking 4.8s  {"pop": [7, 0.729, "lowerleg01.L", 21], "amp": 0.694, "rot": [1, 0.729, "upperleg01.L", 3], "lost": [], "ej": 0}
+<m> brisk-walking {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] swimming 2.5s  {"pop": 0, "amp": 0.242, "rot": 0, "lost": [], "ej": 0}
+<m> swimming {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] sprint-intervals 7.4s  {"pop": 0, "amp": 1.195, "rot": [4, 0.083, "foot.R", 28], "lost": [], "ej": 0}
+<m> sprint-intervals {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] lateral-shuffle 3.1s  {"pop": [0, 0.0, "foot.L", 0], "amp": 0.6, "rot": 0, "lost": [], "ej": 0}
+<m> lateral-shuffle {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] plank-jack 84.1s  {"pop": [0, 0.017, "wrist.L", 0], "amp": 0.415, "rot": [1, 0.371, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> plank-jack {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-thruster 4.7s  {"pop": 0, "amp": 1.278, "rot": 0, "lost": [], "ej": 0}
+<m> dumbbell-thruster {"arm": {}, "line": [], "bar": [], "solid": [[17, 5, 0.0, "dumbbell", "upperarm01.L"], [17, 2, 0.04, "dumbbell", "upperarm01.R"]]}
+[m] barbell-thruster 9.1s  {"pop": [3, 0.038, "lowerarm01.R", 25], "amp": 1.207, "rot": 0, "lost": [], "ej": 0}
+<m> barbell-thruster {"arm": {}, "line": [], "bar": [[105, 20, 0.5, "barbell"]], "solid": [[13, 20, 0.2, "barbell", "jaw"], [11, 4, 0.07, "barbell", "neck02"], [10, 1, 0.0, "barbell", "upperarm01.L"], [10, 1, 0.0, "barbell", "upperarm01.R"], [9, 10, 0.5, "barbell", "head"], [7, 5, 0.2, "barbell", "oris07.L"], [7, 3, 0.2, "barbell", "oris07.R"], [6, 1, 0.2, "barbell", "levator05.R"]]}
+[m] wall-ball 6.0s  {"pop": 0, "amp": 1.368, "rot": 0, "lost": [], "ej": 0}
+<m> wall-ball {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] man-maker 22.6s  {"pop": [0, 0.76, "lowerleg01.L", 0], "amp": 1.999, "rot": [3, 0.776, "wrist.L", 13], "lost": [], "ej": 0}
+<m> man-maker {"arm": {"L": [0.004, 5, 0.67, "lowerarm01.L", "spine02"], "R": [0.004, 3, 0.67, "lowerarm01.R", "spine02"]}, "line": [], "bar": [], "solid": []}
+[m] devil-press 15.4s  {"pop": 0, "amp": 2.013, "rot": [1, 0.917, "lowerarm02.R", 10], "lost": [], "ej": 0}
+<m> devil-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-snatch 3.8s  {"pop": [13, 0.565, "root", 54], "amp": 1.837, "rot": [6, 0.5, "lowerarm02.R", 24], "lost": [], "ej": 0}
+<m> dumbbell-snatch {"arm": {"L": [0.007, 13, 0.0, "lowerarm01.L", "upperleg02.L"], "R": [0.026, 50, 0.0, "lowerarm01.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-clean 5.2s  {"pop": [21, 0.565, "lowerleg01.L", 41], "amp": 0.941, "rot": [4, 0.565, "upperleg01.L", 9], "lost": [], "ej": 0}
+<m> kettlebell-clean {"arm": {"R": [0.033, 56, 0.0, "lowerarm01.R", "upperleg02.R"], "L": [0.009, 8, 0.15, "finger1-3.L", "lowerleg01.L"]}, "line": [], "bar": [], "solid": []}
+done 28 in 268s
