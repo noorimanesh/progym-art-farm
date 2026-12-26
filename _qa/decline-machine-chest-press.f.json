@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.2,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "start@0.00",
+ "pose_hash": "00384d24cad8290c",
+ "view": [
+  70,
+  10
+ ],
+ "key": "decline-machine-chest-press",
+ "name_en": "Decline Machine Chest Press",
+ "template": "machine_chest_press",
+ "gender": "f",
+ "seconds": 215.8,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 85474,
+ "frames": 48,
+ "unique": 25
+}

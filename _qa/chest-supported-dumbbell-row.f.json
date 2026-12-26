@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:108mm"
+ ],
+ "grip_mm": 108.0,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": -1.881570339202881,
+   "gap_max": -1.881570339202881
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": -1.881570339202881,
+   "gap_max": -1.881570339202881
+  }
+ },
+ "support_mm": 0.5,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "2139205b7b305da7",
+ "bar_moved_mm": 111.2,
+ "view": [
+  70,
+  12
+ ],
+ "key": "chest-supported-dumbbell-row",
+ "name_en": "Chest-Supported Dumbbell Row",
+ "template": "chest_supported",
+ "gender": "f",
+ "seconds": 275.7,
+ "pose_seconds": 4.4,
+ "quality": 27,
+ "bytes": 127039,
+ "frames": 48,
+ "unique": 25
+}
