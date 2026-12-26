@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "c8aaf5f1436a3250",
+ "view": [
+  85.0,
+  6.0
+ ],
+ "key": "kipping-handstand-push-up",
+ "name_en": "Kipping Handstand Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 172.1,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 58755,
+ "frames": 48,
+ "unique": 25
+}
