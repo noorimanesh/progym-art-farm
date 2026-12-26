@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:153mm"
+ ],
+ "grip_mm": 152.7,
+ "feet": {
+  "L": {
+   "slide": 1.5515838457795457e-13,
+   "gap_min": 0.9974150285124778,
+   "gap_max": 1.7830293923616407
+  },
+  "R": {
+   "slide": 1.5515838457795457e-13,
+   "gap_min": 0.9974150285124778,
+   "gap_max": 1.7830293923616407
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.74,
+ "thumb": "0.74@0.74",
+ "pose_hash": "a74793d3b549c961",
+ "bar_moved_mm": 154.0,
+ "view": [
+  132.0,
+  22.0
+ ],
+ "key": "power-snatch-from-blocks",
+ "name_en": "Power Snatch from Blocks",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 401.2,
+ "pose_seconds": 10.1,
+ "quality": 27,
+ "bytes": 142201,
+ "frames": 82,
+ "unique": 42
+}
