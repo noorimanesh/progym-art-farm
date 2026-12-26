@@ -1,0 +1,57 @@
+[m] stationary-bike 4.0s  {"pop": [1, 0.0, "root", 1], "amp": 0.34, "rot": [0, 0.167, "lowerarm02.R", 0], "lost": [], "ej": 0, "far": {}}
+<m> stationary-bike {"arm": {}, "line": [[80, 17, 0.0, "darksteel"]], "bar": [], "solid": [[13, 4, 0.69, "bike_frame", "spine05"], [12, 26, 0.0, "pedal", "foot.R"], [11, 15, 0.0, "pedal", "toe4-1.R"], [11, 13, 0.0, "pedal", "toe5-1.R"], [11, 32, 0.0, "pedal", "foot.L"], [10, 15, 0.0, "pedal", "toe3-1.R"], [10, 16, 0.0, "pedal", "toe4-1.L"], [9, 11, 0.0, "pedal", "toe3-1.L"], [8, 8, 0.0, "pedal", "toe2-1.L"], [8, 12, 0.0, "pedal", "toe5-1.L"]]}
+[m] jump-rope 7.8s  {"pop": [6, 0.771, "lowerarm01.L", 9], "amp": 0.143, "rot": [2, 0.771, "upperarm01.L", 3], "lost": [], "ej": 0, "far": {}}
+<m> jump-rope {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] jumping-jack 2.3s  {"pop": 0, "amp": 1.524, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> jumping-jack {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] high-knees 3.8s  {"pop": 0, "amp": 0.548, "rot": [4, 0.021, "foot.L", 13], "lost": [], "ej": 0, "far": {}}
+<m> high-knees {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] burpee 16.1s  {"pop": [7, 0.268, "lowerarm01.R", 26], "amp": 1.646, "rot": [17, 0.073, "lowerarm02.R", 31], "lost": [], "ej": 0, "far": {}}
+<m> burpee {"arm": {"L": [0.007, 2, 0.07, "finger1-2.L", "upperleg02.L"], "R": [0.002, 1, 0.07, "finger1-2.R", "upperleg02.R"]}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-swing 7.4s  {"pop": 0, "amp": 1.293, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> kettlebell-swing {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] decline-dumbbell-bench-press 3.0s  {"pop": [7, 0.933, "lowerarm01.L", 23], "amp": 0.547, "rot": [2, 0.933, "upperarm01.L", 4], "lost": [], "ej": 0, "far": {}}
+<m> decline-dumbbell-bench-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-floor-press 3.0s  {"pop": [7, 0.933, "lowerarm01.L", 24], "amp": 0.47, "rot": [1, 0.933, "upperarm01.L", 4], "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-floor-press {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-pullover 1.6s  {"pop": 0, "amp": 0.992, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> dumbbell-pullover {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] low-cable-crossover 3.4s  {"pop": [0, 0.996, "head", 0], "amp": 1.039, "rot": [0, 0.962, "upperleg01.R", 0], "lost": [], "ej": 0, "far": {}}
+<m> low-cable-crossover {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] incline-push-up 6.6s  {"pop": [0, 0.804, "foot.L", 0], "amp": 0.452, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> incline-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] band-assisted-pull-up 5.2s  {"pop": 0, "amp": 0.54, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> band-assisted-pull-up {"arm": {}, "line": [[14, 11, 0.0, "band"]], "bar": [], "solid": []}
+[m] machine-high-row 5.6s  {"pop": [0, 0.067, "toe1-1.L", 0], "amp": 0.612, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> machine-high-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] one-arm-kettlebell-row 4.0s  {"pop": 0, "amp": 0.691, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> one-arm-kettlebell-row {"arm": {}, "line": [], "bar": [], "solid": [[17, 9, 0.5, "bench", "lowerarm02.L"]]}
+[m] rack-pull 5.2s  {"pop": [0, 0.691, "foot.L", 0], "amp": 0.509, "rot": [0, 0.996, "head", 0], "lost": [], "ej": 0, "far": {}}
+<m> rack-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] stiff-leg-barbell-deadlift 4.1s  {"pop": 0, "amp": 0.693, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> stiff-leg-barbell-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] stiff-leg-dumbbell-deadlift 3.5s  {"pop": [0, 0.75, "foot.L", 0], "amp": 0.692, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> stiff-leg-dumbbell-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] glute-ham-raise 3.2s  {"pop": [0, 0.897, "lowerleg01.L", 0], "amp": 1.398, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> glute-ham-raise {"arm": {}, "line": [], "bar": [], "solid": [[36, 17, 0.0, "ghd", "foot.R"], [32, 15, 0.0, "ghd", "foot.L"], [10, 4, 1.0, "ghd", "upperleg02.L"], [10, 4, 1.0, "ghd", "upperleg02.R"]]}
+[m] nordic-hamstring-curl 2.4s  {"pop": [0, 0.75, "foot.L", 0], "amp": 1.119, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> nordic-hamstring-curl {"arm": {}, "line": [[80, 11, 0.0, "pad"]], "bar": [], "solid": []}
+[m] cable-lateral-raise 3.0s  {"pop": [1, 0.25, "root", 1], "amp": 0.958, "rot": [0, 0.25, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> cable-lateral-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] machine-shoulder-press 1.6s  {"pop": 0, "amp": 0.563, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<m> machine-shoulder-press {"arm": {}, "line": [], "bar": [], "solid": [[9, 11, 0.96, "press_machine", "spine01"]]}
+[m] push-press 6.9s  {"pop": [6, 0.331, "lowerarm01.L", 44], "amp": 0.677, "rot": [2, 0.86, "wrist.R", 4], "lost": [], "ej": [6, 0.331, "barbell", "bar", 43], "far": {}}
+<m> push-press {"arm": {}, "line": [], "bar": [], "solid": [[10, 1, 0.4, "barbell", "upperarm02.L"]]}
+[m] band-lateral-raise 2.7s  {"pop": [1, 0.629, "root", 1], "amp": 0.805, "rot": [0, 0.629, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> band-lateral-raise {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] standing-cable-curl 7.7s  {"pop": [1, 0.565, "root", 1], "amp": 0.664, "rot": [0, 0.565, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> standing-cable-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] spider-curl 6.7s  {"pop": [1, 0.996, "root", 1], "amp": 0.649, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> spider-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] zottman-curl 6.6s  {"pop": [1, 0.806, "root", 1], "amp": 0.646, "rot": [0, 0.806, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> zottman-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] drag-curl 6.5s  {"pop": [1, 0.25, "root", 1], "amp": 0.384, "rot": [0, 0.25, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> drag-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] high-cable-curl 3.2s  {"pop": [1, 0.897, "root", 1], "amp": 0.673, "rot": [0, 0.897, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<m> high-cable-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+done 28 in 137s
