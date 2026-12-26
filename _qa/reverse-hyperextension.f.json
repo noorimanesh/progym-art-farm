@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": 65.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.8,
+ "thumb": "end@1.00",
+ "pose_hash": "29460bc743750b7f",
+ "view": [
+  90,
+  7
+ ],
+ "key": "reverse-hyperextension",
+ "name_en": "Reverse Hyperextension",
+ "template": "back_extension",
+ "gender": "f",
+ "seconds": 196.3,
+ "pose_seconds": 2.6,
+ "quality": 27,
+ "bytes": 78056,
+ "frames": 48,
+ "unique": 25
+}
