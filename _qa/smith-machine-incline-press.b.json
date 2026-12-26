@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 3.2,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.65,
+ "thumb": "start@0.00",
+ "pose_hash": "481664872a0d1c5b",
+ "bar_moved_mm": 3.2,
+ "view": [
+  218.0,
+  22.0
+ ],
+ "key": "smith-machine-incline-press",
+ "name_en": "Smith Machine Incline Press",
+ "template": "bench_press",
+ "gender": "m",
+ "seconds": 274.4,
+ "pose_seconds": 3.6,
+ "quality": 27,
+ "bytes": 114575,
+ "frames": 48,
+ "unique": 25
+}

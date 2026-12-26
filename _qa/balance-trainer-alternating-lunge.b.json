@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:palmR:11mm"
+ ],
+ "grip_mm": 10.8,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "b3da52e51d126fc4",
+ "bar_moved_mm": 10.8,
+ "view": [
+  224.0,
+  8.0
+ ],
+ "key": "balance-trainer-alternating-lunge",
+ "name_en": "Balance Trainer Alternating Lunge",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 177.7,
+ "pose_seconds": 2.6,
+ "quality": 27,
+ "bytes": 115259,
+ "frames": 48,
+ "unique": 25
+}
