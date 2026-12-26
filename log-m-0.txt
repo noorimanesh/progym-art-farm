@@ -1,0 +1,59 @@
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[m] balance-trainer-single-leg-crunch 9.8s  {"pop": [1, 0.25, "foot.R", 1], "amp": 0.488, "rot": [0, 0.25, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> balance-trainer-single-leg-crunch {"arm": {"L": [0.221, 32, 0.69, "finger3-3.L", "head"], "R": [0.221, 32, 0.69, "finger3-3.R", "head"]}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-overhead-weighted-crunch 1.6s  {"pop": [1, 0.309, "lowerleg01.L", 1], "amp": 1.219, "rot": [0, 0.309, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> balance-trainer-overhead-weighted-crunch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] medicine-ball-leg-crunch 19.1s  {"pop": 0, "amp": 0.263, "rot": 0, "lost": [], "ej": 0}
+<m> medicine-ball-leg-crunch {"arm": {}, "line": [], "bar": [], "solid": [[23, 9, 0.0, "medball", "upperleg02.L"], [23, 8, 0.0, "medball", "upperleg02.R"]]}
+[m] tuck-crunch 7.9s  {"pop": [11, 0.5, "toe1-1.L", 62], "amp": 0.377, "rot": [5, 0.5, "foot.L", 9], "lost": [], "ej": 0}
+<m> tuck-crunch {"arm": {"L": [0.221, 32, 0.8, "finger3-3.L", "head"], "R": [0.221, 32, 0.8, "finger3-3.R", "head"]}, "line": [], "bar": [], "solid": []}
+[m] cocoon-crunch 2.0s  {"pop": 0, "amp": 1.825, "rot": 0, "lost": [], "ej": 0}
+<m> cocoon-crunch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] stability-ball-bicycle-crunch 7.0s  {"pop": [0, 0.75, "lowerleg01.L", 0], "amp": 0.723, "rot": [3, 0.017, "foot.R", 4], "lost": [], "ej": 0}
+<m> stability-ball-bicycle-crunch {"arm": {"L": [0.219, 32, 0.0, "finger3-3.L", "head"], "R": [0.219, 32, 0.0, "finger3-3.R", "head"]}, "line": [], "bar": [], "solid": []}
+[m] stability-ball-oblique-crunch 7.3s  {"pop": 0, "amp": 0.665, "rot": 0, "lost": [], "ej": 0}
+<m> stability-ball-oblique-crunch {"arm": {"L": [0.217, 32, 0.0, "finger3-3.L", "head"], "R": [0.219, 32, 0.0, "finger3-3.R", "head"]}, "line": [], "bar": [], "solid": [[29, 8, 0.0, "stability_ball", "spine02"], [26, 9, 0.0, "stability_ball", "upperleg01.R"], [23, 7, 0.0, "stability_ball", "spine01"], [20, 4, 0.0, "stability_ball", "upperleg02.R"], [11, 1, 0.1, "stability_ball", "pelvis.R"], [9, 3, 0.0, "stability_ball", "spine04"]]}
+[m] decline-oblique-crunch 8.2s  {"pop": [1, 0.5, "foot.L", 1], "amp": 0.733, "rot": 0, "lost": [], "ej": 0}
+<m> decline-oblique-crunch {"arm": {"L": [0.219, 32, 0.0, "finger3-3.L", "head"], "R": [0.219, 32, 0.0, "finger3-3.R", "head"]}, "line": [], "bar": [], "solid": [[8, 1, 0.0, "bench", "upperleg02.L"], [8, 1, 0.0, "bench", "upperleg02.R"]]}
+[m] decline-reverse-crunch 4.2s  {"pop": 0, "amp": 0.424, "rot": 0, "lost": [], "ej": 0}
+<m> decline-reverse-crunch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] spiderman-plank-crunch 53.0s  {"pop": 0, "amp": 0.881, "rot": [1, 0.309, "upperarm01.R", 5], "lost": [], "ej": 0}
+<m> spiderman-plank-crunch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-slow-climber 32.6s  {"pop": [0, 0.067, "wrist.R", 0], "amp": 0.839, "rot": [1, 0.146, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> balance-trainer-slow-climber {"arm": {}, "line": [], "bar": [], "solid": [[14, 2, 0.07, "bosu", "lowerleg01.L"], [14, 2, 0.93, "bosu", "lowerleg01.R"], [10, 2, 0.0, "bosu", "lowerleg02.L"], [10, 3, 1.0, "bosu", "lowerleg02.R"]]}
+[m] balance-trainer-speed-climber 6.3s  {"pop": [0, 0.067, "wrist.R", 0], "amp": 0.839, "rot": [1, 0.146, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> balance-trainer-speed-climber {"arm": {}, "line": [], "bar": [], "solid": [[14, 2, 0.07, "bosu", "lowerleg01.L"], [14, 2, 0.93, "bosu", "lowerleg01.R"], [10, 2, 0.0, "bosu", "lowerleg02.L"], [10, 3, 1.0, "bosu", "lowerleg02.R"]]}
+[m] mini-band-mountain-climber 38.8s  {"pop": 0, "amp": 0.76, "rot": [1, 0.565, "upperleg01.R", 3], "lost": [], "ej": [14, 0.435, "_seg:band", "mb0_24", 22]}
+<m> mini-band-mountain-climber {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cross-body-mountain-climber 35.5s  {"pop": [0, 0.017, "finger3-3.R", 0], "amp": 0.663, "rot": [1, 0.933, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> cross-body-mountain-climber {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] reverse-lunge-with-half-kneeling-pallof-press 6.9s  {"pop": [0, 0.988, "toe1-1.R", 0], "amp": 0.795, "rot": [0, 0.581, "lowerarm02.L", 2], "lost": [], "ej": 0}
+<m> reverse-lunge-with-half-kneeling-pallof-press {"arm": {}, "line": [], "bar": [], "solid": [[7, 2, 0.08, "d_handle", "lowerarm02.L"]]}
+[m] opposite-leg-toe-touch 3.3s  {"pop": 0, "amp": 1.523, "rot": 0, "lost": [], "ej": 0}
+<m> opposite-leg-toe-touch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] mini-band-toe-touch 6.4s  {"pop": 0, "amp": 0.376, "rot": [1, 0.996, "upperarm01.L", 2], "lost": [], "ej": 0}
+<m> mini-band-toe-touch {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kipping-toes-to-bar 2.3s  {"pop": [1, 0.75, "finger3-3.L", 1], "amp": 2.102, "rot": [0, 0.017, "upperarm01.L", 0], "lost": [], "ej": 0}
+<m> kipping-toes-to-bar {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] seated-toe-tap 8.6s  {"pop": [9, 0.371, "finger3-3.L", 13], "amp": 0.139, "rot": [4, 0.371, "wrist.L", 6], "lost": [], "ej": 0}
+<m> seated-toe-tap {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] side-plank-leg-lift 1.3s  {"pop": [0, 0.75, "root", 0], "amp": 0.442, "rot": 0, "lost": [], "ej": 0}
+<m> side-plank-leg-lift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] side-plank-lift 1.3s  {"pop": 0, "amp": 0.521, "rot": 0, "lost": [], "ej": 0}
+<m> side-plank-lift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] side-plank-clam-lift 4.0s  {"pop": [4, 0.5, "toe1-1.R", 11], "amp": 0.297, "rot": 0, "lost": [], "ej": 0}
+<m> side-plank-clam-lift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] balance-trainer-single-leg-lift 20.2s  {"pop": 0, "amp": 0.518, "rot": [0, 0.309, "upperarm01.L", 0], "lost": [], "ej": 0}
+<m> balance-trainer-single-leg-lift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] stomach-vacuum 5.0s  {"pop": [1, 0.017, "root", 1], "amp": 0.015, "rot": [0, 0.691, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> stomach-vacuum {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] v-sit 2.4s  {"pop": 0, "amp": 0.062, "rot": 0, "lost": [], "ej": 0}
+<m> v-sit {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-halo-to-oblique-crunch 7.0s  {"pop": [2, 0.6, "toe1-1.R", 10], "amp": 0.595, "rot": [21, 0.6, "wrist.L", 24], "lost": [], "ej": 0}
+<m> dumbbell-halo-to-oblique-crunch {"arm": {"L": [0.078, 57, 0.18, "lowerarm01.L", "head"], "R": [0.076, 63, 0.4, "lowerarm01.R", "head"]}, "line": [], "bar": [], "solid": [[7, 1, 0.21, "dumbbell", "spine01"]]}
+[m] dowel-helicopter 2.9s  {"pop": [0, 0.694, "root", 1], "amp": 0.384, "rot": 0, "lost": [], "ej": 0}
+<m> dowel-helicopter {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 305s
