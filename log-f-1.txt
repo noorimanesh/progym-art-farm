@@ -1,0 +1,61 @@
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[f] band-single-arm-archer-pull 5.7s  {"pop": [1, 0.067, "root", 1], "amp": 0.489, "rot": [0, 0.017, "wrist.R", 1], "lost": [], "ej": 0}
+<f> band-single-arm-archer-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-punches 10.9s  {"pop": [0, 0.312, "lowerleg01.L", 1], "amp": 0.606, "rot": 0, "lost": [], "ej": 0}
+<f> dumbbell-punches {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] battle-ropes-lateral-whip 3.9s  {"pop": [1, 0.521, "root", 1], "amp": 0.146, "rot": [0, 0.521, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> battle-ropes-lateral-whip {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] battle-ropes-outside-slam 7.4s  {"pop": [1, 0.0, "root", 1], "amp": 0.783, "rot": [0, 0.0, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> battle-ropes-outside-slam {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] battle-ropes-outside-spiral 4.1s  {"pop": [1, 0.688, "root", 1], "amp": 0.159, "rot": [0, 0.688, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> battle-ropes-outside-spiral {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-t-deltoid-fly 4.5s  {"pop": [0, 0.146, "toe1-1.L", 0], "amp": 0.633, "rot": 0, "lost": [], "ej": 0}
+<f> suspension-t-deltoid-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-w-deltoid-fly 3.2s  {"pop": [0, 0.146, "toe1-1.L", 0], "amp": 0.396, "rot": [0, 0.067, "wrist.R", 5], "lost": [], "ej": 0}
+<f> suspension-w-deltoid-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-y-deltoid-fly 6.7s  {"pop": [0, 0.146, "toe1-1.L", 0], "amp": 0.396, "rot": 0, "lost": [], "ej": 0}
+<f> suspension-y-deltoid-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] handstand-hold 3.4s  {"pop": 0, "amp": 0.017, "rot": 0, "lost": [], "ej": 0}
+<f> handstand-hold {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] handstand-walk 11.1s  {"pop": [14, 0.188, "finger3-3.L", 67], "amp": 0.217, "rot": [11, 0.688, "upperarm01.R", 34], "lost": [], "ej": 0}
+<f> handstand-walk {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] kipping-handstand-push-up 3.0s  {"pop": [0, 0.629, "wrist.L", 0], "amp": 0.74, "rot": [9, 0.962, "foot.L", 10], "lost": [], "ej": 0}
+<f> kipping-handstand-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-handstand 4.8s  {"pop": 0, "amp": 0.017, "rot": 0, "lost": [], "ej": 0}
+<f> partner-handstand {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-wheelbarrow-walk 11.1s  {"pop": [2, 0.458, "lowerarm01.R", 10], "amp": 0.15, "rot": [1, 0.312, "upperarm01.R", 3], "lost": [], "ej": 0}
+<f> partner-wheelbarrow-walk {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] reach-behind-and-open 49.3s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.601, "rot": 0, "lost": [], "ej": 0}
+<f> reach-behind-and-open {"arm": {"R": [0.163, 23, 0.0, "finger3-3.R", "head"]}, "line": [], "bar": [], "solid": []}
+[f] dowel-shoulder-flexion 2.9s  {"pop": [0, 0.017, "toe1-1.L", 0], "amp": 1.072, "rot": 0, "lost": [], "ej": 0}
+<f> dowel-shoulder-flexion {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] front-rack-stretch 2.3s  {"pop": 0, "amp": 0.055, "rot": [0, 0.196, "upperarm01.L", 0], "lost": [], "ej": 0}
+<f> front-rack-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] overhead-dowel-shoulder-stretch 4.3s  {"pop": [1, 0.75, "root", 1], "amp": 0.189, "rot": [0, 0.75, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> overhead-dowel-shoulder-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] band-overhead-shoulder-stretch 6.0s  {"pop": [0, 0.565, "foot.L", 0], "amp": 0.442, "rot": 0, "lost": [], "ej": 0}
+<f> band-overhead-shoulder-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] wall-shoulder-stretch 1.5s  {"pop": [3, 0.75, "lowerarm01.L", 21], "amp": 0.066, "rot": [1, 0.75, "lowerarm02.L", 5], "lost": [], "ej": 0}
+<f> wall-shoulder-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] bent-over-shoulder-stretch 1.9s  {"pop": [6, 0.933, "lowerarm01.L", 19], "amp": 0.16, "rot": [2, 0.933, "lowerarm02.L", 5], "lost": [], "ej": 0}
+<f> bent-over-shoulder-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] barbell-behind-the-back-shrug 4.6s  {"pop": [1, 0.146, "root", 1], "amp": 0.064, "rot": [0, 0.146, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> barbell-behind-the-back-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] smith-machine-behind-the-back-shrug 5.4s  {"pop": [1, 0.25, "root", 1], "amp": 0.058, "rot": [0, 0.983, "lowerarm02.L", 0], "lost": [], "ej": 0}
+<f> smith-machine-behind-the-back-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] smith-machine-shrug 4.9s  {"pop": [1, 0.897, "root", 1], "amp": 0.059, "rot": [0, 0.962, "upperarm01.L", 0], "lost": [], "ej": 0}
+<f> smith-machine-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] machine-shrug 3.9s  {"pop": [1, 0.933, "root", 1], "amp": 0.053, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+<f> machine-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] split-squat 6.5s  {"pop": [0, 0.146, "foot.R", 0], "amp": 0.242, "rot": 0, "lost": [], "ej": 0}
+<f> split-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] bodyweight-bulgarian-split-squat 5.7s  {"pop": [0, 0.629, "toe1-1.L", 0], "amp": 0.373, "rot": 0, "lost": [], "ej": 0}
+<f> bodyweight-bulgarian-split-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] band-bulgarian-split-squat 4.8s  {"pop": [0, 0.371, "foot.R", 0], "amp": 0.39, "rot": 0, "lost": [], "ej": 0}
+<f> band-bulgarian-split-squat {"arm": {}, "line": [[20, 12, 0.1, "band"]], "bar": [], "solid": []}
+[f] suspension-split-squat 7.0s  {"pop": [0, 0.371, "toe1-1.R", 0], "amp": 0.461, "rot": 0, "lost": [], "ej": 0}
+<f> suspension-split-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+done 28 in 191s
