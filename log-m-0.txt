@@ -1,0 +1,28 @@
+[m] reverse-fly 7.0s  {"pop": [1, 0.933, "root", 1], "amp": 0.85, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] chin-up 13.4s  {"pop": [3, 0.629, "lowerarm01.L", 13], "amp": 0.609, "rot": [1, 0.629, "lowerarm02.L", 3], "lost": [], "ej": 0}
+[m] t-bar-row 3.8s  {"pop": [1, 0.962, "root", 1], "amp": 0.351, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] close-grip-lat-pulldown 5.0s  {"pop": 0, "amp": 0.658, "rot": 0, "lost": [], "ej": 0}
+[m] straight-arm-pulldown 11.1s  {"pop": [0, 0.996, "foot.L", 0], "amp": 1.094, "rot": 0, "lost": [], "ej": 0}
+[m] back-extension 12.5s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.859, "rot": 0, "lost": [], "ej": 0}
+[m] inverted-row 3.4s  {"pop": 0, "amp": 0.436, "rot": 0, "lost": [], "ej": 0}
+[m] good-morning 25.2s  {"pop": [0, 0.196, "foot.L", 0], "amp": 0.662, "rot": 0, "lost": [], "ej": 0}
+[m] sumo-deadlift 7.6s  {"pop": 0, "amp": 0.703, "rot": 0, "lost": [], "ej": 0}
+[m] front-squat 5.3s  {"pop": [0, 0.067, "foot.L", 0], "amp": 0.522, "rot": [0, 0.804, "lowerarm02.L", 1], "lost": [], "ej": 0}
+[m] hack-squat 3.7s  {"pop": [0, 0.691, "foot.L", 0], "amp": 0.418, "rot": 0, "lost": [], "ej": 0}
+[m] smith-machine-squat 22.5s  {"pop": 0, "amp": 0.561, "rot": 0, "lost": [], "ej": 0}
+[m] walking-lunge 41.9s  {"pop": [1, 0.351, "foot.R", 26], "amp": 0.626, "rot": [4, 0.844, "foot.L", 7], "lost": [], "ej": 0}
+[m] dumbbell-step-up 7.1s  {"pop": [0, 0.933, "foot.R", 0], "amp": 0.541, "rot": [1, 0.25, "upperleg01.L", 4], "lost": [], "ej": 0}
+[m] seated-leg-curl 3.2s  {"pop": 0, "amp": 0.675, "rot": 0, "lost": [], "ej": 0}
+[m] hip-adduction-machine 4.1s  {"pop": [1, 0.629, "root", 1], "amp": 0.327, "rot": [0, 0.804, "upperarm01.L", 0], "lost": [], "ej": 0}
+[m] hip-abduction-machine 3.8s  {"pop": [1, 0.565, "root", 1], "amp": 0.319, "rot": [0, 0.25, "upperarm01.L", 0], "lost": [], "ej": 0}
+[m] seated-calf-raise 13.6s  {"pop": [1, 0.565, "root", 1], "amp": 0.094, "rot": [0, 0.804, "upperarm01.L", 0], "lost": [], "ej": 0}
+[m] single-leg-glute-bridge 5.6s  {"pop": [0, 0.067, "foot.R", 0], "amp": 0.32, "rot": [0, 0.309, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] hanging-leg-raise 3.2s  {"pop": [0, 0.25, "finger3-3.L", 0], "amp": 1.459, "rot": 0, "lost": [], "ej": 0}
+[m] russian-twist 3.0s  {"pop": [0, 0.067, "toe1-1.L", 0], "amp": 0.548, "rot": 0, "lost": [], "ej": 0}
+[m] bicycle-crunch 2.4s  {"pop": 0, "amp": 0.464, "rot": 0, "lost": [], "ej": 0}
+[m] side-plank 2.4s  {"pop": [0, 0.983, "wrist.L", 0], "amp": 0.015, "rot": 0, "lost": [], "ej": 0}
+[m] ab-wheel-rollout 5.7s  {"pop": [0, 0.996, "foot.L", 0], "amp": 0.783, "rot": [0, 0.25, "head", 1], "lost": [], "ej": 0}
+[m] flutter-kicks 4.6s  {"pop": [0, 0.708, "root", 0], "amp": 0.148, "rot": 0, "lost": [], "ej": 0}
+[m] dead-bug 2.2s  {"pop": 0, "amp": 0.962, "rot": 0, "lost": [], "ej": 0}
+[m] rowing-machine 7.0s  {"pop": [0, 0.783, "foot.L", 0], "amp": 1.136, "rot": 0, "lost": [], "ej": 0}
+done 27 in 230s
