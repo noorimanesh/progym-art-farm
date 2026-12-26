@@ -1,0 +1,55 @@
+[m] elliptical-trainer 2.3s  {"pop": 0, "amp": 0.47, "rot": [0, 0.5, "wrist.R", 1], "lost": [], "ej": 0}
+<m> elliptical-trainer {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] stair-climber 3.7s  {"pop": [0, 0.897, "wrist.R", 0], "amp": 0.378, "rot": 0, "lost": [["tread", "tread0", 0.52]], "ej": [256, 0.241, "tread", "tread0", 273]}
+<m> stair-climber {"arm": {}, "line": [], "bar": [], "solid": [[21, 45, 0.62, "tread", "toe1-2.R"], [21, 9, 0.62, "tread", "toe3-2.R"], [20, 12, 0.12, "tread", "toe1-1.L"], [20, 44, 0.12, "tread", "toe1-2.L"], [20, 5, 0.12, "tread", "toe2-2.L"], [20, 39, 0.12, "tread", "toe2-3.L"], [20, 10, 0.12, "tread", "toe3-2.L"], [20, 36, 0.12, "tread", "toe3-3.L"], [20, 37, 0.12, "tread", "toe4-3.L"], [20, 54, 0.12, "tread", "toe5-3.L"]]}
+[m] box-jump 5.2s  {"pop": [21, 0.583, "lowerleg01.L", 55], "amp": 1.521, "rot": [2, 0.736, "upperleg01.R", 5], "lost": [], "ej": 0}
+<m> box-jump {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] farmers-walk 6.2s  {"pop": [1, 0.479, "lowerleg01.R", 14], "amp": 0.42, "rot": [0, 0.229, "upperleg01.L", 2], "lost": [], "ej": 0}
+<m> farmers-walk {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] bayesian-cable-curl 3.7s  {"pop": [1, 0.565, "lowerleg01.R", 1], "amp": 0.662, "rot": [0, 0.565, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> bayesian-cable-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] dumbbell-preacher-curl 5.9s  {"pop": 0, "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+<m> dumbbell-preacher-curl {"arm": {"L": [0.325, 46, 0.0]}, "line": [], "bar": [], "solid": [[35, 42, 0.0, "preacher_pad", "spine02"], [19, 5, 0.25, "preacher_pad", "breast.R"], [18, 6, 0.5, "preacher_pad", "breast.L"], [9, 17, 0.0, "preacher_base", "foot.L"], [9, 16, 0.0, "preacher_base", "foot.R"], [9, 1, 0.0, "preacher_base", "toe5-3.R"], [8, 10, 0.0, "preacher_base", "toe1-2.L"], [6, 2, 0.0, "preacher_base", "toe1-1.L"], [6, 3, 0.0, "preacher_base", "toe1-1.R"], [6, 10, 0.0, "preacher_base", "toe1-2.R"]]}
+[m] barbell-21s 20.1s  {"pop": [1, 0.488, "root", 1], "amp": 0.668, "rot": [0, 0.488, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> barbell-21s {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] kettlebell-curl 3.9s  {"pop": [1, 0.435, "root", 1], "amp": 0.676, "rot": [0, 0.435, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> kettlebell-curl {"arm": {}, "line": [], "bar": [], "solid": [[10, 3, 0.9, "kettlebell", "lowerarm02.R"]]}
+[m] waiter-curl 4.7s  {"pop": [1, 0.996, "root", 1], "amp": 0.395, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> waiter-curl {"arm": {"L": [0.007, 13, 1.0], "R": [0.007, 13, 1.0]}, "line": [], "bar": [], "solid": []}
+[m] suspension-biceps-curl 2.7s  {"pop": [0, 0.854, "toe1-1.L", 0], "amp": 0.478, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-biceps-curl {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] jm-press 3.2s  {"pop": [1, 0.962, "root", 1], "amp": 0.29, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> jm-press {"arm": {}, "line": [], "bar": [], "solid": [[10, 3, 0.2, "bench", "pelvis.L"], [8, 2, 0.1, "bench", "pelvis.R"]]}
+[m] rope-triceps-pushdown 3.6s  {"pop": [1, 0.983, "root", 1], "amp": 0.533, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> rope-triceps-pushdown {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] cable-triceps-kickback 4.3s  {"pop": [1, 0.75, "lowerleg01.R", 1], "amp": 0.533, "rot": [0, 0.75, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> cable-triceps-kickback {"arm": {"L": [0.009, 19, 0.0], "R": [0.013, 17, 0.0]}, "line": [], "bar": [], "solid": [[7, 1, 0.9, "d_handle", "lowerarm02.R"]]}
+[m] single-arm-overhead-dumbbell-extension 3.4s  {"pop": [1, 0.983, "root", 1], "amp": 0.683, "rot": [0, 0.435, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> single-arm-overhead-dumbbell-extension {"arm": {}, "line": [], "bar": [], "solid": [[26, 13, 0.0, "bench", "foot.L"], [23, 14, 0.0, "bench", "foot.R"], [10, 4, 0.0, "bench", "spine01"], [8, 4, 0.0, "bench", "spine05"], [8, 3, 0.31, "bench", "spine02"], [8, 1, 0.2, "bench", "pelvis.R"], [7, 2, 0.2, "bench", "spine04"], [6, 1, 0.43, "bench", "pelvis.L"]]}
+[m] band-triceps-pushdown 3.2s  {"pop": [1, 0.983, "root", 1], "amp": 0.537, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> band-triceps-pushdown {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] suspension-triceps-extension 2.8s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.581, "rot": 0, "lost": [], "ej": 0}
+<m> suspension-triceps-extension {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] pendlay-row 4.2s  {"pop": [4, 0.103, "lowerarm01.L", 27], "amp": 0.389, "rot": [2, 0.103, "lowerarm02.L", 3], "lost": [], "ej": 0}
+<m> pendlay-row {"arm": {}, "line": [], "bar": [], "solid": [[10, 1, 1.0, "barbell", "upperleg02.L"], [10, 1, 1.0, "barbell", "upperleg02.R"]]}
+[m] seal-row 3.4s  {"pop": [1, 0.854, "root", 1], "amp": 0.372, "rot": [1, 0.25, "wrist.L", 5], "lost": [], "ej": 0}
+<m> seal-row {"arm": {}, "line": [], "bar": [], "solid": [[11, 6, 0.1, "bench", "spine02"], [11, 4, 0.0, "bench", "breast.L"], [9, 6, 0.04, "bench", "breast.R"]]}
+[m] meadows-row 4.8s  {"pop": [0, 0.038, "lowerarm01.L", 2], "amp": 0.686, "rot": [0, 0.038, "wrist.R", 4], "lost": [], "ej": 0}
+<m> meadows-row {"arm": {"L": [0.028, 21, 0.0]}, "line": [], "bar": [], "solid": [[25, 5, 0.85, "plate_held", "spine02"], [25, 38, 0.8, "plate_held", "breast.R"], [25, 5, 0.9, "plate_held", "spine03"], [20, 3, 0.96, "plate_held", "spine04"], [15, 1, 0.96, "plate_held", "upperarm01.R"]]}
+[m] chest-supported-t-bar-row 2.3s  {"pop": [1, 0.996, "root", 1], "amp": 0.358, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> chest-supported-t-bar-row {"arm": {}, "line": [], "bar": [], "solid": [[30, 78, 0.0, "tbar_chest", "foot.L"], [30, 73, 0.0, "tbar_chest", "foot.R"], [30, 12, 0.0, "tbar_chest", "toe1-1.R"], [30, 17, 0.0, "tbar_chest", "toe4-1.R"], [29, 33, 0.0, "tbar_chest", "toe2-1.L"], [29, 31, 0.0, "tbar_chest", "toe2-1.R"], [29, 26, 0.0, "tbar_chest", "toe3-1.L"], [28, 10, 0.0, "tbar_chest", "toe1-1.L"], [28, 51, 0.0, "tbar_chest", "toe1-2.R"], [28, 29, 0.0, "tbar_chest", "toe3-1.R"]]}
+[m] plate-loaded-lat-pulldown 2.1s  {"pop": [0, 0.933, "foot.L", 0], "amp": 0.622, "rot": [0, 0.103, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> plate-loaded-lat-pulldown {"arm": {}, "line": [], "bar": [], "solid": [[39, 7, 0.0, "lat_station", "upperleg02.L"], [38, 7, 0.0, "lat_station", "upperleg02.R"], [30, 33, 0.0, "lat_station", "foot.R"], [28, 31, 0.0, "lat_station", "foot.L"]]}
+[m] wide-grip-seated-cable-row 4.4s  {"pop": [0, 0.565, "lowerleg01.L", 0], "amp": 0.592, "rot": [0, 0.565, "upperleg01.L", 0], "lost": [], "ej": 0}
+<m> wide-grip-seated-cable-row {"arm": {}, "line": [], "bar": [], "solid": [[7, 5, 0.25, "row_station", "spine05"]]}
+[m] renegade-row 4.9s  {"pop": [0, 0.067, "wrist.L", 0], "amp": 0.491, "rot": 0, "lost": [], "ej": 0}
+<m> renegade-row {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] weighted-pull-up 4.2s  {"pop": [0, 0.435, "wrist.L", 0], "amp": 0.595, "rot": 0, "lost": [], "ej": 0}
+<m> weighted-pull-up {"arm": {}, "line": [], "bar": [], "solid": [[16, 168, 0.85, "pullup_station", "head"], [15, 38, 0.9, "pullup_station", "levator06.L"], [15, 40, 0.98, "pullup_station", "oris01"], [15, 7, 0.98, "pullup_station", "oris07.L"], [15, 7, 0.98, "pullup_station", "oris07.R"], [14, 10, 0.8, "pullup_station", "oculi01.L"], [14, 11, 0.8, "pullup_station", "oculi01.R"], [14, 41, 0.93, "pullup_station", "levator06.R"], [14, 38, 0.98, "pullup_station", "levator05.L"], [14, 34, 0.98, "pullup_station", "levator05.R"]]}
+[m] muscle-up 3.7s  {"pop": [0, 0.117, "wrist.L", 51], "amp": 1.15, "rot": 0, "lost": [], "ej": 0}
+<m> muscle-up {"arm": {}, "line": [], "bar": [], "solid": [[12, 2, 0.88, "pullup_station", "upperleg01.R"], [10, 8, 0.85, "pullup_station", "spine04"], [10, 1, 0.91, "pullup_station", "upperleg01.L"]]}
+[m] snatch-grip-deadlift 4.2s  {"pop": [0, 0.038, "foot.L", 0], "amp": 0.782, "rot": [0, 0.5, "wrist.L", 0], "lost": [], "ej": 0}
+<m> snatch-grip-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+[m] deficit-deadlift 5.7s  {"pop": [0, 0.017, "foot.L", 0], "amp": 0.829, "rot": 0, "lost": [], "ej": 0}
+<m> deficit-deadlift {"arm": {}, "line": [], "bar": [], "solid": []}
+done 27 in 123s
