@@ -1,0 +1,28 @@
+[m] cable-shoulder-press 5.4s  {"pop": 0, "amp": 0.598, "rot": [0, 0.804, "wrist.L", 1], "lost": [], "ej": 0}
+[m] single-arm-bottoms-up-kettlebell-press 6.7s  {"pop": [1, 0.996, "root", 1], "amp": 0.597, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] landmine-press-and-catch 8.9s  {"pop": [1, 0.583, "root", 6], "amp": 0.942, "rot": [17, 0.033, "wrist.L", 29], "lost": [], "ej": 0}
+[m] band-upright-row 6.1s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.621, "rot": 0, "lost": [], "ej": 0}
+[m] smith-machine-one-arm-upright-row 2.9s  {"pop": 0, "amp": 0.427, "rot": 0, "lost": [], "ej": 0}
+[m] cable-upright-row 8.2s  {"pop": [0, 0.309, "foot.L", 0], "amp": 0.621, "rot": 0, "lost": [], "ej": 0}
+[m] barbell-front-raise 9.6s  {"pop": [0, 0.103, "foot.L", 0], "amp": 0.759, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-underhand-front-raise 7.8s  {"pop": [0, 0.017, "foot.L", 0], "amp": 0.867, "rot": 0, "lost": [], "ej": 0}
+[m] band-front-raise 5.8s  {"pop": 0, "amp": 0.826, "rot": 0, "lost": [], "ej": 0}
+[m] band-underhand-front-raise 6.0s  {"pop": [0, 0.017, "foot.L", 0], "amp": 0.882, "rot": 0, "lost": [], "ej": 0}
+[m] mini-band-lateral-raise 22.3s  {"pop": [1, 0.629, "root", 1], "amp": 0.805, "rot": [0, 0.629, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] dumbbell-lateral-raise-to-front-raise 19.1s  {"pop": [1, 0.119, "root", 1], "amp": 0.809, "rot": [0, 0.119, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] behind-the-back-cable-lateral-raise 6.6s  {"pop": [1, 0.854, "root", 1], "amp": 1.041, "rot": [0, 0.854, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] underhand-rear-delt-raise 6.9s  {"pop": [1, 0.933, "root", 1], "amp": 0.829, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] elbows-out-bent-over-dumbbell-row 8.4s  {"pop": [0, 0.897, "foot.L", 0], "amp": 0.45, "rot": 0, "lost": [], "ej": 0}
+[m] cable-shoulder-external-rotation 5.2s  {"pop": [1, 0.897, "root", 1], "amp": 0.537, "rot": [0, 0.897, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] cable-shoulder-external-rotation-at-90 5.5s  {"pop": [1, 0.933, "root", 1], "amp": 0.536, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] cable-shoulder-internal-rotation 5.2s  {"pop": [1, 0.309, "root", 1], "amp": 0.537, "rot": [0, 0.309, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] cable-shoulder-internal-rotation-at-90 5.2s  {"pop": [1, 0.5, "root", 1], "amp": 0.535, "rot": [0, 0.5, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] band-shoulder-external-rotation-at-90 5.3s  {"pop": [1, 0.933, "root", 1], "amp": 0.536, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] band-shoulder-internal-rotation 5.1s  {"pop": [1, 0.309, "root", 1], "amp": 0.537, "rot": [0, 0.309, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] band-shoulder-internal-rotation-at-90 5.3s  {"pop": [1, 0.5, "root", 1], "amp": 0.535, "rot": [0, 0.5, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] dowel-shoulder-external-rotation 3.7s  {"pop": [1, 0.897, "root", 1], "amp": 0.367, "rot": [0, 0.897, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] dumbbell-cuban-shoulder-rotation 9.8s  {"pop": [1, 0.101, "root", 1], "amp": 1.008, "rot": [0, 0.101, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] mini-band-scapular-retraction 5.4s  {"pop": [1, 0.897, "root", 1], "amp": 0.15, "rot": [0, 0.897, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] shoulder-squeeze 3.4s  {"pop": [1, 0.996, "root", 1], "amp": 0.064, "rot": [0, 0.996, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] mini-band-overhead-fly 4.7s  {"pop": [1, 0.897, "root", 1], "amp": 0.311, "rot": [0, 0.897, "upperleg01.L", 0], "lost": [], "ej": 0}
+done 27 in 195s
