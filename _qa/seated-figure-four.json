@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:palmR:84mm",
+  "pop:wrist.R@0.10:16mm,wrist.R@0.50:74mm,lowerarm01.R@0.50:193mm"
+ ],
+ "grip_mm": 83.7,
+ "feet": {
+  "R": {
+   "slide": 3.37661150723213e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": 8.0,
+ "pops": [
+  "wrist.R@0.10:16mm",
+  "wrist.R@0.50:74mm",
+  "lowerarm01.R@0.50:193mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "e171d073f40edb35",
+ "bar_moved_mm": 83.7,
+ "view": [
+  90.0,
+  8.0
+ ],
+ "key": "seated-figure-four",
+ "name_en": "Seated Figure Four",
+ "template": "pigeon_pose",
+ "gender": "m",
+ "seconds": 149.5,
+ "pose_seconds": 16.7,
+ "quality": 27,
+ "bytes": 84011,
+ "frames": 48,
+ "unique": 25
+}
