@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.6,
+ "thumb": "end@1.00",
+ "pose_hash": "afecf203c8c9e702",
+ "line_moved_mm": 21.0,
+ "view": [
+  90,
+  16
+ ],
+ "key": "cable-reverse-crunch",
+ "name_en": "Cable Reverse Crunch",
+ "template": "reverse_crunch",
+ "gender": "m",
+ "seconds": 237.0,
+ "pose_seconds": 5.0,
+ "quality": 27,
+ "bytes": 90778,
+ "frames": 48,
+ "unique": 25
+}

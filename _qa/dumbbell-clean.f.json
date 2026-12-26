@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:225mm"
+ ],
+ "grip_mm": 225.0,
+ "feet": {
+  "L": {
+   "slide": 1.1796119636642288e-13,
+   "gap_min": 0.37566826865077,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1796119636642288e-13,
+   "gap_min": 0.37566826865077,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 7.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "db6249e2c0b5e42e",
+ "bar_moved_mm": 227.0,
+ "view": [
+  15.0,
+  8.0
+ ],
+ "key": "dumbbell-clean",
+ "name_en": "Dumbbell Clean",
+ "template": "kb_clean",
+ "gender": "f",
+ "seconds": 136.3,
+ "pose_seconds": 6.6,
+ "quality": 27,
+ "bytes": 115680,
+ "frames": 48,
+ "unique": 25
+}

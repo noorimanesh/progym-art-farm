@@ -1,0 +1,35 @@
+{
+ "issues": [
+  "grip:palmL:90mm"
+ ],
+ "grip_mm": 90.3,
+ "feet": {
+  "R": {
+   "slide": 3.925231146709438e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "1a93c8c24a1a0f30",
+ "view": [
+  90,
+  7
+ ],
+ "key": "standing-splits",
+ "name_en": "Standing Splits",
+ "template": "standing_forward_bend",
+ "gender": "f",
+ "seconds": 184.3,
+ "pose_seconds": 14.8,
+ "quality": 27,
+ "bytes": 84872,
+ "frames": 48,
+ "unique": 25
+}

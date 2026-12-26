@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 3.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "a31fab232d62697e",
+ "view": [
+  58.0,
+  12.0
+ ],
+ "key": "seated-toe-tap",
+ "name_en": "Seated Toe Tap",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 287.4,
+ "pose_seconds": 17.2,
+ "quality": 27,
+ "bytes": 117287,
+ "frames": 48,
+ "unique": 25
+}
