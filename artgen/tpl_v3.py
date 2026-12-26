@@ -416,6 +416,22 @@ def keyed_stand(c, kv, equip=(), arms=None):
     return fr
 
 
+def kv_over(c, kv, y0, y1, top, clr=0.03, run=0.20):
+    """The feet go over a box that stands from y0 to y1 and is `top` high: near its edges they are lifted in time.  (kv: key values; a foot that
+    stands on the box stays where it is.)"""
+    for sd in "LR":
+        f = np.array(kv["f" + sd], float)
+        toe, heel = f[1] + c.ball_y + 0.095 * c.S, f[1] + c.ball_y - 0.175 * c.S
+        gap = max(y0 - toe, heel - y1, 0.0)
+        if gap >= run or (float(kv.get("g" + sd, 1.0)) > 0.5 and f[2] > top - 1e-3 and gap <= 0.0):
+            continue
+        q = 1.0 - gap / run
+        q = q * q * (3 - 2 * q)
+        edge = min(1.0, max(0.0, max(y0 - (f[1] + c.ball_y - 0.06), (f[1] + c.ball_y + 0.03) - y1) / 0.12 + 1.0))         # full clearance over the edges, none in the middle of the box
+        kv["f" + sd] = np.array([f[0], f[1], max(f[2], (top + clr * edge) * q)])
+    return kv
+
+
 def key_of(c, fr):
     """Key values of keyed_stand read from another frame (a plank, an inverted V): pelvis, lean, feet and heels."""
     a, c.adj = c.adj, np.zeros(3)

@@ -864,7 +864,7 @@ def cone_hop(c, t, L, row):
     S = c.S
     d, w = 0.27 * S, c.hw * 0.42
     st = [dict(fL=(m * d - w, 0, 0), fR=(m * d + w, 0, 0), p=(m * d, -0.03), z=c.pz * 0.80) for m in (-1, 1)]
-    return _hops(c, t, st, apex=0.20, t0=0.34, t1=0.76, lean=(26, 9), ua=((0.16, -0.40, -0.86), (0.20, 0.55, -0.25)), el=(40, 62), clear=0.12, equip=[E("cone", (0, c.ball_y - 0.02, 0), eid="cone", h=0.23)])
+    return _hops(c, t, st, apex=0.20, t0=0.34, t1=0.76, lean=(26, 9), ua=((0.16, -0.40, -0.86), (0.20, 0.55, -0.25)), el=(40, 62), clear=0.275, equip=[E("cone", (0, c.ball_y - 0.02, 0), eid="cone", h=0.23)])
 
 
 # ================================================================== face down

@@ -117,6 +117,8 @@ def step_deficit_lunge(c, t, L, row):
         (1.00, dict(fL=(-w, 0, sh), fR=(w, -0.78 * c.S, 0), hR=70, sL=sh, pz=c.pz * 0.55 + sh * 0.35, py=-0.3 * c.S, pitch=10, **ARMS_DOWN)),
     ])
     kv = _interp(K, min(t, 0.9999))
+    from .tpl_v3 import kv_over
+    kv_over(c, kv, -0.18, 0.18, sh)
     legs = {}
     for sd in "LR":
         b = np.asarray(kv["f" + sd], float)

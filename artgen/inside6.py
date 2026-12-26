@@ -27,6 +27,21 @@ void wn(const float*q,int n,const float*t,int m,float*o){
       float den=la*lb*lc+(ax*bx+ay*by+az*bz)*lc+(bx*cx+by*cy+bz*cz)*la+(cx*ax+cy*ay+cz*az)*lb;
       if(den>4.f*fabsf(num)) { float x=num/den; s+=x*(1.f-x*x*(0.3333333f-0.2f*x*x)); } else s+=atan2f(num,den); }
     o[i]=(float)(2*s/(4*M_PI)); } }
+static inline float d3(const float*a,const float*b){ return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
+/* distance from each point to the nearest triangle (exact) */
+void pt(const float*q,int n,const float*t,int m,float*o){
+  for(int i=0;i<n;i++){ float best=1e30f; const float*p=q+3*i;
+    for(int j=0;j<m;j++){ const float*a=t+9*j,*b=a+3,*c=a+6; float ab[3],ac[3],ap[3],bp[3],cp[3],r[3];
+      for(int k=0;k<3;k++){ ab[k]=b[k]-a[k]; ac[k]=c[k]-a[k]; ap[k]=p[k]-a[k]; bp[k]=p[k]-b[k]; cp[k]=p[k]-c[k]; }
+      float d1=d3(ab,ap),d2=d3(ac,ap),d3_=d3(ab,bp),d4=d3(ac,bp),d5=d3(ab,cp),d6=d3(ac,cp); float v,w;
+      float vc=d1*d4-d3_*d2,vb=d5*d2-d1*d6,va=d3_*d6-d5*d4;
+      if(d1<=0&&d2<=0){v=0;w=0;} else if(d3_>=0&&d4<=d3_){v=1;w=0;} else if(vc<=0&&d1>=0&&d3_<=0){v=d1/(d1-d3_);w=0;}
+      else if(d6>=0&&d5<=d6){v=0;w=1;} else if(vb<=0&&d2>=0&&d6<=0){v=0;w=d2/(d2-d6);}
+      else if(va<=0&&(d4-d3_)>=0&&(d5-d6)>=0){w=(d4-d3_)/((d4-d3_)+(d5-d6));v=1-w;}
+      else { float s=va+vb+vc; if(fabsf(s)<1e-20f) continue; v=vb/s; w=vc/s; }
+      for(int k=0;k<3;k++) r[k]=ap[k]-v*ab[k]-w*ac[k];
+      float d=d3(r,r); if(d<best) best=d; }
+    o[i]=sqrtf(best); } }
 """
 _LIB = None
 
@@ -40,7 +55,7 @@ def _lib():
         subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", "-o", os.path.join(d, "wn.so"), os.path.join(d, "wn.c"), "-lm"], check=True)
         _LIB = ctypes.CDLL(os.path.join(d, "wn.so"))
         F = np.ctypeslib.ndpointer(np.float32, flags="C")
-        _LIB.wn.argtypes = [F, ctypes.c_int, F, ctypes.c_int, F]
+        _LIB.wn.argtypes = _LIB.pt.argtypes = [F, ctypes.c_int, F, ctypes.c_int, F]
     return _LIB
 
 
@@ -51,6 +66,13 @@ def inside(q, tri):
     o = np.zeros(len(q), np.float32)
     _lib().wn(np.ascontiguousarray(q, np.float32), len(q), np.ascontiguousarray(np.asarray(tri).reshape(-1, 9), np.float32), len(tri), o)
     return np.abs(o) > 0.5
+
+
+def _depth(q, tri):
+    """How far the points q are from the surface tri."""
+    o = np.zeros(len(q), np.float32)
+    _lib().pt(np.ascontiguousarray(q, np.float32), len(q), np.ascontiguousarray(np.asarray(tri).reshape(-1, 9), np.float32), len(tri), o)
+    return o
 
 
 def _tris(F):
@@ -180,7 +202,7 @@ class Inside:
                     h = inside(w[c], tr)
                     if not h.any():
                         continue
-                    d = near.query(w[c[h]])[0]
+                    d = _depth(w[c[h]], tr)
                     for j in np.unique(self.part[c[h]]):
                         u = self.part[c[h]] == j
                         if d[u].max() < 0.006:

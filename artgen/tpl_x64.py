@@ -5,7 +5,7 @@ from .poses import SOLE, SKIN_FLOOR, body_rot
 from .rig import unit
 from . import fam, kit
 from .fam import arm_fk, arm_ik, legs_fk, BENCH_H
-from .tpl_v3 import keyed_stand, _interp, key_of
+from .tpl_v3 import keyed_stand, _interp, key_of, kv_over
 from .tpl_x54 import _with_eq, _stand, _keys, _lunge_keys, _keyed_free, DOME
 from .tpl_x54b import _seq_defaults, _seq_arms, _mirror_u
 from .tpl_x61 import _ez, _cyc
@@ -80,6 +80,7 @@ def broad_depth(c, t, L, row):
         kv["fL"] = kv["fL"] + np.array([0, 0, 0.08 * max(0, s)])
         kv["fR"] = kv["fR"] + np.array([0, 0, 0.08 * max(0, -s)])
         kv["gL"], kv["gR"] = float(s <= 0), float(s > 0)
+    kv_over(c, kv, by - 0.27, by + 0.23, bh)
     return keyed_stand(c, kv, equip=[E("plyo_box", (0, by - 0.02, 0), eid="box", size=(0.6, 0.5, bh))])
 
 
@@ -1127,7 +1128,7 @@ def step_up_knee(c, t, L, row):
     a0 = np.array([-c.hw * 0.45, -0.06, 0.085])
     pz1 = c.pz * 0.985 + h
     a1 = np.array([-c.hw * 0.40, by + 0.36 * c.S, pz1 - 0.47 * c.S])
-    a = a0 * (1 - st) + a1 * st + np.array([0, -0.10, 0.12]) * c.S * math.sin(math.pi * st)
+    a = a0 * (1 - st) + a1 * st + np.array([0, -0.13, 0.19]) * c.S * math.sin(math.pi * st)
     if st < 1e-3:
         L_ = c.foot(-c.hw * 0.45, -0.06, 6, 10)
     else:
@@ -1175,7 +1176,7 @@ def treadmill_walk(c, t, L, row):
     from .tpl_x67 import brisk_walking
     fr = brisk_walking(c, t, L, row)
     b0 = fr.build
-    z = 0.105
+    z = 0.1405                                                           # the belt
 
     def build():
         c.adj = c.adj + np.array([0, 0, z])

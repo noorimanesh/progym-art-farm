@@ -169,8 +169,8 @@ def treadmill_run(c, t, L, row):
             "L": dict(thigh=np.array([-0.05, -0.6 * s, -1]), knee=20 + 70 * max(0, s), kbend=np.array([0, -1, 0]))}
     arms = {"R": arm_fk((0.1, -0.5 * s, -0.8), elbow=90, thumb="up", sides="R")["R"],      # thumbs up: never along the forearm
             "L": arm_fk((0.1, 0.5 * s, -0.8), elbow=90, thumb="up", sides="L")["L"]}
-    fr = c.stand(legs, pz=c.pz * 0.97 + 0.1, pel=(8, 0, 0), arms=arms, balance=None, reach=False, planted=(),
-                 equip=[E("treadmill", (0, 0.0, 0), eid="tm")], settle=[("floor", 0.1 + 0.005)])
+    fr = c.stand(legs, pz=c.pz * 0.97 + 0.14, pel=(8, 0, 0), arms=arms, balance=None, reach=False, planted=(),
+                 equip=[E("treadmill", (0, 0.0, 0), eid="tm")], settle=[("floor", 0.14 + 0.005)])
     return fr
 
 
