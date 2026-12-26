@@ -1,0 +1,3 @@
+[m] balance-trainer-burpee-with-push-up 8.9s  {"pop": [16, 0.67, "finger3-3.L", 34], "amp": 1.919, "rot": [1, 0.78, "upperarm01.R", 8], "lost": [], "ej": 0}
+[m] partner-plank-hold-and-jump 3.7s  {"pop": 0, "amp": 0.008, "rot": 0, "lost": [], "ej": 0}
+done 2 in 13s

@@ -1,0 +1,16 @@
+[f] alternating-dumbbell-bench-press 3.4s  {"pop": 0, "amp": 0.448, "rot": [4, 0.75, "wrist.L", 11], "lost": [], "ej": 0}
+[f] single-arm-floor-press 4.1s  {"pop": 0, "amp": 0.418, "rot": [0, 0.897, "lowerarm02.R", 2], "lost": [], "ej": 0}
+[f] dumbbell-larson-press 3.8s  {"pop": 0, "amp": 0.446, "rot": [0, 0.962, "wrist.L", 1], "lost": [], "ej": 0}
+[f] incline-dumbbell-squeeze-press 2.8s  {"pop": [11, 0.933, "lowerarm01.L", 20], "amp": 0.392, "rot": [2, 0.933, "upperarm01.L", 4], "lost": [], "ej": 0}
+[f] incline-cable-chest-press 1.6s  {"pop": 0, "amp": 0.433, "rot": [0, 0.962, "wrist.L", 1], "lost": [], "ej": 0}
+[f] band-push-up 2.8s  {"pop": [0, 0.897, "foot.L", 0], "amp": 0.35, "rot": 0, "lost": [], "ej": [12, 0.038, "_seg:band", "bandBR", 29]}
+[f] medicine-ball-push-up 2.5s  {"pop": [0, 0.897, "foot.R", 0], "amp": 0.251, "rot": 0, "lost": [], "ej": 0}
+[f] alternating-medicine-ball-push-up 1.6s  {"pop": [0, 0.897, "foot.R", 0], "amp": 0.251, "rot": 0, "lost": [], "ej": 0}
+[f] exercise-ball-push-up 2.0s  {"pop": [0, 0.933, "toe1-1.L", 0], "amp": 0.36, "rot": 0, "lost": [], "ej": 0}
+[f] hand-release-push-up 4.1s  {"pop": [0, 0.95, "foot.L", 0], "amp": 0.412, "rot": 0, "lost": [], "ej": 0}
+[f] triceps-push-up 2.1s  {"pop": [0, 0.983, "foot.L", 0], "amp": 0.35, "rot": 0, "lost": [], "ej": 0}
+[f] single-arm-push-up 6.8s  {"pop": 0, "amp": 0.248, "rot": [1, 0.804, "lowerarm02.L", 7], "lost": [], "ej": 0}
+[f] rotation-push-up 8.0s  {"pop": [5, 0.488, "lowerarm01.R", 23], "amp": 0.778, "rot": [5, 0.976, "wrist.R", 59], "lost": [], "ej": 0}
+[f] walkout-to-push-up 32.5s  {"pop": [48, 0.292, "lowerarm01.L", 68], "amp": 1.939, "rot": [26, 0.16, "wrist.L", 33], "lost": [], "ej": 0}
+[f] suspension-push-up 2.7s  {"pop": [0, 0.371, "foot.L", 0], "amp": 0.352, "rot": 0, "lost": [], "ej": 0}
+done 15 in 81s
