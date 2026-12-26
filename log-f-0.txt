@@ -1,0 +1,2 @@
+[f] prone-calf-stretch 59.0s  {"pop": [0, 0.897, "finger3-3.L", 0], "amp": 0.078, "rot": [0, 0.691, "upperarm01.L", 1], "lost": [], "ej": 0}
+done 1 in 59s
