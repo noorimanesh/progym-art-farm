@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.3947004136484322e-13,
+   "gap_min": -1.881570339202881,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.65,
+ "thumb": "end@1.00",
+ "pose_hash": "fdb6ff64ce466558",
+ "view": [
+  -25.0,
+  8.0
+ ],
+ "key": "suspension-forward-lunge-with-chest-stretch",
+ "name_en": "Suspension Forward Lunge with Chest Stretch",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 105.3,
+ "pose_seconds": 3.1,
+ "quality": 27,
+ "bytes": 86236,
+ "frames": 48,
+ "unique": 25
+}

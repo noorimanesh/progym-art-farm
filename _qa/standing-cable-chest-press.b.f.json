@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 6.206335383118183e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.08120216800069711,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.319013752043247
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "start@0.00",
+ "pose_hash": "0527132f1276dc38",
+ "view": [
+  0.0,
+  8.0
+ ],
+ "key": "standing-cable-chest-press",
+ "name_en": "Standing Cable Chest Press",
+ "template": "chest_press_standing",
+ "gender": "f",
+ "seconds": 146.0,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 66803,
+ "frames": 48,
+ "unique": 25
+}
