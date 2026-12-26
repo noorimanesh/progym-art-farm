@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:100mm"
+ ],
+ "grip_mm": 100.0,
+ "feet": {
+  "L": {
+   "slide": 9.813077866773595e-14,
+   "gap_min": -0.4700094163417818,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 9.813077866773595e-14,
+   "gap_min": -0.4700094163417818,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "0.74@0.74",
+ "pose_hash": "d64f1bcb05034c12",
+ "bar_moved_mm": 100.4,
+ "view": [
+  62,
+  8
+ ],
+ "key": "hang-power-snatch",
+ "name_en": "Hang Power Snatch",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 203.4,
+ "pose_seconds": 5.8,
+ "quality": 27,
+ "bytes": 136924,
+ "frames": 82,
+ "unique": 42
+}

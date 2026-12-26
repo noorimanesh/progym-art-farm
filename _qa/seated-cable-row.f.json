@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 181.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "end@1.00",
+ "pose_hash": "88ea9856ff96ac67",
+ "view": [
+  82,
+  10
+ ],
+ "key": "seated-cable-row",
+ "name_en": "Seated Cable Row",
+ "template": "cable_row",
+ "gender": "f",
+ "seconds": 180.6,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 96068,
+ "frames": 48,
+ "unique": 25
+}

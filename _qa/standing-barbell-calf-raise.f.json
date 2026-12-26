@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 7.632783294297951e-14,
+   "gap_min": -8.447383463382724,
+   "gap_max": 1.0806276202201814
+  },
+  "R": {
+   "slide": 7.632783294297951e-14,
+   "gap_min": -8.447383463382724,
+   "gap_max": 1.0806276202201814
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 69.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "354d791a74f3c8b9",
+ "view": [
+  50.0,
+  6.0
+ ],
+ "key": "standing-barbell-calf-raise",
+ "name_en": "Standing Barbell Calf Raise",
+ "template": "calf_raise",
+ "gender": "f",
+ "seconds": 142.3,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 77717,
+ "frames": 48,
+ "unique": 25
+}
