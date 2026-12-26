@@ -111,6 +111,7 @@ class Inside:
         self.all = np.concatenate([F[:, [0, 1, 2]], F[:, [0, 2, 3]]]) if F.shape[1] == 4 else F
         self.T = self.all[(wa[self.all] < 0.3).all(1)]                  # the body without the arms
         self.tv = np.unique(self.T)
+        self.dom = np.asarray(rig.W.argmax(1)).ravel()
         self.low = {}
         for sd in "LR":
             cols = [i for i, n in enumerate(names) if n.startswith(("lowerarm", "wrist", "metacarpal", "finger")) and n.endswith("." + sd)]
@@ -168,7 +169,11 @@ class Inside:
             for sd, ix in self.low.items():
                 h, d = deep(v[ix], 0.12)
                 if h.any():
-                    x = [round(float(h.mean()), 3), round(1000 * float(d[h].max())), ph(i)]
+                    d = _depth(v[ix][h], tri)
+                    j = int(d.argmax())
+                    a = self.dom[ix[h][j]]
+                    b = self.dom[self.tv[tree.query(v[ix][h][j])[1]]]
+                    x = [round(float(h.mean()), 3), round(1000 * float(d[j])), ph(i), rg.names[a], rg.names[b]]
                     if x[0] * x[1] > np.prod(arm.get(sd, [0, 0])[:2]):
                         arm[sd] = x
             hands = [p.Hp[rg.bi(f"{b}.{sd}")] for sd in "LR" for b in ("finger3-1", "wrist")]
