@@ -1,0 +1,3 @@
+[m] renegade-row 6.5s  {"pop": [0, 0.067, "wrist.L", 0], "amp": 0.491, "rot": 0, "lost": [], "ej": 0}
+[m] weighted-pull-up 5.2s  {"pop": [0, 0.435, "wrist.L", 0], "amp": 0.595, "rot": 0, "lost": [], "ej": 0}
+done 2 in 12s

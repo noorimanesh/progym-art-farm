@@ -1,0 +1,5 @@
+[m] t-bar-row 2.5s  {"pop": [1, 0.983, "root", 1], "amp": 0.325, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] sumo-deadlift 5.4s  {"pop": [0, 0.435, "toe1-1.L", 0], "amp": 0.703, "rot": 0, "lost": [], "ej": 0}
+[m] hack-squat 2.3s  {"pop": 0, "amp": 0.418, "rot": 0, "lost": [], "ej": 0}
+[m] walking-lunge 4.4s  {"pop": [1, 0.351, "foot.R", 26], "amp": 0.626, "rot": [4, 0.844, "foot.L", 7], "lost": [], "ej": 0}
+done 4 in 15s
