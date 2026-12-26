@@ -1,0 +1,28 @@
+[m] band-curl 4.8s  {"pop": [1, 0.983, "root", 1], "amp": 0.675, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] triceps-pushdown 9.7s  {"pop": [1, 0.933, "root", 1], "amp": 0.413, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] skull-crusher 7.5s  {"pop": [0, 0.435, "lowerarm01.L", 4], "amp": 0.557, "rot": 0, "lost": [], "ej": 0}
+[m] overhead-dumbbell-extension 5.9s  {"pop": [1, 0.983, "root", 1], "amp": 0.683, "rot": [0, 0.435, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] bench-dip 9.7s  {"pop": [1, 0.25, "lowerarm01.L", 47], "amp": 0.325, "rot": [0, 0.25, "lowerarm02.L", 10], "lost": [], "ej": 0}
+[m] diamond-push-up 7.6s  {"pop": [8, 0.983, "lowerarm01.L", 18], "amp": 0.402, "rot": [2, 0.983, "lowerarm02.L", 4], "lost": [], "ej": 0}
+[m] barbell-squat 22.3s  {"pop": [0, 0.371, "foot.L", 0], "amp": 0.575, "rot": 0, "lost": [], "ej": 0}
+[m] goblet-squat 4.1s  {"pop": 0, "amp": 0.591, "rot": 0, "lost": [], "ej": 0}
+[m] leg-press 5.2s  {"pop": [2, 0.962, "root", 2], "amp": 0.221, "rot": [0, 0.565, "wrist.L", 0], "lost": [], "ej": 0}
+[m] leg-extension 2.8s  {"pop": [0, 0.804, "lowerleg01.L", 0], "amp": 0.657, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-lunge 9.1s  {"pop": 0, "amp": 0.95, "rot": 0, "lost": [], "ej": 0}
+[m] bulgarian-split-squat 8.7s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.391, "rot": 0, "lost": [], "ej": 0}
+[m] bodyweight-squat 5.5s  {"pop": [1, 0.038, "wrist.L", 4], "amp": 0.627, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-romanian-deadlift 8.6s  {"pop": [0, 0.854, "foot.L", 0], "amp": 0.667, "rot": 0, "lost": [], "ej": 0}
+[m] lying-leg-curl 3.3s  {"pop": [0, 0.804, "lowerleg01.L", 0], "amp": 0.867, "rot": 0, "lost": [], "ej": 0}
+[m] romanian-deadlift 7.5s  {"pop": [0, 0.983, "foot.L", 0], "amp": 0.669, "rot": 0, "lost": [], "ej": 0}
+[m] hip-thrust 8.2s  {"pop": [7, 0.038, "lowerarm01.L", 11], "amp": 0.233, "rot": [0, 0.038, "lowerarm02.L", 1], "lost": [], "ej": 0}
+[m] glute-bridge 5.9s  {"pop": [0, 0.067, "foot.L", 0], "amp": 0.321, "rot": 0, "lost": [], "ej": 0}
+[m] band-kickback 20.4s  {"pop": [0, 0.146, "finger3-3.L", 0], "amp": 1.024, "rot": 0, "lost": [], "ej": 0}
+[m] standing-calf-raise 2.9s  {"pop": 0, "amp": 0.122, "rot": 0, "lost": [], "ej": 0}
+[m] bodyweight-calf-raise 5.0s  {"pop": 0, "amp": 0.107, "rot": 0, "lost": [], "ej": 0}
+[m] plank 3.7s  {"pop": [0, 0.962, "foot.L", 0], "amp": 0.026, "rot": 0, "lost": [], "ej": 0}
+[m] crunch 5.3s  {"pop": [0, 0.854, "toe1-1.L", 0], "amp": 0.583, "rot": 0, "lost": [], "ej": 0}
+[m] lying-leg-raise 4.8s  {"pop": 0, "amp": 1.21, "rot": 0, "lost": [], "ej": 0}
+[m] cable-crunch 5.9s  {"pop": [0, 0.962, "foot.L", 0], "amp": 0.678, "rot": 0, "lost": [], "ej": 0}
+[m] mountain-climber 12.1s  {"pop": [25, 0.565, "lowerleg01.L", 35], "amp": 0.776, "rot": [1, 0.565, "upperleg01.L", 3], "lost": [], "ej": 0}
+[m] treadmill 4.5s  {"pop": [8, 0.104, "foot.L", 36], "amp": 0.615, "rot": [6, 0.5, "foot.L", 12], "lost": [], "ej": 0}
+done 27 in 201s
