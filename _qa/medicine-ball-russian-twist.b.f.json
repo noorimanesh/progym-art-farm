@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.2,
+ "floor_mm": -1.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "dc8718bc570342b6",
+ "view": [
+  -100.0,
+  8.0
+ ],
+ "key": "medicine-ball-russian-twist",
+ "name_en": "Medicine Ball Russian Twist",
+ "template": "russian_twist",
+ "gender": "f",
+ "seconds": 319.5,
+ "pose_seconds": 4.0,
+ "quality": 27,
+ "bytes": 157744,
+ "frames": 48,
+ "unique": 25
+}

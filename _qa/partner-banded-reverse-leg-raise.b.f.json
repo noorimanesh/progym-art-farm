@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "frame:0.54"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": -2.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.54,
+ "thumb": "end@1.00",
+ "pose_hash": "62c1181972062166",
+ "view": [
+  258.0,
+  22.0
+ ],
+ "key": "partner-banded-reverse-leg-raise",
+ "name_en": "Partner Banded Reverse Leg Raise",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 274.9,
+ "pose_seconds": 7.3,
+ "quality": 27,
+ "bytes": 61865,
+ "frames": 48,
+ "unique": 25
+}

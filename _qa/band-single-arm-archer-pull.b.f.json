@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "3fbedf583a0e4a91",
+ "view": [
+  -112.0,
+  22.0
+ ],
+ "key": "band-single-arm-archer-pull",
+ "name_en": "Band Single-Arm Archer Pull",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 206.9,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 75908,
+ "frames": 48,
+ "unique": 25
+}

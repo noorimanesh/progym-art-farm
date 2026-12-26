@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "944d54da1d0b5f8d",
+ "view": [
+  -85.0,
+  8.0
+ ],
+ "key": "bear-plank-hold",
+ "name_en": "Bear Plank Hold",
+ "template": "plank",
+ "gender": "m",
+ "seconds": 326.8,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 75265,
+ "frames": 48,
+ "unique": 25
+}
