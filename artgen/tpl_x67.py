@@ -770,7 +770,7 @@ def a_skip(c, t, L, row):
         return c.foot(SIDES[sd] * w, 0.0, 6, 0.0 if p is None else _pch(p, [(0.5, 0.0), (0.56, 0.0), (0.60, 24.0), (0.84, 16.0), (0.90, 0.0), (1.0, 0.0)]), 0.0 if p is None else hop(p))
     legs = {sd: foot(sd, ph[sd] if ph[sd] >= 0.5 else None) for sd in "LR"}
     s_ = math.cos(2 * math.pi * (t - 0.02))
-    arms = dict(arm_fk((0.12, -0.60 * s_, -1), elbow=88, thumb="fwd", bend=(0, 1, 0.3), curl=0.6, sides="R"), **arm_fk((0.12, 0.60 * s_, -1), elbow=88, thumb="fwd", bend=(0, 1, 0.3), curl=0.6, sides="L"))
+    arms = dict(arm_fk((0.12, -0.60 * s_, -1), elbow=88, thumb="neutral", bend=(0, 1, 0.3), curl=0.6, sides="R"), **arm_fk((0.12, 0.60 * s_, -1), elbow=88, thumb="neutral", bend=(0, 1, 0.3), curl=0.6, sides="L"))
     fr = c.stand(legs, pz=c.pz * 0.98 + hz, px=-w * 0.45 * math.sin(2 * math.pi * t), py=0.0, pel=(2, 0, 0), arms=arms, balance=None, reach=False, planted=[sd for sd in "LR" if ph[sd] >= 0.5 and hop(ph[sd]) == 0.0])
     b0 = fr.build
 
@@ -1015,7 +1015,7 @@ def jumping_lunge(c, t, L, row):
     A = dict(fL=(-w, by, 0), fR=(w, fy, 0), hL=60, p=(0.0, 0.0), z=c.pz * 0.585)
     B = dict(fL=(-w, fy, 0), fR=(w, by, 0), hR=60, p=(0.0, 0.0), z=c.pz * 0.585)
     k = 0.5 - 0.5 * math.cos(2 * math.pi * t)                            # the arm opposite to the front foot is in front
-    arms = {sd: arm_fk(tuple(_turn((0.12, 0.60, -0.62), (0.12, -0.60, -0.75), k if sd == "L" else 1 - k)), elbow=80, sides=sd)[sd] for sd in "LR"}
+    arms = {sd: arm_fk(tuple(_turn((0.12, 0.60, -0.62), (0.12, -0.60, -0.75), k if sd == "L" else 1 - k)), elbow=80, thumb="neutral", curl=0.45, sides=sd)[sd] for sd in "LR"}
     return _jumps(c, t, [A, B], apex=0.13, t0=0.34, t1=0.80, lean=(9, 4), clear=0.15, arms=arms, glide=0.1)
 
 
@@ -1082,10 +1082,12 @@ def _walk_out(c, t, push=False, feet_in=False):
     F = hy - d0
     track = 0.0
     if t <= A0 or t >= B1:
-        K = [(0.0, stand), (0.115, up), (A0, fold), (B1, fold), (B1 + 0.055, up), (1.0, stand)]
+        touch = dict(fold, palm=0.0)                                     # the fingertips reach the floor, then the palms lie down (and the other way round)
+        K = [(0.0, stand), (A0 - 0.075, up), (A0 - 0.045, touch), (A0, fold), (B1, fold), (B1 + 0.045, touch), (B1 + 0.075, up), (1.0, stand)]
         kv = _interp(_mirror_u(_seq_defaults(K, c)), t)
         if feet_in and t >= B1:
             track = F
+            kv["pz"] -= 0.030 * S * (1.0 - _ez(B1 - 0.03, B1 + 0.03, t))
     else:
         h = {sd: steps(t, out[sd]) for sd in "LR"}
         f = {"L": (0.0, 0.0), "R": (0.0, 0.0)}
@@ -1107,6 +1109,8 @@ def _walk_out(c, t, push=False, feet_in=False):
                 for k in ("py", "pz", "pitch"):
                     kv[k] = top[k] + (lo[k] - top[k]) * down
         kv["py"] += mf
+        if feet_in and t >= B0:                                          # soft knees while the feet step in
+            kv["pz"] -= 0.030 * S * _ez(B0 - 0.02, B0 + 0.05, t) * (1.0 - _ez(B1 - 0.03, B1 + 0.03, t))
         kv = _seq_defaults([(0.0, kv)], c)[0][1]
         for sd in "LR":
             s_ = SIDES[sd]
@@ -1317,7 +1321,7 @@ def step_up(c, t, L, row):
     if row["key"] == "step-up":
         h = "none"
         k = math.sin(math.pi * u) ** 1.2
-        arms = {sd: arm_fk((0.14, (0.55 if sd == "L" else -0.35) * (1 - u) * 0.4 + (-0.45 if sd == "L" else 0.55) * k, -0.95), elbow=18 + 52 * k, sides=sd, curl=0.4)[sd] for sd in "LR"}
+        arms = {sd: arm_fk((0.14, (0.55 if sd == "L" else -0.35) * (1 - u) * 0.4 + (-0.45 if sd == "L" else 0.55) * k, -0.95), elbow=18 + 52 * k, thumb="neutral", sides=sd, curl=0.4)[sd] for sd in "LR"}
     return c.stand(legs, pz=pz, px=px, py=py, pel=(lean, 0, 0), hold=h, arms=arms, balance=None, reach=False, planted=["R"] if busy else ["L", "R"], neck=(-0.6 * lean, 0, 0),
                    equip=[E("plyo_box", (0.0, edge + 0.21, 0), eid="box", size=(0.6, 0.42, bh))])
 
@@ -1415,7 +1419,7 @@ def lateral_step_up_drive(c, t, L, row):
     stand = u <= 0.18
     heel = 48.0 * _ez(0.0, 0.18, u)
     legs["L"] = c.foot(x0, -0.02 * S, 6, heel)
-    arms = {sd: arm_fk((0.14, (-0.55 if sd == "L" else 0.60) * _ez(0.15, 1.0, u) + (0.25 if sd == "L" else -0.20) * (1 - u), -0.90), elbow=30 + 52 * u, sides=sd, curl=0.45)[sd] for sd in "LR"}
+    arms = {sd: arm_fk((0.14, (-0.55 if sd == "L" else 0.60) * _ez(0.15, 1.0, u) + (0.25 if sd == "L" else -0.20) * (1 - u), -0.90), elbow=30 + 52 * u, thumb="neutral", sides=sd, curl=0.45)[sd] for sd in "LR"}
     fr = c.stand(legs, pz=pz, px=px, py=-0.01, pel=(lean, 0, 0), neck=(-0.6 * lean, 0, 0), arms=arms, balance=None, reach=False, planted=["L", "R"] if stand else ["R"], equip=[E("plyo_box", (xr + 0.02, 0.0, 0), eid="box", size=(0.40, 0.50, bh))])
     if not stand:
         q = (u - 0.18) / 0.82
@@ -1518,7 +1522,7 @@ def box_toe_tap(c, t, L, row):
     B = dict(fL=(-w * 0.85, y, h + 0.006), fR=(w, 0, 0), hL=24, hR=11, p=(0.32 * w, 0.015), z=z * 0.96)
     a = (t % 1.0) * 4 % 2.0
     k = 0.5 - 0.5 * math.cos(math.pi * a)                                # 0: right foot on the box, 1: left foot
-    arms = {sd: arm_fk(tuple(_turn((0.15, 0.40, -0.85), (0.15, -0.45, -0.85), k if sd == "L" else 1 - k)), elbow=85, sides=sd)[sd] for sd in "LR"}
+    arms = {sd: arm_fk(tuple(_turn((0.15, 0.40, -0.85), (0.15, -0.45, -0.85), k if sd == "L" else 1 - k)), elbow=85, thumb="neutral", curl=0.45, sides=sd)[sd] for sd in "LR"}
     return _jumps(c, t, [A, B, A, B], apex=0.02, t0=0.20, t1=0.88, lean=(6, 5), clear=0.05, arms=arms, edge="soft",
                   equip=[E("plyo_box", (0, ye + 0.21, 0), eid="box", size=(0.62, 0.42, h))])
 

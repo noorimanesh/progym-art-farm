@@ -315,6 +315,7 @@ class Rig:
         S = Hp[self.bi(f"upperarm01.{sd}")]
         hr = self.hand_rest[sd]
         Sr, Er, Wr = self.joint(f"upperarm01.{sd}"), self.joint(f"lowerarm01.{sd}"), self.joint(f"wrist.{sd}")
+        turned = (self.__dict__.get("_force_hand") or {}).get(sd)              # how the hand turns through the clip is already known (render3._calm_turns)
         if "ua" in A:  # forward kinematic spec
             ua = unit(A["ua"])
             bend = orth(A.get("bend", torso_R @ Y), ua)
@@ -326,7 +327,7 @@ class Rig:
             pole = -bend
             fing = A.get("fing", fa)
             thumb = self._thumb(A.get("thumb", "neutral"), sd, fa, ua, bend, torso_R)
-            Fh = self.hand_axes(fing, thumb, sd)
+            Fh = self.hand_axes(fing, thumb, sd) if turned is None else self.hand_from(sd, S, E, Wt, pole, *turned)
         else:
             pole = A.get("pole", torso_R @ (-Y))
             target0 = A.get("grip", A.get("palm", A.get("wrist")))
@@ -337,9 +338,13 @@ class Rig:
             fa_guess = unit(target - S)
             for turn in range(2):
                 for step in range(16):
-                    Fh = self.hand_axes(fing if fing is not None else fa_guess, thumb, sd)
-                    if fing is not None:
-                        Fh = self._wrist(Fh, fa_guess, key, sd, A.get("wrist_to", 60.0))
+                    if turned is not None:
+                        E, Wc, err = self._ik(S, target if step == 0 and turn == 0 else Wt, dm["L1"], dm["L2"], pole)
+                        Fh = self.hand_from(sd, S, E, Wc, pole, *turned)
+                    else:
+                        Fh = self.hand_axes(fing if fing is not None else fa_guess, thumb, sd)
+                        if fing is not None:
+                            Fh = self._wrist(Fh, fa_guess, key, sd, A.get("wrist_to", 60.0))
                     Rh = Fh @ hr["F"].T
                     Wt = target - (Rh @ hr[key] if key != "wrist" else 0) - (Rh @ (hr["palm"] - hr["grip"]) * A["flat"] if "flat" in A else 0)     # flat: a fist that opens to a palm
                     E, Wc, err = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
@@ -356,7 +361,7 @@ class Rig:
                     if new is None:
                         break
                     pole = new
-            if key == "palm" and fing is not None:
+            if key == "palm" and fing is not None and turned is None:
                 Fh, Wt = self._lay(sd, S, target, Fh, pole, dm, hr)
         E, Wc, err = self._ik(S, Wt, dm["L1"], dm["L2"], pole)
         info["ik_err"] = max(info["ik_err"], err)
@@ -464,6 +469,25 @@ class Rig:
         t_goal = orth(Fh[:, 1], f1)
         ang = math.degrees(math.atan2(np.dot(np.cross(t_hinge, t_goal), f1), np.dot(t_hinge, t_goal)))
         return a1, f1, frame(a1, b1) @ frame(a0, b0).T, R, ang
+
+    def hand_rel(self, sd, S, E, Wc, pole, Fh):
+        """How a hand is held against its own forearm: the twist of the forearm (degrees, 0 = thumb in line with the bend of the elbow)
+        and the bend of the wrist (rotation vector in the axes of the straight hand)."""
+        _, f1, _, _, ang = self._hinge(sd, S, E, Wc, pole, Fh)
+        F0 = self.hand_axes(f1, orth(Fh[:, 1], f1), sd)
+        M = F0.T @ Fh
+        w = np.array([M[2, 1] - M[1, 2], M[0, 2] - M[2, 0], M[1, 0] - M[0, 1]]) * 0.5
+        sn, cs = float(np.linalg.norm(w)), (float(np.trace(M)) - 1) / 2
+        return ang, (w / sn * math.atan2(sn, cs) if sn > 1e-6 else np.zeros(3))
+
+    def hand_from(self, sd, S, E, Wc, pole, tw, bend):
+        """The other way round: the axes of the hand from the twist of the forearm and the bend of the wrist."""
+        f1 = unit(Wc - E)
+        F1 = self.hand_axes(f1, orth(Y if abs(f1[1]) < 0.9 else Z, f1), sd)
+        ang = self._hinge(sd, S, E, Wc, pole, F1)[4]
+        F0 = self.hand_axes(f1, rot(f1, tw - ang) @ F1[:, 1], sd)
+        a = float(np.linalg.norm(bend))
+        return F0 @ rot(bend, math.degrees(a)) if a > 1e-6 else F0
 
     def _elbow(self, sd, S, Wt, Fh, pole, dm, torso_R, bent, part=1.0):
         """The elbow swings about the line from the shoulder to the wrist, away from where it was asked to be, as far as the
@@ -645,6 +669,9 @@ class Rig:
         Rsh = frame(s1, np.cross(n1, s1)) @ frame(s0, np.cross(n0, s0)).T
         if "ball" not in L:                 # a foot in the air, on its instep or under a pad
             Rf = Rsh @ self._ankle(Rsh.T @ Rf, fr["F"][:, 0])
+        turned = (self.__dict__.get("_force_foot") or {}).get(sd)
+        if turned is not None:
+            Rf = turned
         fx_rest = orth(fr["F"][:, 0], s0)
         fx_h = orth(Rsh @ fx_rest, s1)
         fx_goal = orth(Rf @ fr["F"][:, 0], s1)

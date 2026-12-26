@@ -196,9 +196,10 @@ def _seq_defaults(K, c):
     return K
 
 
-def _seq_arms(c, kv, dbs=False):
+def _seq_arms(c, kv, dbs=False, sides=False):
     """Arms from interpolated keys: per side a direction from the shoulder (u, body frame, right side; mirrored
-    for the left) blended by m into a world point p; palm > 0.5 puts the palm flat on p."""
+    for the left) blended by m into a world point p; palm > 0.5 puts the palm flat on p.  dbs: a dumbbell in each hand, sides: something wide
+    held by its sides - the palms face each other all the way, so the thumbs point forward below, up in front and back overhead."""
     def mk(sd):
         s = SIDES[sd]
 
@@ -216,8 +217,9 @@ def _seq_arms(c, kv, dbs=False):
             p = air * (1 - m) + pt * m
             d = p - sh
             p = sh + unit(d) * min(np.linalg.norm(d), c.Lh * 0.97)
-            if dbs:
-                return dict(grip=p, thumb=unit(Y * 0.9 + Z * 0.1 * (1 - m)), pole=np.array([s * 0.5, -1, 0.1]), curl=0.9)
+            if dbs or sides:
+                v = unit(p - sh)
+                return dict(grip=p, thumb=unit(np.array([0.0, -v[2], v[1]])), pole=np.array([s * 0.5, -1, 0.1]), curl=0.9 if dbs else 0.7)
             return dict(grip=p, thumb=unit(Y * (1 - m) - X * s * m + Z * 1e-3), pole=np.array([s * 0.4, -1, 0.2]),
                         curl=0.4 * (1 - m) + 0.5)
         return f
@@ -256,7 +258,7 @@ def _bt_burpee(c, t, L, row, push):
     floor = dict(pL=edge["L"], pR=edge["R"], mL=1.0, mR=1.0)
     stand = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.97, py=0.0, pitch=3, **up)
     squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), neck=-25, hL=30, hR=30, **floor, **_over(c, hy, 70, H0 + c.straight(k=0.96)))
-    plank = dict(neck=-15, palm=1.0, **floor, **_plank_key(c, hy, 0.0, H0, 0.58, 1.6 * w))
+    plank = dict(neck=-15, **floor, **_plank_key(c, hy, 0.0, H0, 0.58, 1.6 * w))
     bottom = dict(plank, **_plank_key(c, hy, 0.8, H0, 0.58, 1.6 * w))
     fb = plank["fR"][1]
     mid = dict(plank, fL=(-w * 0.9, fb * 0.5, 0.12), fR=(w * 0.9, fb * 0.5, 0.12), gL=0, gR=0, hL=50, hR=50,
@@ -264,20 +266,20 @@ def _bt_burpee(c, t, L, row, push):
     mid["pz"] += 0.12
     lift = dict(stand, pz=c.pz * 0.8, pitch=30, uL=(0.2, 0.8, 0.0), uR=(0.2, 0.8, 0.0), el=10)
     reach = dict(stand, pz=c.pz * 0.69, py=-0.10 * S, pitch=54, neck=-26, hL=6, hR=6, uL=(0.2, 1.0, -0.40), uR=(0.2, 1.0, -0.40), el=6)       # the trainer passes in front of the knees
-    K = [(0.0, stand), (0.09, lift), (0.150, reach), (0.225, dict(squat, palm=0.0)), (0.27, dict(squat, palm=1.0)), (0.33, mid), (0.40, plank)]
+    K = [(0.0, stand), (0.09, lift), (0.150, reach), (0.225, squat), (0.27, squat), (0.33, mid), (0.40, plank)]
     if push:
         K += [(0.50, bottom), (0.60, plank)]
     t_in = K[-1][0] + 0.1
-    K += [(t_in - 0.05, mid), (t_in, dict(squat, palm=1.0)), (t_in + 0.045, dict(squat, palm=0.0)), (t_in + 0.125, reach),
+    K += [(t_in - 0.05, mid), (t_in, squat), (t_in + 0.045, squat), (t_in + 0.125, reach),
           (min(0.9, t_in + 0.2), lift), (1.0, stand)]
     K = _mirror_u(_seq_defaults(K, c))
     kv = _interp(K, t)
-    held = kv["palm"] < 0.005 and not (kv["mL"] > 0.98 and t > 0.2 and t < t_in + 0.06)
+    held = not (kv["mL"] > 0.98 and t > 0.2 and t < t_in + 0.06)
     if held:
         eq = [H("bosu_dn", "C", "bar", eid="bt")]
     else:
         eq = [E("bosu_dn", (0, hy, H0), eid="bt")]
-    fr = keyed_stand(c, kv, arms=_seq_arms(c, kv), equip=eq + [E("mat", (0, -0.25, 0), eid="mat")])
+    fr = keyed_stand(c, kv, arms=_seq_arms(c, kv, sides=True), equip=eq + [E("mat", (0, -0.25, 0), eid="mat")])
     if kv["mL"] > 0.3:
         fr.cons.append(("reach_arms", -Z, ["L", "R"]))
     return fr
@@ -555,14 +557,21 @@ def rotation_push_up(c, t, L, row):
     wave = lambda a, b: 0.5 - 0.5 * math.cos(2 * math.pi * min(1.0, max(0.0, (h - a) / (b - a))))
     dn, k = 0.9 * wave(0.0, 0.46), wave(0.46, 1.0)
     hw, s = c.sw * 1.15, SIDES[up_sd]
+    way = math.pi * k                                                    # the arm sweeps past the front of the chest, nearly straight, up to the ceiling
+    d_ = unit(np.array([s * math.sin(way), 0.0, -math.cos(way)]))
+    open_ = min(1.0, k / 0.22) ** 2 * (3 - 2 * min(1.0, k / 0.22))       # the hand leaves the floor and comes in line with the forearm
 
     def arm_up(D, Hp, c_, sd):
         flo = np.array([s * hw / 2, 0.0, 0.004])
         sh = fam.shoulder(D, Hp, c, up_sd)
-        up = sh + Z * c.Lh * 0.95
-        return flo * (1 - k) + up * k + Z * 0.06 * math.sin(math.pi * min(1.0, k * 2))
-    arms_over = arm_ik(arm_up, (-1, 0.15, 0.0), lambda D, Hp, c_, sd: np.array([s * 0.3, -1.0 + 0.5 * k, 0.3 + 0.5 * k]),
-                       curl=0.05 + 0.2 * k, key="palm", sides=up_sd, fing=(0, 1, 0))
+        r0 = float(np.linalg.norm(flo - sh))
+        w = min(1.0, k / 0.30)
+        w = w * w * (3 - 2 * w)
+        p = sh + unit(unit(flo - sh) * (1 - w) + d_ * w) * (r0 * (1 - w) + c.Lpf * 0.955 * w - 0.05 * math.sin(math.pi * w))
+        return flo if k < 1e-6 else p
+    f_, t_ = fam.hand_between(c, up_sd, (Y, np.array([-s, 0.15, 0.0])), (d_, Y), open_)
+    arms_over = arm_ik(arm_up, lambda D, Hp, c_, sd: t_, lambda D, Hp, c_, sd: np.array([s * 0.3, -1.0, 0.3 - 0.5 * k]),
+                       curl=0.05 + 0.2 * k, key="palm", sides=up_sd, fing=lambda D, Hp, c_, sd: f_)
 
     fr = fam.plank(c, down=dn, hand_w=hw, feet_w=0.3 * c.S, equip=[MATP()], neck=(-10, 0, 0), hands_on=True,
                    arms_over=arms_over)

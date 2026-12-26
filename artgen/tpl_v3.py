@@ -605,8 +605,8 @@ def olympic(c, t, L, row):
             K.append((0.42, ext))
             rack = oh if snatch else ("front_bar" if imp != "kb" else "kb_rack")
             depth = {"power": 0.82, "squat": 0.56, "split": 0.8, "muscle": 0.995}[catch]
-            K.append((0.55, dict(hold="high_pull", pitch=4, heel=0, neck=-5, hk=min(0.97, depth + 0.1))))
-            K.append((0.76, dict(hold=rack, pitch=20 if catch == "squat" else 10, heel=0, neck=-8, hk=depth,
+            K.append((0.545, dict(hold="high_pull", pitch=4, heel=0, neck=-5, hk=min(0.97, max(depth + 0.1, 0.82)))))
+            K.append((0.775, dict(hold=rack, pitch=20 if catch == "squat" else 10, heel=0, neck=-8, hk=depth,
                                  split=0.75 if catch == "split" else 0.0)))
             if then == "none":
                 K.append((1.0, dict(hold=rack, pitch=2, heel=0, neck=0, hk=0.99)))
@@ -619,7 +619,7 @@ def olympic(c, t, L, row):
                 K.append((1.0, dict(hold=oh, pitch=0, heel=0, neck=0, hk=0.86 if then != "press" else 0.99,
                                     split=0.75 if then == "split_jerk" else 0.0)))
             if then in ("jerk", "split_jerk", "press"):       # the lift overhead gets its own time after the clean
-                when = ((0.0, 0.24, 0.42, 0.55, 0.76, 0.82, 0.90, 1.0), (0.0, 0.17, 0.30, 0.39, 0.56, 0.69, 0.76, 1.0))
+                when = ((0.0, 0.24, 0.42, 0.545, 0.775, 0.82, 0.90, 1.0), (0.0, 0.17, 0.28, 0.385, 0.575, 0.69, 0.76, 1.0))
                 K = [(float(np.interp(tk, *when)), d) for tk, d in K]
     # after the extension the pelvis is driven by knee bend: start that from
     # the pelvis height the bar-height constraint gave at the extension key
@@ -1873,6 +1873,7 @@ def combo(c, t, L, row, kind):
     else:
         k2 = k
     gw = c.sw * 1.15
+    front = "dumbbell" in name and second != "row" and "pronated" in (row.get("equipment") or "")      # dumbbells in front of the thighs, the palms to the body
     clav = None
     if second == "shrug":
         e = 22 * k2
@@ -1884,6 +1885,9 @@ def combo(c, t, L, row, kind):
         sh = fam.shoulder(D, Hp, c, sd)
         lat = X * s * (0.06 if dbs else (gw / 2 - c.sw / 2))
         hang = sh - Z * c.Lh * 0.93 + lat + Y * 0.04 * (1 - hinge)
+        if front:
+            a = math.radians(18.0 - 23.0 * hinge)
+            hang = sh + np.array([-s * 0.08 * c.sw, math.sin(a) * c.Lh * 0.95, -math.cos(a) * c.Lh * 0.95])
         if second == "row":
             top = c.bp(D, Hp, "spine02", np.array([s * (0.17 * c.S if dbs else gw / 2), c.r.joint("spine02")[1] + 0.08, c.z_nip - 0.1]))
         elif second == "high_pull":
@@ -1900,7 +1904,7 @@ def combo(c, t, L, row, kind):
         if second == "row":
             return unit(Z + X * s * 0.15 - Y * 0.3)
         return unit(-Y * 0.3 + X * s * 0.6)
-    thumb = (lambda D, Hp, c_, sd: Y * 1.0 + Z * 0.1) if dbs else (lambda D, Hp, c_, sd: -SIDES[sd] * X)
+    thumb = (lambda D, Hp, c_, sd: Y * 1.0 + Z * 0.1) if dbs and not front else (lambda D, Hp, c_, sd: -SIDES[sd] * X)
     arms = arm_ik(tgt, thumb, pole, curl=0.85, fing=lambda D, Hp, c_, sd: -Z)
     eq = [H("dumbbell", sd) for sd in "LR"] if dbs else [H("barbell", "C", "bar", eid="bar")]
     legs = c.feet(w=c.hw * 1.0 + 0.02, toe=6)

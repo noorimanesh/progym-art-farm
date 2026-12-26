@@ -850,7 +850,7 @@ def arm_stretch(c, t, L, row):
         arms = arm_fk((0.3, 0.05, 1.0), elbow=8, thumb="in")
         return c.stand(c.feet(w=c.hw * 1.5), pel=(0, L(0, 18), 0), spine=(0, L(0, 22), 0), arms=arms, balance="com")
     else:  # cross-body
-        arms = arm_fk((L(0.3, -0.85), 1.0, 0.0), elbow=8, thumb="up", sides="R")
+        arms = arm_fk((L(0.3, -0.85), 1.0, 0.0), elbow=8, bend=(-0.4, 0, 1), thumb="up", sides="R")
         el = fk_point(arms["R"], "elbow")
         arms.update(arm_ik(lambda D, Hp, c_, sd: el(D, Hp) + Y * 0.03 - X * 0.02, (0, 0, 1),
                            (-0.7, 0.35, -0.8), key="palm", curl=0.4, sides="L"))

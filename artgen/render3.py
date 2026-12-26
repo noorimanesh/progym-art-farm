@@ -488,6 +488,7 @@ def solve_loop(tpl, ctx, tl, row, mirror):
             break
     ctx.r._phase_el, ctx.r._held_el = None, set()
     _calm_elbows(tpl, ctx, tl, row, mirror, order, poses, fast, memo)
+    _calm_turns(tpl, ctx, tl, row, mirror, order, poses, memo)
     return poses
 
 
@@ -560,6 +561,181 @@ def _calm_elbows(tpl, ctx, tl, row, mirror, order, poses, fast, memo):
                 poses[i] = tpl.pose(ctx, tl.unique[i][1], q, warm=warm)
             finally:
                 r._force_el = None
+    done = {round(tl.unique[i][1], 6): poses[i] for i in ks}
+    for i in order:
+        if tl.unique[i][2] == "L" and round(tl.unique[i][1], 6) in done:
+            poses[i] = mirror.pose(done[round(tl.unique[i][1], 6)])
+
+
+def _quat(R):
+    """Unit quaternion (w, x, y, z) of a rotation."""
+    R = np.asarray(R, float)
+    K = np.array([[R[0, 0] - R[1, 1] - R[2, 2], 0, 0, 0],
+                  [R[0, 1] + R[1, 0], R[1, 1] - R[0, 0] - R[2, 2], 0, 0],
+                  [R[0, 2] + R[2, 0], R[1, 2] + R[2, 1], R[2, 2] - R[0, 0] - R[1, 1], 0],
+                  [R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1], R[0, 0] + R[1, 1] + R[2, 2]]]) / 3.0
+    w, V = np.linalg.eigh(K)
+    q = V[[3, 0, 1, 2], int(np.argmax(w))]
+    return q if q[0] >= 0 else -q
+
+
+def _rotm(q):
+    w, x, y, z = np.asarray(q, float) / max(float(np.linalg.norm(q)), 1e-9)
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                     [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                     [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+
+
+CALM = 40.0        # a hand or a foot that turns further than this from one picture to the next ...
+CALM_STEP = 26.0   # ... turns over several pictures, about this far in each
+
+
+def _spread(X, st, held, cyc, near):
+    """X: how a hand (or a foot) is held in each picture of a clip (rows of numbers that may be mixed), st: how far it turns from each
+    picture to the next.  A turn made in one picture is spread over the pictures around it in which the hand is free (held: it stands
+    or lies on something there).  near(a, b): b written so that it follows on a.  -> {picture: new row}"""
+    n = len(X)
+    m = n if cyc else n - 1
+    out = {}
+    hot = [k for k in range(m) if st[k] > CALM and st[k] > 1.8 * max(st[(k - 1) % m] if cyc or k else 0.0, st[(k + 1) % m] if cyc or k < m - 1 else 0.0) + 14.0]
+    pos = (lambda j: j % n) if cyc else (lambda j: -j if j < 0 else (2 * (n - 1) - j if j > n - 1 else j))
+    for k in hot:
+        best = None
+        for h in range(1, 11):
+            lo, hi = k + 1 - h, k + h                       # pictures lo .. hi may change
+            if not cyc:
+                lo, hi = max(lo, 0), min(hi, n - 1)
+            keep = []                                       # only the pictures that hang together with the turn
+            for j, d in ((k, -1), (k + 1, 1)):
+                while lo <= j <= hi and not held[j % n]:
+                    keep.append(j)
+                    j += d
+            if not keep or len(keep) >= n - 2:
+                break
+            seq = list(range(min(keep) - 2, max(keep) + 3))
+            q = [X[pos(seq[0])]]
+            for j in seq[1:]:
+                q.append(near(q[-1], X[pos(j)]) if j not in keep else q[-1])
+            q = np.array(q)
+            free = [i for i, j in enumerate(seq) if j in keep]
+            N = len(seq)
+            rows = []
+            for i in range(1, N - 1):
+                e = np.zeros(N)
+                e[i - 1], e[i], e[i + 1] = 1, -2, 1
+                rows.append(e)
+            for i in range(N - 1):
+                e = np.zeros(N)
+                e[i], e[i + 1] = -0.5, 0.5
+                rows.append(e)
+            A = np.array(rows)
+            fix = [i for i in range(N) if i not in free]
+            z = q.copy()
+            z[free] = np.linalg.lstsq(A[:, free], -A[:, fix] @ q[fix], rcond=None)[0]
+            big = max(float(np.abs(z[i + 1] - z[i]).max()) for i in range(N - 1))
+            if best is None or big < best[0] - 0.5:
+                best = (big, {pos(seq[i]): z[i] for i in free})
+            if big <= CALM_STEP:
+                break
+        if best is not None and best[0] < 0.85 * st[k]:
+            out.update(best[1])
+    return out
+
+
+def _calm_turns(tpl, ctx, tl, row, mirror, order, poses, memo):
+    """Hands on their way from one place to another turn over evenly instead of all at once in the middle, and always the way a
+    forearm can turn (counted from the forearm, not from the room); feet too."""
+    if row["key"] in getattr(tpl, "as_drawn", ()):
+        return
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    from .render import equip_mesh
+    r = ctx.r
+    ks = [i for i in order if tl.unique[i][2] != "L"]
+    n, cyc = len(ks), tl.kind == "cycle"
+    if n < 6:
+        return
+    force = {}
+    trees = {}
+
+    def tree(i):
+        if i not in trees:
+            V, F, m = [], [], 0
+            for e in poses[i].equip:
+                q = equip_mesh(e)
+                if q is None:
+                    continue
+                V += [list(map(float, v)) for v in q[0]]
+                F += [[a + m for a in f] for f in q[1]]
+                m += len(q[0])
+            trees[i] = BVHTree.FromPolygons(V, F) if F else None
+        return trees[i]
+
+    ang = lambda a, b: math.degrees(math.acos(max(-1.0, min(1.0, (float(np.sum(a * b)) - 1) / 2))))
+    nxt = [(k, (k + 1) % n) for k in range(n if cyc else n - 1)]
+    at = lambda i, nm: np.asarray(poses[i].Hp[r.bi(nm)], float)
+
+    def pole(i, sd):
+        S, E, W = (at(i, f"{nm}.{sd}") for nm in ("upperarm01", "lowerarm01", "wrist"))
+        v = np.cross(np.cross(W - S, E - S), W - S)
+        q = float(np.linalg.norm(v))
+        return v / q if q > 1e-6 else None
+
+    for sd in "LR":
+        w = r.bi(f"wrist.{sd}")
+        R = [np.asarray(poses[i].D[w], float) for i in ks]
+        P = [pole(i, sd) for i in ks]
+        if all(p is not None for p in P):
+            X = []
+            for i, Rh, p in zip(ks, R, P):
+                tw, be = r.hand_rel(sd, at(i, f"upperarm01.{sd}"), at(i, f"lowerarm01.{sd}"), at(i, f"wrist.{sd}"), p, Rh @ r.hand_rest[sd]["F"])
+                X.append(np.concatenate([[tw], np.degrees(be)]))
+            X = np.array(X)
+            hinge = [np.asarray(poses[i].D[r.bi(f"upperarm01.{sd}")], float) for i in ks]
+            st = []
+            for a, b in nxt:
+                d = abs(X[a][0] - X[b][0])
+                # (a straight arm may take its elbow round: the forearm does not turn then)
+                st.append(max(ang(R[a], R[b]), d if ang(hinge[a], hinge[b]) < 30.0 else 0.0))
+            if max(st) > CALM:
+                cols = [j for j, nm in enumerate(r.names) if nm.startswith(("wrist", "metacarpal", "finger")) and nm.endswith("." + sd)]
+                mask = np.where(np.asarray(r.W[:, cols].sum(1)).ravel() > 0.6)[0]
+                held = []
+                for i in ks:
+                    on = float(poses[i].verts[mask, 2].min()) < 0.010
+                    if not on and tree(i) is not None:
+                        for nm in ("grip", "palm"):
+                            p = at(i, f"wrist.{sd}") + np.asarray(poses[i].D[w], float) @ r.hand_rest[sd][nm]
+                            hit = tree(i).find_nearest(Vector(p))
+                            on = on or (hit[0] is not None and hit[3] < 0.024)
+                    held.append(on)
+                for k, x in _spread(X, st, held, cyc, lambda a, b: b).items():
+                    force.setdefault(k, {}).setdefault("hand", {})[sd] = (float(x[0]), np.radians(x[1:]))
+        f = r.bi(f"foot.{sd}")
+        R = [np.asarray(poses[i].D[f], float) for i in ks]
+        st = [ang(R[a], R[b]) for a, b in nxt]
+        if max(st) > CALM:
+            cols = [j for j, nm in enumerate(r.names) if nm.startswith(("foot", "toe")) and nm.endswith("." + sd)]
+            mask = np.where(np.asarray(r.W[:, cols].sum(1)).ravel() > 0.6)[0]
+            held = [float(poses[i].verts[mask, 2].min()) < 0.010 for i in ks]
+            Q = np.array([_quat(q) for q in R]) * 114.6                # (counted like degrees)
+            for k, x in _spread(Q, st, held, cyc, lambda a, b: b if float(a @ b) >= 0 else -b).items():
+                force.setdefault(k, {}).setdefault("foot", {})[sd] = _rotm(x)
+    if not force:
+        return
+    for k, i in enumerate(ks):
+        if k not in force:
+            continue
+        q = dict(row)
+        q["_side"], q["_phase"] = tl.unique[i][2] or "R", tl.unique[i][1]
+        el = {sd: v for sd, v in ((sd, pole(i, sd)) for sd in "LR") if v is not None}      # both elbows stay on their side
+        r._force_el, r._force_hand, r._force_foot = el, force[k].get("hand"), force[k].get("foot")
+        for name, was in memo[i].items():
+            setattr(r, name, dict(was))
+        try:
+            poses[i] = tpl.pose(ctx, tl.unique[i][1], q, warm=poses[i].info.get("adj"))
+        finally:
+            r._force_el = r._force_hand = r._force_foot = None
     done = {round(tl.unique[i][1], 6): poses[i] for i in ks}
     for i in order:
         if tl.unique[i][2] == "L" and round(tl.unique[i][1], 6) in done:

@@ -74,15 +74,13 @@ def spider(c, t, L, row):
     k = L(0.0, 1.0)
     a = math.radians(116 * k)
 
-    def knee(D):
-        R0 = D[c.r.bi("root")]
+    def knee(R0, v):
         out = unit(np.array([1.0, 0.10, 0.0]))
         th = -Z * math.cos(a) + out * math.sin(a) + X * 0.05 * (1 - k)
         return dict(thigh=unit(R0 @ th), knee=6 + 92 * _ez(0.0, 0.8, k), kbend=R0 @ np.array([0.0, -0.9 * (1 - k) - 0.12, -k]),
                     fdir=R0 @ np.array([0.5 * k, 0.35 + 0.2 * k, -1.0]))
-    fr = fam.plank(c, down=0.55, hand_w=c.sw * 1.25, equip=[E("mat", (0, -0.4, 0), eid="mat")], neck=(-12, 0, 0), hands_on=True, legs_over={"R": knee})
-    fr.planted = ["L"]
-    return fr
+    fr = fam.plank(c, down=0.55, hand_w=c.sw * 1.25, equip=[E("mat", (0, -0.4, 0), eid="mat")], neck=(-12, 0, 0), hands_on=True)
+    return fam.leaving(c, fr, k, knee, "R", over=0.45)
 
 
 # ================================================================== the second person holds or pushes

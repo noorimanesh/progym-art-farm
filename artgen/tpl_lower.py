@@ -456,7 +456,7 @@ def romanian_deadlift(c, t, L, row):
     ang = L(15, -9)                  # against the thighs at the top, close to the shins at the bottom
     hold = ("bar_hang", dict(arm_ang=ang))
     if "dumbbell" in n:
-        hold = ("db_side", dict(spread=0.1, fy=0.06))
+        hold = ("db_front", dict(arm_ang=L(18, -5)))                      # in front of the thighs, the palms to the body, down close to the shins
     elif "kettlebell" in n or "medicine" in n:
         hold = "kb_side" if "kettlebell" in n else "medball"
     elif "pvc" in n:
@@ -894,7 +894,7 @@ def lateral_hop(c, t, L, row):
     single = "1-foot" in eqw(row) or "single" in eqw(row)
     if single:
         A["L"] = B["L"] = dict(thigh=np.array([-0.05, -0.2, -1]), knee=80, kbend=np.array([0, -1, 0]))
-    arms = arm_fk((0.2, 0.3, -0.9), elbow=70)
+    arms = arm_fk((0.2, 0.3, -0.9), elbow=70, thumb="neutral", curl=0.45)
     cone = "cone" in eqw(row) or "cone" in (row.get("name_en") or "").lower()
     fr = airborne(c, t, L, row, A, B, 0.3 if cone else 0.12, hk=(0.86, 0.86), pel=((15, 0, 0), (15, 0, 0)),
                   arms=arms, px=(-d / 2, d / 2))
@@ -934,7 +934,7 @@ def split_jump(c, t, L, row):
     legs = {"R": c.foot(c.hw * 0.5, fwdR * split / 2, 8, L(0, 55)), "L": c.foot(-c.hw * 0.5, -fwdR * split / 2, 8, L(55, 0))}
     for sd in legs:
         legs[sd]["ball"] = legs[sd]["ball"] + np.array([0, 0, jz])
-    arms = arm_fk((0.15, L(0.4, -0.4), -0.85), elbow=60)
+    arms = arm_fk((0.15, L(0.4, -0.4), -0.85), elbow=60, thumb="neutral", curl=0.45)
     return c.stand(legs, pz=c.pz * 0.62 + jz + 0.2 * math.sin(math.pi * t), pel=(6, 0, 0), arms=arms, planted=(),
                    balance=None)
 

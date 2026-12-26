@@ -342,7 +342,7 @@ def bt_toe_tap(c, t, L, row):
     n = 4
     a = (t % 1.0) * n % 2.0
     k = 0.5 - 0.5 * math.cos(math.pi * a)                                # 0: right foot on the dome, 1: left foot
-    arms = {sd: arm_fk(tuple(_turn((0.15, 0.40, -0.85), (0.15, -0.45, -0.85), k if sd == "L" else 1 - k)), elbow=85, sides=sd)[sd] for sd in "LR"}
+    arms = {sd: arm_fk(tuple(_turn((0.15, 0.40, -0.85), (0.15, -0.45, -0.85), k if sd == "L" else 1 - k)), elbow=85, thumb="neutral", curl=0.45, sides=sd)[sd] for sd in "LR"}
     return _jumps(c, t, [A, B, A, B], apex=0.02, t0=0.24, t1=0.82, lean=(6, 5), clear=0.115, arms=arms, equip=[E("bosu", (0, y + 0.05, 0), eid="bosu")])
 
 
@@ -355,7 +355,7 @@ def bt_lunge_jump(c, t, L, row):
     A = dict(fL=(-w, fy, DOME), fR=(w, by, 0.0), hR=68, p=(0.0, 0.0), z=z)
     B = dict(fL=(-w, by, 0.0), fR=(w, fy, DOME), hL=68, p=(0.0, 0.0), z=z)
     k = 0.5 - 0.5 * math.cos(2 * math.pi * t)                            # the arm opposite to the front foot is in front
-    arms = {sd: arm_fk(tuple(_turn((0.12, 0.55, -0.65), (0.12, -0.60, -0.75), k if sd == "R" else 1 - k)), elbow=75, sides=sd)[sd] for sd in "LR"}
+    arms = {sd: arm_fk(tuple(_turn((0.12, 0.55, -0.65), (0.12, -0.60, -0.75), k if sd == "R" else 1 - k)), elbow=75, thumb="neutral", curl=0.45, sides=sd)[sd] for sd in "LR"}
     return _jumps(c, t, [A, B], apex=0.12, lean=(8, 4), clear=0.13, arms=arms, equip=[E("bosu", (0, fy + 0.05, 0), eid="bosu")])
 
 
@@ -488,7 +488,7 @@ def sl_cycles(c, t, L, row):
     leg = dict(thigh=np.array([0.04, math.sin(a), -math.cos(a)]), knee=float(kn), kbend=np.array([0, -math.cos(a), -math.sin(a)]), fdir=np.array([0.0, math.cos(sh - 0.12), math.sin(sh - 0.12)]))
     armL = arm_ik(lambda D, Hp, c_, sd: np.array([-0.55, 0.05, 1.15 * c.S]), (0, 1, 0), (1, -0.3, -0.4), key="palm", curl=0.1, fing=(0, 0, 1), sides="L")
     v = 0.5 - 0.5 * math.cos(2 * math.pi * (t + 0.08))                   # the free arm runs against the leg
-    armR = arm_fk(tuple(_turn((0.14, -0.62, -0.80), (0.12, 0.42, -0.90), v)), elbow=82, sides="R")
+    armR = arm_fk(tuple(_turn((0.14, -0.62, -0.80), (0.12, 0.42, -0.90), v)), elbow=82, thumb="neutral", curl=0.45, sides="R")
     return c.stand({"L": c.foot(-c.hw * 0.3, 0, 6), "R": leg}, hk=0.99, pel=(4, 0, 0), arms=dict(armL, **armR), planted=("L",), balance="com", equip=[E("wall", (-0.80, 0, 0), R=rz(90), eid="wall")])
 
 
@@ -509,7 +509,7 @@ def power_skip(c, t, L, row):
     legs = {P: c.foot(SIDES[P] * w, 0.0, 6, heel, fly), Q: c.foot(SIDES[Q] * w, 0.0, 6, 6.0)}
     k = _ez(0.02, 0.36, h) - _ez(0.60, 0.98, h)
     a = 0.5 + 0.5 * math.cos(2 * math.pi * (t - 0.215))                  # 1: the left arm in front (right knee up)
-    arms = {sd: arm_fk(tuple(_turn((0.16, -0.66, -0.76), (0.12, 0.86, -0.12), a if sd == "L" else 1 - a)), elbow=78, sides=sd)[sd] for sd in "LR"}
+    arms = {sd: arm_fk(tuple(_turn((0.16, -0.66, -0.76), (0.12, 0.86, -0.12), a if sd == "L" else 1 - a)), elbow=78, thumb="neutral", curl=0.45, sides=sd)[sd] for sd in "LR"}
     fr = c.stand(legs, pz=pz, px=SIDES[P] * w * 0.35 * math.sin(math.pi * h), py=0.01, pel=(4, 0, 0), spine=(2, 0, SIDES[Q] * -8 * k), neck=(0, 0, SIDES[Q] * 6 * k), arms=arms, balance=None, reach=False, planted=(P,) if h <= T0 or h >= T1 else ())
 
     def knee(R0, v):
@@ -561,7 +561,7 @@ def carioca(c, t, L, row):
     px = _pch(h, [(0.0, x0), (0.16, x0 + 0.70 * w), (0.40, xp + 0.25 * cr), (T1, xp + 0.55 * cr), (0.74, xp + 0.95 * cr), (1.0, x0 + D_)])
     pz = c.pz * _pch(h, [(0.0, 0.955), (0.25, 0.985), (T1, 0.950), (0.72, 0.965), (1.0, 0.955)])
     a = 0.30 * math.sin(math.pi * h)
-    arms = {sd: arm_fk((0.75, 0.25 + a * (1 if sd == P else -1), -0.55), elbow=48, sides=sd)[sd] for sd in "LR"}
+    arms = {sd: arm_fk((0.75, 0.25 + a * (1 if sd == P else -1), -0.55), elbow=48, thumb="neutral", curl=0.45, sides=sd)[sd] for sd in "LR"}
     return c.stand(legs, pz=pz, px=m * px, py=0.0, pel=(4, 0, m * 24 * k), spine=(2, 0, -m * 22 * k), neck=(0, 0, 0), arms=arms, balance=None, reach=False, planted=pl)
 
 
@@ -634,7 +634,7 @@ def b_skip(c, t, L, row):
         return c.foot(SIDES[sd] * w, 0.0, 6, 0.0 if p is None else _pch(p, [(0.5, 0.0), (0.56, 0.0), (0.60, 24.0), (0.84, 16.0), (0.90, 0.0), (1.0, 0.0)]), h)
     legs = {sd: foot(sd, ph[sd] if ph[sd] >= 0.5 else None) for sd in "LR"}
     s_ = math.cos(2 * math.pi * (t - 0.02))
-    arms = dict(arm_fk((0.12, -0.55 * s_, -1), elbow=88, thumb="fwd", bend=(0, 1, 0.3), curl=0.6, sides="R"), **arm_fk((0.12, 0.55 * s_, -1), elbow=88, thumb="fwd", bend=(0, 1, 0.3), curl=0.6, sides="L"))
+    arms = dict(arm_fk((0.12, -0.55 * s_, -1), elbow=88, thumb="neutral", bend=(0, 1, 0.3), curl=0.6, sides="R"), **arm_fk((0.12, 0.55 * s_, -1), elbow=88, thumb="neutral", bend=(0, 1, 0.3), curl=0.6, sides="L"))
     fr = c.stand(legs, pz=c.pz * 0.98 + hz, px=-w * 0.45 * math.sin(2 * math.pi * t), py=0.0, pel=(3, 0, 0), arms=arms, balance=None, reach=False, planted=())
     b0 = fr.build
 
@@ -738,7 +738,7 @@ def mb_lunge_kick(c, t, L, row):
     st, back = c.foot(w, 0.0, 6), c.foot(w, -0.70 * S, 6, 68.0)
     kick = _ez(0.46, 0.66, t) - _ez(0.76, 0.96, t)
     v_ = 0.5 - 0.5 * math.cos(2 * math.pi * t)
-    arms = {"R": arm_fk(tuple(_turn((0.14, 0.45, -0.85), (0.14, 0.62, -0.60), v_)), elbow=82, sides="R")["R"], "L": arm_fk(tuple(_turn((0.14, 0.45, -0.85), (0.14, 0.62, -0.60), v_)), elbow=82, sides="L")["L"]}
+    arms = {"R": arm_fk(tuple(_turn((0.14, 0.45, -0.85), (0.14, 0.62, -0.60), v_)), elbow=82, thumb="neutral", curl=0.45, sides="R")["R"], "L": arm_fk(tuple(_turn((0.14, 0.45, -0.85), (0.14, 0.62, -0.60), v_)), elbow=82, thumb="neutral", curl=0.45, sides="L")["L"]}
     fr = c.stand({"L": c.foot(-w, 0.0, 6), "R": st}, pz=c.pz * (0.982 - 0.285 * low), px=-w * 0.9 * side, py=-0.205 * S * low, pel=(4 + 5 * low + 13 * kick, 0, 0), neck=(-8 * kick, 0, 0), arms=arms, balance=None, reach=False, planted=("L",))
     b0 = fr.build
 

@@ -6,7 +6,7 @@ import math
 import numpy as np
 
 from .poses import E, H, seg, frame3, SOLE, PAD_SINK, SKIN_FLOOR, _bar_R, _landmine
-from .rig import X, Y, Z, SIDES, unit, orth, rot, body_rot
+from .rig import X, Y, Z, SIDES, unit, orth, rot, body_rot, slerp_rot
 from .equipment import PLATE_R, rx, ry, rz
 
 BENCH_H = 0.44
@@ -33,6 +33,28 @@ def arm_fk(v, elbow=10, thumb="fwd", bend=(0, 1, 0), curl=0.3, bone="spine01", w
             return a
         return f
     return {sd: mk(sd) for sd in sides}
+
+
+def hand_between(c, sd, a, b, w):
+    """(fingers, thumb) of a hand on its way from a to b (each: fingers, thumb), turned evenly.  w 0..1."""
+    A, B = (c.r.hand_axes(np.asarray(q[0], float), np.asarray(q[1], float), sd) for q in (a, b))
+    M = slerp_rot(B @ A.T, float(w)) @ A
+    return M[:, 0], M[:, 1]
+
+
+def turning(k, arms):
+    """FK arms whose forearms turn from thumbs in front (k 0, the palms face the body) to palms up (k 1)."""
+    def mk(f, sd):
+        def g(D, Hp, c):
+            A = dict(f(D, Hp, c))
+            ua = unit(A["ua"])
+            n = np.cross(ua, A["bend"])
+            fa = rot(n, A["elbow"]) @ ua
+            a = math.radians(90.0 * k)
+            A["thumb"] = unit(np.cross(n, fa)) * math.cos(a) + D[c.r.bi("spine01")] @ (SIDES[sd] * X) * math.sin(a)
+            return A
+        return g
+    return {sd: mk(f, sd) for sd, f in arms.items()}
 
 
 def arm_ik(target_fn, thumb, pole, curl=0.85, key="grip", fing=None, sides="LR"):

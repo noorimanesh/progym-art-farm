@@ -103,7 +103,7 @@ def b_skip(c, t, L, row):
         else:
             legs[sd] = dict(thigh=np.array([SIDES[sd] * 0.03, math.sin(a), -math.cos(a)]), knee=kn, kbend=np.array([0, -1, 0]), fdir=np.array([0, 0.75, 0.35]) if kn < 60 else np.array([0, 1.0, 0.0]))
     s = math.cos(2 * math.pi * t)
-    arms = dict(arm_fk((0.12, 0.55 * -s, -1), elbow=88, thumb="fwd", bend=(0, 1, 0.3), curl=0.6, sides="R"), **arm_fk((0.12, 0.55 * s, -1), elbow=88, thumb="fwd", bend=(0, 1, 0.3), curl=0.6, sides="L"))
+    arms = dict(arm_fk((0.12, 0.55 * -s, -1), elbow=88, thumb="neutral", bend=(0, 1, 0.3), curl=0.6, sides="R"), **arm_fk((0.12, 0.55 * s, -1), elbow=88, thumb="neutral", bend=(0, 1, 0.3), curl=0.6, sides="L"))
     return c.stand(legs, pz=c.pz * 0.985 + hop, py=0.0, pel=(3, 0, 0), arms=arms, balance=None, reach=False, planted=())
 
 
@@ -1096,7 +1096,7 @@ def step_up_knee(c, t, L, row):
         L_ = c.foot(-c.hw * 0.45, -0.06, 6, 10)
     else:
         L_ = dict(ankle=a, fdir=unit(np.array([0, 1.0, -0.9 * math.sin(math.pi * st) - 0.12])), fup=unit(np.array([0, 0.9 * math.sin(math.pi * st) + 0.12, 1.0])), pole=np.array([-0.05, 1.0, 0.45]))
-    arms = dict(arm_fk((0.12, -0.45 * k + 0.25 * (1 - k), -1), elbow=30 + 50 * k, curl=0.5, thumb="fwd", bend=(0, 1, 0.2), sides="L"), **arm_fk((0.12, 0.60 * k - 0.15 * (1 - k), -1), elbow=30 + 55 * k, curl=0.5, thumb="fwd", bend=(0, 1, 0.2), sides="R"))
+    arms = dict(arm_fk((0.12, -0.45 * k + 0.25 * (1 - k), -1), elbow=30 + 50 * k, curl=0.5, thumb="neutral", bend=(0, 1, 0.2), sides="L"), **arm_fk((0.12, 0.60 * k - 0.15 * (1 - k), -1), elbow=30 + 55 * k, curl=0.5, thumb="neutral", bend=(0, 1, 0.2), sides="R"))
     return c.stand({"L": L_, "R": R_}, pz=(c.pz * 0.955) * (1 - up) + pz1 * up, px=c.hw * 0.18 * up, py=0.10 * c.S + (by - 0.10 * c.S) * up, pel=(14 - 12 * up, 0, 0), arms=arms, balance=None, reach=False, planted=("R",), equip=[E("plyo_box", (0, by + 0.10, 0), eid="box", size=(0.6, 0.5, h))])
 
 

@@ -936,7 +936,8 @@ class Ctx:
             out[sd] = o
         rack = 1e-6 < mix < 1 - 1e-6 and all("wrist_to" in a2.get(sd, {}) and "wrist_to" not in a1.get(sd, {}) for sd in "LR")
         if rack:
-            out = self._turnover(a1, a2, mix)
+            u = 0.5 - math.sin(math.asin(max(-1.0, min(1.0, 1.0 - 2.0 * mix))) / 3.0)      # (the pace without the ease)
+            out = self._turnover(a1, a2, 0.4 * mix + 0.6 * u)
         ex = {}
         for k in set(x1) | set(x2):
             if k in x1 and k in x2:
@@ -963,8 +964,8 @@ class Ctx:
         return out, eqs, ex
 
     def _turnover(self, a1, a2, t):
-        """Into the front rack (a clean): the elbows go round under the bar.  Both holds are solved; the wrists go from one place to the other, a
-        little in front, while the forearms and the hands turn about the bar - down, forward, up, back - evenly.  -> arms by joints."""
+        """Into the front rack (a clean): the elbows go round under the bar.  Both holds are solved; the bar goes from one place to the other, a
+        little in front, while the forearms and the hands turn about it - down, forward, up, back - evenly.  -> arms by joints."""
         r = self.r
         keep = {k: dict(r.__dict__.get(k) or {}) for k in ("_twist", "_swing", "_laid")}
         sol = [r.solve(dict(self._hold_spec, arm=a))[:2] for a in (a1, a2)]
@@ -973,19 +974,23 @@ class Ctx:
         out = {}
         fwd = self._fwd_of(sol[0][0])
         for sd in "LR":
-            S, E_, W, F = [], [], [], []
+            hr, S, E_, W, G, F = r.hand_rest[sd], [], [], [], [], []
             for D, Hp in sol:
+                Rh = np.asarray(D[r.bi(f"wrist.{sd}")], float)
                 S.append(np.asarray(Hp[r.bi(f"upperarm01.{sd}")], float))
                 E_.append(np.asarray(Hp[r.bi(f"lowerarm01.{sd}")], float))
                 W.append(np.asarray(Hp[r.bi(f"wrist.{sd}")], float))
-                F.append(np.asarray(D[r.bi(f"wrist.{sd}")], float) @ r.hand_rest[sd]["F"])
+                G.append(W[-1] + Rh @ hr["grip"])
+                F.append(Rh @ hr["F"])
             sh = S[0] * (1 - t) + S[1] * t
+            fing, thumb = _over(F[0][:, 0], F[1][:, 0], t, True), unit(F[0][:, 1] * (1 - t) + F[1][:, 1] * t)
+            Rh = r.hand_axes(fing, thumb, sd) @ hr["F"].T
+            g = G[0] * (1 - t) + G[1] * t + fwd * 0.050 * self.S * math.sin(math.pi * t)
             fa = _over(W[0] - E_[0], W[1] - E_[1], t, True)
-            w = W[0] * (1 - t) + W[1] * t + fwd * 0.050 * self.S * math.sin(math.pi * t)
-            ua = unit(w - fa * r.dims[sd]["L2"] - sh)
+            ua = unit(g - Rh @ hr["grip"] - fa * r.dims[sd]["L2"] - sh)
             q = float(np.clip(ua @ fa, -1, 1))
             c = a1[sd].get("curl", 0.8) * (1 - t) + a2[sd].get("curl", 0.5) * t
-            out[sd] = dict(ua=ua, elbow=math.degrees(math.acos(q)), bend=unit(fa - ua * q), fing=_over(F[0][:, 0], F[1][:, 0], t, True), thumb=unit(F[0][:, 1] * (1 - t) + F[1][:, 1] * t), curl=c)
+            out[sd] = dict(ua=ua, elbow=math.degrees(math.acos(q)), bend=unit(fa - ua * q), fing=fing, thumb=thumb, curl=c)
         return out
 
     def _fwd_of(self, D):

@@ -479,7 +479,7 @@ def prone_ytw(c, t, L, row):
     """Face down: the arms lift in a Y, open to a T, then the elbows bend into a W and pull back (cycle)."""
     ang, el, lift = _cyc(t, (0.0, (34, 4, 0.03)), (0.10, (34, 4, 0.24)), (0.34, (90, 4, 0.20)), (0.44, (90, 4, 0.24)), (0.68, (116, 98, 0.20)), (0.80, (122, 104, 0.26)), (1.0, (34, 4, 0.03)))
     a = math.radians(float(ang))
-    arms = arm_fk((math.sin(a), math.cos(a), float(lift)), elbow=float(el), bend=(0, 1, 0.12), thumb="up", world=True)
+    arms = arm_fk((math.sin(a), math.cos(a), float(lift)), elbow=float(el), bend=(0, 1, 0.12), thumb=(0, 0, 1), world=True)
     return _prone(c, arms, chest=7, neck=-8)
 
 

@@ -1118,7 +1118,7 @@ def superman(c, t, L, row):
             for sd in "LR"}
     y_t = (0.0, 0.0)
     if "y" in n.split() or "prone y" in n or "scaption" in n:
-        arms = arm_fk((0.55, 0.85, 0.03 + 0.3 * lift), elbow=4, thumb="up", world=True)
+        arms = arm_fk((0.55, 0.85, 0.03 + 0.3 * lift), elbow=4, thumb=(0, 0, 1), world=True)
     elif "prone t" in n:
         arms = arm_fk((1.0, 0.0, 0.02 + 0.35 * lift), elbow=4, thumb="up", world=True)
     elif "prone w" in n:

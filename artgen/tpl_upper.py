@@ -337,6 +337,8 @@ def rear_delt_raise(c, t, L, row):
                        clav=None, arms=arms, balance="com")
     arms = arm_fk((L(0.15, 1.0), L(0.0, -0.05), L(-1, 0.0)), elbow=L(15, 20), thumb=(0, 1, 0), curl=0.85,
                   world=True)
+    if "supinated" in n:                                                 # palms forward: the thumbs lead the way out and up
+        arms = arm_fk((L(0.15, 1.0), L(0.0, -0.05), L(-1, 0.0)), elbow=L(15, 20), thumb=(-L(-1, 0.0), 0.0, L(0.15, 1.0)), curl=0.85, world=True)
     eq = [H("dumbbell", "L"), H("dumbbell", "R")]
     if "band" in n or "cable" in n or "bodyweight" in n or "trx" in n:
         eq = []
@@ -516,6 +518,9 @@ def db_curl(c, t, L, row):
     cross = "cross body" in n
     ua = (0.25 if wide else 0.06 if "band" not in n else 0.13, 0.05, -1)
     arms = curl_arms(L, th, ua=ua, bend=(-0.6, 0.8, 0) if cross else (0, 1, 0))
+    if "to supinated" in (row.get("equipment") or ""):                   # the palms face the body at the bottom and turn up on the way
+        k = min(1.0, max(0.0, (L(0.0, 1.0) - 0.10) / 0.48))
+        arms = fam.turning(k * k * (3 - 2 * k), arms)
     eq = [H("dumbbell", "L"), H("dumbbell", "R")]
     if "kettlebell" in n:
         eq = [H("kettlebell", "L", "kb_up"), H("kettlebell", "R", "kb_up")]
@@ -608,7 +613,7 @@ def overhead_cable_curl(c, t, L, row):
 def triceps_pushdown(c, t, L, row):
     n = eqw(row)
     rope = "rope" in n and "or rope" not in n
-    under = "underhand" in n
+    under = "underhand" in n or "supinated" in n
     single = "one arm" in n or "single" in n
     legs, peq = stand_feet(c, row, w=c.hw * 1.15)
     arms = arm_fk((0.12 if not rope else 0.1, 0.12, -1), elbow=L(100, 8), thumb="neutral" if rope else (
@@ -917,6 +922,11 @@ def straight_arm_pulldown(c, t, L, row):
     arms = arm_fk((0.12, L(0.75, 0.05), L(0.55, -1)), elbow=12, thumb="pro", curl=0.9, world=True)
     eq = [E("cable_tower", pul * [1, 1, 0] + np.array([0, 0.12, 0]), R=fam.rz(180), eid="tower", pulley_h=pul[2]),
           H("pvc", "C", "bar", eid="bar", length=0.6), seg("cable", pul, "gripC", 0.006, "darksteel")]
+    if "rope" in eqw(row):                                               # an end of the rope in each hand, palms facing each other
+        from . import kit
+        d = (L(0.75, 0.05), L(0.55, -1))
+        arms = arm_fk((0.10, *d), elbow=12, thumb=(0, -d[1], d[0]), curl=0.9, world=True)
+        eq = eq[:1] + kit.cable_kit(pul, "rope", tower=False)
     if "band" in eqw(row):
         eq = [seg("bandL", pul, "gripL", 0.008, "band"), seg("bandR", pul, "gripR", 0.008, "band")]
     return c.stand(legs, hk=0.95, pel=(25, 0, 0), arms=arms, equip=eq + peq)

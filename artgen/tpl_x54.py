@@ -1469,7 +1469,10 @@ def ski_erg_m(c, t, L, row):
         Rb = D[c.r.bi("spine01")]
         low = c.lmk(D, Hp, "hip_front") + Rb @ np.array([SIDES[sd] * 0.2, 0.18, -0.1])
         return up * (1 - u) + low * u + Rb @ Y * 0.30 * c.S * math.sin(math.pi * u)      # the handles pass well in front of the face
-    arms = arm_ik(g, (-1, 0, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.7, -0.3, -0.6]), curl=0.9)
+    def thumb(D, Hp, c_, sd):                                             # the palms face each other, the cords come out on the thumb side
+        v = g(D, Hp, c_, sd) - fam.shoulder(D, Hp, c, sd)
+        return unit(np.array([-SIDES[sd] * 0.12, -v[2], v[1]]))
+    arms = arm_ik(g, thumb, lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.7, -0.3, -0.6]), curl=0.9)
     fr = c.stand(legs, hk=0.99 - 0.12 * u, py=-0.55 - 0.05 * u, pel=(4 + 42 * u, 0, 0), arms=arms, balance=None, reach=True,
                  equip=[E("ski_erg", (0, -0.0, 0), eid="erg")])
     return _with_eq(fr, [seg("cordL", np.array([-0.04, 0.0, 1.9]), ("gripL", (0, 0, 0)), 0.006, "darksteel"),

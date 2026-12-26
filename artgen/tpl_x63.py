@@ -1103,7 +1103,7 @@ def rev_plank_elbows(c, t, L, row):
 def prone_i(c, t, L, row):
     """Face down, straight arms overhead beside the ears, thumbs up: they lift a few centimetres."""
     k = L(0.0, 1.0)
-    return _prone(c, arm_fk((0.02, 1.0, 0.03 + 0.17 * k), elbow=4, thumb="up", world=True), chest=5 * k, neck=-5)
+    return _prone(c, arm_fk((0.02, 1.0, 0.03 + 0.17 * k), elbow=4, thumb=(0, 0, 1), world=True), chest=5 * k, neck=-5)
 
 
 @x("dumbbell-superman")
