@@ -1134,7 +1134,7 @@ def kick_base(col=0.62, piv_x=0.34, piv=(0.0, 0.95), **_):
     """Standing kickback machine without its moving arm: base with a foot plate, front column at y = col with two grips, the side column that
     carries the arm's axle at (piv_x, piv)."""
     g = Geo()
-    y0, y1 = -0.34, col + 0.12
+    y0, y1 = -0.58, col + 0.12                                                           # (its rear beam lies behind the way of the foot)
     for x in (-0.26, 0.26):
         g.box(FRAME, (x, (y0 + y1) / 2, 0.03), (0.07, y1 - y0, 0.06))
     for y in (y0 + 0.04, y1 - 0.04):
@@ -1239,8 +1239,9 @@ def ghd(d=0.8, h=0.63, **_):
     g.cyl(FRAME, (0, 0.0, 0.1), (0, 0.0, 0.84), 0.04)
     g.cyl(PAD, (-0.2, 0.0, 0.88), (0.2, 0.0, 0.88), 0.11, n=24)
     g.cyl(FRAME, (0, d, 0.1), (0, d, h + 0.07), 0.04)
-    g.box(FRAME, (0, d + 0.06, h - 0.03), (0.36, 0.04, 0.28), rx(20))
-    for z, y in ((h - 0.07, d - 0.02), (h + 0.07, d)):
+    g.box(FRAME, (0, d + 0.095, h - 0.03), (0.36, 0.04, 0.28), rx(20))
+    g.cyl(FRAME, (0, d, h - 0.03), (0, d + 0.09, h - 0.03), 0.02)
+    for z, y in ((h - 0.103, d - 0.02), (h + 0.100, d)):
         g.cyl(PAD, (-0.17, y, z), (0.17, y, z), 0.045, n=18)
     return g
 
@@ -1249,7 +1250,9 @@ def tbar_chest(**_):
     """Chest-supported T-bar row: foot platform, an inclined chest pad on a post, the lever pivot low in front."""
     g = Geo()
     g.box(FRAME, (0, -0.1, 0.03), (0.6, 1.6, 0.06))
-    g.box(FRAME, (0, -0.55, 0.2), (0.55, 0.4, 0.06), rx(-12))
+    g.box(FRAME, (0, -0.55, 0.17), (0.55, 0.42, 0.06))                                   # the platform, on two feet
+    for x in (-0.2, 0.2):
+        g.box(FRAME, (x, -0.55, 0.10), (0.05, 0.30, 0.10))
     g.cyl(FRAME, (0, 0.2, 0.06), (0, 0.2, 1.05), 0.04)
     g.box(PAD, (0, 0.05, 1.06), (0.32, 0.5, 0.08), rx(34))
     g.cyl(FRAME, (0, 0.75, 0.06), (0, 0.75, 0.18), 0.05)

@@ -518,7 +518,7 @@ def tire_flip(c, t, L, row):
     arms = arm_ik(tgt, (1, 0, 0), (1, -0.6, -0.4), curl=0.9,
                   fing=tuple(R @ np.array([0, 1, 0.5])))
     eq = [E("tire", tire_c, R=R, eid="tire", dyn=True)]
-    return c.stand(legs, hk=L(0.47, 0.85), py=L(0.0, 0.25), pel=(L(70, 25), 0, 0), arms=arms, equip=eq, balance=None,
+    return c.stand(legs, hk=L(0.47, 0.85), py=L(-0.055, 0.25), pel=(L(70, 25), 0, 0), arms=arms, equip=eq, balance=None,
                    reach=True, neck=(-25, 0, 0))
 
 

@@ -197,8 +197,8 @@ def box_squat(c, t, L, row):
     h, load = squat_hold(c, row, default="fwd")
     legs = c.feet(w=c.hw * 1.6 + 0.08, toe=26)
     box_h = c.pz * 0.52
-    fr = c.stand(legs, hk=L(0.985, 0.56), pel=(L(3, 34), 0, 0), hold=h, load=load, neck=(L(0, -20), 0, 0),
-                 equip=[E("plyo_box", (0, -0.42, 0), eid="box", size=(0.5, 0.45, box_h))])
+    fr = c.stand(legs, hk=L(0.985, 0.59 if c.g == "f" else 0.588), pel=(L(3, 34), 0, 0), hold=h, load=load, neck=(L(0, -20), 0, 0),
+                 equip=[E("plyo_box", (0, -0.385, 0), eid="box", size=(0.5, 0.45, box_h))])
     return fr
 
 
