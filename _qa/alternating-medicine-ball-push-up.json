@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 3.2,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "7bb2a3d0f6a33b3a",
+ "view": [
+  35.0,
+  12.0
+ ],
+ "key": "alternating-medicine-ball-push-up",
+ "name_en": "Alternating Medicine Ball Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 378.5,
+ "pose_seconds": 6.0,
+ "quality": 27,
+ "bytes": 147198,
+ "frames": 48,
+ "unique": 25
+}

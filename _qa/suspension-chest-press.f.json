@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:gripL:69mm",
+  "frame:0.50"
+ ],
+ "grip_mm": 68.9,
+ "feet": {
+  "L": {
+   "slide": 2.501853776554201e-13,
+   "gap_min": -1.4885182194411757,
+   "gap_max": -1.4885182194411757
+  },
+  "R": {
+   "slide": 2.501853776554201e-13,
+   "gap_min": -1.4885182194411757,
+   "gap_max": -1.4885182194411757
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.5,
+ "thumb": "end@1.00",
+ "pose_hash": "d4919b21c2adaf32",
+ "line_moved_mm": 77.3,
+ "view": [
+  75.0,
+  8.0
+ ],
+ "key": "suspension-chest-press",
+ "name_en": "Suspension Chest Press",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 263.4,
+ "pose_seconds": 23.3,
+ "quality": 27,
+ "bytes": 81471,
+ "frames": 48,
+ "unique": 25
+}

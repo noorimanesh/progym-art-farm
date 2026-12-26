@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripR:30mm"
+ ],
+ "grip_mm": 30.5,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.27@0.27",
+ "pose_hash": "742efcbb709e5067",
+ "view": [
+  78.0,
+  8.0
+ ],
+ "key": "sled-push",
+ "name_en": "Sled Push",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 595.0,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 160244,
+ "frames": 48,
+ "unique": 48
+}
