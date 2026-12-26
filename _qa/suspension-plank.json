@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.5,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": -2.513272285461443,
+   "gap_max": -2.513272285461443
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": -2.513272285461443,
+   "gap_max": -2.513272285461443
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "9edb7aa0ef6fb2ef",
+ "view": [
+  65,
+  12
+ ],
+ "key": "suspension-plank",
+ "name_en": "Suspension Plank",
+ "template": "plank",
+ "gender": "m",
+ "seconds": 178.5,
+ "pose_seconds": 5.7,
+ "quality": 27,
+ "bytes": 71238,
+ "frames": 48,
+ "unique": 25
+}
