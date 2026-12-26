@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.2,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "e21834573088c5c5",
+ "view": [
+  88.0,
+  12.0
+ ],
+ "key": "overhead-weighted-sit-up",
+ "name_en": "Overhead Weighted Sit-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 330.5,
+ "pose_seconds": 5.3,
+ "quality": 27,
+ "bytes": 122676,
+ "frames": 48,
+ "unique": 25
+}

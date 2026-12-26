@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:11mm"
+ ],
+ "grip_mm": 11.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.33@0.33",
+ "pose_hash": "5c7b426e346db1a9",
+ "view": [
+  75,
+  12
+ ],
+ "key": "burpee-broad-jump",
+ "name_en": "Burpee Broad Jump",
+ "template": "burpee",
+ "gender": "m",
+ "seconds": 701.8,
+ "pose_seconds": 12.5,
+ "quality": 27,
+ "bytes": 161133,
+ "frames": 67,
+ "unique": 67
+}
