@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:16mm"
+ ],
+ "grip_mm": 15.7,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 337.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.74,
+ "thumb": "end@1.00",
+ "pose_hash": "e63cc88c6bfd2310",
+ "view": [
+  70,
+  8
+ ],
+ "key": "elliptical-trainer",
+ "name_en": "Elliptical Trainer",
+ "template": "elliptical",
+ "gender": "m",
+ "seconds": 117.6,
+ "pose_seconds": 0.9,
+ "quality": 27,
+ "bytes": 114388,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:64mm"
+ ],
+ "grip_mm": 64.3,
+ "feet": {
+  "L": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "083895a8a252c282",
+ "view": [
+  30.0,
+  10.0
+ ],
+ "key": "overhead-dowel-shoulder-stretch",
+ "name_en": "Overhead Dowel Shoulder Stretch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 98.0,
+ "pose_seconds": 4.2,
+ "quality": 27,
+ "bytes": 63933,
+ "frames": 48,
+ "unique": 25
+}

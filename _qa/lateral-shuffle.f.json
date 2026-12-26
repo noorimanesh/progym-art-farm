@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 7.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "0.30@0.29",
+ "pose_hash": "87c1740224f72728",
+ "view": [
+  4.0,
+  10.0
+ ],
+ "key": "lateral-shuffle",
+ "name_en": "Lateral Shuffle",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 214.6,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 122488,
+ "frames": 48,
+ "unique": 48
+}
