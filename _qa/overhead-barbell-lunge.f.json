@@ -1,0 +1,35 @@
+{
+ "issues": [
+  "grip:gripL:54mm"
+ ],
+ "grip_mm": 53.5,
+ "feet": {
+  "L": {
+   "slide": 2.1000903724951387e-13,
+   "gap_min": -1.881570339202881,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.84,
+ "thumb": "end@1.00",
+ "pose_hash": "db18c583f7770877",
+ "view": [
+  52.0,
+  8.0
+ ],
+ "key": "overhead-barbell-lunge",
+ "name_en": "Overhead Barbell Lunge",
+ "template": "forward_lunge",
+ "gender": "f",
+ "seconds": 119.5,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 90310,
+ "frames": 48,
+ "unique": 25
+}

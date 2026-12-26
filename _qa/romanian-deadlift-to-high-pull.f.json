@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:92mm"
+ ],
+ "grip_mm": 91.6,
+ "feet": {
+  "L": {
+   "slide": 9.71445146547012e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 9.71445146547012e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "0.74@0.74",
+ "pose_hash": "020b833c0cc5ced1",
+ "bar_moved_mm": 91.7,
+ "view": [
+  62,
+  8
+ ],
+ "key": "romanian-deadlift-to-high-pull",
+ "name_en": "Romanian Deadlift to High Pull",
+ "template": "romanian_deadlift",
+ "gender": "f",
+ "seconds": 343.2,
+ "pose_seconds": 9.3,
+ "quality": 27,
+ "bytes": 153429,
+ "frames": 82,
+ "unique": 82
+}
