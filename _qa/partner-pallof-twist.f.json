@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:71mm"
+ ],
+ "grip_mm": 70.6,
+ "feet": {
+  "L": {
+   "slide": 6.938893903907228e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 6.938893903907228e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.78,
+ "thumb": "end@1.00",
+ "pose_hash": "c916e41faf9b9994",
+ "view": [
+  20.0,
+  10.0
+ ],
+ "key": "partner-pallof-twist",
+ "name_en": "Partner Pallof Twist",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 291.6,
+ "pose_seconds": 6.4,
+ "quality": 27,
+ "bytes": 85865,
+ "frames": 48,
+ "unique": 25
+}

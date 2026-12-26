@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripR:32mm"
+ ],
+ "grip_mm": 31.5,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "2102d54ba4f7e028",
+ "view": [
+  80,
+  8
+ ],
+ "key": "thread-the-needle",
+ "name_en": "Thread the Needle",
+ "template": "cat_cow",
+ "gender": "m",
+ "seconds": 343.3,
+ "pose_seconds": 42.6,
+ "quality": 27,
+ "bytes": 111110,
+ "frames": 48,
+ "unique": 25
+}
