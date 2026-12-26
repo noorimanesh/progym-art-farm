@@ -1,0 +1,7 @@
+[f] worlds-greatest-stretch 4.1s  {"pop": [9, 0.565, "lowerarm01.L", 34], "amp": 1.325, "rot": [2, 0.565, "lowerarm02.L", 9], "lost": [], "ej": 0}
+[f] dynamic-chest-stretch 2.0s  {"pop": [1, 0.038, "root", 1], "amp": 1.012, "rot": [0, 0.038, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] smith-machine-bench-press 3.5s  {"pop": [6, 0.933, "lowerarm01.L", 13], "amp": 0.404, "rot": [2, 0.933, "upperarm01.L", 3], "lost": [], "ej": 0}
+[f] smith-machine-incline-press 3.9s  {"pop": 0, "amp": 0.439, "rot": 0, "lost": [], "ej": 0}
+[f] dumbbell-side-bend 5.1s  {"pop": [0, 0.75, "lowerleg01.L", 0], "amp": 0.377, "rot": [0, 0.75, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] cable-wood-chop 4.1s  {"pop": [0, 0.25, "foot.L", 0], "amp": 0.929, "rot": [1, 0.038, "wrist.L", 3], "lost": [], "ej": 0}
+done 6 in 23s

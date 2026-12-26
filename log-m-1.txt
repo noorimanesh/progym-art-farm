@@ -1,0 +1,7 @@
+[m] wide-grip-lat-pulldown 2.8s  {"pop": 0, "amp": 0.616, "rot": 0, "lost": [], "ej": 0}
+[m] smith-machine-bent-over-row 3.8s  {"pop": [1, 0.196, "lowerarm01.L", 12], "amp": 0.374, "rot": [1, 0.196, "lowerarm02.L", 2], "lost": [], "ej": 0}
+[m] wide-stance-barbell-squat 9.7s  {"pop": [0, 0.854, "foot.L", 0], "amp": 0.591, "rot": 0, "lost": [], "ej": 0}
+[m] smith-machine-upright-row 3.6s  {"pop": [1, 0.983, "root", 1], "amp": 0.469, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] seated-hamstring-stretch 4.8s  {"pop": 0, "amp": 0.784, "rot": 0, "lost": [], "ej": 0}
+[m] wide-push-up 2.5s  {"pop": [0, 0.75, "foot.L", 0], "amp": 0.389, "rot": 0, "lost": [], "ej": 0}
+done 6 in 27s
