@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.09,
+ "thumb": "end@1.00",
+ "pose_hash": "f47c1e8a70b495bf",
+ "view": [
+  42.0,
+  24.0
+ ],
+ "key": "band-wrist-curl",
+ "name_en": "Band Wrist Curl",
+ "template": "wrist_curl",
+ "gender": "m",
+ "seconds": 167.0,
+ "pose_seconds": 0.8,
+ "quality": 27,
+ "bytes": 83898,
+ "frames": 48,
+ "unique": 25
+}
