@@ -1,0 +1,29 @@
+[f] double-dumbbell-hang-snatch 7.0s  {"pop": [9, 0.565, "root", 49], "amp": 1.34, "rot": [1, 0.565, "upperleg01.L", 10], "lost": [], "ej": 0}
+[f] dumbbell-hang-snatch 5.5s  {"pop": [10, 0.565, "wrist.L", 60], "amp": 1.331, "rot": [10, 0.5, "lowerarm02.R", 33], "lost": [], "ej": 0}
+[f] kettlebell-clean-and-jerk 5.8s  {"pop": [42, 0.435, "finger3-3.L", 66], "amp": 1.387, "rot": [21, 0.691, "lowerarm02.R", 48], "lost": [], "ej": [9, 0.691, "kettlebell", "kettlebellR", 284]}
+[f] kettlebell-jerk 10.7s  {"pop": [1, 0.645, "root", 1], "amp": 0.617, "rot": [8, 0.435, "lowerarm02.R", 21], "lost": [], "ej": 0}
+[f] behind-the-neck-push-press 6.7s  {"pop": [5, 0.331, "root", 37], "amp": 0.546, "rot": [0, 0.331, "upperleg01.L", 5], "lost": [], "ej": [4, 0.331, "barbell", "bar", 36]}
+[f] single-arm-bottoms-up-kettlebell-clean 5.0s  {"pop": [20, 0.565, "lowerleg01.L", 37], "amp": 0.892, "rot": [5, 0.565, "upperleg01.L", 9], "lost": [], "ej": 0}
+[f] sumo-deadlift-high-pull 8.5s  {"pop": [22, 0.557, "root", 67], "amp": 1.033, "rot": 0, "lost": [], "ej": 0}
+[f] tire-flip 8.3s  {"pop": 0, "amp": 1.067, "rot": 0, "lost": [], "ej": 0}
+[f] power-skip 3.6s  {"pop": 0, "amp": 0.703, "rot": [4, 0.5, "foot.R", 5], "lost": [], "ej": 0}
+[f] a-skip 3.5s  {"pop": [3, 0.083, "lowerleg01.L", 54], "amp": 0.511, "rot": [1, 0.083, "upperleg01.L", 8], "lost": [], "ej": 0}
+[f] b-skip 3.6s  {"pop": [4, 0.083, "lowerleg01.L", 54], "amp": 0.88, "rot": [1, 0.5, "foot.R", 5], "lost": [], "ej": 0}
+[f] carioca 3.1s  {"pop": 0, "amp": 0.276, "rot": 0, "lost": [], "ej": 0}
+[f] high-knee-carioca 3.1s  {"pop": [0, 0.229, "toe1-1.R", 0], "amp": 0.636, "rot": [15, 0.5, "upperleg01.R", 27], "lost": [], "ej": 0}
+[f] single-leg-butt-kick 4.0s  {"pop": 0, "amp": 0.901, "rot": [0, 0.25, "foot.L", 6], "lost": [], "ej": 0}
+[f] runners-butt-kick 3.7s  {"pop": 0, "amp": 0.897, "rot": 0, "lost": [], "ej": 0}
+[f] bounds 3.3s  {"pop": 0, "amp": 1.169, "rot": 0, "lost": [], "ej": 0}
+[f] forward-line-hop 2.7s  {"pop": 0, "amp": 0.396, "rot": [1, 0.292, "upperleg01.L", 3], "lost": [], "ej": 0}
+[f] forward-1-foot-line-hop 2.8s  {"pop": [0, 0.979, "foot.R", 0], "amp": 0.396, "rot": [1, 0.292, "upperleg01.R", 3], "lost": [], "ej": 0}
+[f] lateral-line-hop 2.7s  {"pop": 0, "amp": 0.334, "rot": 0, "lost": [], "ej": 0}
+[f] lateral-1-foot-line-hop 2.7s  {"pop": 0, "amp": 0.334, "rot": 0, "lost": [], "ej": 0}
+[f] lateral-cone-hop 2.9s  {"pop": 0, "amp": 1.174, "rot": [4, 0.833, "upperleg01.R", 15], "lost": [], "ej": 0}
+[f] lateral-box-jump 4.2s  {"pop": [16, 0.583, "lowerleg01.L", 52], "amp": 1.068, "rot": [3, 0.583, "upperleg01.L", 8], "lost": [], "ej": 0}
+[f] 1-step-box-jump 5.4s  {"pop": [8, 0.583, "lowerleg01.L", 41], "amp": 1.702, "rot": [4, 0.698, "upperleg01.R", 10], "lost": [], "ej": 0}
+[f] reverse-box-jump 4.4s  {"pop": [16, 0.583, "lowerleg01.L", 54], "amp": 0.955, "rot": [3, 0.583, "upperleg01.L", 8], "lost": [], "ej": 0}
+[f] high-depth-jump 5.2s  {"pop": [14, 0.744, "lowerleg01.L", 27], "amp": 1.269, "rot": [24, 0.293, "wrist.L", 92], "lost": [], "ej": 0}
+[f] 2-box-depth-jump 5.5s  {"pop": [28, 0.709, "lowerleg01.L", 84], "amp": 1.78, "rot": [6, 0.709, "upperleg01.L", 11], "lost": [], "ej": 0}
+[f] broad-depth-jump 3.0s  {"pop": [21, 0.042, "lowerleg01.R", 58], "amp": 2.141, "rot": [14, 0.375, "head", 18], "lost": [], "ej": 0}
+[f] lateral-box-shuffle 3.4s  {"pop": [11, 0.073, "lowerleg01.L", 53], "amp": 0.499, "rot": [10, 0.218, "foot.L", 18], "lost": [], "ej": 0}
+done 28 in 130s
