@@ -1,0 +1,4 @@
+[m] incline-barbell-bench-press 3.2s  {"pop": [2, 0.25, "lowerleg01.L", 2], "amp": 0.518, "rot": [1, 0.933, "upperarm01.L", 3], "lost": [], "ej": 0}
+[m] decline-barbell-bench-press 3.1s  {"pop": 0, "amp": 0.518, "rot": [1, 0.933, "upperarm01.L", 3], "lost": [], "ej": 0}
+[m] upright-row 3.1s  {"pop": [1, 0.309, "root", 1], "amp": 0.471, "rot": [0, 0.017, "upperleg01.L", 0], "lost": [], "ej": 0}
+done 3 in 9s
