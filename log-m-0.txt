@@ -1,0 +1,3 @@
+[m] mixed-grip-pull-up 3.1s  {"pop": [0, 0.854, "wrist.L", 0], "amp": 0.595, "rot": 0, "lost": [], "ej": 0}
+[m] band-negative-pull-up 7.6s  {"pop": [0, 0.854, "wrist.R", 0], "amp": 0.507, "rot": 0, "lost": [], "ej": 0}
+done 2 in 11s

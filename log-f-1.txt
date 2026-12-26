@@ -1,0 +1,4 @@
+[f] reverse-grip-barbell-bent-over-row 12.8s  {"pop": [3, 0.103, "lowerarm01.L", 7], "amp": 0.243, "rot": [1, 0.103, "upperarm01.L", 1], "lost": [], "ej": 0}
+[f] kettlebell-alternating-row 3.9s  {"pop": [0, 0.5, "toe1-1.L", 0], "amp": 0.368, "rot": 0, "lost": [], "ej": 0}
+[f] band-bent-over-row 2.6s  {"pop": [3, 0.103, "lowerarm01.L", 17], "amp": 0.295, "rot": [2, 0.103, "lowerarm02.L", 3], "lost": [], "ej": 0}
+done 3 in 19s
