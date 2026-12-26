@@ -1,0 +1,45 @@
+{
+ "issues": [
+  "grip:gripL:89mm",
+  "pop:lowerarm01.L@0.85:24mm,lowerarm01.R@0.85:24mm"
+ ],
+ "grip_mm": 89.0,
+ "feet": {
+  "L": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.7,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.L@0.85:24mm",
+  "lowerarm01.R@0.85:24mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "start@0.00",
+ "pose_hash": "36f99ad89f9d002f",
+ "bar_moved_mm": 45.8,
+ "view": [
+  84.0,
+  16.0
+ ],
+ "key": "close-grip-dumbbell-press",
+ "name_en": "Close-Grip Dumbbell Press",
+ "template": "db_bench_press",
+ "gender": "m",
+ "seconds": 172.5,
+ "pose_seconds": 2.1,
+ "quality": 27,
+ "bytes": 84229,
+ "frames": 48,
+ "unique": 25
+}
