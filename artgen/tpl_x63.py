@@ -1295,6 +1295,25 @@ def roll_thoracic(c, t, L, row):
     return _swap_arms(c, fr, {}, hold="head")
 
 
+@x("foam-roll-lower-back")
+def roll_low_back(c, t, L, row):
+    """The roller behind the lower back, just above the seat; leaning back on straight arms, hands on the floor behind, knees bent, the
+    hips just off the floor: the legs push the body a few centimetres over the roller and back."""
+    s_, lean, r = L(-0.05, 0.05), math.radians(52), 0.075
+    a, n = np.array([0.0, -math.sin(lean), math.cos(lean)]), np.array([0.0, math.cos(lean), math.sin(lean)])      # along the back, out of the chest
+    legs = {sd: dict(ball=np.array([SIDES[sd] * 0.15 * c.S, 0.71 * c.S, SOLE]), yaw=8, heel=0, pole=np.array([SIDES[sd] * 0.08, 0.3, 1.0])) for sd in "LR"}
+    ry = 0.5 * s_ * a[1]                                                # the roller goes half as far as the body
+    on = np.array([0.0, ry, r]) + n * r                                 # where the back lies on it
+    root = on + n * 0.115 * c.S + a * (-0.085 * c.S + 0.5 * s_)
+
+    def hand(D, Hp, c_, sd):
+        k = SIDES[sd]
+        return np.array([k * (0.215 if c.g == "f" else 0.285), (-0.52 if c.g == "f" else -0.565), 0.004])
+    arms = arm_ik(hand, (1, 0.25, 0), (0.35, -1, 0.3), key="palm", curl=0.05, fing=(0.45, -1, 0))
+    return c.stand(legs, pz=float(root[2]), py=float(root[1]), pel=(-math.degrees(lean), 0, 0), spine=(8, 0, 0), neck=(20, 0, 0), arms=arms, balance=None, reach=False, planted=("L", "R"),
+                   equip=[E("foam_roller", (0, ry, 0), eid="fr", dyn=True), MAT(0.0)], settle=[("plane", on, n, X, 0.3, a, 0.07, -0.008)])
+
+
 @x("foam-roll-hip-thrust")
 def roll_thrust(c, t, L, row):
     """Shoulder blades on the edge of a bench, both soles on a foam roller: the hips lift until the body is level."""

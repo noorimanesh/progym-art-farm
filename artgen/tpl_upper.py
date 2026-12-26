@@ -123,7 +123,7 @@ def skull_crusher(c, t, L, row):
     n = eqw(row)
     db = "dumbbell" in n or "tate" in n
     tate = "tate" in n
-    arms = arm_fk((0.12 if not db else 0.20, 0.85, 0.35), elbow=L(10, 115), bend=(0, 0.2, 1) if not tate else (-1, 0, 0.3),
+    arms = arm_fk((0.12 if not db else 0.20, 0.85, 0.35), elbow=L(10, 115), bend=(0.24 if db and c.g == "f" else 0, 0.2, 1) if not tate else (-1, 0, 0.3),
                   thumb=(-1, 0, 0) if not db else (0, 0, 1) if tate else (0, -math.sin(math.radians(22 + L(10, 115))), math.cos(math.radians(22 + L(10, 115)))), curl=0.85)      # a bell turns with the forearm
     eq = [H("ezbar", "C", "bar", eid="bar")] if not db else [H("dumbbell", "L"), H("dumbbell", "R")]
     if "smith" in n:

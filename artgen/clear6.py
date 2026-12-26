@@ -158,7 +158,8 @@ class Clear:
         big = 0.0
         for i, p in enumerate(poses):
             if i in fr:                                  # over the shoulders the same turn would bring the bar back into the face
-                up = (float(np.asarray(self.bars(p)[0]["M"], float)[2, 3]) - float(fr[i][3][2]) - 0.05) / 0.08
+                ax_ = np.asarray(p.D[self.rg.bi("spine01")], float)[:, 2]
+                up = (float((np.asarray(self.bars(p)[0]["M"], float)[:3, 3] - fr[i][3]) @ ax_) - 0.05) / 0.08
                 up = min(1.0, max(0.0, up))
                 out[i] *= 1.0 - up * up * (3 - 2 * up)
             if i in fr and out[i] > 1e-4:

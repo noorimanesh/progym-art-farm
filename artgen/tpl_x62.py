@@ -534,7 +534,7 @@ def _p_full(c, t, L, row):
     return _full_twist(c, t + 0.5), 180.0, np.array([0.0, -BACK * c.S, 0.0])
 
 
-SIDE = 0.845
+SIDE = {"f": 0.930, "m": 1.034}                                          # so far apart that both pairs of hands meet at the ball
 
 
 def _rt(c, tw, ball=None, mat=True, reach=0.34):
@@ -561,4 +561,4 @@ def p_rt(c, t, L, row):
 def _p_rt(c, t, L, row):
     t = (t + 0.5) % 1.0
     tw = float(_cyc(t, (0.0, -62.0), (0.25, 56.0), (0.5, -62.0), (0.62, -40.0), (0.88, -40.0), (1.0, -62.0)))
-    return _rt(c, tw, ball=[H("medball", "C", "ball", eid="mb")] if t < 0.5 else []), 0.0, np.array([SIDE * c.S, 0.0, 0.0])
+    return _rt(c, tw, ball=[H("medball", "C", "ball", eid="mb")] if t < 0.5 else []), 0.0, np.array([SIDE[c.g] * c.S, 0.0, 0.0])

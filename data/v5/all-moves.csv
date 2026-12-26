@@ -851,7 +851,7 @@ dumbbell-superman,Dumbbell Superman,x54,"dumbbell pair;mat ; prone ; neutral, ve
 alternating-superman,Alternating Superman,superman,mat ; prone,{},alt,even,,,end,lower_back,glutes;rear_delts;hamstrings,wrong_sides,high
 australian-crawl,Australian Crawl,x54,mat ; prone,{},cycle,even,"76,14",,0.125,lower_back;upper_back,glutes;rear_delts;hamstrings,wrong_motion,high
 reverse-leg-crossover,Reverse Leg Crossover,x54,mat ; prone ; arms out in a t,{},alt,con,"60,30",,end,lower_back;obliques,glutes;quads,wrong_exercise,medium
-foam-roll-lower-back,Foam Roll Lower Back,foam_roll,foam roller;mat ; supine ; hands or elbows on floor behind,{},rep,even,,,end,lower_back,,wrong_position,medium
+foam-roll-lower-back,Foam Roll Lower Back,x54,foam roller;mat ; supine ; hands or elbows on floor behind,{},rep,even,"78,12",,end,lower_back,,wrong_position,medium
 stiff-leg-barbell-good-morning,Stiff-Leg Barbell Good Morning,good_morning,"barbell ; standing ; pronated, on the upper back","{""grip"": ""pro""}",rep,ecc,"42,8",,end,hamstrings,lower_back;glutes,wrong_exercise,high
 bridge-side-to-side,Bridge Side to Side,glute_bridge,mat ; supine,{},alt,even,"30,22",,end,glutes,obliques;hamstrings,wrong_motion,high
 bridge-walk,Bridge Walk,x54,mat ; supine,"{""slow"": 1.7}",cycle,even,"74,10",,0.48,hamstrings;glutes,lower_back,wrong_motion,high
