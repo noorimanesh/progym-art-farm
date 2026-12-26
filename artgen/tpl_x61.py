@@ -692,7 +692,7 @@ def greatest(c, t, L, row):
         d1 = unit(np.array([0.28, -0.05, 1.0]))
         a = math.pi * k
         d = unit(d0 * (0.5 + 0.5 * math.cos(a)) + d1 * (0.5 - 0.5 * math.cos(a)) + np.array([0.75, 0.55, 0.0]) * math.sin(a))
-        return sh + d * (l0 * (1 - k) + c.Lpf * 0.985 * k)
+        return sh + d * (l0 * (1 - k) + c.Lp * 0.985 * k)
     arms = fam.palm_stays(arm_ik(left, (-1, 0.2, 0), (0.3, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0), sides="L"))
     fg, th = unit(np.array([0.0, 1.0, 0.0]) * (1 - k) + np.array([0.25, 0.0, 1.0]) * k), unit(np.array([-1.0, 0.2, 0.0]) * (1 - k) + np.array([0.0, 1.0, 0.0]) * k)
     arms.update(arm_ik(right, tuple(th), (0.6, -1, 0.1), key="palm", curl=0.05 + 0.1 * k, fing=tuple(fg), sides="R"))
