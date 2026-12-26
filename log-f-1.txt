@@ -1,0 +1,9 @@
+[f] hamstring-slide 7.3s  {"pop": 0, "amp": 0.392, "rot": 0, "lost": [], "ej": 0}
+[f] single-leg-dumbbell-calf-raise 11.5s  {"pop": [0, 0.196, "lowerarm01.L", 1], "amp": 0.079, "rot": [0, 0.196, "lowerarm02.L", 0], "lost": [], "ej": 0}
+[f] spider-crawl 6.5s  {"pop": [18, 0.017, "toe1-1.R", 19], "amp": 0.743, "rot": [4, 0.017, "foot.R", 5], "lost": [], "ej": 0}
+[f] wrist-roller 19.9s  {"pop": [1, 0.177, "root", 1], "amp": 0.085, "rot": [1, 0.198, "lowerarm02.R", 5], "lost": [], "ej": 0}
+[f] kettlebell-figure-8 6.2s  {"pop": [1, 0.0, "root", 1], "amp": 0.506, "rot": [0, 0.0, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] arm-circles 1.6s  {"pop": [1, 0.017, "root", 1], "amp": 0.283, "rot": [0, 0.017, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] triceps-stretch 1.9s  {"pop": [1, 0.435, "root", 1], "amp": 0.098, "rot": [0, 0.435, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] standing-hip-circles 8.7s  {"pop": [0, 0.017, "foot.R", 0], "amp": 0.174, "rot": 0, "lost": [], "ej": 0}
+done 8 in 64s

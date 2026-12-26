@@ -1,0 +1,7 @@
+[f] plyo-push-up 16.6s  {"pop": [13, 0.833, "lowerarm01.L", 36], "amp": 0.269, "rot": [2, 0.833, "lowerarm02.L", 8], "lost": [], "ej": 0}
+[f] machine-row 3.7s  {"pop": 0, "amp": 0.325, "rot": [1, 0.196, "lowerarm02.L", 8], "lost": [], "ej": 0}
+[f] scapular-pull-up 3.5s  {"pop": [0, 0.017, "lowerarm01.L", 1], "amp": 0.154, "rot": [0, 0.017, "lowerarm02.L", 0], "lost": [], "ej": 0}
+[f] close-grip-dumbbell-press 7.7s  {"pop": [11, 0.933, "lowerarm01.L", 20], "amp": 0.392, "rot": [2, 0.933, "upperarm01.L", 4], "lost": [], "ej": 0}
+[f] standing-overhead-barbell-triceps-extension 8.3s  {"pop": [1, 0.804, "root", 1], "amp": 0.544, "rot": [0, 0.804, "upperleg01.L", 0], "lost": [], "ej": 0}
+[f] band-good-morning 8.6s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.597, "rot": 0, "lost": [], "ej": 0}
+done 6 in 48s
