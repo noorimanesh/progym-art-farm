@@ -1,0 +1,29 @@
+[m] childs-pose 3.1s  {"pop": 0, "amp": 0.594, "rot": 0, "lost": [], "ej": 0}
+[m] kneeling-hip-flexor-stretch 6.7s  {"pop": [0, 0.804, "lowerleg01.R", 0], "amp": 0.117, "rot": 0, "lost": [], "ej": 0}
+[m] lying-hamstring-stretch 8.7s  {"pop": 0, "amp": 0.434, "rot": [1, 0.565, "upperarm01.R", 3], "lost": [], "ej": 0}
+[m] worlds-greatest-stretch 3.8s  {"pop": [65, 0.435, "wrist.L", 97], "amp": 1.439, "rot": [4, 0.435, "lowerarm02.L", 11], "lost": [], "ej": 0}
+[m] standing-quad-stretch 2.5s  {"pop": [0, 0.983, "root", 1], "amp": 0.107, "rot": [0, 0.897, "upperleg01.R", 0], "lost": [], "ej": 0}
+[m] chest-and-shoulder-stretch 2.1s  {"pop": [1, 0.103, "lowerleg01.R", 1], "amp": 0.136, "rot": [0, 0.25, "upperleg01.R", 0], "lost": [], "ej": 0}
+[m] cross-body-shoulder-stretch 6.1s  {"pop": [1, 0.565, "root", 1], "amp": 0.658, "rot": [0, 0.565, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] standing-toe-touch 2.3s  {"pop": [0, 0.691, "foot.L", 0], "amp": 0.931, "rot": [0, 0.5, "upperarm01.L", 0], "lost": [], "ej": 0}
+[m] dynamic-chest-stretch 2.7s  {"pop": [0, 0.996, "head", 0], "amp": 1.145, "rot": 0, "lost": [], "ej": 0}
+[m] shoulder-dislocates 47.4s  {"pop": [1, 0.458, "root", 1], "amp": 1.079, "rot": [0, 0.625, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] neck-stretch 2.0s  {"pop": [1, 0.962, "root", 1], "amp": 0.192, "rot": [0, 0.962, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] smith-machine-bench-press 4.3s  {"pop": [1, 0.933, "root", 1], "amp": 0.429, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] smith-machine-incline-press 4.7s  {"pop": [2, 0.897, "lowerleg01.L", 2], "amp": 0.435, "rot": [0, 0.897, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] incline-cable-fly 3.6s  {"pop": [2, 0.983, "lowerleg01.L", 2], "amp": 0.702, "rot": [0, 0.983, "upperleg01.L", 0], "lost": [], "ej": 0}
+[m] standing-cable-chest-press 4.6s  {"pop": [0, 0.854, "toe1-1.R", 0], "amp": 0.404, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-side-bend 17.5s  {"pop": [1, 0.854, "root", 1], "amp": 0.393, "rot": [5, 0.017, "lowerarm02.L", 7], "lost": [], "ej": 0}
+[m] cable-wood-chop 5.0s  {"pop": [0, 0.983, "foot.R", 0], "amp": 0.995, "rot": [0, 0.067, "lowerarm02.L", 6], "lost": [], "ej": 0}
+[m] cable-reverse-crunch 4.9s  {"pop": 0, "amp": 0.263, "rot": 0, "lost": [], "ej": 0}
+[m] seated-knee-tuck 5.6s  {"pop": [1, 0.038, "lowerarm01.L", 20], "amp": 0.438, "rot": [2, 0.038, "upperarm01.L", 8], "lost": [], "ej": 0}
+[m] standing-side-leg-raise 5.6s  {"pop": [1, 0.897, "root", 1], "amp": 0.44, "rot": 0, "lost": [], "ej": 0}
+[m] machine-preacher-curl 1.3s  {"pop": 0, "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+[m] cable-preacher-curl 5.0s  {"pop": [1, 0.103, "lowerarm01.L", 3], "amp": 0.495, "rot": 0, "lost": [], "ej": 0}
+[m] machine-biceps-curl 1.4s  {"pop": 0, "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+[m] standing-barbell-calf-raise 5.9s  {"pop": 0, "amp": 0.107, "rot": 0, "lost": [], "ej": 0}
+[m] smith-machine-calf-raise 5.7s  {"pop": 0, "amp": 0.104, "rot": 0, "lost": [], "ej": 0}
+[m] standing-dumbbell-calf-raise 3.2s  {"pop": 0, "amp": 0.108, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-wrist-curl 1.3s  {"pop": 0, "amp": 0.147, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-reverse-wrist-curl 1.3s  {"pop": 0, "amp": 0.145, "rot": 0, "lost": [], "ej": 0}
+done 28 in 168s
