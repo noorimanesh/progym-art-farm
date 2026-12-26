@@ -1,0 +1,57 @@
+[f] band-single-arm-archer-pull 5.4s  {"pop": [1, 0.067, "root", 1], "amp": 0.489, "rot": [0, 0.017, "wrist.R", 1], "lost": [], "ej": 0, "far": {}}
+<f> band-single-arm-archer-pull {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] dumbbell-punches 17.4s  {"pop": [0, 0.312, "lowerleg01.L", 1], "amp": 0.606, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> dumbbell-punches {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] battle-ropes-lateral-whip 7.9s  {"pop": [1, 0.521, "root", 1], "amp": 0.146, "rot": [0, 0.521, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> battle-ropes-lateral-whip {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] battle-ropes-outside-slam 17.0s  {"pop": [1, 0.0, "root", 1], "amp": 0.783, "rot": [0, 0.0, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> battle-ropes-outside-slam {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] battle-ropes-outside-spiral 8.7s  {"pop": [1, 0.688, "root", 1], "amp": 0.159, "rot": [0, 0.688, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> battle-ropes-outside-spiral {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-t-deltoid-fly 8.5s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.633, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> suspension-t-deltoid-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-w-deltoid-fly 5.6s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.396, "rot": [0, 0.067, "wrist.R", 5], "lost": [], "ej": 0, "far": {}}
+<f> suspension-w-deltoid-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] suspension-y-deltoid-fly 13.8s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.396, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> suspension-y-deltoid-fly {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] handstand-hold 8.4s  {"pop": [0, 0.017, "finger3-3.L", 0], "amp": 0.017, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> handstand-hold {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] handstand-walk 25.2s  {"pop": [14, 0.188, "finger3-3.L", 67], "amp": 0.217, "rot": [11, 0.688, "upperarm01.R", 34], "lost": [], "ej": 0, "far": {}}
+<f> handstand-walk {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] kipping-handstand-push-up 6.3s  {"pop": 0, "amp": 0.74, "rot": [9, 0.962, "foot.L", 10], "lost": [], "ej": 0, "far": {}}
+<f> kipping-handstand-push-up {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-handstand 9.4s  {"pop": [0, 0.017, "finger3-3.L", 0], "amp": 0.017, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> partner-handstand {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] partner-wheelbarrow-walk 24.1s  {"pop": [2, 0.458, "lowerarm01.R", 10], "amp": 0.15, "rot": [1, 0.312, "upperarm01.R", 3], "lost": [], "ej": 0, "far": {"handR": [12, 0.604]}}
+<f> partner-wheelbarrow-walk {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] reach-behind-and-open 87.4s  {"pop": [0, 0.103, "lowerleg01.L", 0], "amp": 0.601, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> reach-behind-and-open {"arm": {"R": [0.163, 23, 0.0, "finger3-3.R", "head"]}, "line": [], "bar": [], "solid": []}
+[f] dowel-shoulder-flexion 4.4s  {"pop": 0, "amp": 1.072, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> dowel-shoulder-flexion {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] front-rack-stretch 3.9s  {"pop": 0, "amp": 0.055, "rot": [0, 0.196, "upperarm01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> front-rack-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] overhead-dowel-shoulder-stretch 7.6s  {"pop": [1, 0.75, "root", 1], "amp": 0.189, "rot": [0, 0.75, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> overhead-dowel-shoulder-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] band-overhead-shoulder-stretch 9.9s  {"pop": [0, 0.565, "toe1-1.L", 0], "amp": 0.442, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> band-overhead-shoulder-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] wall-shoulder-stretch 2.5s  {"pop": [3, 0.75, "lowerarm01.L", 21], "amp": 0.066, "rot": [1, 0.75, "lowerarm02.L", 5], "lost": [], "ej": 0, "far": {}}
+<f> wall-shoulder-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] bent-over-shoulder-stretch 3.2s  {"pop": [6, 0.933, "lowerarm01.L", 19], "amp": 0.16, "rot": [2, 0.933, "lowerarm02.L", 5], "lost": [], "ej": 0, "far": {}}
+<f> bent-over-shoulder-stretch {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] barbell-behind-the-back-shrug 7.2s  {"pop": [1, 0.146, "root", 1], "amp": 0.064, "rot": [0, 0.146, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> barbell-behind-the-back-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] smith-machine-behind-the-back-shrug 8.7s  {"pop": [1, 0.25, "root", 1], "amp": 0.058, "rot": [0, 0.983, "lowerarm02.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> smith-machine-behind-the-back-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] smith-machine-shrug 8.0s  {"pop": [1, 0.897, "root", 1], "amp": 0.059, "rot": [0, 0.962, "upperarm01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> smith-machine-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] machine-shrug 6.4s  {"pop": [1, 0.933, "root", 1], "amp": 0.053, "rot": [0, 0.933, "upperleg01.L", 0], "lost": [], "ej": 0, "far": {}}
+<f> machine-shrug {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] split-squat 10.1s  {"pop": [0, 0.146, "foot.R", 0], "amp": 0.242, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> split-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] bodyweight-bulgarian-split-squat 9.0s  {"pop": [0, 0.25, "toe1-1.R", 0], "amp": 0.373, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> bodyweight-bulgarian-split-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+[f] band-bulgarian-split-squat 8.3s  {"pop": [0, 0.103, "toe1-1.R", 0], "amp": 0.39, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> band-bulgarian-split-squat {"arm": {}, "line": [[20, 12, 0.1, "band"]], "bar": [], "solid": []}
+[f] suspension-split-squat 10.7s  {"pop": [0, 0.5, "toe1-1.R", 0], "amp": 0.461, "rot": 0, "lost": [], "ej": 0, "far": {}}
+<f> suspension-split-squat {"arm": {}, "line": [], "bar": [], "solid": []}
+done 28 in 345s
