@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:28mm"
+ ],
+ "grip_mm": 28.2,
+ "feet": {
+  "L": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.4,
+ "floor_mm": -1.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.85,
+ "thumb": "start@0.00",
+ "pose_hash": "5acc085951704b61",
+ "bar_moved_mm": 28.8,
+ "view": [
+  60.0,
+  24.0
+ ],
+ "key": "dumbbell-floor-press",
+ "name_en": "Dumbbell Floor Press",
+ "template": "db_bench_press",
+ "gender": "f",
+ "seconds": 171.4,
+ "pose_seconds": 3.1,
+ "quality": 27,
+ "bytes": 98917,
+ "frames": 48,
+ "unique": 25
+}

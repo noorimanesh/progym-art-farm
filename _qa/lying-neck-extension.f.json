@@ -1,0 +1,35 @@
+{
+ "issues": [
+  "floor:-12mm",
+  "pop:wrist.L@0.15:22mm,wrist.R@0.15:22mm,wrist.L@0.80:22mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -11.9,
+ "pops": [
+  "wrist.L@0.15:22mm",
+  "wrist.R@0.15:22mm",
+  "wrist.L@0.80:22mm",
+  "wrist.R@0.80:22mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.32,
+ "thumb": "end@1.00",
+ "pose_hash": "02fd5ea823fb84e2",
+ "view": [
+  85.0,
+  8.0
+ ],
+ "key": "lying-neck-extension",
+ "name_en": "Lying Neck Extension",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 173.6,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 87025,
+ "frames": 48,
+ "unique": 25
+}

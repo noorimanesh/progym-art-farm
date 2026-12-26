@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 8.441528768080325e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 3.1031676915590914e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "5d892ec20e1c99b0",
+ "view": [
+  60,
+  10
+ ],
+ "key": "face-pull",
+ "name_en": "Face Pull",
+ "template": "face_pull",
+ "gender": "f",
+ "seconds": 118.2,
+ "pose_seconds": 5.3,
+ "quality": 27,
+ "bytes": 72405,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 697.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.65,
+ "thumb": "end@1.00",
+ "pose_hash": "214a85595bc8f872",
+ "view": [
+  36,
+  10
+ ],
+ "key": "assisted-neutral-grip-pull-up",
+ "name_en": "Assisted Neutral Grip Pull-up",
+ "template": "assisted_pull_up",
+ "gender": "m",
+ "seconds": 86.4,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 65522,
+ "frames": 48,
+ "unique": 25
+}

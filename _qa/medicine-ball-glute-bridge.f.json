@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "369189ee17819968",
+ "view": [
+  66.0,
+  14.0
+ ],
+ "key": "medicine-ball-glute-bridge",
+ "name_en": "Medicine Ball Glute Bridge",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 177.0,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 148569,
+ "frames": 48,
+ "unique": 25
+}
