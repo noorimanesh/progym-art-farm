@@ -555,6 +555,10 @@ class Ctx:
                 g, F = (grips[h] if h in "LR" else (pts["gripC"], grips["R"][1]))
                 y, t, n = F[:, 0], F[:, 1], F[:, 2]
                 loc = e.get("hand_R", "db")
+                if h == "C" and loc in ("db", "kb"):        # both hands carry it: it points where the two hands point together
+                    G = grips["L"][1]
+                    y = unit(y + G[:, 0])
+                    t = unit(orth(t + G[:, 1] * (1.0 if float(t @ G[:, 1]) > 0 else -1.0), y))
                 if loc == "db":      # handle along thumb axis
                     R = np.stack([t, y, np.cross(t, y)], axis=1)
                 elif loc == "kb":    # handle along thumb axis, bell beyond the fist
