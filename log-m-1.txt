@@ -1,0 +1,28 @@
+[m] box-shuffle 5.0s  {"pop": [9, 0.327, "foot.L", 61], "amp": 0.591, "rot": [10, 0.218, "foot.L", 18], "lost": [], "ej": 0}
+[m] bulgarian-split-jump 9.4s  {"pop": [0, 0.309, "toe1-1.L", 0], "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-bulgarian-split-jump 6.8s  {"pop": [0, 0.309, "toe1-1.L", 0], "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+[m] barbell-bulgarian-split-jump 12.5s  {"pop": [0, 0.309, "toe1-1.L", 0], "amp": 0.496, "rot": 0, "lost": [], "ej": 0}
+[m] burpee-high-jump 17.9s  {"pop": [29, 0.179, "lowerarm01.R", 87], "amp": 1.461, "rot": [20, 0.731, "lowerarm02.L", 47], "lost": [], "ej": 0}
+[m] burpee-broad-jump 17.9s  {"pop": [29, 0.179, "lowerarm01.R", 87], "amp": 1.461, "rot": [17, 0.701, "upperarm01.L", 37], "lost": [], "ej": 0}
+[m] suspension-jump-squat 14.4s  {"pop": [0, 0.371, "foot.L", 0], "amp": 0.715, "rot": [1, 0.196, "upperarm01.L", 5], "lost": [], "ej": 0}
+[m] mini-band-jump-squat 14.5s  {"pop": 0, "amp": 0.881, "rot": 0, "lost": [], "ej": [59, 0.196, "_seg:band", "mb0_12", 108]}
+[m] suspension-ice-skater 8.9s  {"pop": [7, 0.688, "foot.L", 58], "amp": 0.853, "rot": [2, 0.688, "foot.L", 20], "lost": [], "ej": 0}
+[m] suspension-sprinter-start 36.9s  {"pop": 0, "amp": 1.024, "rot": 0, "lost": [], "ej": 0}
+[m] cable-knee-drive 17.6s  {"pop": [0, 0.146, "foot.R", 0], "amp": 0.694, "rot": 0, "lost": [], "ej": 0}
+[m] banded-leg-drive 10.7s  {"pop": [0, 0.146, "foot.R", 0], "amp": 0.694, "rot": 0, "lost": [], "ej": 0}
+[m] wall-knee-drive 5.4s  {"pop": [0, 0.933, "wrist.L", 0], "amp": 0.929, "rot": 0, "lost": [], "ej": 0}
+[m] wall-triple-knee-drive 5.3s  {"pop": [0, 0.933, "wrist.L", 0], "amp": 0.929, "rot": 0, "lost": [], "ej": 0}
+[m] duck-walk 2.2s  {"pop": 0, "amp": 0.372, "rot": 0, "lost": [], "ej": 0}
+[m] sled-pull 2.4s  {"pop": 0, "amp": 0.58, "rot": 0, "lost": [], "ej": 0}
+[m] mini-band-alternating-leg-raise 11.7s  {"pop": 0, "amp": 0.632, "rot": [4, 0.017, "foot.R", 4], "lost": [], "ej": [22, 0.75, "_seg:band", "mb0_2", 26]}
+[m] mini-band-standing-hip-flexion 13.1s  {"pop": [1, 0.962, "root", 1], "amp": 0.695, "rot": [0, 0.962, "upperleg01.R", 0], "lost": [], "ej": [29, 0.75, "_seg:band", "mb0_13", 31]}
+[m] mini-band-hip-flexor 8.0s  {"pop": [10, 0.017, "toe1-1.R", 14], "amp": 0.665, "rot": [6, 0.017, "upperleg01.R", 8], "lost": [], "ej": [17, 0.5, "_seg:band", "mb0_9", 23]}
+[m] suspension-mountain-climber 4.5s  {"pop": [0, 0.435, "wrist.R", 0], "amp": 0.842, "rot": 0, "lost": [], "ej": 0}
+[m] balance-trainer-mountain-climber 5.0s  {"pop": [0, 0.435, "finger3-3.L", 0], "amp": 0.844, "rot": 0, "lost": [], "ej": 0}
+[m] hip-flow 1.4s  {"pop": 0, "amp": 1.231, "rot": [30, 0.854, "foot.R", 71], "lost": [], "ej": 0}
+[m] butt-scoot 1.8s  {"pop": 0, "amp": 0.622, "rot": 0, "lost": [], "ej": 0}
+[m] shin-box-quad-stretch 2.4s  {"pop": 0, "amp": 0.125, "rot": 0, "lost": [], "ej": 0}
+[m] dumbbell-front-press 8.7s  {"pop": 0, "amp": 0.592, "rot": 0, "lost": [], "ej": 0}
+[m] single-arm-dumbbell-front-press 5.6s  {"pop": 0, "amp": 0.592, "rot": 0, "lost": [], "ej": 0}
+[m] single-arm-dumbbell-shoulder-press 3.3s  {"pop": 0, "amp": 0.598, "rot": [0, 0.804, "wrist.R", 1], "lost": [], "ej": 0}
+done 27 in 253s
