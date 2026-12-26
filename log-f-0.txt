@@ -1,0 +1,12 @@
+[f] suspension-push-up-plus 4.0s  {"pop": [2, 0.435, "wrist.L", 3], "amp": 0.422, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-push-up 2.1s  {"pop": [0, 0.146, "foot.L", 0], "amp": 0.257, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-wide-push-up 2.2s  {"pop": [0, 0.017, "finger3-3.L", 3], "amp": 0.255, "rot": [0, 0.017, "wrist.L", 2], "lost": [], "ej": 0}
+[f] balance-trainer-narrow-push-up 2.0s  {"pop": [0, 0.897, "foot.L", 0], "amp": 0.254, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-dome-push-up 2.4s  {"pop": [0, 0.25, "foot.L", 0], "amp": 0.278, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-incline-push-up 2.2s  {"pop": [0, 0.962, "foot.L", 0], "amp": 0.255, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-spiderman-push-up 1.3s  {"pop": [0, 0.146, "foot.L", 0], "amp": 1.003, "rot": 0, "lost": [], "ej": 0}
+[f] balance-trainer-stability-ball-push-up 3.1s  {"pop": [0, 0.435, "wrist.L", 0], "amp": 0.303, "rot": 0, "lost": [], "ej": 0}
+[f] partner-rolling-ball-push-up 9.8s  {"pop": [9, 0.021, "lowerarm01.R", 61], "amp": 0.319, "rot": [2, 0.021, "lowerarm02.R", 16], "lost": [], "ej": 0}
+[f] partner-push-up-reach 18.8s  {"pop": [0, 0.768, "lowerarm01.L", 41], "amp": 0.572, "rot": [9, 0.915, "wrist.L", 11], "lost": [], "ej": 0}
+[f] partner-wheelbarrow-push-up 2.4s  {"pop": 0, "amp": 0.333, "rot": 0, "lost": [], "ej": 0}
+done 11 in 50s

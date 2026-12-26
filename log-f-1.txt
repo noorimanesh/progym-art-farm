@@ -1,0 +1,2 @@
+[f] barbell-glute-bridge 3.9s  {"pop": [0, 0.996, "toe1-1.L", 0], "amp": 0.298, "rot": 0, "lost": [], "ej": 0}
+done 1 in 4s
