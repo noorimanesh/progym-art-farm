@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1857187100668867e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1857187100668867e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.4,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.5@0.50",
+ "pose_hash": "2ce02f3cb4e7108b",
+ "view": [
+  258.0,
+  22.0
+ ],
+ "key": "dowel-shoulder-flexion",
+ "name_en": "Dowel Shoulder Flexion",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 271.3,
+ "pose_seconds": 4.4,
+ "quality": 27,
+ "bytes": 136665,
+ "frames": 48,
+ "unique": 25
+}

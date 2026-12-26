@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "grip:gripR:56mm",
+  "pop:lowerarm01.L@0.07:20mm,lowerarm01.R@0.07:20mm"
+ ],
+ "grip_mm": 56.0,
+ "feet": {
+  "L": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.L@0.07:20mm",
+  "lowerarm01.R@0.07:20mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "433d248c17a11c12",
+ "view": [
+  240.0,
+  22.0
+ ],
+ "key": "band-bent-over-row",
+ "name_en": "Band Bent Over Row",
+ "template": "barbell_row",
+ "gender": "m",
+ "seconds": 157.9,
+ "pose_seconds": 3.5,
+ "quality": 27,
+ "bytes": 88064,
+ "frames": 48,
+ "unique": 25
+}

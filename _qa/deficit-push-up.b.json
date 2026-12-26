@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 4.4430599737083416e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 4.4430599737083416e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.85,
+ "thumb": "end@1.00",
+ "pose_hash": "6dc2c2990faa2c62",
+ "view": [
+  -50.0,
+  8.0
+ ],
+ "key": "deficit-push-up",
+ "name_en": "Deficit Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 259.0,
+ "pose_seconds": 4.7,
+ "quality": 27,
+ "bytes": 152816,
+ "frames": 48,
+ "unique": 25
+}

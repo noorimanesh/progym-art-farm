@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:palmR:68mm",
+  "floor:-14mm"
+ ],
+ "grip_mm": 67.8,
+ "feet": {
+  "L": {
+   "slide": 0.009751640040215026,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.03607702255249
+  },
+  "R": {
+   "slide": 0.0650911447132229,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.214803412556648
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -13.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "d58d74faf041a62b",
+ "view": [
+  116.0,
+  22.0
+ ],
+ "key": "crossover-standing-forward-bend",
+ "name_en": "Crossover Standing Forward Bend",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 152.1,
+ "pose_seconds": 4.9,
+ "quality": 27,
+ "bytes": 94633,
+ "frames": 48,
+ "unique": 25
+}
