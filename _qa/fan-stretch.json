@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "54fa1e1311a13758",
+ "bar_moved_mm": 67.6,
+ "view": [
+  35.0,
+  24.0
+ ],
+ "key": "fan-stretch",
+ "name_en": "Fan Stretch",
+ "template": "seated_forward_bend",
+ "gender": "m",
+ "seconds": 329.5,
+ "pose_seconds": 5.1,
+ "quality": 27,
+ "bytes": 174089,
+ "frames": 48,
+ "unique": 25
+}

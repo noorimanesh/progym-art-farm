@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 9.71445146547012e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 9.71445146547012e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "ab57481821a738b7",
+ "view": [
+  -9.0,
+  8.0
+ ],
+ "key": "kettlebell-front-squat",
+ "name_en": "Kettlebell Front Squat",
+ "template": "front_squat",
+ "gender": "m",
+ "seconds": 180.8,
+ "pose_seconds": 6.4,
+ "quality": 27,
+ "bytes": 98556,
+ "frames": 48,
+ "unique": 25
+}

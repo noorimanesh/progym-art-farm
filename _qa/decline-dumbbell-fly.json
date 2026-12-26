@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 361.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.79,
+ "thumb": "start@0.00",
+ "pose_hash": "dad579ed8fe7d2df",
+ "view": [
+  42.0,
+  30.0
+ ],
+ "key": "decline-dumbbell-fly",
+ "name_en": "Decline Dumbbell Fly",
+ "template": "db_fly",
+ "gender": "m",
+ "seconds": 352.9,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 91415,
+ "frames": 48,
+ "unique": 25
+}
