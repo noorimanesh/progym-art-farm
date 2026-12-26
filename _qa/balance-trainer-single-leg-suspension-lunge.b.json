@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 1.7554167342883506e-13,
+   "gap_min": 1.0000096559524552,
+   "gap_max": 1.0000096559524552
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 218.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.79,
+ "thumb": "end@1.00",
+ "pose_hash": "e657f15d1a7144b7",
+ "view": [
+  138.0,
+  8.0
+ ],
+ "key": "balance-trainer-single-leg-suspension-lunge",
+ "name_en": "Balance Trainer Single-Leg Suspension Lunge",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 128.2,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 100032,
+ "frames": 48,
+ "unique": 25
+}

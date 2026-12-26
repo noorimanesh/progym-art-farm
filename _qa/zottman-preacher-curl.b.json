@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000114440917862,
+   "gap_max": 1.0000114440917862
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000114440917862,
+   "gap_max": 1.0000114440917862
+  }
+ },
+ "support_mm": 0.4,
+ "floor_mm": 138.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "0.41@0.40",
+ "pose_hash": "b5984bae4bcc8d82",
+ "view": [
+  -10.0,
+  8.0
+ ],
+ "key": "zottman-preacher-curl",
+ "name_en": "Zottman Preacher Curl",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 304.2,
+ "pose_seconds": 8.6,
+ "quality": 27,
+ "bytes": 93360,
+ "frames": 67,
+ "unique": 67
+}
