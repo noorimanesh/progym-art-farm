@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 173.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.84,
+ "thumb": "end@1.00",
+ "pose_hash": "b7725dbb3a22bf56",
+ "view": [
+  70.0,
+  10.0
+ ],
+ "key": "pendulum-squat",
+ "name_en": "Pendulum Squat",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 179.7,
+ "pose_seconds": 0.9,
+ "quality": 27,
+ "bytes": 124807,
+ "frames": 48,
+ "unique": 25
+}
