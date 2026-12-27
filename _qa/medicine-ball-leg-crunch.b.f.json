@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": -2.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.79,
+ "thumb": "end@1.00",
+ "pose_hash": "02d84598e914b030",
+ "view": [
+  178.0,
+  22.0
+ ],
+ "key": "medicine-ball-leg-crunch",
+ "name_en": "Medicine Ball Leg Crunch",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 228.0,
+ "pose_seconds": 27.2,
+ "quality": 27,
+ "bytes": 80800,
+ "frames": 48,
+ "unique": 25
+}

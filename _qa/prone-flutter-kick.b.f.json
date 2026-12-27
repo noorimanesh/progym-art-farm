@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "floor:-10mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -7.6,
+ "floor_mm": -9.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": ".12@0.12",
+ "pose_hash": "63780f22400a0b87",
+ "view": [
+  -80.0,
+  22.0
+ ],
+ "key": "prone-flutter-kick",
+ "name_en": "Prone Flutter Kick",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 352.6,
+ "pose_seconds": 18.2,
+ "quality": 27,
+ "bytes": 83410,
+ "frames": 48,
+ "unique": 48
+}
