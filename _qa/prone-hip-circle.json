@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -3.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "1a1fb81da8cbecfb",
+ "view": [
+  70,
+  14
+ ],
+ "key": "prone-hip-circle",
+ "name_en": "Prone Hip Circle",
+ "template": "fire_hydrant",
+ "gender": "m",
+ "seconds": 348.4,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 115700,
+ "frames": 48,
+ "unique": 25
+}
