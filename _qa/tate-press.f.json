@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:44mm"
+ ],
+ "grip_mm": 43.7,
+ "feet": {
+  "L": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "20e8b6e3a501a8d3",
+ "bar_moved_mm": 43.8,
+ "view": [
+  24.0,
+  24.0
+ ],
+ "key": "tate-press",
+ "name_en": "Tate Press",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 180.2,
+ "pose_seconds": 4.6,
+ "quality": 27,
+ "bytes": 77800,
+ "frames": 48,
+ "unique": 25
+}
