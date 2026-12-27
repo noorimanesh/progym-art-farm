@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:palmR:37mm"
+ ],
+ "grip_mm": 36.8,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "2908eeda1662c454",
+ "bar_moved_mm": 36.8,
+ "view": [
+  240.0,
+  22.0
+ ],
+ "key": "kneeling-hamstring-stretch",
+ "name_en": "Kneeling Hamstring Stretch",
+ "template": "seated_forward_bend",
+ "gender": "f",
+ "seconds": 175.6,
+ "pose_seconds": 5.1,
+ "quality": 27,
+ "bytes": 95171,
+ "frames": 48,
+ "unique": 25
+}
