@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:85mm"
+ ],
+ "grip_mm": 84.5,
+ "feet": {
+  "L": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.85,
+ "thumb": "end@1.00",
+ "pose_hash": "f00fafaef54f08fb",
+ "view": [
+  90,
+  16
+ ],
+ "key": "dumbbell-pullover",
+ "name_en": "Dumbbell Pullover",
+ "template": "pullover",
+ "gender": "f",
+ "seconds": 175.7,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 82135,
+ "frames": 48,
+ "unique": 25
+}
