@@ -8,7 +8,7 @@ from . import fam
 from .fam import arm_fk, arm_ik, legs_fk, BENCH_H
 from .tpl_v3 import keyed_stand, _interp
 from .tpl_x54 import x, X54, DOME, _with_eq, _keys, _handles, _strap_arms, side_plank_x
-from .tpl_floor import MAT, supine_knees, supine_legs, palms_floor, kneeling, side_arms
+from .tpl_floor import MAT, supine_knees, supine_legs, palms_floor, bridge_palms, kneeling, side_arms
 from . import tpl_lower
 
 
@@ -406,7 +406,7 @@ def ham_slide(c, t, L, row):
     fy = (0.52 + 0.42 * k) * c.S
     legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.11 * c.S, fy, 0.095]), fdir=np.array([0, 0.75 - 0.4 * k, 0.45 + 0.4 * k]), fup=np.array([0, -0.5, 1]), pole=np.array([0, 0.2, 1])) for sd in "LR"}
     pads = [E("slider", (SIDES[sd] * 0.11 * c.S, fy + 0.0, 0), eid=f"sl{sd}", dyn=True) for sd in "LR"] if "slider" in _kinds() else []
-    return fam.floor_body(c, pitch=-119 + 12 * k, legs=legs, arms=palms_floor(c, 0.02, w=0.25), equip=[MAT(-0.56)] + pads, cons=[("joint", "upperarm01.R", 1, -0.36 * c.S)])
+    return fam.floor_body(c, pitch=-119 + 12 * k, legs=legs, arms=bridge_palms(c, -0.36 * c.S), equip=[MAT(-0.56)] + pads, cons=[("joint", "upperarm01.R", 1, -0.36 * c.S)])
 
 
 def _kinds():

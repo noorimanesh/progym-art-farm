@@ -7,7 +7,7 @@ from . import fam, kit
 from .fam import arm_fk, arm_ik, legs_fk, BENCH_H
 from .tpl_x54 import x as _x, _with_eq, _stand, side_plank_x
 from .tpl_x61 import _ez, _cyc, _prone
-from .tpl_floor import MAT, kneeling, supine_knees, supine_legs, palms_floor, side_lying, side_arms
+from .tpl_floor import MAT, kneeling, supine_knees, supine_legs, palms_floor, bridge_palms, side_lying, side_arms
 
 
 def x(*keys):
@@ -917,7 +917,8 @@ def seated_tuck(c, t, L, row):
     legs = legs_fk((0.05, math.cos(el), math.sin(el)), knee=24 + 72 * k, kbend=(0, math.sin(el), -math.cos(el)), fdir=(0, 0.6, 0.6))
     a0, ys = fam.lean_on_hands(c, back=0.08)                    # as far up as straight arms on the floor let the body come
     back = ys - 0.08 - c.r.pc_rest[1] * 0.0
-    arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.27 * c.S, c.J(D, Hp, "root")[1] + back, 0.012]), (-1, 0.2, 0), (0.35, -1.0, 0.15), key="palm", curl=0.05, fing=(0.25, 1, 0))
+    hy = back - (0.043 if c.g == "m" else 0.072)                # the hands stay where they are
+    arms = fam.palm_stays(arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.27 * c.S, hy, 0.012]), (-1, 0.2, 0), (0.35, -1.0, 0.15), key="palm", curl=0.05, fing=(0.25, 1, 0)), 108.0)
     fr = fam.floor_body(c, pitch=-46 + (46 - a0 - 6) * k, legs=legs, arms=arms, spine=(4 + 12 * k, 0, 0), neck=(8, 0, 0), equip=[MAT(0.1)], pz=0.14)
     return fr
 
@@ -1379,7 +1380,7 @@ def susp_glute_bridge(c, t, L, row):
         def heel(p, D, Hp, cx, sd=sd):
             return Hp[c.r.bi(f"foot.{sd}")] + np.array([0.0, -0.03, -0.055])
         st.append(seg(f"strap{sd}", a, heel, 0.012, "strap"))
-    return fam.floor_body(c, pitch=-90 - 32 * k, legs=legs, arms=palms_floor(c, -0.3), equip=[MAT(0.1), E("trx_anchor", a * [1, 1, 0], eid="trx", h=a[2])] + st,
+    return fam.floor_body(c, pitch=-90 - 32 * k, legs=legs, arms=bridge_palms(c, -0.36 * c.S, -0.3, 0.3), equip=[MAT(0.1), E("trx_anchor", a * [1, 1, 0], eid="trx", h=a[2])] + st,
                           cons=[("joint", "upperarm01.R", 1, -0.36 * c.S)])
 
 

@@ -12,7 +12,7 @@ from .tpl_x65 import _pch, _turn
 from .tpl_x54 import side_plank_x, _with_eq, DOME, X54
 from .tpl_x54b import _seq_defaults, _seq_arms, _mirror_u, _plank_key
 from .tpl_v3 import keyed_stand, key_of, _interp
-from .tpl_floor import MAT, palms_floor, supine_legs
+from .tpl_floor import MAT, palms_floor, bridge_palms, supine_legs
 
 
 def _hip_of(c, pitch, P):
@@ -510,7 +510,7 @@ def bridge_walk(c, t, L, row):
         if z < 1e-6:
             pl.append(sd)
     k = (ym - Y3[0]) / (Y3[2] - Y3[0])
-    return fam.floor_body(c, pitch=-118.0 + 11.0 * k, legs=legs, arms=palms_floor(c, 0.02, w=0.27), py=0.0, equip=[MAT(0.1)], cons=[("joint", "upperarm01.R", 1, -0.36 * S)], planted=pl)
+    return fam.floor_body(c, pitch=-118.0 + 11.0 * k, legs=legs, arms=bridge_palms(c, -0.36 * S, 0.02, 0.27), py=0.0, equip=[MAT(0.1)], cons=[("joint", "upperarm01.R", 1, -0.36 * S)], planted=pl)
 
 
 # ================================================================== crawls

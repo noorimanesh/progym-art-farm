@@ -844,7 +844,7 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
     return fr
 
 
-def face_up_line(c, u, hand_y, ank_z, sit=True, arm_k=0.985):
+def face_up_line(c, u, hand_y, ank_z, sit=True, arm_k=0.985, p0=-30.0):
     """Face up on straight arms with the heels resting: at u 1 the trunk and the legs are one straight line from the heels to the shoulders, at
     0 (sit) the hips are on the floor, the legs straight on it and the trunk leans back.  The heels stay where they are.
     -> (pelvis point, pitch, y of the ankles)."""
@@ -877,7 +877,7 @@ def face_up_line(c, u, hand_y, ank_z, sit=True, arm_k=0.985):
     ay = float(h1[1]) + math.sqrt(leg ** 2 - (float(h1[2]) - ank_z) ** 2)
     if u >= 1.0 or not sit:
         return pel1, p1, ay
-    p0, z0 = -30.0, 0.105 * c.S          # sitting: the hips on the floor
+    z0 = 0.105 * c.S                     # sitting: the hips on the floor, the trunk leans back by p0
     pitch = p0 * (1 - u) + p1 * u
     hz = z0 * (1 - u) + float(h1[2]) * u
     hy = ay - math.sqrt(leg ** 2 - (hz - ank_z) ** 2)

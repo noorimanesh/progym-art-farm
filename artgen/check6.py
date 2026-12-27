@@ -79,6 +79,18 @@ def steps(X, cyc, k=1.8):
     return best
 
 
+def spike(P, js, at, least=0.030):
+    """A joint that leaves its way for one picture and comes back at once (both steps are long, so neither stands out from the other):
+    [mm, when, joint] of the worst, or 0."""
+    v = np.roll(P, -1, axis=0) - P
+    n = np.linalg.norm(v, axis=2)
+    a, b = np.roll(v, 1, axis=0), v
+    q = np.minimum(np.roll(n, 1, axis=0), n)
+    q = np.where((a * b).sum(2) < -0.35 * np.roll(n, 1, axis=0) * n, q, 0.0)
+    i, j = np.unravel_index(int(np.argmax(q)), q.shape)
+    return [round(1000 * float(q[i, j])), at(int(i)), js[j]] if q[i, j] >= least else 0
+
+
 _PART = {}
 
 
@@ -167,6 +179,7 @@ def motion_of(both, tl, bi, names):
     d = np.linalg.norm(np.roll(P, -1, axis=0) - P, axis=2)
     x, i, j, s = steps(d, True)
     out["pop"] = [round(1000 * x), at(i), js[j], round(1000 * s)] if i is not None else 0
+    out["spike"] = spike(P, js, lambda i: round(float(tl.unique[seq[i % len(seq)]][1]), 3))
     out["amp"] = round(float(np.linalg.norm(P - P[0], axis=2).max()), 3)
     jr = [j for j in TURN if j in names]
     D = np.array([np.asarray(p.D)[[bi(j) for j in jr]] for p in both], float)[seq]

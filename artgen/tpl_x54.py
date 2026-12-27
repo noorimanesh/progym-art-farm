@@ -1362,6 +1362,7 @@ def kneeling_banded_dl(c, t, L, row):
     fr = c.stand(legs, pz=pz, py=py, pel=(8 + 35 * k, 0, 0), arms=arm_fk((0.15, 0.25, -1), elbow=25), balance=None,
                  reach=False, planted=(), equip=[MAT(0.0), E("band_anchor", anchor * np.array([1, 1, 0]), eid="post", h=anchor[2])])
     fr.settle = [("floor", SKIN_FLOOR)]
+    fr.cons.append(("joint", "lowerleg01.R", 1, 0.018))                   # the knees stay where they are
 
     from .tpl_v3 import _bone_pt
     zb = c.z_hip + 0.02 * c.S                                             # low on the hips, over the seat

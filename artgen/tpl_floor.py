@@ -19,6 +19,11 @@ def palms_floor(c, py_off, w=0.3, sides="LR", fing=(0, 1, 0), y_abs=None):
     return arm_ik(tgt, (-1, 0, 0), (1, 0, 0.5), key="palm", curl=0.05, fing=fing, sides=sides)
 
 
+def bridge_palms(c, ys, off=0.02, w=0.25):
+    """The same for a bridge with the shoulders at ys: the hands keep their places while the hips go up and down."""
+    return palms_floor(c, 0.0, w=w, y_abs=ys + float(c.r.joint("upperarm01.R")[2] - c.r.joint("root")[2]) + off)
+
+
 def supine_knees(c, t, L, row, arms=None, equip=(), spine=(0, 0, 0), hold="none", pitch=-90, feet_d=0.62,
                  feet_w=0.2, neck=(0, 0, 0), legs_over=None, cons=()):
     py = 0.0
@@ -439,15 +444,10 @@ def glute_bridge(c, t, L, row):
     legs_over = None
     if single:
         legs_over = {"L": legs_fk((0.05, 0.95, 0.35), knee=5, kbend=(0, 0, -1), sides="L")["L"]}
-    if "march" in n:
-        # from the planted bridge leg (t = 0.5) the knee lifts smoothly toward the chest
-        k = max(0.0, min(1.0, (t - 0.5) / 0.5))
-        k = 0.5 - 0.5 * math.cos(math.pi * k)
-        th = np.array([0.05, 0.69 + (0.3 - 0.69) * k, 0.73 + (0.95 - 0.73) * k])
-        legs_over = {"L": legs_fk(tuple(th), knee=134 - 44 * k, kbend=(0, 0, -1), sides="L")["L"]} if t > 0.5 else None
     eq = []
     hold = "none"
-    arms = palms_floor(c, 0.02, w=0.25)
+    up_on = "elevated" in n or "box" in n or "foam" in n or "foam" in (row.get("name_en") or "").lower()
+    arms = bridge_palms(c, (-0.38 if up_on else -0.36) * c.S)
     if "barbell" in n or "smith" in n:
         arms = arm_ik(lambda D, Hp, c_, sd: fam.hip_crease(c, D, Hp, 0.036)[0] + X * SIDES[sd] * 0.28,
                       (-1, 0, 0), (1, 0, 0.3), curl=0.9)
@@ -465,8 +465,8 @@ def glute_bridge(c, t, L, row):
         # bridge held at the top; the hips shift a few cm to one side, then the other
         shift = (1.0 if row.get("_side", "R") == "R" else -1.0) * L(0.0, 0.09)
         pitch = -118.0
-    if "alternating leg raise" in nm:
-        # bridge held at the top; one knee straightens (thighs stay level), then the other
+    if "alternating leg raise" in nm or "march" in nm:
+        # bridge held at the top; one knee straightens (thighs stay level) or comes toward the chest, then the other
         sd = row.get("_side", "R")
         k = L(0.0, 1.0)
         pitch = -118.0
@@ -496,6 +496,8 @@ def glute_bridge(c, t, L, row):
                       feet_w=fw, legs_over=legs_over, cons=[("joint", "upperarm01.R", 1, -0.36 * c.S)])
     if "alternating leg raise" in nm:           # the foot leaves the floor from where it stands; thighs stay level, toes turn up as the knee straightens
         return fam.leaving(c, fr, k, lambda R0, q: legs_fk((0.05, 0.96, 0.22), knee=118 - 112 * q, kbend=(0, 0, -1), sides=sd, fdir=(0.0, 1.0 - 0.75 * q, 0.05 + q))[sd], sd)
+    if "march" in nm:
+        return fam.leaving(c, fr, k, lambda R0, q: legs_fk((0.05, 0.69 - 0.62 * q, 0.73 + 0.27 * q), knee=136 - 36 * q, kbend=(0, 1, -0.3), sides=sd, fdir=(0.0, 1.0 - 0.45 * q, 0.05 + 0.8 * q))[sd], sd)
     if shift is not None:
         b0 = fr.build
 
@@ -604,7 +606,7 @@ def plank(c, t, L, row):
     elbows = "elbow" in n or ("plank" in n and "high" not in n and "extended" not in n and "jack" not in n
                               and "tap" not in n and "row" not in n and "up and down" not in n and "walk" not in n)
     if "bear" in n:      # bear plank: all fours with the knees hovering just off the floor
-        return quadruped(c, t, L, row, hover=True)
+        return quadruped(c, t, L, row, hover=True, drop=0.010 * c.S)              # (low enough for the hands to stay where they are)
     if "up and down" in n or "up-down" in n or "up down" in n:
         # forearms -> hands one arm at a time (right first), shoulders rise in two steps
         u = L(0.0, 1.0)
@@ -956,6 +958,7 @@ def reverse_plank(c, t, L, row):
     hip_up = L(0.0, 1.0)
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.2 * c.S, -0.42 * c.S, 0.004]), (-1, 0, 0),
                   (0.25, -1, 0.0), key="palm", curl=0.05, fing=(0.35, 1, 0))             # fingers towards the feet
+    arms = fam.palm_stays(arms, 110.0)
     if elbows:
         arms = {sd: (lambda D, Hp, c_, sd=sd: dict(ua=-Z + Y * 0.0, elbow=90, bend=-Y, thumb=-X * SIDES[sd],
                                                    curl=0.3)) for sd in "LR"}
@@ -966,7 +969,7 @@ def reverse_plank(c, t, L, row):
         pz = L(0.2, 0.52) * c.S
     else:
         def lifted(k, u):                # k: how high the shoulders are over the hands, in straight arms
-            pel, pitch, ay = fam.face_up_line(c, u, -0.42 * c.S, 0.075, arm_k=k)
+            pel, pitch, ay = fam.face_up_line(c, u, -0.42 * c.S, 0.075, arm_k=k, p0=-30.0 if c.g == "m" else -37.0)      # (her flat hands reach the floor from the start)
             lg = {sd: dict(ankle=np.array([SIDES[sd] * 0.1, ay, 0.075]), fdir=np.array([0, 0.3, 1]), fup=np.array([0, -1, 0.1]), pole=np.array([0, 0, 1])) for sd in "LR"}
             return c.stand(lg, pz=float(pel[2]), py=float(pel[1]), pel=(pitch, 0, 0), arms=arms, balance=None, reach=False,
                            equip=[MAT(0.2)], neck=(14 - 20 * u, 0, 0), planted=())
@@ -1029,7 +1032,7 @@ def quadruped(c, t, L, row, legs_over=None, arms_over=None, spine=(0, 0, 0), hov
               equip=(), neck=(-5, 0, 0), drop=0.0, _up=None):
     if _up is None:                     # straight arms: the shoulders are as high as the arms are long
         key = ("quad", bool(hover), round(sit_back, 2)) + tuple(round(float(x), 2) for x in spine)
-        _up = fam.tune(c, key, lambda x: quadruped(c, t, L, row, spine=spine, hover=hover, sit_back=sit_back, neck=neck, _up=x), -0.04, 0.16, target=0.976)
+        _up = fam.tune(c, key, lambda x: quadruped(c, t, L, row, spine=spine, hover=hover, sit_back=sit_back, neck=neck, _up=x), -0.09 if spine[2] else -0.04, 0.16, target=0.976)
     T1 = c.r.dims["R"]["T1"]
     pz = T1 + 0.06 + (0.08 if hover else 0)
     sh_r = c.r.joint("upperarm01.R")
@@ -1038,6 +1041,9 @@ def quadruped(c, t, L, row, legs_over=None, arms_over=None, spine=(0, 0, 0), hov
     pitch = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (sz - pz) / d))))
     R = body_rot(pitch, 0, 0)
     S = R @ (sh_r - c.r.pc_rest)
+    if spine[1] or spine[2]:           # the trunk turns: the hands keep the places they have on all fours
+        up0 = fam.tune(c, ("quad", bool(hover), round(sit_back, 2), 0.0, 0.0, 0.0), lambda x: quadruped(c, t, L, row, hover=hover, sit_back=sit_back, neck=neck, _up=x), -0.04, 0.16, target=0.976)
+        S = body_rot(90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=0.96) + up0 - pz) / d)))), 0, 0) @ (sh_r - c.r.pc_rest)
     hand_y = S[1] + 0.03
     arms = fam.palm_stays(arm_ik(lambda D, Hp, c_, sd: fam.floor_palm(c, D, Hp, sd, SIDES[sd] * c.sw * 0.55, hand_y, k=c.straight(k=1.0) / c.Lpf), (-1, 0.2, 0),
                   (0.2, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0)), 110.0)
@@ -1161,7 +1167,7 @@ def adductor_rockback(c, t, L, row, _up=None):
     u = L(0.0, 1.0)
     if _up is None:                     # straight arms all the way
         _up = fam.tune(c, ("rockback", round(float(u), 3)), lambda x: adductor_rockback(c, t, L, row, _up=x), -0.10, 0.16, target=0.976)
-    th = unit(np.array([-0.12, 0.55 * u, -1.0 + 0.35 * u]))
+    th = unit(np.array([0.0, 0.55 * u, -1.0 + 0.35 * u])) * 0.993 - X * 0.119
     legs = {"L": dict(thigh=th, knee=92 + 45 * u, kbend=np.array([0, -1, 0.0]), fdir=np.array([0, -1, -0.1]),
                       fup=np.array([0, 0.1, 1])),
             "R": dict(ball=np.array([0.72 * c.S, -0.05 * c.S, SOLE]), yaw=0, heel=0, pole=np.array([0, 0.2, 1.0]))}
@@ -1179,6 +1185,7 @@ def adductor_rockback(c, t, L, row, _up=None):
     fr = c.stand(legs, pz=pz0 - 0.07 * u, py=-0.24 * u * c.S, pel=(pitch0 + 6 * u, 0, 0), spine=(0, 0, 0),
                  neck=(-5, 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.1)],
                  settle=[("floor_part", mask, SKIN_FLOOR)], planted=("R",))
+    fr.cons.append(("joint", "lowerleg01.L", 1, 0.0))                    # the left knee stays where it is
     fr.free_legs = ["R"]
     return fr
 
@@ -1194,7 +1201,7 @@ def child_pose(c, t, L, row):
     th = np.array([0, math.sin(a), -math.cos(a)])
 
     def kn(sd):
-        v = unit(th + np.array([SIDES[sd] * (0.12 + 0.16 * k), 0, 0]))
+        v = th * 0.968 + np.array([SIDES[sd] * 0.25, 0, 0])                 # (as wide at the start as at the end: the knees stay)
         ang = math.degrees(math.acos(np.clip(np.dot(v, np.array([0, -1, 0.05])), -1, 1)))
         # shins stay flat on the floor: the knee angle follows the thigh
         return dict(thigh=v, knee=ang, kbend=np.array([0, -1, 0.0]), fdir=np.array([0, -1, -0.1]), fup=np.array([0, 0.1, 1]))
@@ -1219,9 +1226,11 @@ def child_pose(c, t, L, row):
                 m = 0.5 * (lo + hi)
                 lo, hi = (m, hi) if gap(m) > 0.002 else (lo, m)
             pitch = 0.5 * (lo + hi)
-    return c.stand(legs, pz=0.065 + T1 * math.cos(a), py=-T1 * math.sin(a), pel=(pitch, 0, 0), spine=(24 * k, 0, 0),
-                   neck=(6 * k, 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.1)],
-                   settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)], planted=())
+    fr = c.stand(legs, pz=0.065 + T1 * math.cos(a), py=-T1 * math.sin(a), pel=(pitch, 0, 0), spine=(24 * k, 0, 0),
+                 neck=(6 * k, 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.1)],
+                 settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)], planted=())
+    fr.cons.append(("joint", "lowerleg01.R", 1, 0.0))                    # the knees stay where they are
+    return fr
 
 
 @tpl("cobra", (75, 10))
@@ -1547,7 +1556,7 @@ def ball_bridge(c, t, L, row, thrust=False):
     ball_y = (1.050 if curl else 0.98) * c.S - (0.028 if curl and c.g == "f" else 0.0) - roll
     legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.08, ball_y - 0.12, 0.62]), fdir=np.array([0, 0.3, 1]),
                      fup=np.array([0, -1, 0.1]), pole=np.array([0, 0.2, 1])) for sd in "LR"}
-    return fam.floor_body(c, pitch=-90 - (28 if curl else L(0, 28)), legs=legs, arms=palms_floor(c, -0.35, w=0.3),
+    return fam.floor_body(c, pitch=-90 - (28 if curl else L(0, 28)), legs=legs, arms=bridge_palms(c, -0.36 * c.S, -0.35, 0.3),
                           equip=[MAT(0.1), E("stability_ball", (0, ball_y, 0), eid="sb", dyn=True)],
                           cons=[("joint", "upperarm01.R", 1, -0.36 * c.S)])
 

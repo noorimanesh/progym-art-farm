@@ -454,7 +454,7 @@ leg-raises-with-stability-ball,Leg Raises with Stability Ball,x54,stability ball
 mini-band-leg-raise,Mini Band Leg Raise,x54,mini band_ankles ; supine,{},rep,con,"80,14",,end,abs,quads,wrong_motion,high
 vertical-leg-raise,Vertical Leg Raise,hanging_leg_raise,captains_chair ; machine seat (back pad + forearm pads) ; hanging (forearm-supported) ; neutral,"{""grip"": ""neutral""}",rep,con,,,end,abs,quads;obliques,wrong_support,high
 hanging-oblique-knee-raise,Hanging Oblique Knee Raise,hanging_leg_raise,pull-up bar ; hanging ; hanging ; pronated shoulder,"{""grip"": ""pro""}",alt,con,"15,8",,end,obliques,abs;forearms,wrong_motion,medium
-hip-lift-march,Hip Lift March,glute_bridge,mat ; supine (bridge),{},rep,con,,,end,glutes,abs;hamstrings,ok,high
+hip-lift-march,Hip Lift March,glute_bridge,mat ; supine (bridge),{},alt,even,,,end,glutes,abs;hamstrings,ok,high
 hanging-windshield-wiper,Hanging Windshield Wiper,hanging_leg_raise,pull-up bar ; hanging ; hanging ; pronated,"{""grip"": ""pro"", ""slow"": 1.4}",cycle,con,"15,8",,0.75,obliques;abs,lats;forearms,wrong_motion,high
 suspension-pike,Suspension Pike,pike,suspension straps trx ; plank_hands,{},rep,even,,,end,abs,front_delts;quads,wrong_implement,high
 stability-ball-pike,Stability Ball Pike,pike,stability ball ; floor (hands) + ball (shins) ; plank_hands,{},rep,even,,,end,abs,front_delts;quads,ok,high
