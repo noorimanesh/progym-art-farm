@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:gripR:73mm"
+ ],
+ "grip_mm": 73.3,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 499.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.78,
+ "thumb": "0.12@0.12",
+ "pose_hash": "ceda577630a3e68f",
+ "bar_moved_mm": 126.9,
+ "view": [
+  60.0,
+  6.0
+ ],
+ "key": "rope-climb",
+ "name_en": "Rope Climb",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 226.4,
+ "pose_seconds": 15.0,
+ "quality": 27,
+ "bytes": 110395,
+ "frames": 82,
+ "unique": 82
+}
