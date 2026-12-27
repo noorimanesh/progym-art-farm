@@ -1900,7 +1900,7 @@ def seated_forward_bend(c, t, L, row):
         k = 0.5 * (c.J(D, Hp, "lowerleg01.R") + c.J(D, Hp, "upperleg02.R"))
         a = c.J(D, Hp, "foot.R")
         sh = fam.shoulder(D, Hp, c, sd)
-        v = 0.2 + 0.7 * u
+        v = 0.2 + (0.60 if c.g == "f" else 0.46) * u
 
         def at(w):                              # palms down on the leg, one on each side of its ridge, the fingers along it
             return fam.on_limb(k * (1 - w) + a * w, a - k, Z, (0.080 * (1 - w) + 0.050 * w) * c.S, sd, a - k, lean=36, pole=np.array([SIDES[sd], -0.4, 0.5]), curl=0.24)

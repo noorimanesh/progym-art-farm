@@ -358,7 +358,7 @@ def figure_four(c, t, L, row):
     """On the back, the right ankle across the left thigh just above the knee, both hands behind the left thigh: they pull that
     thigh toward the chest."""
     k = L(0.0, 1.0)
-    a = math.radians(106 + 14 * k + (7 if c.g == "f" else 0))
+    a = math.radians((114 + 8 * k) if c.g == "m" else (126 + 6 * k))
     th = np.array([-0.05, math.cos(a), math.sin(a)])
     fr = supine_legs(c, legs_fk((0.05, math.cos(a), math.sin(a)), knee=92, kbend=(0, 1, -0.4), sides="LR"), spine=(11 + 4 * k, 0, 0), neck=(4, 0, 0))
     b0 = fr.build

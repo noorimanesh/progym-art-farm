@@ -1138,7 +1138,8 @@ from .fam import legs_fk  # noqa: E402
 def hug_knees(c, t, L, row):
     """On the back, both knees drawn to the chest and hugged with the arms round the shins."""
     k = L(0.0, 1.0)
-    legs = legs_fk((0.06, -0.25 - 0.45 * k, 0.95 - 0.25 * k), knee=125 + 20 * k, kbend=(0, 1, -1))
+    q = 0.0 if c.g == "m" else 0.12 * (1 - k)                            # (her arms are shorter)
+    legs = legs_fk((0.06, -0.25 - 0.45 * k - q, 0.95 - 0.25 * k - 0.3 * q), knee=125 + 20 * k, kbend=(0, 1, -1))
     arms = arm_ik(lambda D, Hp, c_, sd: c.J(D, Hp, f"lowerleg01.{sd}") + Z * 0.05 + Y * 0.06 + X * SIDES[sd] * (0.04 + 0.028 * (1 - k)),
                   (0, 1, 0), (1, 0, 0.5), curl=0.85)
     return supine_legs(c, legs, arms=arms, spine=(6 * k, 0, 0), neck=(6 * k, 0, 0))
@@ -1490,16 +1491,24 @@ def lunge_ankle(c, t, L, row):
             u_ = v / d_
             w_ = unit(Y - u_ * float(Y @ u_))
             kn = hp + u_ * a_ + w_ * h_
-            return kn * (1 - k_) + hp * k_ + np.array([dx, 0.0, 0.066 * c.S])
+            along = unit(kn - hp)
+            up = unit(Z - along * float(along[2]))
+            return kn * (1 - k_) + hp * k_ + X * dx + up * 0.072 * c.S
         return f
-    armL = arm_ik(on_thigh(0.10), (1, 0.2, 0), (0.9, -0.5, 0.1), key="palm", curl=0.12, fing=(0, 1, -0.25), sides="L")
+
+    def lie(tilt):                   # the fingers point along that thigh to the knee and a little down over it
+        def f(D, Hp, c_, sd):
+            kn, hp = on_thigh(0.0)(D, Hp, c_, sd), on_thigh(1.0)(D, Hp, c_, sd)
+            return unit(unit(kn - hp) - Z * 0.12 + X * tilt)
+        return f
+    armL = arm_ik(on_thigh(0.10), (1, 0.2, 0), (0.9, -0.5, 0.1), key="palm", curl=0.12, fing=lie(0.0), sides="L")
     eq = [MAT(0.1)]
     if couch:
         eq.append(E("wall", (0, 0.1 * c.S - 0.18 - 0.062, 0), eid="wall"))
         # both hands on the front knee: the left one a little higher on the thigh, the right one at the knee
-        armL = arm_ik(on_thigh(0.33, -0.028), (1, 0.2, 0), (-0.5, -1, 0.1), key="palm", curl=0.12, fing=(0.1, 1, -0.25), sides="L")
-        armR = arm_ik(on_thigh(0.06, 0.028), (-1, 0.1, 0), (0.7, -1, 0.1), key="palm", curl=0.14, fing=(-0.15, 1, -0.25), sides="R")
-    fr = c.stand(legs, pz=pz, py=py, pel=(L(28, 2), 0, 0), spine=(L(10, -6), 0, 0), arms=dict(armR, **armL), balance=None, reach=False,
+        armL = arm_ik(on_thigh(0.17, -0.040), (1, 0.2, 0), (-0.5, -1, 0.1), key="palm", curl=0.10, fing=lie(0.1), sides="L")
+        armR = arm_ik(on_thigh(0.05, 0.036), (-1, 0.1, 0), (0.7, -1, 0.1), key="palm", curl=0.12, fing=lie(-0.15), sides="R")
+    fr = c.stand(legs, pz=pz, py=py, pel=(L(22 if couch else 28, 2), 0, 0), spine=(L(8 if couch else 10, -6), 0, 0), arms=dict(armR, **armL), balance=None, reach=False,
                  planted=("L",), equip=eq)
     return fam.knee_down(c, fr, "R")
 
@@ -1869,8 +1878,8 @@ def _ninety(front_sd, lift=0.0, lean=0.0):
     other = "L" if front_sd == "R" else "R"
     front = dict(thigh=unit(np.array([s * 0.35, 1.0, -0.05 - lift])), knee=92, kbend=np.array([-s, 0.0, -0.05]), fdir=np.array([-s, 0.2, -0.1]),
                  fup=np.array([0, 0, 1]))
-    back = dict(thigh=unit(np.array([-s * 1.0, 0.25, -0.05 - lift])), knee=92, kbend=np.array([0.0, -1.0, -0.05]), fdir=np.array([0, -1, -0.1]),
-                fup=np.array([0, 0, 1]))
+    back = dict(thigh=unit(np.array([-s * 1.0, 0.25, -0.05 - lift])), knee=92, kbend=np.array([0.0, -1.0, -0.05]), fdir=np.array([-s * 0.9, -0.55, -0.02]),
+                fup=np.array([-s * 0.45, 0.85, 0.35]))                                                             # (on its inner edge)
     return {front_sd: front, other: back}
 
 

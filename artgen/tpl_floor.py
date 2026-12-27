@@ -237,7 +237,7 @@ def v_up(c, t, L, row):
     n = eqw(row)
     tuck = "tuck" in n or "cocoon" in n
     vup = "v-up" in (row.get("name_en") or "").lower()
-    a = L(10, 64 if vup else 50)
+    a = L(10, 64 if vup else 68 if tuck else 50)                         # (tucked: the feet stay off the floor)
     legs = legs_fk((0.05, math.cos(math.radians(a)), math.sin(math.radians(a))), knee=L(5, 100 if tuck else 5),
                    kbend=(0, 0, -1))
     arms = arm_fk((0.1, L(-0.1, 0.9), L(1.0, 0.3)), elbow=6, thumb="up")
@@ -245,11 +245,11 @@ def v_up(c, t, L, row):
     if "medicine" in n or "pass" in n or "ball" in n:
         eq = [H("medball", "C", "ball", eid="mb")]
     fr = supine_legs(c, legs, arms=arms, pitch=L(-90, -42 if vup else -45), spine=(L(0, 30 if vup else 25), 0, 0), equip=eq)
-    if not tuck and not eq:
+    if not eq:
         b0, k = fr.build, L(0.0, 1.0)
         toes = vup
 
-        def build():                                   # the arms go over from beside the ears until the hands are at the shins (V-up: at the toes)
+        def build():                                   # the arms go over from beside the ears until the hands are at the shins (V-up: at the toes, tucked: beside the knees)
             spec, eq_, ex = b0()
             D, Hp = c.torso(spec)
             for sd in "LR":
@@ -258,6 +258,8 @@ def v_up(c, t, L, row):
                 ln = unit(an - kn)
                 front = unit(np.array([0.0, -ln[2], ln[1]]))                 # the front side of the shin
                 goal = (c.J(D, Hp, f"toe3-1.{sd}") + front * 0.02 * c.S - ln * 0.02) if toes else kn + (an - kn) * 0.74 + front * 0.062 * c.S
+                if tuck:                                                      # (tucked: the arms go round the knees)
+                    goal = kn + (an - kn) * 0.30 + X * sg * 0.075 * c.S + front * 0.020 * c.S
                 w1 = goal - sh
                 n1 = float(np.linalg.norm(w1))
                 a1 = math.atan2(float(w1[2]), float(w1[1]))
@@ -629,7 +631,7 @@ def plank(c, t, L, row):
             base = np.array([hw / 2, 0.0, 0.004])
             Rt = D[c.r.bi("spine01")]          # on the front of the left shoulder, on the shirt
             top = fam.shoulder(D, Hp, c, "L") + Rt @ np.array([-0.005, 0.105, -0.015])
-            return base * (1 - u) + top * u + (Rt @ Y) * 0.07 * math.sin(math.pi * u)
+            return base * (1 - u) + top * u + (Rt @ Y) * 0.07 * math.sin(math.pi * u) + Z * 0.05 * min(1.0, 8.0 * u) * (1.0 - min(1.0, u / 0.4)) ** 0.5       # (clear of the floor at once)
         k = min(1.0, u * 1.6)
         th = unit(np.array([-1.0, 0.15, 0.0]) * (1 - k) + np.array([-0.25, 1.0, 0.1]) * k)
         arms_over = arm_ik(tap, tuple(th), (0.25 + 0.35 * k, -1.0 + 0.55 * k, 0.25 - 1.45 * k), curl=0.05 + 0.2 * max(0.0, (u - 0.35) / 0.65), key="palm", sides="R",

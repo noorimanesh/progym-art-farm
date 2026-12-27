@@ -672,8 +672,8 @@ def butt_scoot(c, t, L, row):
         reach = (0.815 + 0.045 * fw[sd]) * (c.r.dims["R"]["T1"] + c.r.dims["R"]["T2"])
         hipx, hipy = s * 0.5 * c.r.hip_w * math.cos(q), s * 0.5 * c.r.hip_w * math.sin(q)
         legs[sd] = dict(ankle=np.array([hipx + s * 0.03, hipy + reach, 0.072]), fdir=np.array([s * 0.08, 0.22, 1.0]), fup=np.array([0.0, -1.0, 0.2]), pole=np.array([s * 0.15, 0.2, 1.0]))
-    arms = {"R": arm_fk((0.12, L(0.45, -0.55), -0.8), elbow=90, bend=(0, 1, 0.2), thumb="in", sides="R")["R"],
-            "L": arm_fk((0.12, L(-0.55, 0.45), -0.8), elbow=90, bend=(0, 1, 0.2), thumb="in", sides="L")["L"]}
+    arms = {"R": arm_fk((0.30, L(0.45, -0.55), -0.8), elbow=90, bend=(0, 1, 0.2), thumb="in", sides="R")["R"],
+            "L": arm_fk((0.30, L(-0.55, 0.45), -0.8), elbow=90, bend=(0, 1, 0.2), thumb="in", sides="L")["L"]}
     return fam.floor_body(c, pitch=-8, yaw=yaw, roll=L(3, -3), legs=legs, arms=arms, spine=(4, 0, L(6, -6)),
                           equip=[MAT(0.2)])
 
@@ -719,8 +719,8 @@ def side_lying_groin(c, t, L, row):
         while w > 0.1 and float(np.linalg.norm(hipR + w * (kR - hipR) + up * 0.07 - sh)) > c.Lpf * 0.98:
             w -= 0.004
         spec["arm"] = {"L": side_arms(c, D, Hp, top=None)["L"],
-                       "R": dict(palm=hipR + w * (kR - hipR) + up * 0.07, thumb=head, fing=unit(fwd * 0.8 - head * 0.5),
-                                 pole=unit(-fwd + up * 0.3), curl=0.6)}
+                       "R": dict(palm=hipR + w * (kR - hipR) + up * 0.078, thumb=head, fing=unit(fwd * 0.8 - head * 0.5),
+                                 pole=unit(-fwd * 0.6 + up * 1.0), curl=0.6)}
         return spec, eq, ex
     fr.build = build
     return fr

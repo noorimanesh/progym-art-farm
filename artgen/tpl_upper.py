@@ -103,7 +103,7 @@ def pullover(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         Rt = D[c.r.bi("spine01")]
         m = fam.sh_mid(D, Hp, c)
-        a = math.radians(L(5, 100))
+        a = math.radians(L(5, 100 if c.g == "m" else 92))              # (her forearms stay above the end of the bench)
         d = Rt @ np.array([0, math.cos(a), math.sin(a)])
         return m + d * c.Lh * 0.9 + Rt @ X * SIDES[sd] * (0.05 if "ez" not in n and "bar" not in n else 0.2)
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: -(D[c.r.bi("spine01")] @ X) * SIDES[sd],

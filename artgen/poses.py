@@ -319,7 +319,15 @@ class Ctx:
             hu, hl, hh = low(D, Hp)
         if back and s0 > 0.5 and fixed is None and sup[0] != "plane":
             # curling up the pelvis rolls back and the loins stay on the mat: the body rests on them, not on the tail bone alone
-            d -= 0.32 * min(s0, 46.0) * fade * _fall(tilt, 2.0, 34.0)
+            most, b, h_ = 0.52 * min(s0, 46.0), 0.0, (hu, hl)
+            for _ in range(5):
+                if h_[0] - h_[1] < 0.0015 and b == 0.0:
+                    break
+                b = min(most, max(0.0, b + math.degrees((h_[0] - h_[1]) / (0.30 * self.S))))
+                h_ = low(*at(0.0, d - b))[:2]
+                if abs(h_[0] - h_[1]) < 0.0015 or b >= most and h_[0] > h_[1]:
+                    break
+            d -= b * fade * _fall(tilt, 2.0, 34.0)
             D, Hp = at(0.0, d)
             hu, hl, hh = low(D, Hp)
         trunk = min(hu, hl)
