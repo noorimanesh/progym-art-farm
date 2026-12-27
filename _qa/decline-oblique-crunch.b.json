@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 336.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.82,
+ "thumb": "end@1.00",
+ "pose_hash": "35d248a7e138353e",
+ "view": [
+  -88.0,
+  22.0
+ ],
+ "key": "decline-oblique-crunch",
+ "name_en": "Decline Oblique Crunch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 278.4,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 102266,
+ "frames": 48,
+ "unique": 25
+}

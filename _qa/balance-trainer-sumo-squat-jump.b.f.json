@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.75@0.75",
+ "pose_hash": "70b5eb5d8d0eacc0",
+ "view": [
+  -52.0,
+  8.0
+ ],
+ "key": "balance-trainer-sumo-squat-jump",
+ "name_en": "Balance Trainer Sumo Squat Jump",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 280.9,
+ "pose_seconds": 2.2,
+ "quality": 27,
+ "bytes": 111807,
+ "frames": 48,
+ "unique": 48
+}
