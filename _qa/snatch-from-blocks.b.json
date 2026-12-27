@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:153mm"
+ ],
+ "grip_mm": 152.7,
+ "feet": {
+  "L": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 0.9974150285124778,
+   "gap_max": 1.7830293923616407
+  },
+  "R": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 0.9974150285124778,
+   "gap_max": 1.7830293923616407
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.78,
+ "thumb": "0.74@0.74",
+ "pose_hash": "97da992f75ff8f7d",
+ "bar_moved_mm": 154.0,
+ "view": [
+  -118.0,
+  8.0
+ ],
+ "key": "snatch-from-blocks",
+ "name_en": "Snatch from Blocks",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 177.7,
+ "pose_seconds": 6.1,
+ "quality": 27,
+ "bytes": 132020,
+ "frames": 82,
+ "unique": 42
+}
