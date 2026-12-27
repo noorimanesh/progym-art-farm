@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.3,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.48@0.48",
+ "pose_hash": "847bae212600ffad",
+ "view": [
+  -76.0,
+  8.0
+ ],
+ "key": "bridge-walk",
+ "name_en": "Bridge Walk",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 596.1,
+ "pose_seconds": 14.9,
+ "quality": 27,
+ "bytes": 180450,
+ "frames": 82,
+ "unique": 82
+}
