@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.3,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "3c63e0521f5042fb",
+ "view": [
+  70,
+  12
+ ],
+ "key": "spiderman-plank-crunch",
+ "name_en": "Spiderman Plank Crunch",
+ "template": "mountain_climber",
+ "gender": "m",
+ "seconds": 374.8,
+ "pose_seconds": 69.5,
+ "quality": 27,
+ "bytes": 138255,
+ "frames": 48,
+ "unique": 25
+}

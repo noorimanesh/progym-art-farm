@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 3.469446951953614e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 3.469446951953614e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.62,
+ "thumb": "end@1.00",
+ "pose_hash": "4b33eea48d689a4e",
+ "bar_moved_mm": 26.9,
+ "view": [
+  20.0,
+  6.0
+ ],
+ "key": "isometric-lateral-neck-hold",
+ "name_en": "Isometric Lateral Neck Hold",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 195.1,
+ "pose_seconds": 4.3,
+ "quality": 27,
+ "bytes": 75420,
+ "frames": 48,
+ "unique": 25
+}

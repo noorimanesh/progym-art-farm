@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -6.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.89,
+ "thumb": "end@1.00",
+ "pose_hash": "dfa8f159b2b83627",
+ "view": [
+  10.0,
+  14.0
+ ],
+ "key": "side-lying-neck-raise",
+ "name_en": "Side-Lying Neck Raise",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 379.8,
+ "pose_seconds": 9.3,
+ "quality": 27,
+ "bytes": 92925,
+ "frames": 48,
+ "unique": 25
+}
