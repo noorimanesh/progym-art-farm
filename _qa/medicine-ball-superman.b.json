@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "floor:-11mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -8.7,
+ "floor_mm": -10.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "1a52c53bf74511ce",
+ "view": [
+  275.0,
+  22.0
+ ],
+ "key": "medicine-ball-superman",
+ "name_en": "Medicine Ball Superman",
+ "template": "superman",
+ "gender": "m",
+ "seconds": 112.6,
+ "pose_seconds": 4.2,
+ "quality": 27,
+ "bytes": 100301,
+ "frames": 48,
+ "unique": 25
+}
