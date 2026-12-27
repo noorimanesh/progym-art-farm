@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:124mm"
+ ],
+ "grip_mm": 123.5,
+ "feet": {
+  "L": {
+   "slide": 1.7402657376242654e-13,
+   "gap_min": -0.4743423946201803,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.7402657376242654e-13,
+   "gap_min": -0.4743423946201803,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.74,
+ "thumb": "0.74@0.75",
+ "pose_hash": "66fe023e271e091a",
+ "bar_moved_mm": 123.8,
+ "view": [
+  52.0,
+  8.0
+ ],
+ "key": "power-snatch-to-overhead-squat",
+ "name_en": "Power Snatch to Overhead Squat",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 413.2,
+ "pose_seconds": 10.1,
+ "quality": 27,
+ "bytes": 198588,
+ "frames": 120,
+ "unique": 61
+}
