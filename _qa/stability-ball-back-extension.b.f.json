@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": -1.7139425203204157,
+   "gap_max": -1.7139425203204157
+  },
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": -1.7139425203204157,
+   "gap_max": -1.7139425203204157
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "c7cd0709075fb514",
+ "view": [
+  252.0,
+  22.0
+ ],
+ "key": "stability-ball-back-extension",
+ "name_en": "Stability Ball Back Extension",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 163.9,
+ "pose_seconds": 0.9,
+ "quality": 27,
+ "bytes": 67710,
+ "frames": 48,
+ "unique": 25
+}

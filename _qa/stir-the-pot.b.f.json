@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "foot_slideL:140mm",
+  "foot_slideR:140mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 140.00000000000023,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.498861651867628
+  },
+  "R": {
+   "slide": 140.00000000000023,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.498861651867628
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "0.0@0.00",
+ "pose_hash": "4eabcd854323e63c",
+ "view": [
+  -55.0,
+  8.0
+ ],
+ "key": "stir-the-pot",
+ "name_en": "Stir the Pot",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 347.3,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 137903,
+ "frames": 62,
+ "unique": 62
+}
