@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:palmR:27mm"
+ ],
+ "grip_mm": 27.0,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.1,
+ "floor_mm": -1.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "0.0@0.00",
+ "pose_hash": "85a406f3a7dbde48",
+ "view": [
+  -118.0,
+  8.0
+ ],
+ "key": "partner-russian-twist",
+ "name_en": "Partner Russian Twist",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 677.3,
+ "pose_seconds": 17.7,
+ "quality": 27,
+ "bytes": 304753,
+ "frames": 82,
+ "unique": 82
+}

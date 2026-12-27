@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.3,
+ "floor_mm": 62.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "26bbcc0b5b7c275e",
+ "line_moved_mm": 37.1,
+ "view": [
+  -8.0,
+  22.0
+ ],
+ "key": "band-leg-extension",
+ "name_en": "Band Leg Extension",
+ "template": "leg_extension",
+ "gender": "f",
+ "seconds": 110.5,
+ "pose_seconds": 7.1,
+ "quality": 27,
+ "bytes": 55950,
+ "frames": 48,
+ "unique": 25
+}

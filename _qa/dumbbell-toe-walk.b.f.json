@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripR:10mm"
+ ],
+ "grip_mm": 10.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.50@0.50",
+ "pose_hash": "dab22a5e82654107",
+ "view": [
+  246.0,
+  22.0
+ ],
+ "key": "dumbbell-toe-walk",
+ "name_en": "Dumbbell Toe Walk",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 168.5,
+ "pose_seconds": 3.7,
+ "quality": 27,
+ "bytes": 64938,
+ "frames": 48,
+ "unique": 48
+}

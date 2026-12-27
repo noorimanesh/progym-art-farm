@@ -1,0 +1,30 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.2,
+ "pops": [
+  "head@0.73:30mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.0@0.00",
+ "pose_hash": "8b19b1d86d6260dd",
+ "bar_moved_mm": 54.1,
+ "view": [
+  128.0,
+  8.0
+ ],
+ "key": "box-shuffle",
+ "name_en": "Box Shuffle",
+ "template": "x54f",
+ "gender": "m",
+ "seconds": 274.6,
+ "pose_seconds": 4.9,
+ "quality": 27,
+ "bytes": 165100,
+ "frames": 77,
+ "unique": 77
+}
