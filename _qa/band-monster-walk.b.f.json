@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.67@0.67",
+ "pose_hash": "5e9c4a27f3dbbdda",
+ "view": [
+  -36.0,
+  8.0
+ ],
+ "key": "band-monster-walk",
+ "name_en": "Band Monster Walk",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 227.0,
+ "pose_seconds": 6.6,
+ "quality": 27,
+ "bytes": 93683,
+ "frames": 48,
+ "unique": 48
+}
