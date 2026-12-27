@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.3,
+ "floor_mm": -1.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "29971c204be7df79",
+ "bar_moved_mm": 37.0,
+ "view": [
+  130.0,
+  8.0
+ ],
+ "key": "foam-roll-lats",
+ "name_en": "Foam Roll Lats",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 341.7,
+ "pose_seconds": 28.7,
+ "quality": 27,
+ "bytes": 125636,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,35 @@
+{
+ "issues": [
+  "grip:gripR:9mm"
+ ],
+ "grip_mm": 9.0,
+ "feet": {
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 0.9999990636410105,
+   "gap_max": 0.9999990636410105
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.84,
+ "thumb": "end@1.00",
+ "pose_hash": "5c8cf38b4530585c",
+ "view": [
+  -22.0,
+  8.0
+ ],
+ "key": "dumbbell-step-up",
+ "name_en": "Dumbbell Step-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 164.5,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 88721,
+ "frames": 48,
+ "unique": 25
+}
