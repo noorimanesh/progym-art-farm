@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 4.1,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": -0.14957531169056906,
+   "gap_max": -0.14957531169056906
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "c4045b93feea039d",
+ "view": [
+  56.0,
+  16.0
+ ],
+ "key": "meadows-row",
+ "name_en": "Meadows Row",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 327.8,
+ "pose_seconds": 4.8,
+ "quality": 27,
+ "bytes": 144354,
+ "frames": 48,
+ "unique": 25
+}

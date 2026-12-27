@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:8mm"
+ ],
+ "grip_mm": 8.5,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "671843c65f0617aa",
+ "view": [
+  94.0,
+  16.0
+ ],
+ "key": "dumbbell-bulgarian-split-jump",
+ "name_en": "Dumbbell Bulgarian Split Jump",
+ "template": "bulgarian_split_squat",
+ "gender": "m",
+ "seconds": 312.7,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 86725,
+ "frames": 48,
+ "unique": 25
+}
