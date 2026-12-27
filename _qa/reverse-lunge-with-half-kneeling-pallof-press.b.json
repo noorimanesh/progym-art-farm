@@ -1,0 +1,35 @@
+{
+ "issues": [
+  "grip:gripL:88mm"
+ ],
+ "grip_mm": 87.7,
+ "feet": {
+  "R": {
+   "slide": 1.6653345369377348e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.5@0.50",
+ "pose_hash": "40fea2432f1b9872",
+ "view": [
+  -42.0,
+  8.0
+ ],
+ "key": "reverse-lunge-with-half-kneeling-pallof-press",
+ "name_en": "Reverse Lunge With Half-Kneeling Pallof Press",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 447.7,
+ "pose_seconds": 6.8,
+ "quality": 27,
+ "bytes": 162162,
+ "frames": 86,
+ "unique": 86
+}

@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "foot_slideL:389mm",
+  "foot_slideR:389mm",
+  "pop:root@0.26:43mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 389.04468273983275,
+   "gap_min": -0.5275323334883036,
+   "gap_max": 0.6512094948058325
+  },
+  "R": {
+   "slide": 389.0446827398334,
+   "gap_min": -2.0131418309577085,
+   "gap_max": 3.706871747970581
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.3,
+ "pops": [
+  "root@0.26:43mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "2efd649fdec76dd4",
+ "view": [
+  255.0,
+  8.0
+ ],
+ "key": "balance-trainer-walk-out-plank",
+ "name_en": "Balance Trainer Walk Out Plank",
+ "template": "walkout",
+ "gender": "f",
+ "seconds": 312.5,
+ "pose_seconds": 26.3,
+ "quality": 27,
+ "bytes": 216645,
+ "frames": 82,
+ "unique": 42
+}

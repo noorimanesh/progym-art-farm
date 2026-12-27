@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:gripL:66mm",
+  "frame:0.49"
+ ],
+ "grip_mm": 65.7,
+ "feet": {
+  "L": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.49,
+ "thumb": "start@0.00",
+ "pose_hash": "acaa80c6b70ff0ab",
+ "bar_moved_mm": 2.4,
+ "view": [
+  188.0,
+  22.0
+ ],
+ "key": "incline-barbell-bench-press",
+ "name_en": "Incline Barbell Bench Press",
+ "template": "bench_press",
+ "gender": "f",
+ "seconds": 196.9,
+ "pose_seconds": 3.5,
+ "quality": 27,
+ "bytes": 95278,
+ "frames": 48,
+ "unique": 25
+}
