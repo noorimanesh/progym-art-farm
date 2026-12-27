@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "grip:gripL:72mm"
+ ],
+ "grip_mm": 72.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [
+  "foot.R@0.07:20mm",
+  "foot.R@0.93:20mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.76,
+ "thumb": "0.52@0.52",
+ "pose_hash": "bc41202412d03767",
+ "view": [
+  250.0,
+  8.0
+ ],
+ "key": "suspension-reverse-lunge-to-jump",
+ "name_en": "Suspension Reverse Lunge to Jump",
+ "template": "x54f",
+ "gender": "m",
+ "seconds": 280.3,
+ "pose_seconds": 5.6,
+ "quality": 27,
+ "bytes": 108538,
+ "frames": 67,
+ "unique": 67
+}
