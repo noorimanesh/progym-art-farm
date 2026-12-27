@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "floor:-9mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -7.0,
+ "floor_mm": -9.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.12@0.12",
+ "pose_hash": "b89ae687301a5e57",
+ "view": [
+  -65.0,
+  22.0
+ ],
+ "key": "prone-y-t-w-raise",
+ "name_en": "Prone Y-T-W Raise",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 566.8,
+ "pose_seconds": 17.1,
+ "quality": 27,
+ "bytes": 148340,
+ "frames": 106,
+ "unique": 106
+}
