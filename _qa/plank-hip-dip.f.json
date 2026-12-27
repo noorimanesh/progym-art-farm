@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.32296326464021036,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7410553470253944
+  },
+  "R": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7853113301098347
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 0.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "9f316618479c4af2",
+ "view": [
+  35.0,
+  14.0
+ ],
+ "key": "plank-hip-dip",
+ "name_en": "Plank Hip Dip",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 203.0,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 182894,
+ "frames": 48,
+ "unique": 25
+}
