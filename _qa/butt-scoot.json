@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.3,
+ "floor_mm": -1.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "7104149a6944c685",
+ "view": [
+  60,
+  10
+ ],
+ "key": "butt-scoot",
+ "name_en": "Butt Scoot",
+ "template": "butt_scoot",
+ "gender": "m",
+ "seconds": 245.1,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 140403,
+ "frames": 48,
+ "unique": 25
+}
