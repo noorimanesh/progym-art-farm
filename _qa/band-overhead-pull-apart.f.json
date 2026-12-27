@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:31mm"
+ ],
+ "grip_mm": 31.4,
+ "feet": {
+  "L": {
+   "slide": 5.051591013050332e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.051591013050332e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "aee8c345886a4867",
+ "view": [
+  150.0,
+  14.0
+ ],
+ "key": "band-overhead-pull-apart",
+ "name_en": "Band Overhead Pull Apart",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 221.5,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 81089,
+ "frames": 48,
+ "unique": 25
+}

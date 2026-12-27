@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 7.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.30@0.29",
+ "pose_hash": "6bfc16a7b2745b3c",
+ "view": [
+  40.0,
+  8.0
+ ],
+ "key": "suitcase-carry",
+ "name_en": "Suitcase Carry",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 295.8,
+ "pose_seconds": 5.8,
+ "quality": 27,
+ "bytes": 97224,
+ "frames": 48,
+ "unique": 48
+}
