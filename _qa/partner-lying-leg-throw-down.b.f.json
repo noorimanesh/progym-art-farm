@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.61,
+ "thumb": "end@1.00",
+ "pose_hash": "597b5f8c23a8b8f0",
+ "view": [
+  182.0,
+  22.0
+ ],
+ "key": "partner-lying-leg-throw-down",
+ "name_en": "Partner Lying Leg Throw Down",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 159.1,
+ "pose_seconds": 14.6,
+ "quality": 27,
+ "bytes": 63333,
+ "frames": 48,
+ "unique": 25
+}

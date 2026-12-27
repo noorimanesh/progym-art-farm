@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmR:53mm"
+ ],
+ "grip_mm": 52.8,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.75,
+ "thumb": "end@1.00",
+ "pose_hash": "a5d5022ac7941bec",
+ "view": [
+  260.0,
+  22.0
+ ],
+ "key": "stability-ball-v-pass",
+ "name_en": "Stability Ball V-pass",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 470.1,
+ "pose_seconds": 26.4,
+ "quality": 27,
+ "bytes": 249689,
+ "frames": 82,
+ "unique": 42
+}

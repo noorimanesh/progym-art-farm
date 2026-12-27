@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "support:-16mm",
+  "floor:-18mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -16.4,
+ "floor_mm": -18.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.125@0.12",
+ "pose_hash": "e2f105ca5e925f81",
+ "view": [
+  256.0,
+  22.0
+ ],
+ "key": "australian-crawl",
+ "name_en": "Australian Crawl",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 346.3,
+ "pose_seconds": 11.3,
+ "quality": 27,
+ "bytes": 114007,
+ "frames": 48,
+ "unique": 48
+}
