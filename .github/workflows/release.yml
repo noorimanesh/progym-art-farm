@@ -1,13 +1,10 @@
 name: Release art pack
 
-# Collects the slices of one or more farm runs (a later run replaces files of an earlier one) and publishes them as a
-# release with index.json and tar parts; the site installs it with: php artisan progym:art
+# Collects the clips named in data/release/<version>.json (farm run -> clips) and publishes them as a release with
+# index.json and tar parts; the site installs it with: php artisan progym:art
 on:
   workflow_dispatch:
     inputs:
-      runs:
-        description: 'farm run ids, comma separated, in order'
-        required: true
       version:
         description: 'pack version, e.g. 6.0.0'
         required: true
@@ -21,23 +18,12 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - name: Collect the slices
+      - name: Collect the clips
         shell: bash
         run: |
           set -euo pipefail
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          mkdir -p all
-          IFS=',' read -ra RUNS <<< "${{ github.event.inputs.runs }}"
-          for R in "${RUNS[@]}"; do
-            for B in $(git ls-remote --heads origin "out/$R/*" | awk '{print $2}'); do
-              rm -rf one && git init -q one
-              git -C one fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$B"
-              git -C one checkout -q FETCH_HEAD
-              cp one/*.mp4 one/*.webp all/ 2>/dev/null || true
-              rm -rf one
-            done
-            echo "run $R: $(ls all | wc -l) files so far"
-          done
+          python3 tools/collect6.py "data/release/${{ github.event.inputs.version }}.json" all "https://github.com/${{ github.repository }}.git"
           du -sh all
       - name: Make the pack
         run: python3 tools/pack6.py all data/v5/all-moves.csv dist "${{ github.event.inputs.version }}"
