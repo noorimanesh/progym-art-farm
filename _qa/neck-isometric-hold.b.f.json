@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 4.443059973708341e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 4.443059973708341e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.55,
+ "thumb": "end@1.00",
+ "pose_hash": "ad003abb016ad721",
+ "bar_moved_mm": 35.7,
+ "view": [
+  -138.0,
+  8.0
+ ],
+ "key": "neck-isometric-hold",
+ "name_en": "Neck Isometric Hold",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 128.2,
+ "pose_seconds": 7.3,
+ "quality": 27,
+ "bytes": 66877,
+ "frames": 48,
+ "unique": 25
+}
