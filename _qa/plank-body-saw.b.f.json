@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 3.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "af25734bc244ede7",
+ "view": [
+  -55.0,
+  22.0
+ ],
+ "key": "plank-body-saw",
+ "name_en": "Plank Body Saw",
+ "template": "plank",
+ "gender": "f",
+ "seconds": 309.7,
+ "pose_seconds": 5.3,
+ "quality": 27,
+ "bytes": 114417,
+ "frames": 48,
+ "unique": 25
+}

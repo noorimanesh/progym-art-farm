@@ -1,0 +1,31 @@
+{
+ "issues": [
+  "support:-44mm",
+  "floor:-46mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -43.6,
+ "floor_mm": -45.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.76,
+ "thumb": "end@1.00",
+ "pose_hash": "68928771d685d122",
+ "line_moved_mm": 125.2,
+ "view": [
+  258.0,
+  22.0
+ ],
+ "key": "band-leg-curl",
+ "name_en": "Band Leg Curl",
+ "template": "lying_leg_curl",
+ "gender": "f",
+ "seconds": 234.3,
+ "pose_seconds": 12.5,
+ "quality": 27,
+ "bytes": 71351,
+ "frames": 48,
+ "unique": 25
+}

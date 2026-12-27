@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "ebbb6623b9744653",
+ "bar_moved_mm": 37.0,
+ "view": [
+  -20.0,
+  22.0
+ ],
+ "key": "partner-back-to-back-wall-sit",
+ "name_en": "Partner Back To Back Wall Sit",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 203.1,
+ "pose_seconds": 7.8,
+ "quality": 27,
+ "bytes": 80634,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 1.5,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -7.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.06@0.06",
+ "pose_hash": "aa2a7523a9fe1ff7",
+ "view": [
+  238.0,
+  8.0
+ ],
+ "key": "wall-triple-knee-drive",
+ "name_en": "Wall Triple Knee Drive",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 871.2,
+ "pose_seconds": 10.5,
+ "quality": 27,
+ "bytes": 133949,
+ "frames": 82,
+ "unique": 82
+}
