@@ -191,7 +191,9 @@ class Rig:
         """
         nb = self.nb
         Dloc = {}  # explicit world-rotation overrides by bone index
-        R0 = body_rot(*spec.get("pel", (0, 0, 0)))
+        lay = spec.get("lay", self.__dict__.get("lay"))          # somebody who lies on the back comes to rest on it: (neck, trunk), see Ctx._lie
+        pel_ = spec.get("pel", (0, 0, 0))
+        R0 = body_rot(pel_[0] + (lay[1] if lay else 0.0), pel_[1], pel_[2])
         if spec.get("twist"):           # turn about the body's own long axis (rotation push-up, T push-up)
             R0 = R0 @ rot(Z, float(spec["twist"]))
         D = np.repeat(np.eye(3)[None], nb, axis=0)
@@ -211,8 +213,10 @@ class Rig:
         local = {}
         for b, f in spine_frac.items():
             local[b] = body_rot(sp[0] * f, sp[1] * f, sp[2] * twist_frac[b])
+        bow, tuck = (max(0.0, lay[0]), max(0.0, -lay[0])) if lay else (0.0, 0.0)      # the neck bends forward / the head slides back and the face stays level
+        tuck_frac = {"neck01": -0.6, "neck02": -0.4, "neck03": 0.0, "head": 0.85}
         for b, f in neck_frac.items():
-            local[b] = body_rot(nk[0] * f, nk[1] * f, nk[2] * f)
+            local[b] = body_rot((nk[0] + bow) * f + tuck * tuck_frac[b], nk[1] * f, nk[2] * f)
 
         def fk(upto=None):
             for i in range(nb):

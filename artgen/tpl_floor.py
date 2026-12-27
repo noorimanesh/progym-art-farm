@@ -528,7 +528,7 @@ def hip_thrust(c, t, L, row):
     if "b-stance" in n:                  # the working foot under the knee, the other one a step further forward on its heel
         from .tpl_x69 import _toes_up
         fwd = _toes_up(c, "L", -0.13 * c.S, 8, 24)
-        fwd["ball"] = fwd["ball"] + np.array([0.0, edge + 0.82 * c.S + 0.30 * c.S - c.heel_y, 0.0])
+        fwd["ball"] = fwd["ball"] + np.array([0.0, edge + 0.82 * c.S + 0.22 * c.S - c.heel_y, 0.0])
         legs["L"] = dict(fwd, pole=np.array([-0.12, 0.2, 1.0]))
     # upper back on the bench edge: shoulders pinned at the edge
     sup = [("plane", np.array([0, by, BENCH_H]), Z, X, 0.14, Y, 0.6, PAD_SINK)]
@@ -632,7 +632,7 @@ def plank(c, t, L, row):
             return base * (1 - u) + top * u + (Rt @ Y) * 0.07 * math.sin(math.pi * u)
         k = min(1.0, u * 1.6)
         th = unit(np.array([-1.0, 0.15, 0.0]) * (1 - k) + np.array([-0.25, 1.0, 0.1]) * k)
-        arms_over = arm_ik(tap, tuple(th), (0.25 + 0.35 * k, -1.0 + 0.55 * k, 0.25 - 1.45 * k), curl=0.05 + 0.2 * u, key="palm", sides="R",
+        arms_over = arm_ik(tap, tuple(th), (0.25 + 0.35 * k, -1.0 + 0.55 * k, 0.25 - 1.45 * k), curl=0.05 + 0.2 * max(0.0, (u - 0.35) / 0.65), key="palm", sides="R",
                            fing=tuple(unit(np.array([0.0, 1.0, 0.0]) * (1 - k) + np.array([-1.0, 0.1, 0.35]) * k)))
         return fam.plank(c, down=0.0, elbows=False, equip=[MAT(-0.4)] + eq, arms_over=arms_over,
                          feet_w=0.4 * c.S, hands_on=True)
@@ -703,9 +703,8 @@ def plank(c, t, L, row):
     if "trx" in n:
         return trx_plank(c, t, L, row)
     if "saw" in n:
-        fr = fam.plank(c, down=0.0, elbows=True, hand_y=L(0.0, -0.1), equip=[MAT(-0.4)])
-        fr.planted = []       # the body saws back over rolling toes
-        return fr
+        from .tpl_x70 import plank_saw
+        return plank_saw(c, L(0.0, 1.0))
     fr = fam.plank(c, down=0.0, elbows=elbows, equip=[MAT(-0.4)] + eq, arms_over=arms_over, legs_over=legs_over,
                    hip_raise=L(0, 0.02))
     return fr
@@ -1285,9 +1284,18 @@ def side_arms(c, D, Hp, top="floor"):
     return a
 
 
-def side_lying(c, legs, arms=None, roll=-90, equip=(), spine=(0, 0, 0), knees=None, neck=(0, 0, 0)):
-    """Lying on the left side (right side up), facing +Y."""
-    return fam.floor_body(c, pitch=0, roll=roll, legs=legs, arms=arms, spine=spine, neck=neck, equip=[MAT(0)] + list(equip))
+def side_lying(c, legs, arms=None, roll=-90, equip=(), spine=(0, 0, 0), knees=None, neck=(0, 0, 0), kind="hand"):
+    """Lying on the left side (right side up), facing +Y: the hip on the mat, the spine bent softly up to the shoulder (see side6.bend)."""
+    from .side6 import bend, CLAV
+    fr = fam.floor_body(c, pitch=0, roll=roll, legs=legs, arms=arms, spine=(spine[0], spine[1] + bend(c, kind), spine[2]), neck=neck, equip=[MAT(0)] + list(equip))
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        spec["clav"] = dict(spec.get("clav") or {}, L=CLAV[kind])
+        return spec, eq, ex
+    fr.build = build
+    return fr
 
 
 @tpl("clam", (10, 30))
@@ -1297,6 +1305,7 @@ def clam(c, t, L, row):
     knee opens by hip external rotation while the heels stay together: the
     top leg is solved to an ankle target resting on the bottom ankle, its knee
     turned up by the opening angle."""
+    from .side6 import on_mat, ends
     hf, kn = math.radians(48), 92
     th0 = np.array([0.0, math.sin(hf), -math.cos(hf)])
     sh0 = np.array([0.0, -math.cos(hf), -math.sin(hf)])        # shin back toward the heels
@@ -1310,12 +1319,12 @@ def clam(c, t, L, row):
         R0 = D[c.r.bi("root")]
         dmL = c.r.dims["L"]
         hipL = Hp[c.r.bi("upperleg01.L")]
-        thL = R0 @ unit(th0 + np.array([-0.3, 0, 0]))         # the bottom knee rests on the mat
-        shL = R0 @ unit(sh0 + np.array([0.02, 0, 0]))
-        ankL = hipL + dmL["T1"] * thL + dmL["T2"] * shL
         up = R0 @ X                                             # pelvis right = up while lying on the left side
         toes = R0 @ unit(np.array([0.0, math.cos(hf), -math.sin(hf)]))      # foot square to the shin
-        legs = {"L": dict(thigh=thL, knee=kn, kbend=shL, fdir=toes, fup=-shL)}
+        legs = {"L": on_mat(c, spec, dict(thigh=R0 @ unit(th0), knee=kn, kbend=R0 @ sh0, fdir=toes, fup=-(R0 @ sh0)))}       # the lower leg rests on the mat
+        thL, shL = unit(legs["L"]["thigh"]), unit(legs["L"]["kbend"])
+        toes = legs["L"]["fdir"]
+        ankL = ends(c, D, Hp, legs["L"])[1]
         tgt = ankL + up * 0.085
         hipR = Hp[c.r.bi("upperleg01.R")]
         kneeL = hipL + dmL["T1"] * thL
@@ -1336,6 +1345,7 @@ def clam(c, t, L, row):
 
 @tpl("side_leg_raise", (10, 30))
 def side_leg_raise(c, t, L, row):
+    from .side6 import on_mat, ends, ANKLES
     def leg(sd, up):
         return dict(thigh=np.array([SIDES[sd] * (0.04 + up), 0.05, -1]), knee=4, kbend=np.array([0, -1, 0]),
                     fdir=np.array([0, 1, -0.2]))
@@ -1347,13 +1357,21 @@ def side_leg_raise(c, t, L, row):
         spec, eq, ex = b0()
         D, Hp = c.torso(spec)
         up = L(0.0, 0.85)
-        lr = {"L": leg("L", 0.0), "R": leg("R", up)}
+        lr = {"L": dict(leg("L", 0.0), knee=14 if not circle else 5), "R": leg("R", up)}
         if circle:
             a = 2 * math.pi * t
             lr["R"] = dict(thigh=np.array([0.3 + 0.2 * math.sin(a), 0.25 * math.cos(a), -1]), knee=4,
                            kbend=np.array([0, -1, 0]))
-        spec["leg"] = fam.legs_rel(c, D, lr)
+        lg = fam.legs_rel(c, D, lr)
+        lg["L"] = on_mat(c, spec, lg["L"])                          # the lower leg lies on the mat, the upper one on it before it lifts
         R0 = D[c.r.bi("root")]
+        if not circle:
+            an = ends(c, D, Hp, lg["L"])[1] + R0 @ X * (ANKLES[c.g] + 0.012)
+            t0 = R0.T @ unit(an - np.asarray(Hp[c.r.bi("upperleg01.R")], float))
+            a0, a1 = math.atan2(float(t0[0]), -float(t0[2])), math.atan2(0.89, 1.0)
+            a_ = a0 + (a1 - a0) * L(0.0, 1.0)
+            lg["R"] = fam.legs_rel(c, D, {"R": dict(leg("R", 0.0), thigh=np.array([math.sin(a_), float(t0[1]) * (1 - L(0.0, 1.0)) + 0.04 * L(0.0, 1.0), -math.cos(a_)]))})["R"]
+        spec["leg"] = lg
         spec["arm"] = side_arms(c, D, Hp)
         if c.g == "m":                                                      # his shoulders are wide: the upper one comes forward, or the hand would not reach the mat
             spec["clav"] = {"R": (0, 16)}

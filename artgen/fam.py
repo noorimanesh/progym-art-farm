@@ -795,7 +795,8 @@ def plank(c, down=0.0, hand_w=None, hand_y=0.0, hands_h=0.0, feet_h=0.0, feet_w=
                 sh = shoulder(D, Hp, c, sd)
                 el = np.array([sh[0] * 0.95, hand_y, hands_h + 0.05])
                 ua = unit(el - sh)
-                return dict(ua=ua, elbow=88, bend=np.array([-s * 0.15, 1, 0]), thumb=Z, curl=0.55,
+                fa = unit(np.array([-s * 0.15, 1.0, 0.045]))                 # the forearm lies on the floor wherever the shoulder is (the fist is thicker than the elbow)
+                return dict(ua=ua, elbow=math.degrees(math.acos(max(-1.0, min(1.0, float(ua @ fa))))), bend=fa, thumb=Z, curl=0.55,
                             fing=np.array([-s * 0.25, 1, 0.12]), thumb_curl=0.2)
             arms[sd] = f
     else:

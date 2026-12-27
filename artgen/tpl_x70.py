@@ -8,6 +8,7 @@ from .fam import arm_ik, arm_fk, legs_fk
 from .tpl_floor import MAT, palms_floor, supine_legs
 from .tpl_x61 import _ez, _cyc, lean_body
 from .tpl_x63 import x
+from .tpl_x54 import _with_eq
 
 RB = 0.33                # the big ball
 
@@ -201,10 +202,13 @@ def ball_leg_curl(c, t, L, row):
     """One straight line from the shoulders to the heels on the ball; the knees bend and the ball rolls toward the hips, which stay up."""
     u = L(0.0, 1.0)
     r, S, d = c.r, c.S, c.r.dims["R"]
-    yz = lambda a, b: (r.joint(b + ".R") - r.joint(a + ".R")) * np.array([0.0, 1.0, 1.0])
+    round_ = 15.0                                                        # the upper back lies on the mat: it is a little rounded
+    H0 = c.torso(dict(pelvis=np.zeros(3), pel=(0, 0, 0), spine=(round_, 0, 0)))[1]
+    at0 = lambda b: np.asarray(H0[r.bi(b + ".R")], float)
+    yz = lambda a, b: (at0(b) - at0(a)) * np.array([0.0, 1.0, 1.0])
     l1 = float(np.linalg.norm(yz("upperarm01", "upperleg01")))
     leg = (d["T1"] + d["T2"]) * 0.9985
-    zs, ys = 0.092 * S, -0.36 * S
+    zs, ys = 0.099 * S, -0.36 * S
     rho = 0.030 * S                                                      # the back of the heel and the ball gives a little
     s0 = l1 + leg - 0.055 * S                                            # the ball touches just above the heels
     a, b = 0.1, 1.2                                                      # the slope of the straight body
@@ -233,10 +237,12 @@ def ball_leg_curl(c, t, L, row):
     legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.085 * S, A[1], A[2]]), fdir=fd, fup=np.cross(X, fd), pole=np.array([0.0, -0.25, 1.0])) for sd in "LR"}
     P = -90.0 - math.degrees(q) + tr
     pel = Sh + np.array([0.0, math.cos(q), math.sin(q)]) * l1
-    off = body_rot(P, 0, 0) @ ((r.joint("upperleg01.R") - r.pc_rest) * np.array([0, 1.0, 1.0]))
+    off = body_rot(P, 0, 0) @ (at0("upperleg01") * np.array([0, 1.0, 1.0]))
     pel = pel - off
-    return c.stand(legs, pz=float(pel[2]), py=float(pel[1]), pel=(P, 0, 0), neck=(math.degrees(q) * 0.75, 0, 0), arms=palms_floor(c, -0.35, w=0.3), balance=None, reach=False, planted=(),
+    fr = c.stand(legs, pz=float(pel[2]), py=float(pel[1]), pel=(P, 0, 0), spine=(round_, 0, 0), neck=(0, 0, 0), arms=palms_floor(c, -0.35, w=0.3), balance=None, reach=False, planted=(),
                    equip=[MAT(0.1), ball_eq(float(C[1]))])
+    fr.lies = SKIN_FLOOR                                                 # the head lies on the mat with the shoulders
+    return fr
 
 
 # ================================================================== the ball in the arms
@@ -725,3 +731,181 @@ def opp_toe_touch(c, t, L, row):
     armR = arm_ik(lambda D, Hp, c_, sd: fam.shoulder(D, Hp, c, "R") + unit(np.array([0.45 + 0.35 * k, -1.0 + 0.7 * k, 0.0])) * c.Lp * 0.95 - Z * (fam.shoulder(D, Hp, c, "R")[2] - 0.02),
                   (1, 0.4, 0), (1, 0.0, 0.4), key="palm", curl=0.1, fing=(0.4, -1, 0), sides="R")
     return supine_legs(c, legs, arms=dict(armR, **armL), spine=(46 * k, 0, 30 * k), neck=(10 * k, 0, 0))
+
+
+# ================================================================== body saws: the elbows stay where they are, the body moves over them
+def elbow_saw(c, y_a, z_a, feet, equip, ye=0.0):
+    """A straight body held between the ankles (y_a, z_a: the place and height of the ankle joints) and the elbows, which stay on the floor at ye:
+    the shoulders swing round the elbows.  feet: per side a leg, or a function of the torso.  Returns the frame."""
+    r = c.r
+    an_r, pc = r.joint("foot.R"), r.pc_rest
+    ze = SAW_ELBOW[c.g]
+
+    def body(shv):                                     # shv: where the shoulders are in the body at rest
+        v0 = (shv - an_r)[[1, 2]]
+        bl, l1 = float(np.linalg.norm(v0)), r.dims["R"]["L1"]
+        A, E0 = np.array([y_a, z_a]), np.array([ye, ze])
+        d = float(np.linalg.norm(E0 - A))
+        a = (bl * bl - l1 * l1 + d * d) / (2 * d)
+        w = (E0 - A) / d
+        P = A + w * a + np.array([-w[1], w[0]]) * math.sqrt(max(bl * bl - a * a, 1e-6))          # (the crossing above the line)
+        pitch = math.degrees(math.atan2(v0[1], v0[0]) - math.atan2(P[1] - A[1], P[0] - A[0]))
+        return pitch, np.array([0.0, P[0], P[1]]) - body_rot(pitch, 0, 0) @ ((shv - pc) * np.array([0.0, 1.0, 1.0]))
+
+    def arm(sd, sh):
+        s = SIDES[sd]
+        ua = unit(np.array([sh[0] * 0.95, ye, ze]) - sh)
+        fa = unit(np.array([-s * 0.15, 1.0, 0.045]))
+        return dict(ua=ua, elbow=math.degrees(math.acos(max(-1.0, min(1.0, float(ua @ fa))))), bend=fa, thumb=Z, curl=0.55, fing=np.array([-s * 0.25, 1, 0.12]), thumb_curl=0.2)
+    shv = np.asarray(r.joint("upperarm01.R"), float)
+    pitch, pel = body(shv)
+    fr = c.stand({}, pz=float(pel[2]), py=float(pel[1]), pel=(pitch, 0, 0), arms={sd: arm(sd, pel + body_rot(pitch, 0, 0) @ ((shv - pc) * np.array([SIDES[sd], 1.0, 1.0]))) for sd in "LR"},
+                 balance=None, reach=False, equip=list(equip), planted=())
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        at = shv
+        shs = None
+        for _ in range(4):                             # the shoulder girdle goes with the arms: until the shoulders are where the elbows want them
+            pitch, pel = body(at)
+            R = body_rot(pitch, 0, 0)
+            spec["pel"], spec["pelvis"] = (pitch, 0, 0), pel
+            D, _ = c.torso(spec)
+            spec["leg"] = {sd: (feet[sd](D) if callable(feet[sd]) else feet[sd]) for sd in "LR"}
+            shs = shs or {sd: pel + R @ ((at - pc) * np.array([SIDES[sd], 1.0, 1.0])) for sd in "LR"}
+            spec["arm"] = {sd: arm(sd, shs[sd]) for sd in "LR"}
+            _, Hp, _ = r.solve(spec)
+            shs = {sd: np.asarray(Hp[r.bi(f"upperarm01.{sd}")], float) for sd in "LR"}
+            at = pc + R.T @ (0.5 * (shs["R"] * np.array([1.0, 1.0, 1.0]) + shs["L"] * np.array([-1.0, 1.0, 1.0])) - pel)
+        return spec, eq, ex
+    fr.build = build
+    fr.planted = []
+    return fr
+
+
+SAW_ELBOW = {"m": 0.051, "f": 0.040}                 # how high the elbow joint of a forearm on the floor is
+
+
+def plank_saw(c, u):
+    """Forearm plank on the floor: the feet roll over the toes, the body slides back a hand's breadth and forward again (u 0..1)."""
+    fw = 0.2 * c.S
+    foot = lambda heel, y: {sd: dict(ball=np.array([SIDES[sd] * fw / 2, y, SOLE]), surf=0.0, yaw=0, heel=heel, pole=np.array([0, -0.2, -1.0])) for sd in "LR"}
+    a0 = fam.planted_ankle(c, foot(80.0, 0.0)["R"], "R")[0]
+    r = c.r
+    bl = float(np.linalg.norm((r.joint("upperarm01.R") - r.joint("foot.R"))[[1, 2]]))
+    top = r.dims["R"]["L1"] + SAW_ELBOW[c.g]
+    by = 0.028 * c.S - math.sqrt(bl * bl - (top - float(a0[2])) ** 2) - float(a0[1])           # at the start the shoulders are just in front of the elbows
+    legs = foot(80.0 - 54.0 * u, by)
+    an = fam.planted_ankle(c, legs["R"], "R")[0]
+    return elbow_saw(c, float(an[1]), float(an[2]), legs, [MAT(-0.4)])
+
+
+@x("suspension-bodysaw")
+def susp_bodysaw(c, t, L, row):
+    """Toes in the suspension cradles about 30 cm off the floor, forearm plank: the forearms push the body back
+    and forth (the shoulders move behind the elbows and back over them)."""
+    S, u = c.S, L(0.0, 1.0)
+    r = c.r
+    bl = float(np.linalg.norm((r.joint("upperarm01.R") - r.joint("foot.R"))[[1, 2]]))
+    top, za = r.dims["R"]["L1"] + SAW_ELBOW[c.g], 0.36
+    y0 = 0.02 * S - math.sqrt(bl * bl - (top - za) ** 2)
+    anchor = np.array([0, y0 + 0.02, 2.4])
+
+    def straight(sd):
+        def f(D):
+            R0 = D[r.bi("root")]
+            return dict(thigh=unit(R0 @ np.array([SIDES[sd] * 0.02, 0.0, -1.0])), knee=2, kbend=R0 @ np.array([0, -1, 0]), fdir=np.array([0, -0.25, -1.0]))
+        return f
+    d = 0.165 * S * u
+    fr = elbow_saw(c, y0 - d, za + 2.05 - math.sqrt(2.05 ** 2 - d * d), {sd: straight(sd) for sd in "LR"}, [E("mat", (0, -0.4, 0), eid="mat")])
+
+    def straps(spec, eq, ex):
+        def foot(sd):
+            return lambda pts, D, Hp, cx: np.asarray(Hp[r.bi(f"foot.{sd}")], float) + np.array([0, -0.04, 0.03])
+        return [dict(E("trx_anchor", anchor * np.array([1, 1, 0]), eid="trx", h=2.4), fit=False),
+                seg("strapL", anchor, foot("L"), 0.012, "strap"), seg("strapR", anchor, foot("R"), 0.012, "strap")]
+    return _with_eq(fr, straps)
+
+
+# ================================================================== the push-up that turns into a side plank
+@x("rotation-push-up")
+def rotation_push_up(c, t, L, row):
+    """A push-up; at the top the body turns onto one straight arm into a side plank, the feet roll onto their edges and the other arm opens to the
+    ceiling, then back down; the next push-up turns the other way (cycle)."""
+    r, S = c.r, c.S
+    t = t % 1.0
+    h, up_sd = (t * 2.0) % 1.0, "L" if t < 0.5 else "R"                  # up_sd: the arm that goes to the ceiling
+    wave = lambda a, b: 0.5 - 0.5 * math.cos(2 * math.pi * min(1.0, max(0.0, (h - a) / (b - a))))
+    dn, k = 0.9 * wave(0.0, 0.46), wave(0.46, 1.0)
+    hw, s, on = c.sw * 1.15, SIDES[up_sd], "R" if up_sd == "L" else "L"
+    way = math.pi * k                                                    # the arm sweeps past the front of the chest, nearly straight, up to the ceiling
+    d_ = unit(np.array([s * math.sin(way), 0.0, -math.cos(way)]))
+    open_ = min(1.0, k / 0.22) ** 2 * (3 - 2 * min(1.0, k / 0.22))       # the hand leaves the floor and comes in line with the forearm
+
+    def arm_up(D, Hp, c_, sd):
+        flo = np.array([s * hw / 2, 0.0, 0.004])
+        sh = fam.shoulder(D, Hp, c, up_sd)
+        w = min(1.0, k / 0.30)
+        w = w * w * (3 - 2 * w)
+        v = flo - sh
+        r0 = float(np.linalg.norm(v))
+        return sh + unit(unit(v) * (1 - w) + d_ * w) * (min(r0, c.Lpf * 0.985) * (1 - w) + c.Lpf * 0.965 * w - 0.03 * math.sin(math.pi * w))
+    f_, t_ = fam.hand_between(c, up_sd, (Y, np.array([-s, 0.15, 0.0])), (d_, Y), open_)
+    free = arm_ik(arm_up, lambda D, Hp, c_, sd: t_, lambda D, Hp, c_, sd: np.array([s * 0.3, -1.0, 0.3 - 0.5 * k]),
+                  curl=0.05 + 0.15 * k, key="palm", sides=up_sd, fing=lambda D, Hp, c_, sd: f_)
+    fr = fam.plank(c, down=dn, hand_w=hw, feet_w=0.3 * S, equip=[MAT(-0.4)], neck=(-10, 0, -s * -22.0 * k), hands_on=True)
+    if k < 1e-6:
+        return fr
+    fr.cons = []
+    b0 = fr.build
+    joint = lambda b: np.asarray(r.joint(b), float)
+
+    def build():
+        spec, eq, ex = b0()
+        _, Hp0 = c.torso(spec)
+        s0 = fam.shoulder(None, Hp0, c, on)
+        tw = 72.0 * k * -s                                               # (the side of the free arm goes up)
+        q = rot(Y, tw)
+        ank, legs = {}, {}
+        for sd in "LR":                                                  # the feet roll over from the balls onto their edges where they stand
+            l = spec["leg"][sd]
+            a0, Rf = fam.planted_ankle(c, l, sd)
+            b = np.asarray(l["ball"], float)
+            ank[sd] = b + q @ (a0 - b) + Z * 0.040 * S * abs(math.sin(math.radians(tw)))
+            legs[sd] = dict(ankle=ank[sd], fdir=q @ Rf @ Y, fup=q @ Rf @ Z, toe=float(l.get("heel", 0.0)) * max(0.0, 1.0 - 1.15 * k))
+        A = 0.5 * (ank["L"] + ank["R"])
+        va = 0.5 * (joint("foot.L") + joint("foot.R")) - r.pc_rest
+        vs = joint(f"upperarm01.{on}") - r.pc_rest
+        hand = np.array([-s * hw / 2, 0.0, 0.004])
+        r0 = float(np.linalg.norm(s0 - hand))
+        w = rot(Z, tw) @ (vs - va)
+        n = float(np.linalg.norm(w)) + 0.0045 * S                        # (the knees stay locked)
+        p, y, R = float(spec["pel"][0]), 0.0, body_rot(float(spec["pel"][0]), 0, 0) @ rot(Z, tw)
+        P = np.array([s0[0] * (1 - k) + hand[0] * 0.80 * k, s0[1], s0[2]])
+        for _ in range(12):                                              # the pitch and the turn on the floor with which the body lies between the feet and that shoulder
+            d = R.T @ np.array([0.0, 0.0, -1.0]) * np.array([-s, 1.0, 1.0])
+            reach = r0 * (1 - k) + (c.Lpf * 0.985 + c.girdle(d)) * k     # the shoulder stands above the hand on a straight arm
+            P[2] = hand[2] + math.sqrt(max(reach ** 2 - (P[0] - hand[0]) ** 2 - (P[1] - hand[1]) ** 2, 0.01))
+            P[1] = A[1] + math.sqrt(max(n * n - (P[0] - A[0]) ** 2 - (P[2] - A[2]) ** 2, 0.01))
+            goal = unit(P - A)
+            f = lambda p_, y_: unit(body_rot(p_, 0, y_) @ w) - goal
+            e = f(p, y)
+            J = np.stack([(f(p + 0.5, y) - e) / 0.5, (f(p, y + 0.5) - e) / 0.5], axis=1)
+            dx = np.linalg.lstsq(J, -e, rcond=None)[0]
+            p, y = p + float(dx[0]), y + float(dx[1])
+            R = body_rot(p, 0, y) @ rot(Z, tw)
+            if float(np.abs(dx).max()) < 1e-3:
+                break
+        spec["pel"], spec["twist"] = (p, 0, y), tw
+        spec["pelvis"] = P - body_rot(p, 0, y) @ rot(Z, tw) @ vs
+        D, Hp = c.torso(spec)
+        front = D[r.bi("root")] @ Y
+        for sd in "LR":
+            legs[sd]["pole"] = front + np.array([0.0, -0.1, 0.0])
+        spec["leg"] = legs
+        spec["arm"][up_sd] = free[up_sd](D, Hp, c)
+        return spec, eq, ex
+    fr.build = build
+    fr.planted = []
+    return fr

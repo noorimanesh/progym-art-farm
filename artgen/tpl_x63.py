@@ -725,7 +725,7 @@ def ball_side_crunch(c, t, L, row):
     roll = 54.0
     a = math.radians(roll)
     pel = np.array([-math.cos(a) * 0.475, 0.0, 0.33 + math.sin(a) * 0.475])
-    legs = {"L": c.foot(-0.86 * c.S, 0.24 * c.S, 12), "R": c.foot(-0.82 * c.S, -0.20 * c.S, -4)}
+    legs = {"L": c.foot((-0.86 if c.g == "m" else -0.79) * c.S, (0.24 if c.g == "m" else 0.20) * c.S, 12), "R": c.foot((-0.82 if c.g == "m" else -0.80) * c.S, -0.20 * c.S, -4)}
     return c.stand(legs, px=float(pel[0]), py=0.0, pz=float(pel[2]), pel=(0, roll, 0), spine=(4, 30 - 58 * k, 0), neck=(0, -8, 0), hold="head", balance=None, reach=False, equip=[_ball()])
 
 
@@ -1109,12 +1109,15 @@ def rx180():
 
 @x("reverse-plank-on-elbows")
 def rev_plank_elbows(c, t, L, row):
-    """Face up on the forearms, elbows under the shoulders and hands towards the feet, legs straight: the hips lift until the body
+    """Face up on the forearms, elbows under the shoulders and hands towards the feet, palms flat, legs straight: the hips lift until the body
     is one line."""
-    k = L(0.0, 1.0)
     fr = _run("reverse_plank", c, t, L, row, name_en="Reverse Plank On Elbows", equipment="mat ; reverse plank ; elbows")
-    arms = {sd: (lambda D, Hp, c_, sd=sd: dict(ua=-Z - Y * 0.05, elbow=92, bend=Y, thumb=X * -SIDES[sd] * 1.0 + Z * 0.0, curl=0.15, fing=Y)) for sd in "LR"}
-    return _swap_arms(c, fr, arms)
+    l2 = c.r.dims["R"]["L2"]
+
+    def tgt(D, Hp, c_, sd):
+        sh = fam.shoulder(D, Hp, c, sd)
+        return np.array([sh[0], sh[1] + l2 + 0.062 * c.S, 0.004])
+    return _swap_arms(c, fr, arm_ik(tgt, (-1, 0, 0), (0, -1.0, -0.8), curl=0.05, key="palm", fing=(0, 1, 0)))
 
 
 @x("prone-is")
@@ -1308,7 +1311,7 @@ def roll_low_back(c, t, L, row):
 
     def hand(D, Hp, c_, sd):
         k = SIDES[sd]
-        return np.array([k * (0.215 if c.g == "f" else 0.285), (-0.52 if c.g == "f" else -0.565), 0.004])
+        return np.array([k * (0.215 if c.g == "f" else 0.285), (-0.425 if c.g == "f" else -0.565), 0.004])
     arms = arm_ik(hand, (1, 0.25, 0), (0.35, -1, 0.3), key="palm", curl=0.05, fing=(0.45, -1, 0))
     return c.stand(legs, pz=float(root[2]), py=float(root[1]), pel=(-math.degrees(lean), 0, 0), spine=(8, 0, 0), neck=(20, 0, 0), arms=arms, balance=None, reach=False, planted=("L", "R"),
                    equip=[E("foam_roller", (0, ry, 0), eid="fr", dyn=True), MAT(0.0)], settle=[("plane", on, n, X, 0.3, a, 0.07, -0.008)])

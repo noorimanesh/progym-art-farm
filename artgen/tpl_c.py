@@ -649,7 +649,7 @@ def elliptical(c, t, L, row, prev):
                E("pedal", ped, eid=f"elp{sd}", w=0.13, length=0.36),
                seg(f"elh{sd}", np.array([sg * 0.12, 0.74, 0.62]), f"grip{sd}", 0.02, "frame"),
                seg(f"elx{sd}", np.array([sg * 0.02, 0.74, 0.62]), np.array([sg * 0.145, 0.74, 0.62]), 0.030, "darksteel")]
-    return c.stand(legs, hk=None, pz=c.pz * 0.97 + 0.36, pel=(6, 0, 0), arms=arms, balance=None,
+    return c.stand(legs, hk=None, pz=c.pz * (0.875 if c.g == "f" else 0.885) + 0.36, pel=(6, 0, 0), arms=arms, balance=None,
                    equip=eq, planted=())
 
 
@@ -966,7 +966,7 @@ def walkout(c, t, L, row, prev, _up=None):
 def _bosu_walkout(c, t, L, row, _up):
     hz = 0.25
     hand_y = 0.0
-    near, far = 0.78 * c.S, 1.27 * c.S
+    near, far = 0.78 * c.S, (1.197 if c.g == "f" else 1.178) * c.S
     # two steps per foot, alternating (right, left, ...), one foot always down
     nst = 2
     fy, lift = {}, {}

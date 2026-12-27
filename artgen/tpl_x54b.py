@@ -222,10 +222,14 @@ def _seq_arms(c, kv, dbs=False, sides=False):
             pt = np.asarray(kv["p" + sd], float)
             m = float(kv["m" + sd])
             q = min(1.0, max(0.0, float(kv["palm"])))
-            if q > 0.995 and m > 0.98:
+            if not dbs and not sides and pt[2] < 0.10:       # a hand that is still (or again) a fist comes down on its knuckles: it is that much higher than the palm
+                f_ = unit(unit(pt - sh) * (1 - q) + Y * q)           # while it opens the fingers get longer and turn from down to forward
+                pt = pt + np.array([0.0, 0.0, (0.072 + 0.056 * q) * c.S * max(0.0, -float(f_[2])) * min(1.0, 6.0 * (1 - q))
+                                    + 0.038 * c.S * min(1.0, 9.0 * (1 - q)) * min(1.0, 2.0 * q)])        # (and the thumb hangs under the palm until it lies flat)
+            if q > 0.955 and m > 0.98:
                 return dict(palm=pt, thumb=np.array([-s, 0.15, 0]), fing=Y, pole=np.array([s * 0.25, -1, 0.25]), curl=0.05)
             if q > 0.005 and m > 0.98:                       # the fist opens and lies down on the surface
-                return dict(grip=pt, flat=q, thumb=np.array([-s, 0.15 * q, 1e-3]), fing=unit(unit(pt - sh) * (1 - q) + Y * q), pole=unit(np.array([s * 0.4, -1, 0.2]) * (1 - q) + np.array([s * 0.25, -1, 0.25]) * q), curl=0.9 - 0.85 * q)
+                return dict(grip=pt, flat=q, thumb=np.array([-s, 0.15 * q, 1e-3]), fing=unit(unit(pt - sh) * (1 - q) + Y * q), pole=unit(np.array([s * 0.4, -1, 0.2]) * (1 - q) + np.array([s * 0.25, -1, 0.25]) * q), curl=0.9 - 0.85 * q, wrist_to=60.0 + 34.0 * q, wrist_max=66.0 + 34.0 * q)
             p = air * (1 - m) + pt * m
             d = p - sh
             p = sh + unit(d) * min(np.linalg.norm(d), c.Lh * 0.97)
@@ -556,47 +560,6 @@ def db_halo_oblique(c, t, L, row):
 
 
 # ================================================================== fixes of earlier drafts
-TW = -70.0
-
-
-@x("rotation-push-up")
-def rotation_push_up(c, t, L, row):
-    """A push-up; at the top the body turns onto one hand into a side plank with the other arm reaching to the ceiling, then back
-    down; the next push-up turns the other way (cycle)."""
-    t = t % 1.0
-    h, up_sd = (t * 2.0) % 1.0, "L" if t < 0.5 else "R"                  # up_sd: the arm that goes to the ceiling
-    wave = lambda a, b: 0.5 - 0.5 * math.cos(2 * math.pi * min(1.0, max(0.0, (h - a) / (b - a))))
-    dn, k = 0.9 * wave(0.0, 0.46), wave(0.46, 1.0)
-    hw, s = c.sw * 1.15, SIDES[up_sd]
-    way = math.pi * k                                                    # the arm sweeps past the front of the chest, nearly straight, up to the ceiling
-    d_ = unit(np.array([s * math.sin(way), 0.0, -math.cos(way)]))
-    open_ = min(1.0, k / 0.22) ** 2 * (3 - 2 * min(1.0, k / 0.22))       # the hand leaves the floor and comes in line with the forearm
-
-    def arm_up(D, Hp, c_, sd):
-        flo = np.array([s * hw / 2, 0.0, 0.004])
-        sh = fam.shoulder(D, Hp, c, up_sd)
-        r0 = float(np.linalg.norm(flo - sh))
-        w = min(1.0, k / 0.30)
-        w = w * w * (3 - 2 * w)
-        p = sh + unit(unit(flo - sh) * (1 - w) + d_ * w) * (r0 * (1 - w) + c.Lpf * 0.955 * w - 0.05 * math.sin(math.pi * w))
-        return flo if k < 1e-6 else p
-    f_, t_ = fam.hand_between(c, up_sd, (Y, np.array([-s, 0.15, 0.0])), (d_, Y), open_)
-    arms_over = arm_ik(arm_up, lambda D, Hp, c_, sd: t_, lambda D, Hp, c_, sd: np.array([s * 0.3, -1.0, 0.3 - 0.5 * k]),
-                       curl=0.05 + 0.2 * k, key="palm", sides=up_sd, fing=lambda D, Hp, c_, sd: f_)
-
-    fr = fam.plank(c, down=dn, hand_w=hw, feet_w=0.3 * c.S, equip=[MATP()], neck=(-10, 0, 0), hands_on=True,
-                   arms_over=arms_over)
-    fr.cons = [cn for cn in fr.cons if cn[0] != "reach_arms"] + [("reach_arms", -Z, ["R" if up_sd == "L" else "L"] if k > 0 else ["L", "R"])]
-    b0 = fr.build
-
-    def build():
-        spec, eq, ex = b0()
-        spec["twist"] = TW * k * (1.0 if up_sd == "L" else -1.0)
-        return spec, eq, ex
-    fr.build = build
-    return fr
-
-
 @x("walkout-to-push-up")
 def walkout_push(c, t, L, row):
     """Stand, fold from the hips until the hands reach the floor, walk the hands out to a push-up position, one

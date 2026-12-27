@@ -855,15 +855,17 @@ def get_up(c, t, L, row):
     p = _pch(u, list(zip(T, P))) * S
     sp = _pch(u, list(zip(T, [(0, 0, 0), (12, -6, 0), (8, -4, 0), (0, -4, 0), (6, -12, 0), (0, 0, 0), (0, 0, 0)])))
     nk = _pch(u, list(zip(T, [(6, 0, 0), (10, 0, 16), (-14, 0, 14), (-10, 0, 18), (-6, 0, 30), (-4, 0, 0), (0, 0, 0)])))
-    # the left leg: out on the floor, swept under the body to the knee, then the foot comes up beside the right one
-    an = _pch(u, [(0.0, (-0.34, 0.80, 0.070)), (T[2], (-0.32, 0.80, 0.070)), (T[3], (-0.30, 0.72, 0.085)), (0.48, (-0.17, 0.20, 0.13)), (T[4], (-0.06, -0.37, 0.092)), (T[5], (-0.20, -0.40, 0.092)), (0.85, (-0.15, 0.02, 0.21)), (T[6], (-0.13, 0.50, 0.086))])
+    # the left leg: out on the floor, swept under the body to the knee with the toes tucked under, then the foot comes up beside the right one
+    zt = float(fam.planted_ankle(c, dict(ball=np.array([0.0, 0.0, SOLE]), surf=0.0, yaw=0, heel=83.0), "L")[0][2])
+    an = _pch(u, [(0.0, (-0.34, 0.80, 0.070)), (T[2], (-0.32, 0.80, 0.070)), (T[3], (-0.30, 0.72, 0.085)), (0.48, (-0.17, 0.20, 0.180)), (0.54, (-0.12, -0.12, zt + 0.030)), (T[4], (-0.08, -0.37, zt)), (T[5], (-0.16, -0.40, zt)), (0.79, (-0.165, -0.25, max(0.225, zt + 0.045))), (0.85, (-0.15, 0.04, 0.255)), (T[6], (-0.13, 0.50, 0.086))])
     an = an * np.array([S, S, 1.0])
-    F = [(0.0, (-0.1, 0.25, 1.0)), (T[3], (-0.15, 0.45, 0.9)), (0.48, (-0.5, 0.35, 0.10)), (T[4], (0.15, -1.0, -0.12)), (T[5], (0.0, -1.0, -0.12)), (0.80, (0.0, -0.35, -0.95)), (0.88, (0.0, 0.55, -0.80)), (T[6], (0.0, 1.0, 0.0))]
+    F = [(0.0, (-0.1, 0.25, 1.0)), (T[3], (-0.15, 0.45, 0.9)), (0.48, (-0.5, 0.35, 0.10)), (T[4], (0.0, 0.12, -0.99)), (T[5], (0.0, 0.12, -0.99)), (0.80, (0.0, 0.05, -1.0)), (0.88, (0.0, 0.55, -0.80)), (T[6], (0.0, 1.0, 0.0))]
     q = max(0, min(len(F) - 2, next((j for j in range(len(F) - 1) if u <= F[j + 1][0]), len(F) - 2)))
     fd = _turn(F[q][1], F[q + 1][1], _ez(F[q][0], F[q + 1][0], u))
     po = _pch(u, [(0.0, (-0.25, 0.1, 1.0)), (T[3], (-0.3, 0.2, 1.0)), (0.48, (-0.6, 0.6, 0.35)), (0.54, (-0.6, 0.8, 0.0)), (T[4], (-0.25, 1.0, -0.25)), (T[5], (0.0, 1.0, -0.2)), (T[6], (0.0, 1.0, 0.1))])
     up_ = unit(np.cross(X, fd)) if abs(fd[0]) < 0.9 else Z
-    legs = {"R": c.foot(0.165 * S, 0.615 * S - c.ball_y, 8), "L": dict(ankle=an, fdir=fd, fup=up_ if u > 0.55 else unit(np.array([0.0, -fd[2], fd[1]]) + 1e-6), pole=po)}
+    legs = {"R": c.foot(0.165 * S, 0.615 * S - c.ball_y, 8), "L": dict(ankle=an, fdir=fd, fup=up_ if u > 0.55 else unit(np.array([0.0, -fd[2], fd[1]]) + 1e-6), pole=po,
+                                                       toe=83.0 * _ez(T[4] - 0.05, T[4], u) * (1.0 - _ez(T[5], 0.83, u)))}
     legs["R"]["pole"] = _turn((0.15, 0.5, 1.0), (0.15, 1.0, 0.3), _ez(0.56, 0.84, u))
     free = _ez(0.60, 0.74, u)
 
@@ -885,6 +887,28 @@ def get_up(c, t, L, row):
         return dict(grip=fam.shoulder(D, Hp, c, "R") + Z * c.Lh * 0.975, thumb=unit(-X * 0.70 - Y * 0.70), fing=Z, pole=np.array([0.8, -0.3, -0.2]), curl=0.9)
     fr = c.stand(legs, pz=float(p[2]), px=float(p[0]), py=float(p[1]), pel=pel, spine=tuple(sp), neck=tuple(nk), arms={"R": right, "L": left}, balance=None, reach=False, planted=("R",),
                  equip=[MAT(0.1), H("kettlebell", "R", ("kbr", RACK))], settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)])
+    b0 = fr.build
+
+    def build():                                          # while the leg sweeps under the body the foot stays square to its shin
+        spec, eq, ex = b0()
+        w = _ez(T[3], T[3] + 0.03, u) * (1.0 - _ez(T[4] - 0.03, T[4], u))
+        if w > 0:
+            D, Hp = c.torso(spec)
+            hip, d = c.J(D, Hp, "upperleg01.L"), c.r.dims["L"]
+            v = an - hip
+            n = min(float(np.linalg.norm(v)), d["T1"] + d["T2"] - 1e-4)
+            v = unit(v)
+            al = (d["T1"] ** 2 - d["T2"] ** 2 + n * n) / (2 * n)
+            side = unit(np.asarray(po, float) - v * float(np.asarray(po, float) @ v))
+            kn = hip + v * al + side * math.sqrt(max(d["T1"] ** 2 - al * al, 1e-6))
+            sh = unit(an - kn)
+            fs = unit(side - sh * float(side @ sh))
+            p = math.radians(-10.0 + 8.0 * _ez(T[3], T[4], u))
+            l = spec["leg"]["L"]
+            l["fdir"] = unit(unit(np.asarray(l["fdir"], float)) * (1 - w) + (fs * math.cos(p) + sh * math.sin(p)) * w)
+            l["fup"] = unit(unit(np.asarray(l["fup"], float)) * (1 - w) + (fs * math.sin(p) - sh * math.cos(p)) * w)
+        return spec, eq, ex
+    fr.build = build
     fr.free_feet_ok = True
     fr.settle_w = float(_pch(u, [(0.0, 1.0), (0.27, 1.0), (0.35, 0.0), (0.56, 0.0), (0.61, 1.0), (0.735, 1.0), (0.80, 0.0), (1.0, 0.0)]))     # lying, sitting and kneeling on the mat; free in between
     return fr

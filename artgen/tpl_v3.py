@@ -682,6 +682,11 @@ def olympic(c, t, L, row):
             cache[ck + ("dy",)] = cache[ck + ("y",)] - float(pc.Hp[c.r.bi("root")][1])
         q_ = min(1.0, (t - t_ext) / min(0.22, 0.6 * (1.0 - t_ext)))
         com_y = cache[ck + ("dy",)] * (1.0 - q_ * q_ * (3 - 2 * q_))
+    t_c = (0.72 if start == "rack" else 0.775) if (catch == "split" and then == "none" and lift != "pull") or (start == "rack" and then == "split_jerk") else None
+    if t_c is not None:                  # caught in the split: down there until the front foot is back, then the back foot comes and he stands
+        i_ = next(i for i, (tk, _) in enumerate(K) if abs(tk - t_c) < 1e-6)
+        low = dict(K[i_][1])
+        K = K[:i_ + 1] + [(t_c + 0.10, dict(low, hk=low["hk"] + 0.045, pitch=0.6 * low["pitch"])), K[-1]]
     a, b, wgt = _seg_of(K, t)
     hold_a, hold_b = a["hold"], b["hold"]
     split = _mix(a, b, wgt, "split")
@@ -691,6 +696,15 @@ def olympic(c, t, L, row):
         legs[sd]["heel"] = heel
         if split > 0.05 and sd == "L":
             legs[sd]["heel"] = 50 * split / 0.75
+    if t_c is not None and t > t_c:
+        e_ = lambda a0, a1: min(1.0, max(0.0, (t - a0) / (a1 - a0)))
+        g0 = t_c + 0.035
+        w_ = (0.985 - g0) / 2.0
+        uR, uL = e_(g0, g0 + w_), e_(g0 + w_, g0 + 2 * w_)
+        sm = lambda q: q * q * (3 - 2 * q)
+        for sd, u_, y0 in (("R", uR, 0.375 * c.S), ("L", uL, -0.375 * c.S)):
+            legs[sd]["ball"] = np.array([legs[sd]["ball"][0], y0 * (1 - sm(u_)), SOLE + 0.050 * c.S * math.sin(math.pi * u_)])
+            legs[sd]["heel"] = 50 * (1 - sm(u_)) if sd == "L" else 14 * math.sin(math.pi * u_)
     clav = _mix(a, b, wgt, "clav")
 
     def hk_of(d):
@@ -968,7 +982,7 @@ def plank(c, t, L, row):
             return m + (Rt @ Y) * 0.07 * math.sin(math.pi * u)
         k = min(1.0, u * 1.6)
         th = unit(np.array([-1.0, 0.15, 0.0]) * (1 - k) + np.array([-0.25, 1.0, 0.1]) * k)
-        arms_over = arm_ik(tap, tuple(th), (0.25 + 0.35 * k, -1.0 + 0.55 * k, 0.25 - 1.45 * k), curl=0.05 + 0.2 * u, key="palm", sides="R",
+        arms_over = arm_ik(tap, tuple(th), (0.25 + 0.35 * k, -1.0 + 0.55 * k, 0.25 - 1.45 * k), curl=0.05 + 0.2 * max(0.0, (u - 0.35) / 0.65), key="palm", sides="R",
                            fing=tuple(unit(np.array([0.0, 1.0, 0.0]) * (1 - k) + np.array([-1.0, 0.1, 0.35]) * k)))
         return fam.plank(c, down=0.0, hand_w=hw, hands_h=hh, feet_h=fh, equip=eq, hands_on=True, arms_over=arms_over,
                          feet_w=0.4 * c.S)
@@ -1784,20 +1798,39 @@ def arm_stretch_side(c, t, L, row):
                           fdir=np.array([0, -0.8, -0.3])) for sd in "LR"}
     book = "open book" in name
     u = L(0.0, 1.0)
-    fr = side_lying(c, {}, arms=None, spine=(0, 0, 0) if not book else (0, 0, 46 * u), neck=(0, 0, 0) if not book else (0, 0, 30 * u))
+    from .side6 import on_mat, stacked, reach_forward
+    fr = side_lying(c, {}, arms=None, spine=(0, 0, 0) if not book else (0, 0, 46 * u), neck=(0, 0, 0) if not book else (0, 0, 30 * u), kind="flat")
+    if book:                                                  # (the arms reach out over the long side of the mat)
+        eq0 = fr.build
+
+        def along():
+            spec, eq, ex = eq0()
+            return spec, [dict(E("mat", (-0.22 * c.S, 0.06, 0), R=fam.rz(90), eid="mat"), fixed=True) if e["kind"] == "mat" else e for e in eq], ex
+        fr.build = along
     b0 = fr.build
 
     def build():
         spec, eq, ex = b0()
         D, Hp = c.torso(spec)
-        spec["leg"] = fam.legs_rel(c, D, legs_spec)
+        spec["leg"] = {"L": on_mat(c, dict(spec, spine=(spec["spine"][0], spec["spine"][1], 0.0)), fam.legs_rel(c, D, {"L": legs_spec["L"]})["L"])}       # both knees bent, the upper leg on the lower one
+        spec["leg"]["R"] = stacked(c, D, Hp, spec["leg"]["L"])
         R0 = D[c.r.bi("root")]
         if book:
             a = math.radians(170 * u)
-            spec["arm"] = {"L": dict(ua=unit(R0 @ np.array([-0.05, 1.0, 0.1])), elbow=6, bend=R0 @ Z, thumb=R0 @ X,
-                                     curl=0.3),
-                           "R": dict(ua=unit(R0 @ np.array([math.sin(a), math.cos(a), 0.12])), elbow=8,
-                                     bend=R0 @ Z, thumb=R0 @ Z, curl=0.3)}
+            i = c.r.bi("wrist.L")
+            Db, Hb, _ = c.r.solve(dict(spec, spine=(spec["spine"][0], spec["spine"][1], 0.0), arm={"L": reach_forward(D, c)}))
+            hold = Hb[i] + Db[i] @ c.r.hand_rest["L"]["grip"]                                        # the lower hand stays where it lies
+            low = dict(grip=hold, thumb=R0 @ X, fing=unit(R0 @ Y), pole=R0 @ np.array([-0.2, 0.0, 1.0]), curl=0.3)
+            sh = c.r.solve(dict(spec, arm={"L": low}))[1][c.r.bi("upperarm01.L")]                    # (as far as the turning shoulder lets it)
+            v = hold - sh
+            low["grip"] = sh + unit(v) * min(float(np.linalg.norm(v)), c.Lh * 0.985)
+            low["fing"] = unit(v)
+            shR = c.J(D, Hp, "upperarm01.R")
+            on = R0.T @ unit(hold + R0 @ X * 0.055 - shR)            # at the start the palms lie on each other
+            w = 1.0 - _ease01(u / 0.45)
+            ua = unit(np.array([math.sin(a), math.cos(a), 0.12]) * (1 - w) + on * w)
+            spec["arm"] = {"L": low,
+                           "R": dict(ua=unit(R0 @ ua), elbow=8, bend=R0 @ Z, thumb=R0 @ Z, curl=0.3)}
         else:
             b = math.radians(70 * u)
             sh = c.J(D, Hp, "upperarm01.L")
@@ -1812,6 +1845,11 @@ def arm_stretch_side(c, t, L, row):
     fr.build = build
     return fr
 
+
+
+def _ease01(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
 
 
 def kneeling_squat(c, t, L, row):

@@ -689,6 +689,7 @@ def side_lying_groin(c, t, L, row):
     bottom leg long; the top foot stands on the mat in front of the bottom
     knee and the top hand draws that knee open toward the ceiling and back."""
     from .tpl_floor import side_arms, side_lying
+    from .side6 import on_mat
     op = math.radians(L(5.0, 70.0))
     fr = side_lying(c, {}, arms=None)
     b0 = fr.build
@@ -700,8 +701,8 @@ def side_lying_groin(c, t, L, row):
         up, fwd, head = R0 @ X, R0 @ Y, R0 @ Z
         dmL, dmR = c.r.dims["L"], c.r.dims["R"]
         hipL, hipR = Hp[c.r.bi("upperleg01.L")], Hp[c.r.bi("upperleg01.R")]
-        thL = unit(R0 @ np.array([-0.22, 0.12, -1.0]))
-        legs = {"L": dict(thigh=thL, knee=6, kbend=R0 @ -Y, fdir=unit(fwd * 0.9 - head * 0.4))}
+        legs = {"L": on_mat(c, spec, dict(thigh=unit(R0 @ np.array([0.0, 0.12, -1.0])), knee=6, kbend=R0 @ -Y, fdir=unit(fwd * 0.9 - head * 0.4)))}
+        thL = unit(legs["L"]["thigh"])
         kneeL = hipL + dmL["T1"] * thL
         ank = kneeL + fwd * 0.2 * c.S
         ank = ank - up * (float(ank @ Z) - 0.09) / max(float(up @ Z), 0.3)
@@ -770,7 +771,7 @@ def hip_flexor_stretch(c, t, L, row):
         dm = c.r.dims["L"]
         an = fam.planted_ankle(c, legs["L"], "L")[0]
         off = body_rot(*[float(v) for v in pel]) @ (c.r.joint("upperleg01.L") - c.r.pc_rest)
-        py = (-0.03 + 0.11 * k) * c.S
+        py = ((0.062 if c.g == "f" else 0.070) + 0.085 * k) * c.S                   # (so far forward that the front foot stands on the floor from the start)
         dy, dx = py + float(off[1]) - float(an[1]), float(off[0]) - float(an[0])
         z = float(an[2]) + math.sqrt((0.988 * (dm["T1"] + dm["T2"])) ** 2 - dy ** 2 - dx ** 2) - float(off[2])
         return c.stand(legs, pz=z, py=py, pel=pel, spine=(-3 * k, 0, 0), hold="hips", balance=None, reach=False)

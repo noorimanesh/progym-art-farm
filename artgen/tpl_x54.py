@@ -1834,6 +1834,7 @@ def shin_box_quad(c, t, L, row):
     front of the back hip stretches."""
     k = L(0.0, 1.0)
     a0, ys = fam.lean_on_hands(c, back=0.17)
+    a0 += 4.0 if c.g == "m" else 0.0                                     # (with the fingers turned out the arm is a little shorter)
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * c.sw * 0.56, ys - 0.17, 0.012]), (0.55, 1, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd], -0.6, 0.2]),
                   key="palm", curl=0.05, fing=(1, -0.55, 0))          # fingers out and back: as far as a straight arm can turn them
     arms = fam.palm_stays(arms)

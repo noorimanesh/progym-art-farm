@@ -918,7 +918,7 @@ def inverted_row(c, t, L, row):
     arms = arm_ik(lambda D, Hp, c_, sd: bar + X * SIDES[sd] * gw / 2 + (Y * 0.0),
                   lambda D, Hp, c_, sd: -SIDES[sd] * X * (1 if not chin else -1),
                   (1, 0.2, -1) if not chin else (0.25, 1.0, -0.6), curl=0.9,
-                  fing=(0, -1, 0))
+                  fing=(0, -1, 0) if not chin else (0, 1, 0.6))                   # (palms to the face: the fingers come round the bar from the other side)
     legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.1, feet_y, 0.075]), fdir=np.array([0, 0.3, 1]),
                      fup=np.array([0, -1, 0.1]), pole=np.array([0, 0, 1])) for sd in "LR"}
     eq = [E("rack", (0, -0.0, 0), eid="rack", hooks=bar_h, safeties=0)] if not trx else trx_straps(c, np.array([0, 0, 2.4]))

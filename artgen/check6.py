@@ -116,6 +116,38 @@ def ground_of(poses, tl, rig):
     return air, under or 0
 
 
+_POST = {}
+
+
+def posture_of(poses, tl, rig):
+    """How the body rests, at five moments of the repetition: which side is up (U upright, S on the back, P face down, L on the side, I head down),
+    the height of its parts over the floor (mm: head, chest, seat, elbows, hands, thighs, knees, shins, feet) and how far (mm) its weight
+    lies outside of what touches the floor."""
+    if rig.gender not in _POST:
+        W = np.asarray(rig.W.todense()) if hasattr(rig.W, "todense") else np.asarray(rig.W)
+        top, V0 = W.argmax(1), np.asarray(rig.verts, float)
+        of = lambda *pre: np.where(np.isin(top, [i for i, n in enumerate(rig.names) if n.startswith(pre)]))[0]
+        near = lambda b, r: np.where(np.minimum(*[np.linalg.norm(V0 - rig.joint(f"{b}.{sd}"), axis=1) for sd in "LR"]) < r)[0]
+        _POST[rig.gender] = [of("head", "jaw", "neck03"), of("spine01", "spine02", "spine03", "clavicle", "shoulder", "breast"), of("spine04", "spine05", "root", "pelvis"),
+                             near("lowerarm01", 0.075), of("wrist", "metacarpal", "finger"), of("upperleg"), near("lowerleg01", 0.085), of("lowerleg"), of("foot", "toe")]
+    g, out = _POST[rig.gender], []
+    ph = np.array([float(u[1]) for u in tl.unique])
+    ang = np.linspace(0, 2 * np.pi, 36, endpoint=False)
+    U = np.stack([np.cos(ang), np.sin(ang)], axis=1)
+    for i in sorted({int(np.argmin(np.abs(ph - t))) for t in (0.0, 0.25, 0.5, 0.75, 1.0)}, key=lambda j: ph[j]):
+        p = poses[i]
+        V, R0 = np.asarray(p.verts, float), np.asarray(p.D[rig.bi("root")], float)
+        a, f = R0[:, 2], R0[:, 1]
+        c = ("U" if a[2] > 0 else "I") if abs(a[2]) > 0.64 else "S" if f[2] > 0.6 else "P" if f[2] < -0.6 else "L"
+        down = V[V[:, 2] < 0.015][:, :2]
+        off = None
+        if len(down):
+            com = np.asarray(rig.com(p.D, p.Hp), float).ravel()[:2]
+            off = round(1000 * float((com @ U.T - (down @ U.T).max(0)).max()))
+        out.append([round(float(ph[i]), 2), c, [round(1000 * float(V[ix, 2].min())) for ix in g], off])
+    return out
+
+
 def motion_of(both, tl, bi, names):
     """Jumps, turns and lost things of a solved loop in the order in which the clip is played."""
     from .render import equip_mesh
@@ -275,6 +307,7 @@ def main():
                             far[what + sd] = [round(1000 * float(e)), round(float(tl.unique[i][1]), 3)]
             rec["mo"]["far"] = far
             rec["mo"]["air"], rec["mo"]["under"] = ground_of(poses, tl, ctx.r)
+            rec["post"] = posture_of(poses, tl, ctx.r)
         except Exception as e:                      # one bad drawing never stops the rest
             import traceback
             traceback.print_exc()
@@ -284,6 +317,7 @@ def main():
         f.flush()
         print(f"[{a.gender}] {r['key']} {rec['s']}s {rec.get('err', '')} {json.dumps(rec.get('mo', {}))}", flush=True)
         print(f"<{a.gender}> {r['key']} {json.dumps(rec.get('in', {}))}", flush=True)
+        print(f"~{a.gender}~ {r['key']} {json.dumps(rec.get('post', []))}", flush=True)
     f.close()
     print(f"done {len(rows)} in {time.time() - t_all:.0f}s", flush=True)
 

@@ -25,6 +25,7 @@ def _fall(x, a, b):
 SOLE = 0.008      # shoe sole thickness: foot targets sit this far above the floor
 PAD_SINK = -0.004 # bodies sink this much into padded supports
 SKIN_FLOOR = -0.002
+REST = {"m": 0.0, "f": 0.003}                 # the skull over the back of the shirt when both lie on the mat (her hair is thicker)
 
 
 def E(kind, pos=(0, 0, 0), R=None, eid=None, dyn=False, **shape):
@@ -250,7 +251,90 @@ class Ctx:
         return unit(D[self.r.bi(bone)] @ v)
 
     # ------------------------------------------------------------ pipeline
+    def _parts(self):
+        """The vertices of the upper back, of the lower back with the buttocks, and of the skull."""
+        if "_pt" not in self.__dict__:
+            r = self.r
+            dom = np.asarray(r.W.todense() if hasattr(r.W, "todense") else r.W).argmax(1)
+            of = lambda *pre: np.where(np.isin(dom, [i for i, n in enumerate(r.names) if n.startswith(pre)]))[0]
+            self._pt = (of("spine01", "spine02", "spine03", "clavicle", "shoulder"), of("spine04", "spine05", "root", "pelvis"), of("head", "jaw", "eye", "temporalis", "oculi", "special", "levator", "oris", "tongue"))
+        return self._pt
+
+    def _lie(self, fr):
+        """How a body that lies on its back (floor, bench, or with the hips lifted off them) comes to rest: (neck, trunk) in degrees.
+        The upper back is on the mat, not only the seat; the head rests on it as well.  With the hips up the neck bends (neck > 0) until head
+        and shoulders are down together - nobody stands on the back of the head; lying flat the head slides back (neck < 0) onto the mat."""
+        sup = next((s for s in fr.settle if s[0] in ("floor", "floor_part", "plane")), None)
+        fixed = getattr(fr, "lies", None)                     # (a drawing without a support tells how high its floor is)
+        if sup is None and fixed is None:
+            return None
+        n = unit(np.asarray(sup[2], float)) if sup is not None and sup[0] == "plane" else Z.copy()
+        if n[2] < 0.6:
+            return None
+        r = self.r
+        self.adj = np.zeros(3)
+        spec, _, _ = fr.build()
+        base = {k: spec[k] for k in ("pelvis", "pel", "spine", "neck", "clav", "twist") if k in spec}
+
+        def at(q, d):
+            r.lay = (q, d)
+            D, Hp, _ = r.solve(base)
+            return D, Hp
+        D, Hp = at(0.0, 0.0)
+        if float((D[r.bi("spine01")] @ Y) @ n) < 0.70 or float((D[r.bi("root")] @ Y) @ n) < 0.40:
+            return None                                       # (not on the back)
+        i = r.bi("head")
+        if sup is not None and sup[0] == "plane" and fixed is None:
+            v = Hp[i] + D[i] @ np.array([0.0, 0.0, 0.06]) - np.asarray(sup[1], float)
+            if abs(float(v @ unit(np.asarray(sup[5], float)))) > sup[6] + 0.05 or abs(float(v @ unit(np.asarray(sup[3], float)))) > sup[4]:
+                return None                                   # the head is not over the pad
+        up_, lo_, hd_ = self._parts()
+
+        def low(D, Hp):
+            h = r.skin(D, Hp) @ n
+            return float(h[up_].min()), float(h[lo_].min()), float(h[hd_].min())
+        s0, k0 = float(spec.get("spine", (0, 0, 0))[0]), float(spec.get("neck", (0, 0, 0))[0])
+        hu, hl, hh = low(D, Hp)
+        d = 0.0
+        w = _fall(abs(math.degrees(math.asin(max(-1.0, min(1.0, float((D[r.bi("root")] @ Z) @ n)))))), 1.5, 5.0) * _fall(max(0.0, s0), 2.0, 8.0) * _fall(max(0.0, -s0), 4.0, 12.0)
+        if w > 0 and hu - hl > 0.002 and fixed is None:
+            span = 0.42 * self.S
+            for _ in range(3):
+                d = max(-6.0, min(0.0, d - math.degrees((hu - hl) / span)))
+                D, Hp = at(0.0, d)
+                hu, hl, hh = low(D, Hp)
+            d *= w
+            D, Hp = at(0.0, d)
+            hu, hl, hh = low(D, Hp)
+        goal = (min(hu, hl) if fixed is None else float(fixed)) + REST[self.g]
+        q, e = 0.0, hh - goal
+        w = _fall(max(0.0, s0), 1.0, 8.0) * _fall(max(0.0, k0), 2.0, 9.0) if e > 0 else 1.0
+        if w <= 0 or abs(e) < 0.0008:
+            return (0.0, d) if d else None
+        a, fa = 0.0, e
+        b = max(-20.0, min(50.0, -e / 0.0031))
+        for _ in range(6):
+            fb = low(*at(b, d))[2] - goal
+            if abs(fb) < 0.0008 or abs(fb - fa) < 1e-6 or b == a:
+                break
+            a, fa, b = b, fb, max(-20.0, min(50.0, b - fb * (b - a) / (fb - fa)))
+        q = b * w
+        return (q, d)
+
     def run(self, fr, iters=7, warm=None):
+        """One pose of a frame."""
+        r = self.r
+        kept = r.__dict__.get("lay")
+        r.lay = None
+        try:
+            r.lay = self._lie(fr)
+            p = self._run(fr, iters, warm)
+            p.info["spec"]["lay"] = p.info["lay"] = r.lay
+            return p
+        finally:
+            r.lay = kept
+
+    def _run(self, fr, iters=7, warm=None):
         r = self.r
         self.adj = np.zeros(3) if warm is None else np.asarray(warm, float) * self._steered(fr)
         if warm is not None:

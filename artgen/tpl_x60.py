@@ -195,22 +195,24 @@ def band_neck_side(c, t, L, row):
 @x("side-lying-neck-raise")
 def side_neck(c, t, L, row):
     """Lying on the left side, the lower arm out in front: the head lifts sideways from the floor to a little above level."""
-    fr = side_lying(c, {}, arms=None)
+    from .side6 import on_mat, stacked, bend
+    fr = side_lying(c, {}, arms=None, kind="flat")
     b0 = fr.build
 
     def build():
         spec, eq, ex = b0()
         D, Hp = c.torso(spec)
         R0 = D[c.r.bi("root")]
-        spec["leg"] = fam.legs_rel(c, D, {sd: dict(thigh=np.array([SIDES[sd] * 0.03, 0.5 if sd == "R" else 0.35, -1]), knee=58 if sd == "R" else 42,
-                                                   kbend=np.array([0, -1, 0]), fdir=np.array([0, 1, -0.3])) for sd in "LR"})
+        low_leg = on_mat(c, spec, fam.legs_rel(c, D, {"L": dict(thigh=np.array([0.0, 0.42, -1.0]), knee=48, kbend=np.array([0, -1, 0]), fdir=np.array([0, 1, -0.3]))})["L"])
+        spec["leg"] = {"L": low_leg, "R": stacked(c, D, Hp, low_leg)}
         low = c.J(D, Hp, "upperarm01.L")
         ahead = unit((R0 @ Y) * np.array([1.0, 1.0, 0.0]))
         up_ = unit((R0 @ Z) * np.array([1.0, 1.0, 0.0]))                       # towards the head, along the floor
         spec["arm"] = {"L": dict(palm=low * np.array([1, 1, 0]) + ahead * 0.50 * c.S + up_ * 0.14 * c.S + Z * 0.048, thumb=up_, fing=unit(ahead + up_ * 0.35), pole=unit(-ahead * 0.2 - up_ + Z * 0.4), curl=0.25),
                        "R": dict(palm=c.J(D, Hp, "upperarm01.R") * np.array([1, 1, 0]) + np.array([0.10, 0.37 * c.S, 0.004]), thumb=-X, fing=Y,
                                  pole=np.array([0.1, 1.0, 0.5]), curl=0.1)}
-        spec["neck"] = (0, L(-26, 16), 0)
+        q = abs(bend(c, "flat"))                                              # the trunk already rises towards the shoulder: seen from the mat the head goes from low to a little above level
+        spec["neck"] = (0, L(-26 - 0.7 * q, 16 - 0.5 * q), 0)
         return spec, eq, ex
     fr.build = build
     return fr
