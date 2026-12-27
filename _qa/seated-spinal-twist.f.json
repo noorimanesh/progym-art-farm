@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "floor:-10mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -7.7,
+ "floor_mm": -9.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "37e034dee81862f4",
+ "bar_moved_mm": 71.4,
+ "view": [
+  30.0,
+  14.0
+ ],
+ "key": "seated-spinal-twist",
+ "name_en": "Seated Spinal Twist",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 262.8,
+ "pose_seconds": 7.4,
+ "quality": 27,
+ "bytes": 85437,
+ "frames": 48,
+ "unique": 25
+}
