@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 226.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "c5d3ac046579ce79",
+ "view": [
+  255.0,
+  8.0
+ ],
+ "key": "balance-trainer-stability-ball-knee-tuck",
+ "name_en": "Balance Trainer Stability Ball Knee Tuck",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 224.0,
+ "pose_seconds": 6.9,
+ "quality": 27,
+ "bytes": 120648,
+ "frames": 48,
+ "unique": 25
+}
