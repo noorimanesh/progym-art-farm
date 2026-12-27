@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:palmL:119mm"
+ ],
+ "grip_mm": 118.9,
+ "feet": {
+  "L": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 1.0000010132789616,
+   "gap_max": 1.0000010132789616
+  },
+  "R": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 1.0000010132789616,
+   "gap_max": 1.0000010132789616
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 63.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "60d8ab5aedaa1459",
+ "bar_moved_mm": 120.1,
+ "view": [
+  100.0,
+  8.0
+ ],
+ "key": "seated-back-extension",
+ "name_en": "Seated Back Extension",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 267.9,
+ "pose_seconds": 9.5,
+ "quality": 27,
+ "bytes": 91757,
+ "frames": 48,
+ "unique": 25
+}

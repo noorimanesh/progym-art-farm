@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.4,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "3f89f771b37aa36f",
+ "view": [
+  80.0,
+  14.0
+ ],
+ "key": "mini-band-leg-raise",
+ "name_en": "Mini Band Leg Raise",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 358.2,
+ "pose_seconds": 11.1,
+ "quality": 27,
+ "bytes": 138701,
+ "frames": 48,
+ "unique": 25
+}
