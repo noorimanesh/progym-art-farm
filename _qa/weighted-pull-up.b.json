@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 354.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.76,
+ "thumb": "end@1.00",
+ "pose_hash": "9ae04746544d372d",
+ "view": [
+  175.0,
+  16.0
+ ],
+ "key": "weighted-pull-up",
+ "name_en": "Weighted Pull-up",
+ "template": "pull_up",
+ "gender": "m",
+ "seconds": 112.2,
+ "pose_seconds": 3.6,
+ "quality": 27,
+ "bytes": 69403,
+ "frames": 48,
+ "unique": 25
+}
