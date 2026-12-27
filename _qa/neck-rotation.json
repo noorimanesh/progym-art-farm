@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 4.163336342344337e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 4.163336342344337e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 1.62,
+ "thumb": "0.25@0.25",
+ "pose_hash": "6cbc8b0a49101ec8",
+ "bar_moved_mm": 77.4,
+ "view": [
+  10.0,
+  6.0
+ ],
+ "key": "neck-rotation",
+ "name_en": "Neck Rotation",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 602.4,
+ "pose_seconds": 14.8,
+ "quality": 27,
+ "bytes": 92752,
+ "frames": 72,
+ "unique": 72
+}
