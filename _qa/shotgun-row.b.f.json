@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:33mm"
+ ],
+ "grip_mm": 33.4,
+ "feet": {
+  "L": {
+   "slide": 0.10594123940997437,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.2643814384937284
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": -1.3186105228960516,
+   "gap_max": -1.3186105228960516
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "7f0d30db26ac0b1a",
+ "view": [
+  235.0,
+  8.0
+ ],
+ "key": "shotgun-row",
+ "name_en": "Shotgun Row",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 250.9,
+ "pose_seconds": 5.9,
+ "quality": 27,
+ "bytes": 91675,
+ "frames": 48,
+ "unique": 25
+}
