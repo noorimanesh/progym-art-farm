@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "a382ca48437cdcba",
+ "view": [
+  38.0,
+  16.0
+ ],
+ "key": "seated-knee-tuck",
+ "name_en": "Seated Knee Tuck",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 354.5,
+ "pose_seconds": 8.4,
+ "quality": 27,
+ "bytes": 113382,
+ "frames": 48,
+ "unique": 25
+}
