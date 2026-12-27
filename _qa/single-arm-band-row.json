@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:12mm"
+ ],
+ "grip_mm": 12.0,
+ "feet": {
+  "L": {
+   "slide": 8.326672684688674e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 7.47341745035227e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "515d699e77fc8f02",
+ "view": [
+  60.0,
+  8.0
+ ],
+ "key": "single-arm-band-row",
+ "name_en": "Single-Arm Band Row",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 259.2,
+ "pose_seconds": 4.9,
+ "quality": 27,
+ "bytes": 105357,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "floor:-16mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -15.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "6c458cba503d4673",
+ "view": [
+  124.0,
+  34.0
+ ],
+ "key": "stability-ball-abdominal-twist",
+ "name_en": "Stability Ball Abdominal Twist",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 357.8,
+ "pose_seconds": 2.6,
+ "quality": 27,
+ "bytes": 112565,
+ "frames": 48,
+ "unique": 25
+}
