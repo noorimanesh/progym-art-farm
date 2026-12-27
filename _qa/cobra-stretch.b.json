@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "support:-19mm",
+  "floor:-21mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -19.2,
+ "floor_mm": -21.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "5dd73ea7b62a38a2",
+ "view": [
+  255.0,
+  22.0
+ ],
+ "key": "cobra-stretch",
+ "name_en": "Cobra Stretch",
+ "template": "cobra",
+ "gender": "m",
+ "seconds": 327.1,
+ "pose_seconds": 9.0,
+ "quality": 27,
+ "bytes": 99043,
+ "frames": 48,
+ "unique": 25
+}
