@@ -1,0 +1,45 @@
+{
+ "issues": [
+  "grip:gripR:30mm"
+ ],
+ "grip_mm": 30.1,
+ "feet": {
+  "L": {
+   "slide": 1.3092278833360674e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.7589183822274206
+  },
+  "R": {
+   "slide": 1.3092278833360674e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.7589183822274206
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.R@0.80:202mm"
+ ],
+ "twists": [
+  "lowerarm01.R@0.83:81deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.93,
+ "thumb": "end@1.00",
+ "pose_hash": "bfcbbad2ffe40b5e",
+ "bar_moved_mm": 30.2,
+ "view": [
+  135.0,
+  22.0
+ ],
+ "key": "dumbbell-hang-snatch",
+ "name_en": "Dumbbell Hang Snatch",
+ "template": "kb_clean",
+ "gender": "m",
+ "seconds": 136.8,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 122578,
+ "frames": 82,
+ "unique": 42
+}
