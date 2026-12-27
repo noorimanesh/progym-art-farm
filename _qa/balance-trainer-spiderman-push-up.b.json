@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 4.4430599737083416e-13,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -4.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.69,
+ "thumb": "end@1.00",
+ "pose_hash": "be0d22a452ec92ca",
+ "view": [
+  -50.0,
+  8.0
+ ],
+ "key": "balance-trainer-spiderman-push-up",
+ "name_en": "Balance Trainer Spiderman Push-up",
+ "template": "push_up",
+ "gender": "m",
+ "seconds": 382.4,
+ "pose_seconds": 5.3,
+ "quality": 27,
+ "bytes": 142861,
+ "frames": 72,
+ "unique": 37
+}

@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:23mm"
+ ],
+ "grip_mm": 22.9,
+ "feet": {
+  "L": {
+   "slide": 1.5265566588595902e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.5265566588595902e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.25@0.25",
+ "pose_hash": "0547b7cedad6b0cd",
+ "view": [
+  -40.0,
+  22.0
+ ],
+ "key": "battle-ropes-lateral-whip",
+ "name_en": "Battle Ropes Lateral Whip",
+ "template": "battle_ropes",
+ "gender": "m",
+ "seconds": 422.9,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 117160,
+ "frames": 48,
+ "unique": 48
+}
