@@ -1,0 +1,35 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 3.1031676915590914e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "73b2fb3566bf724d",
+ "bar_moved_mm": 70.7,
+ "line_moved_mm": 17.8,
+ "view": [
+  6,
+  6
+ ],
+ "key": "cable-hip-adduction",
+ "name_en": "Cable Hip Adduction",
+ "template": "hip_adduction_standing",
+ "gender": "m",
+ "seconds": 123.9,
+ "pose_seconds": 7.1,
+ "quality": 27,
+ "bytes": 80766,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,43 @@
+{
+ "issues": [
+  "pop:lowerarm01.L@0.90:19mm,lowerarm01.R@0.90:19mm"
+ ],
+ "grip_mm": 0.5,
+ "feet": {
+  "L": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.L@0.90:19mm",
+  "lowerarm01.R@0.90:19mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "end@1.00",
+ "pose_hash": "f087a4c9611988c9",
+ "view": [
+  90.0,
+  8.0
+ ],
+ "key": "bent-over-shoulder-stretch",
+ "name_en": "Bent Over Shoulder Stretch",
+ "template": "arm_stretch",
+ "gender": "f",
+ "seconds": 128.8,
+ "pose_seconds": 2.1,
+ "quality": 27,
+ "bytes": 71831,
+ "frames": 48,
+ "unique": 25
+}
