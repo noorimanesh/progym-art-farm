@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.1,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "fb03adc8be13a7c8",
+ "bar_moved_mm": 31.6,
+ "view": [
+  140.0,
+  8.0
+ ],
+ "key": "9090-hip-stretch",
+ "name_en": "90/90 Hip Stretch",
+ "template": "pigeon_pose",
+ "gender": "f",
+ "seconds": 162.6,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 106053,
+ "frames": 48,
+ "unique": 25
+}
