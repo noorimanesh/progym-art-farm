@@ -389,12 +389,12 @@ def fit_view(poses, row, tpl, rig=None, gender="m"):
     m_row = float((row.get("_p") or {}).get("fit_margin") or 0.0)      # a row may ask for a wider free border
     cam, tgt = fit_camera(pts, *view, lens=lens, margin=max(FIT_MARGIN_H, m_row), margin_v=max(FIT_MARGIN, m_row))
     if foc and rig is not None:
-        # a face that is in a close view is shown with the whole head and its hair; a head that is outside stays outside
+        # when the face is in a close view the whole person is shown, up to the hair; a head that is outside stays outside
         from .scene import bun_points, crown_points
         hair = np.concatenate([(bun_points if gender == "f" else crown_points)(rig, p.D, p.Hp) for p in poses])
         face = np.array([np.asarray(p.Hp[rig.bi("head")]) + p.D[rig.bi("head")] @ np.array([0, 0.09, 0.07]) for p in poses])
         if project(face, cam, tgt, lens)[1].max() < 1.0 < project(hair, cam, tgt, lens)[1].max():
-            pts = np.concatenate([pts, hair])
+            pts = np.concatenate([pts, hair] + [p.verts[::3] for p in poses])      # then the feet are not cut by a hand's breadth either
             cam, tgt = fit_camera(pts, *view, lens=lens, margin=max(FIT_MARGIN_H, m_row), margin_v=max(FIT_MARGIN, m_row))
     if not foc:
         far = SUPPORT_MAX * float(np.linalg.norm(cam - tgt))
