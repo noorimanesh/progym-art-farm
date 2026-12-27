@@ -1,0 +1,60 @@
+{
+ "issues": [
+  "grip:gripR:53mm"
+ ],
+ "grip_mm": 53.2,
+ "feet": {
+  "L": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 0.14744627475738512,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 0.14744627475738512,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 7.1,
+ "pops": [
+  "wrist.L@0.25:81mm",
+  "lowerarm01.L@0.25:65mm",
+  "lowerleg01.L@0.25:50mm",
+  "lowerleg01.R@0.25:50mm",
+  "upperarm01.L@0.25:55mm",
+  "upperarm01.R@0.25:55mm",
+  "root@0.25:57mm",
+  "wrist.L@0.37:57mm",
+  "foot.L@0.57:29mm",
+  "foot.R@0.57:29mm",
+  "lowerarm01.L@0.69:95mm",
+  "lowerleg01.L@0.69:92mm",
+  "lowerleg01.R@0.69:92mm",
+  "foot.L@0.69:29mm",
+  "foot.R@0.69:29mm",
+  "upperarm01.L@0.69:86mm",
+  "root@0.69:87mm"
+ ],
+ "twists": [
+  "lowerarm01.R@0.80:66deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "a18e443743d69d89",
+ "view": [
+  -9.0,
+  8.0
+ ],
+ "key": "kettlebell-clean-and-jerk",
+ "name_en": "Kettlebell Clean and Jerk",
+ "template": "kb_clean",
+ "gender": "f",
+ "seconds": 163.5,
+ "pose_seconds": 6.4,
+ "quality": 27,
+ "bytes": 95718,
+ "frames": 48,
+ "unique": 25
+}
