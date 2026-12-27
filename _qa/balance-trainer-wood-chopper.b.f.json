@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:palmL:56mm"
+ ],
+ "grip_mm": 56.4,
+ "feet": {
+  "L": {
+   "slide": 2.356160661902369e-13,
+   "gap_min": 0.9999947547912613,
+   "gap_max": 0.9999947547912613
+  },
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 0.9999947547912613,
+   "gap_max": 0.9999947547912613
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 218.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "end@1.00",
+ "pose_hash": "532b144252e4929e",
+ "view": [
+  -112.0,
+  22.0
+ ],
+ "key": "balance-trainer-wood-chopper",
+ "name_en": "Balance Trainer Wood Chopper",
+ "template": "woodchop",
+ "gender": "f",
+ "seconds": 145.2,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 80726,
+ "frames": 48,
+ "unique": 25
+}
