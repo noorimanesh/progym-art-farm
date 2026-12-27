@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.9,
+ "floor_mm": -2.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "6780b7fedcb19e71",
+ "view": [
+  40,
+  14
+ ],
+ "key": "pigeon-stretch",
+ "name_en": "Pigeon Stretch",
+ "template": "pigeon_pose",
+ "gender": "m",
+ "seconds": 212.6,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 149878,
+ "frames": 48,
+ "unique": 25
+}
