@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "support:-15mm",
+  "floor:-17mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -14.8,
+ "floor_mm": -16.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "ebfbb2c14a395d17",
+ "view": [
+  -75.0,
+  22.0
+ ],
+ "key": "cobra-triceps-extension",
+ "name_en": "Cobra Triceps Extension",
+ "template": "cobra",
+ "gender": "m",
+ "seconds": 341.3,
+ "pose_seconds": 6.5,
+ "quality": 27,
+ "bytes": 115098,
+ "frames": 48,
+ "unique": 25
+}

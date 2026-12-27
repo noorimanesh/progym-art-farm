@@ -1,0 +1,45 @@
+{
+ "issues": [
+  "pop:lowerarm01.R@0.17:74mm,lowerarm01.R@0.24:68mm,lowerarm01.R@0.69:71mm"
+ ],
+ "grip_mm": 7.0,
+ "feet": {
+  "L": {
+   "slide": 3.469446951953614e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 3.469446951953614e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.R@0.17:74mm",
+  "lowerarm01.R@0.24:68mm",
+  "lowerarm01.R@0.69:71mm",
+  "lowerarm01.R@0.78:67mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.5@0.50",
+ "pose_hash": "7352401b4b110a55",
+ "view": [
+  -20.0,
+  22.0
+ ],
+ "key": "wrist-roller",
+ "name_en": "Wrist Roller",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 588.9,
+ "pose_seconds": 16.4,
+ "quality": 27,
+ "bytes": 84274,
+ "frames": 96,
+ "unique": 96
+}
