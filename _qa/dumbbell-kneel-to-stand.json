@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripR:9mm"
+ ],
+ "grip_mm": 9.4,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -7.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.56@0.56",
+ "pose_hash": "32975c675d6373c3",
+ "view": [
+  84.0,
+  8.0
+ ],
+ "key": "dumbbell-kneel-to-stand",
+ "name_en": "Dumbbell Kneel to Stand",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 823.4,
+ "pose_seconds": 12.0,
+ "quality": 27,
+ "bytes": 156686,
+ "frames": 86,
+ "unique": 86
+}

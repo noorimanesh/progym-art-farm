@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": ".14@0.15",
+ "pose_hash": "ca7cdf6efab2add1",
+ "view": [
+  10.0,
+  8.0
+ ],
+ "key": "high-knee-carioca",
+ "name_en": "High Knee Carioca",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 499.3,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 136561,
+ "frames": 48,
+ "unique": 48
+}

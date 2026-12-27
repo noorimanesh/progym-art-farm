@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:21mm"
+ ],
+ "grip_mm": 21.2,
+ "feet": {
+  "L": {
+   "slide": 1.7554167342883506e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.7554167342883506e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "9cd88bda7b434488",
+ "view": [
+  30.0,
+  8.0
+ ],
+ "key": "dumbbell-sumo-squat",
+ "name_en": "Dumbbell Sumo Squat",
+ "template": "sumo_squat",
+ "gender": "m",
+ "seconds": 160.6,
+ "pose_seconds": 3.1,
+ "quality": 27,
+ "bytes": 92157,
+ "frames": 48,
+ "unique": 25
+}

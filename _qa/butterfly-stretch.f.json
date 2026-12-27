@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:gripL:46mm"
+ ],
+ "grip_mm": 46.1,
+ "feet": {},
+ "support_mm": 0.1,
+ "floor_mm": -2.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "7f458dfbe5425b14",
+ "bar_moved_mm": 133.1,
+ "view": [
+  20,
+  8
+ ],
+ "key": "butterfly-stretch",
+ "name_en": "Butterfly Stretch",
+ "template": "butterfly_stretch",
+ "gender": "f",
+ "seconds": 317.4,
+ "pose_seconds": 22.1,
+ "quality": 27,
+ "bytes": 151904,
+ "frames": 48,
+ "unique": 25
+}
