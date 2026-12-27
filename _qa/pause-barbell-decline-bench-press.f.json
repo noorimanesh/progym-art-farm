@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:gripL:65mm"
+ ],
+ "grip_mm": 64.6,
+ "feet": {},
+ "support_mm": 0.1,
+ "floor_mm": 334.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.58,
+ "thumb": "0.60@0.60",
+ "pose_hash": "a9b71526a7b314f1",
+ "bar_moved_mm": 2.5,
+ "view": [
+  58.0,
+  26.0
+ ],
+ "key": "pause-barbell-decline-bench-press",
+ "name_en": "Pause Barbell Decline Bench Press",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 538.3,
+ "pose_seconds": 10.1,
+ "quality": 27,
+ "bytes": 114907,
+ "frames": 70,
+ "unique": 70
+}
