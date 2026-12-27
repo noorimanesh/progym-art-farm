@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmR:101mm"
+ ],
+ "grip_mm": 100.7,
+ "feet": {},
+ "support_mm": -1.0,
+ "floor_mm": -3.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "bbbc17823ef221aa",
+ "view": [
+  250.0,
+  22.0
+ ],
+ "key": "bird-dog",
+ "name_en": "Bird Dog",
+ "template": "bird_dog",
+ "gender": "m",
+ "seconds": 357.2,
+ "pose_seconds": 24.7,
+ "quality": 27,
+ "bytes": 114473,
+ "frames": 48,
+ "unique": 25
+}

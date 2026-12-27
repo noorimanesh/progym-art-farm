@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmL:40mm"
+ ],
+ "grip_mm": 40.5,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -7.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": ".365@0.37",
+ "pose_hash": "5172af60d914a737",
+ "view": [
+  -65.0,
+  8.0
+ ],
+ "key": "rotation-push-up",
+ "name_en": "Rotation Push-up",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 1244.2,
+ "pose_seconds": 27.5,
+ "quality": 27,
+ "bytes": 239827,
+ "frames": 106,
+ "unique": 106
+}

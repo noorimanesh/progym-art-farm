@@ -1,0 +1,36 @@
+{
+ "issues": [
+  "grip:palmL:38mm"
+ ],
+ "grip_mm": 37.8,
+ "feet": {
+  "L": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "9ae921ea221ba64d",
+ "bar_moved_mm": 82.0,
+ "view": [
+  255.0,
+  8.0
+ ],
+ "key": "lunge-with-ankle-grab",
+ "name_en": "Lunge with Ankle Grab",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 322.4,
+ "pose_seconds": 15.8,
+ "quality": 27,
+ "bytes": 104154,
+ "frames": 48,
+ "unique": 25
+}
