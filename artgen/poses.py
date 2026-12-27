@@ -352,12 +352,13 @@ class Ctx:
         drop = {}
         if fixed is None and sup[0] != "plane" and tilt < 12.0 and not getattr(fr, "legs_free", False):
             for sd, L in (spec.get("leg") or {}).items():
-                if not isinstance(L, dict) or L.get("thigh") is None or float(L.get("knee") or 0.0) > 12.0:
-                    continue
+                if not isinstance(L, dict) or L.get("thigh") is None or (back and float(L.get("knee") or 0.0) > 12.0):
+                    continue                                  # (face down a bent leg lies on its thigh and knee all the same)
                 th = unit(np.asarray(L["thigh"], float))
                 al = math.degrees(math.asin(max(-1.0, min(1.0, float(th[2])))))
                 w = fade * _fall(tilt, 2.0, 12.0) * (_fall(abs(float(th[2])), 0.02, 0.32) if back else _fall(abs(al), 14.0, 24.0))
-                if w <= 0 or abs(float(th[0])) > 0.5:
+                w *= (1.0 if abs(float(th[0])) <= 0.5 else 0.0) if back else _fall(abs(float(th[0])), 0.30, 0.62)
+                if w <= 0:
                     continue
                 L0 = L if back else self._leg_turned(L, -al)  # (face down a leg lifts by a few degrees only: measured from where it lies)
                 ix, ih = self._shin_mask(sd), self._leg_mask(sd)

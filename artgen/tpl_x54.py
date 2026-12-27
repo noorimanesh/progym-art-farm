@@ -1253,7 +1253,7 @@ def lying_neck_ext(c, t, L, row):
     body (side view)."""
     bh = 0.44
     legs = legs_fk((0.06, -1.0, 0.0), knee=5, kbend=(0, 0, 1), fdir=(0, 0, -1))
-    arms = arm_fk((0.35, 0.0, -1.0), elbow=20, thumb="fwd", world=True)
+    arms = arm_fk((0.35, 0.0, -1.0), elbow=20 if c.g == "m" else 38, thumb="fwd", world=True)          # (the hands hang free of the floor)
     fr = fam.floor_body(c, pitch=90, legs=legs, arms=arms, py=0.0, pz=bh + 0.12, neck=(L(40, -6), 0, 0),
                         equip=[E("bench", (0, -0.5, 0), eid="bench", height=bh)],
                         settle=[("plane", np.array([0, -0.5, bh]), Z, X, 0.2, Y, 0.55, 0.01)])

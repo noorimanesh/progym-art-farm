@@ -1280,7 +1280,7 @@ def superman(c, t, L, row):
     if "neck" in nm:      # prone, forehead lifts off the mat; arms and legs stay down
         legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.06, -1, 0.02]), knee=4, kbend=np.array([0, 0, 1]),
                          fdir=np.array([0, -1, -0.45])) for sd in "LR"}
-        arms = arm_fk((0.15, -1.0, 0.03), elbow=6, thumb="in", world=True)
+        arms = arm_fk((0.15, -1.0, 0.03 if c.g == "m" else 0.075), elbow=6, thumb="in", world=True)
         return fam.floor_body(c, pitch=90, legs=legs, arms=arms, spine=(L(0, -6), 0, 0), neck=(L(10, -35), 0, 0),
                               equip=eq)
     swim = "swimming" in nm or "australian crawl" in nm
