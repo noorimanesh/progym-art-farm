@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "b1176af27f11fc1e",
+ "view": [
+  260.0,
+  22.0
+ ],
+ "key": "cat-cow-stretch",
+ "name_en": "Cat-Cow Stretch",
+ "template": "cat_cow",
+ "gender": "m",
+ "seconds": 292.7,
+ "pose_seconds": 61.5,
+ "quality": 27,
+ "bytes": 93376,
+ "frames": 48,
+ "unique": 25
+}
