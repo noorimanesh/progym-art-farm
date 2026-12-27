@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.4,
+ "floor_mm": 310.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.78,
+ "thumb": "end@1.00",
+ "pose_hash": "68adf3711de52ebc",
+ "view": [
+  90,
+  16
+ ],
+ "key": "decline-sit-up",
+ "name_en": "Decline Sit-up",
+ "template": "sit_up",
+ "gender": "m",
+ "seconds": 267.0,
+ "pose_seconds": 7.6,
+ "quality": 27,
+ "bytes": 109425,
+ "frames": 48,
+ "unique": 25
+}
