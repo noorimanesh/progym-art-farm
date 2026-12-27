@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -4.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.36@0.36",
+ "pose_hash": "5657fb0e63c6d270",
+ "bar_moved_mm": 16.7,
+ "view": [
+  86.0,
+  8.0
+ ],
+ "key": "broad-jump",
+ "name_en": "Broad Jump",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 705.2,
+ "pose_seconds": 8.1,
+ "quality": 27,
+ "bytes": 184840,
+ "frames": 96,
+ "unique": 96
+}
