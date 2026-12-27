@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "ce096eca6b7a47a0",
+ "line_moved_mm": 42.0,
+ "view": [
+  115.0,
+  22.0
+ ],
+ "key": "mini-band-fire-hydrant",
+ "name_en": "Mini Band Fire Hydrant",
+ "template": "fire_hydrant",
+ "gender": "m",
+ "seconds": 201.9,
+ "pose_seconds": 8.4,
+ "quality": 27,
+ "bytes": 123314,
+ "frames": 48,
+ "unique": 25
+}

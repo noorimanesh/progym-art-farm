@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "c08f3b8932dfbd66",
+ "view": [
+  115.0,
+  22.0
+ ],
+ "key": "fire-hydrant",
+ "name_en": "Fire Hydrant",
+ "template": "fire_hydrant",
+ "gender": "f",
+ "seconds": 198.3,
+ "pose_seconds": 7.6,
+ "quality": 27,
+ "bytes": 110210,
+ "frames": 48,
+ "unique": 25
+}

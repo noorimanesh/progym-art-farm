@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 4.4430599737083416e-13,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7853113301098347
+  },
+  "R": {
+   "slide": 4.4430599737083416e-13,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7853113301098347
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "65876d26b7a3302f",
+ "line_moved_mm": 25.2,
+ "view": [
+  -65.0,
+  8.0
+ ],
+ "key": "band-push-up",
+ "name_en": "Band Push-up",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 169.9,
+ "pose_seconds": 4.3,
+ "quality": 27,
+ "bytes": 135710,
+ "frames": 48,
+ "unique": 25
+}
