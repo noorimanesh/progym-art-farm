@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.3,
+ "floor_mm": -2.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "e447c6ef9c43b3f1",
+ "line_moved_mm": 118.1,
+ "view": [
+  180.0,
+  22.0
+ ],
+ "key": "mini-band-hip-flexor",
+ "name_en": "Mini Band Hip Flexor",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 194.9,
+ "pose_seconds": 4.6,
+ "quality": 27,
+ "bytes": 99118,
+ "frames": 48,
+ "unique": 25
+}
