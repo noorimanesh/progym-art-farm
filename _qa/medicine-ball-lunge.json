@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.4152622167509189e-13,
+   "gap_min": -0.8555811531841756,
+   "gap_max": 1.78364872187376
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "1ee4d781b883746a",
+ "view": [
+  88,
+  6
+ ],
+ "key": "medicine-ball-lunge",
+ "name_en": "Medicine Ball Lunge",
+ "template": "forward_lunge",
+ "gender": "m",
+ "seconds": 113.2,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 96746,
+ "frames": 48,
+ "unique": 25
+}
