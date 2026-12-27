@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:gripL:59mm",
+  "frame:0.48"
+ ],
+ "grip_mm": 59.3,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.48,
+ "thumb": "end@1.00",
+ "pose_hash": "7fecc700552e1329",
+ "view": [
+  78.0,
+  8.0
+ ],
+ "key": "suspension-ab-rollout",
+ "name_en": "Suspension Ab Rollout",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 170.9,
+ "pose_seconds": 4.3,
+ "quality": 27,
+ "bytes": 94885,
+ "frames": 48,
+ "unique": 25
+}
