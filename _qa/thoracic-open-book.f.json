@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:25mm"
+ ],
+ "grip_mm": 25.4,
+ "feet": {},
+ "support_mm": -1.9,
+ "floor_mm": -3.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "82215e4bcc98a3e1",
+ "view": [
+  60.0,
+  35.0
+ ],
+ "key": "thoracic-open-book",
+ "name_en": "Thoracic Open Book",
+ "template": "arm_stretch",
+ "gender": "f",
+ "seconds": 216.6,
+ "pose_seconds": 5.8,
+ "quality": 27,
+ "bytes": 81749,
+ "frames": 48,
+ "unique": 25
+}
