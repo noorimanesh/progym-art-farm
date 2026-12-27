@@ -355,7 +355,7 @@ def bun_points(rig, D, Hp, n=26):
 
 
 def crown_points(rig, D, Hp):
-    """The man's hair in a solved pose: the top of the head, as far out as the longest strands stand."""
+    """The man's hair in a solved pose: the top of the head, a little farther out than the longest strands (room as above a bun)."""
     hi = rig.bi("head")
     v = np.asarray(rig.verts)
     z = v[:, 2].max()
@@ -363,7 +363,7 @@ def crown_points(rig, D, Hp):
     c = np.array([0.0, v[:, 1].mean(), z - 0.12])
     d = v - c
     d /= np.linalg.norm(d, axis=1, keepdims=True)
-    return Hp[hi] + (D[hi] @ (v + d * (0.010 + 0.018 * np.clip((v[:, 2:] - z + 0.09) / 0.06, 0, 1)) - rig.H[hi]).T).T
+    return Hp[hi] + (D[hi] @ (v + d * (0.012 + 0.042 * np.clip((v[:, 2:] - z + 0.09) / 0.06, 0, 1)) - rig.H[hi]).T).T
 
 
 class BodyObjects:
