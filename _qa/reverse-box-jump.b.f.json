@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "pop:lowerleg01.L@0.57:54mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.3,
+ "pops": [
+  "lowerleg01.L@0.57:54mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "0.29@0.29",
+ "pose_hash": "2e23c30e5dee95e7",
+ "bar_moved_mm": 34.0,
+ "view": [
+  230.0,
+  8.0
+ ],
+ "key": "reverse-box-jump",
+ "name_en": "Reverse Box Jump",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 287.3,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 120442,
+ "frames": 72,
+ "unique": 72
+}

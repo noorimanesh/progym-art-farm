@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.9540102647498285e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.46@0.47",
+ "pose_hash": "8af999ae6f320306",
+ "view": [
+  -114.0,
+  8.0
+ ],
+ "key": "side-leg-kick",
+ "name_en": "Side Leg Kick",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 220.6,
+ "pose_seconds": 6.7,
+ "quality": 27,
+ "bytes": 103126,
+ "frames": 58,
+ "unique": 58
+}

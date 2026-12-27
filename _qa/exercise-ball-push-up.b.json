@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "0dca48be22259e03",
+ "view": [
+  -80.0,
+  8.0
+ ],
+ "key": "exercise-ball-push-up",
+ "name_en": "Exercise Ball Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 165.9,
+ "pose_seconds": 7.6,
+ "quality": 27,
+ "bytes": 128465,
+ "frames": 48,
+ "unique": 25
+}
