@@ -863,6 +863,11 @@ def second_view(poses, view, body, keys, weights, row=None):
     for p in sel:
         v = p.verts[:len(rg.verts)]
         V, F, n = [v], [rg.faces.tolist()], len(v)
+        mate = p.verts[len(rg.verts):]                                      # a partner in front hides the athlete as well
+        if len(mate) == len(rg.verts):
+            V.append(mate)
+            F.append([[i + n for i in f] for f in rg.faces.tolist()])
+            n += len(mate)
         for e in p.equip:
             q = equip_mesh(e)
             if q is None:

@@ -496,7 +496,7 @@ medicine-ball-russian-twist,Medicine Ball Russian Twist,russian_twist,medicine b
 stability-ball-russian-twist,Stability Ball Russian Twist,x54,stability ball ; ball (head and shoulders) ; supine bridge on ball ; none (hands joined to ceiling),{},rep,even,"30,16",,end,obliques,glutes;abs,wrong_position,high
 cable-russian-twist,Cable Russian Twist,russian_twist,cable low pulley ; d-handle ; seated (lean back) ; neutral,"{""attach"": ""d"", ""grip"": ""neutral"", ""pulley"": ""low""}",rep,even,,,end,obliques,abs,ok,medium
 partner-russian-twist,Partner Russian Twist,x54,medicine ball ; seated (lean back),"{""slow"": 1.7}",cycle,even,"-18,16",,0.0,obliques,abs,wrong_implement,medium
-partner-medicine-ball-full-twist,Partner Medicine Ball Full Twist,x54,medicine ball ; standing (back to back),"{""slow"": 1.4}",cycle,even,"62,20",,0.5,obliques,front_delts;abs,wrong_position,high
+partner-medicine-ball-full-twist,Partner Medicine Ball Full Twist,x54,medicine ball ; standing (back to back),"{""slow"": 1.4, ""second"": [-58, 8]}",cycle,even,"62,20",,0.5,obliques,front_delts;abs,wrong_position,high
 balance-trainer-russian-twist,Balance Trainer Russian Twist,russian_twist,bosu ; bosu ; seated (lean back),{},rep,even,,,end,obliques;abs,front_delts,ok,high
 decline-russian-twist,Decline Russian Twist,russian_twist,decline bench ; seated (lean back 45°),"{""bench"": ""decline"", ""bench_angle"": 18}",rep,even,"66,16",,end,obliques;abs,front_delts,wrong_support,high
 band-standing-ab-twist,Band Standing Ab Twist,x54,band_mid (chest height) ; standing,{},rep,even,"20,10",,end,obliques,abs,ok,medium
@@ -506,7 +506,7 @@ stability-ball-seated-twist,Stability Ball Seated Twist,x54,stability ball ; bal
 torture-twist,Torture Twist,russian_twist,bench ; flat bench ; supine ; none (hands grip bench behind head),"{""slow"": 1.3}",rep,even,"20,28",,end,obliques;abs,forearms,wrong_exercise,high
 weighted-torture-twist,Weighted Torture Twist,x54,bench ; medicine ball ; flat bench ; supine ; none (hands grip bench),"{""slow"": 1.3}",rep,even,"30,30",,end,obliques;abs,adductors;forearms,wrong_exercise,high
 pallof-press-walk-out,Pallof Press Walk Out,pallof_press,cable mid pulley ; d-handle ; standing ; neutral,"{""attach"": ""d"", ""grip"": ""neutral"", ""pulley"": ""mid""}",rep,even,"40,10",,end,obliques;abs,glutes,wrong_motion,medium
-supine-pallof-press,Supine Pallof Press,x54,band_low ; supine ; neutral,"{""grip"": ""neutral""}",rep,even,"30,20",,end,obliques;abs,front_delts,wrong_implement,medium
+supine-pallof-press,Supine Pallof Press,x54,band_low ; supine ; neutral,"{""grip"": ""neutral"", ""second"": [90, 22]}",rep,even,"30,20",,end,obliques;abs,front_delts,wrong_implement,medium
 full-kneeling-pallof-press,Full Kneeling Pallof Press,pallof_press,cable mid pulley ; d-handle ; kneeling (tall) ; neutral,"{""attach"": ""d"", ""grip"": ""neutral"", ""pulley"": ""mid""}",rep,even,,,end,obliques;abs,glutes;front_delts,ok,high
 pallof-press-and-twist,Pallof Press and Twist,pallof_press,cable mid pulley ; d-handle ; standing ; neutral,"{""attach"": ""d"", ""grip"": ""neutral"", ""pulley"": ""mid""}",rep,even,"40,10",,end,obliques,abs;front_delts,wrong_motion,medium
 partner-pallof-twist,Partner Pallof Twist,x54,mat ; partner,"{""grip"": ""neutral""}",rep,even,"20,10",,end,obliques;abs,front_delts,wrong_implement,medium
