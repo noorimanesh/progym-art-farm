@@ -187,15 +187,17 @@ def overhead_squat(c, t, L, row):
 
 @tpl("jump_squat", (55, 8))
 def jump_squat(c, t, L, row):
-    jz = 0.16 * max(0, (t - 0.55) / 0.45)
+    """From the bottom of a squat: a drive up on to the toes, the legs long, and into the air at the speed of the drive."""
+    from .motion import through
+    jz = 0.16 * (1 - (1 - max(0.0, (t - 0.55) / 0.45)) ** 2)
+    heel = through(t, [(0.0, 0.0), (0.33, 3.0), (0.58, 45.0), (1.0, 40.0)])
     legs = c.feet(w=c.hw * 1.3 + 0.04, toe=18)
     for sd in legs:
         legs[sd]["ball"] = legs[sd]["ball"] + np.array([0, 0, jz])
-        legs[sd]["heel"] = 45 * min(1, jz / 0.08)
+        legs[sd]["heel"] = heel
         legs[sd]["surf"] = jz          # in the air: no floor contact expected
     h, load = squat_hold(c, row, default="none")
-    hk = 0.58 + 0.42 * min(1.0, t / 0.55)          # continuous: drive up, then leave the floor
-    pz = c.pz * min(hk, 0.995) + jz + 0.92 * c.ankle_rise(45 * min(1, jz / 0.08))      # (on the toes the legs are still straight)
+    pz = c.pz * through(t, [(0.0, 0.58), (0.30, 0.79), (0.56, 0.985), (1.0, 0.980)]) + jz + 0.95 * c.ankle_rise(heel)
     return c.stand(legs, pz=pz, level=True, pel=(L(36, 2), 0, 0), hold=h if h != "none" else "none",
                    arms=None if h != "none" else arm_fk((L(0.2, 0.25), L(-0.6, 0.0), L(-0.8, -1)), elbow=L(20, 10)),
                    load=load, neck=(L(-20, 0), 0, 0))

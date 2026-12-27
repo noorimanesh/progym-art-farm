@@ -857,7 +857,7 @@ def mountain_climber(c, t, L, row):
 
 
 @tpl("pike", (75, 10))
-def pike(c, t, L, row, press=False, walk=False, dist=None, hip_h=None, heel=None, _up=None):
+def pike(c, t, L, row, press=False, walk=False, dist=None, hip_h=None, heel=None, _up=None, _top=False):
     """Inverted-V: hands and feet on the floor, hips high.  press: pike
     push-up; walk: inchworm/walkout (hands walk forward to a plank)."""
     n = eqw(row)
@@ -865,13 +865,13 @@ def pike(c, t, L, row, press=False, walk=False, dist=None, hip_h=None, heel=None
         return ball_pike(c, t, L, row)
     if "trx" in n:
         return trx_plank(c, t, L, row)
-    if press and L(0.0, 1.0) > 1e-6:
-        return _pike_press(c, L(0.0, 1.0), pike(c, t, lambda a, b: a, row, press=True))
+    if press and not _top:
+        return _pike_press(c, L(0.0, 1.0), pike(c, t, lambda a, b: a, row, press=True, _top=True))
     if _up is None:                     # straight arms (at the top of a pike push-up)
         hold = (lambda a, b: a) if press else L
         q = lambda v: None if v is None else round(float(v), 3)
         _up = fam.tune(c, ("pike", press, walk, q(dist), q(hip_h), q(heel), 0.0 if press else round(float(L(0.0, 1.0)), 3)),
-                       lambda x: pike(c, t, hold, row, press=press, walk=walk, dist=dist, hip_h=hip_h, heel=heel, _up=x), -0.02, 0.16, target=0.98)
+                       lambda x: pike(c, t, hold, row, press=press, walk=walk, dist=dist, hip_h=hip_h, heel=heel, _up=x, _top=press), -0.02, 0.16, target=0.98)
     feet_y = 0.0
     if dist is None:
         dist = (1.06 if press else 1.36) * c.S if not walk else L(0.96, 1.55) * c.S      # (a pike push-up: hands near the feet, so that the hips stay high to the end)
