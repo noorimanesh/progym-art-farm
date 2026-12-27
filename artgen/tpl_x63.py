@@ -917,7 +917,7 @@ def seated_tuck(c, t, L, row):
     legs = legs_fk((0.05, math.cos(el), math.sin(el)), knee=24 + 72 * k, kbend=(0, math.sin(el), -math.cos(el)), fdir=(0, 0.6, 0.6))
     a0, ys = fam.lean_on_hands(c, back=0.08)                    # as far up as straight arms on the floor let the body come
     back = ys - 0.08 - c.r.pc_rest[1] * 0.0
-    hy = back - (0.043 if c.g == "m" else 0.072)                # the hands stay where they are
+    hy = back - (0.043 if c.g == "m" else 0.048)                # the hands stay where they are
     arms = fam.palm_stays(arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.27 * c.S, hy, 0.012]), (-1, 0.2, 0), (0.35, -1.0, 0.15), key="palm", curl=0.05, fing=(0.25, 1, 0)), 108.0)
     fr = fam.floor_body(c, pitch=-46 + (46 - a0 - 6) * k, legs=legs, arms=arms, spine=(4 + 12 * k, 0, 0), neck=(8, 0, 0), equip=[MAT(0.1)], pz=0.14)
     return fr
