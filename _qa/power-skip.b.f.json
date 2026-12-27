@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 3.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": ".24@0.25",
+ "pose_hash": "2d325dabb1e14171",
+ "bar_moved_mm": 37.3,
+ "view": [
+  -20.0,
+  8.0
+ ],
+ "key": "power-skip",
+ "name_en": "Power Skip",
+ "template": "x54f",
+ "gender": "f",
+ "seconds": 153.4,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 107748,
+ "frames": 48,
+ "unique": 48
+}

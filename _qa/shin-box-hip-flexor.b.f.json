@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:palmL:28mm"
+ ],
+ "grip_mm": 28.3,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -7.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "c8af3812d68ba024",
+ "bar_moved_mm": 130.6,
+ "view": [
+  120.0,
+  8.0
+ ],
+ "key": "shin-box-hip-flexor",
+ "name_en": "Shin Box Hip Flexor",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 180.0,
+ "pose_seconds": 2.7,
+ "quality": 27,
+ "bytes": 119167,
+ "frames": 48,
+ "unique": 25
+}

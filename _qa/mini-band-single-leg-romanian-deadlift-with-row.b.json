@@ -1,0 +1,35 @@
+{
+ "issues": [
+  "grip:gripL:89mm"
+ ],
+ "grip_mm": 89.3,
+ "feet": {
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.33@0.32",
+ "pose_hash": "e81ac9660074ea37",
+ "view": [
+  118.0,
+  22.0
+ ],
+ "key": "mini-band-single-leg-romanian-deadlift-with-row",
+ "name_en": "Mini Band Single-Leg Romanian Deadlift with Row",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 500.6,
+ "pose_seconds": 12.9,
+ "quality": 27,
+ "bytes": 165268,
+ "frames": 77,
+ "unique": 77
+}

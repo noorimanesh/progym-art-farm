@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "5e83f5aa45c011ce",
+ "view": [
+  -15.0,
+  22.0
+ ],
+ "key": "plank-jack-on-elbows",
+ "name_en": "Plank Jack on Elbows",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 206.9,
+ "pose_seconds": 1.2,
+ "quality": 27,
+ "bytes": 137129,
+ "frames": 48,
+ "unique": 25
+}
