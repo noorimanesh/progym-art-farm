@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:54mm"
+ ],
+ "grip_mm": 54.3,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 7.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": ".02@0.02",
+ "pose_hash": "2f66e2d5ae33f441",
+ "view": [
+  20.0,
+  8.0
+ ],
+ "key": "suspension-ice-skater",
+ "name_en": "Suspension Ice Skater",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 372.7,
+ "pose_seconds": 8.1,
+ "quality": 27,
+ "bytes": 141817,
+ "frames": 48,
+ "unique": 48
+}

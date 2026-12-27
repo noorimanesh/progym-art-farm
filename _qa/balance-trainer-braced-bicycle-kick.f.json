@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 121.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "0.0@0.00",
+ "pose_hash": "7c49fc48df911755",
+ "view": [
+  70.0,
+  10.0
+ ],
+ "key": "balance-trainer-braced-bicycle-kick",
+ "name_en": "Balance Trainer Braced Bicycle Kick",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 528.3,
+ "pose_seconds": 19.1,
+ "quality": 27,
+ "bytes": 122709,
+ "frames": 48,
+ "unique": 48
+}

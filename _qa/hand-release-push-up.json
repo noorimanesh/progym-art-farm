@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:palmR:12mm",
+  "support:+121mm"
+ ],
+ "grip_mm": 11.9,
+ "feet": {
+  "L": {
+   "slide": 0.489074676382136,
+   "gap_min": -2.5427306704223156,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 0.489074676382136,
+   "gap_min": -2.5427306704223156,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 121.4,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.50@0.50",
+ "pose_hash": "d1f0dd45a3a9af7e",
+ "bar_moved_mm": 57.9,
+ "view": [
+  74.0,
+  10.0
+ ],
+ "key": "hand-release-push-up",
+ "name_en": "Hand Release Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 598.4,
+ "pose_seconds": 16.1,
+ "quality": 27,
+ "bytes": 150475,
+ "frames": 60,
+ "unique": 60
+}
