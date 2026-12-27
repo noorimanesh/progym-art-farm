@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:264mm"
+ ],
+ "grip_mm": 264.5,
+ "feet": {
+  "L": {
+   "slide": 1.4152622167509189e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.4152622167509189e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.56,
+ "thumb": "end@1.00",
+ "pose_hash": "9a8d89f2bc9c6b63",
+ "bar_moved_mm": 271.0,
+ "view": [
+  54.0,
+  24.0
+ ],
+ "key": "pendlay-row",
+ "name_en": "Pendlay Row",
+ "template": "barbell_row",
+ "gender": "f",
+ "seconds": 312.8,
+ "pose_seconds": 3.9,
+ "quality": 27,
+ "bytes": 111839,
+ "frames": 48,
+ "unique": 25
+}
