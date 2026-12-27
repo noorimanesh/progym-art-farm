@@ -126,7 +126,7 @@ standing-cable-chest-press,Standing Cable Chest Press,chest_press_standing,cable
 dumbbell-side-bend,Dumbbell Side Bend,side_bend,dumbbell single ; standing ; neutral (palm toward body),"{""grip"": ""neutral""}",rep,ecc,,,end,obliques;abs,,wrong_implement,high
 cable-wood-chop,Cable Wood Chop,woodchop,cable high pulley + d-handle ; standing ; both hands on one handle,"{""attach"": ""d"", ""pulley"": ""high""}",rep,even,,,end,obliques;abs,front_delts,ok,medium
 cable-reverse-crunch,Cable Reverse Crunch,reverse_crunch,cable low pulley + ankle strap (or rope at feet) ; supine ; hands at sides or on support,"{""attach"": ""rope"", ""pulley"": ""low""}",rep,con,,,end,abs,,wrong_implement,high
-seated-knee-tuck,Seated Knee Tuck,x54,none (or bench) ; seated ; hands on floor slightly behind hips,{},rep,con,"82,10",,end,abs,,wrong_exercise,high
+seated-knee-tuck,Seated Knee Tuck,x54,none (or bench) ; seated ; hands on floor slightly behind hips,"{""second"": [38, 16]}",rep,con,"82,10",,end,abs,,wrong_exercise,high
 standing-side-leg-raise,Standing Side Leg Raise,x54,none (wall/chair for balance) ; standing ; hand on support,{},rep,con,"6,8",,end,abductors;glutes,quads,ok,medium
 machine-preacher-curl,Machine Preacher Curl,preacher_curl,preacher_curl_machine ; machine seat ; seated ; supinated on handles,"{""grip"": ""sup""}",rep,con,,,end,biceps,forearms,wrong_implement,high
 cable-preacher-curl,Cable Preacher Curl,preacher_curl,"cable low pulley + straight bar, preacher bench ; preacher bench ; seated ; supinated","{""attach"": ""bar"", ""grip"": ""sup"", ""pulley"": ""low""}",rep,con,,,end,biceps,forearms,ok,high
@@ -231,7 +231,7 @@ fire-hydrant,Fire Hydrant,fire_hydrant,mat ; quadruped,{},rep,con,"15,8",,end,ab
 clamshell,Clamshell,clam,mat ; side_lying ; head on lower arm,{},rep,con,,,end,abductors;glutes,,wrong_motion,high
 glute-kickback-machine,Glute Kickback Machine,x54,glute_kickback_machine ; machine (chest/forearm pad) ; standing ; hands on handles,{},rep,con,"62,16",,end,glutes,hamstrings,wrong_implement,high
 cable-hip-abduction,Cable Hip Abduction,x54,cable low pulley + ankle strap ; standing ; one hand on machine,"{""attach"": ""ankle"", ""pulley"": ""low""}",rep,con,"8,8",,end,abductors;glutes,,wrong_implement,high
-frog-pump,Frog Pump,glute_bridge,mat ; supine ; arms at sides,{},rep,con,"18,30",,end,glutes,hamstrings,wrong_camera,medium
+frog-pump,Frog Pump,glute_bridge,mat ; supine ; arms at sides,{},rep,con,"45,26",,end,glutes,hamstrings,wrong_camera,medium
 knee-push-up,Knee Push-up,push_up,"mat ; kneeling ; pronated, slightly wider than shoulder","{""grip"": ""pro""}",rep,ecc,,,end,mid_chest;upper_chest;lower_chest,triceps;front_delts,ok,high
 pike-push-up,Pike Push-up,push_up,"plank_hands ; pronated, slightly wider than shoulder","{""grip"": ""pro""}",rep,ecc,,,end,front_delts;side_delts,triceps;mid_chest,ok,high
 assisted-pull-up-machine,Assisted Pull-up Machine,assisted_pull_up,"assisted_pullup ; machine (knee platform) ; kneeling ; pronated, slightly wider than shoulder","{""grip"": ""pro""}",rep,con,,,end,lats,biceps;rear_delts,wrong_implement,high
@@ -979,7 +979,7 @@ mini-band-standing-hip-flexion,Mini Band Standing Hip Flexion,x54,"mini band und
 mini-band-hip-flexor,Mini Band Hip Flexor,x54,mini band under feet;mat ; supine,{},alt,con,"80,14",,end,quads,abs,wrong_position,high
 suspension-mountain-climber,Suspension Mountain Climber,mountain_climber,suspension straps trx ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,even,,,end,abs,front_delts;quads,wrong_implement,high
 balance-trainer-mountain-climber,Balance Trainer Mountain Climber,mountain_climber,"balance trainer bosu ; plank_hands ; neutral, gripping the platform edges","{""grip"": ""neutral""}",rep,even,,,end,abs,front_delts;quads;mid_chest,wrong_implement,high
-hip-flow,Hip Flow,x54,mat ; seated ; hands behind on floor,"{""slow"": 2.2}",alt,even,"20,18",,end,glutes;adductors,abductors;quads,wrong_exercise,high
+hip-flow,Hip Flow,x54,mat ; seated ; hands behind on floor,"{""slow"": 2.2}",alt,even,"40,18",,end,glutes;adductors,abductors;quads,wrong_exercise,high
 butt-scoot,Butt Scoot,butt_scoot,mat ; seated,{},rep,even,,,end,glutes;hamstrings,obliques;quads,ok,high
 shin-box-quad-stretch,Shin Box Quad Stretch,x54,mat ; seated ; hands behind on floor,{},rep,even,"20,18",,end,quads,glutes,wrong_position,high
 dumbbell-front-press,Dumbbell Front Press,db_shoulder_press,dumbbell pair;bench ; upright bench seated (or standing) ; seated ; neutral (palms facing),"{""bench"": ""upright"", ""bench_angle"": 82, ""grip"": ""neutral""}",rep,con,"84,8",,start,front_delts,triceps;side_delts,wrong_grip,high

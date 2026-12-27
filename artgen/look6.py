@@ -267,12 +267,15 @@ class Garment:
         x = self.M @ a
         return np.concatenate([x, x[self.lipi]])
 
-    def pose(self, suit):
-        p = self.S @ suit
-        n = quad_normals(p, self.q)
-        p = p + n * self.off[:, None]
+    def pose(self, suit, settle=None):
+        """settle(s, n, p): a last word on where the cloth lies (s, n: the body's surface and its normals, p: the cloth)."""
+        s = self.S @ suit
+        n = quad_normals(s, self.q)
+        p = s + n * self.off[:, None]
         for _ in range(self.smooth):
             p = self.lap @ p
+        if settle is not None:
+            p = settle(s, n, p)
         v = self.M @ p
         nn = tri_normals(v, self.tris)
         # the inner lip: in and a little back from the hem
@@ -366,12 +369,18 @@ class Athlete:
             return np.where(o["head"] > 0.5, -0.5, np.minimum(np.minimum(p[:, 2] - hem, sl), col))
 
         waist = z_hip + 0.085 * S
+        yh = J("upperleg01.R")[1]
+
+        def mid(p):
+            """The front, between the legs (1) and everywhere else (0)."""
+            return ss(p[:, 1], yh - 0.01 * S, yh + 0.03 * S) * (1 - ss(np.abs(p[:, 0]), 0.09 * S, 0.13 * S))
+        rise = 0.11 * S                 # the shorts reach that much higher there, unseen below the t-shirt (see _settle)
         lcut = 0.70 if m_ else None
 
         def f_bot(p, o):
             low = (lcut - o["tl"]) * LT if m_ else (p[:, 2] - (z_ank + 0.035 * S))
             a = np.where(o["arm"] > 0.35, -0.5, 0.5)
-            return np.minimum(np.minimum(waist - p[:, 2], low), a)
+            return np.minimum(np.minimum(waist + rise * mid(p) - p[:, 2], low), a)
         ankle = z_ank + 0.022 * S
 
         def f_shoe(p, o):
@@ -395,6 +404,7 @@ class Athlete:
             bot_off = (0.0042 + 0.021 * loose) * S
         else:
             bot_off = np.full(ns, 0.0032 * S)
+        bot_off = bot_off - (bot_off + 0.004 * S) * ss(r[:, 2], waist, waist + 0.02 * S)       # (the hidden part lies closer than the t-shirt ever does)
         tee_off = tee_off + self._hang(r, o2, hem, 0.85 if m_ else 0.45) * (1 - ss(o2["arm"], 0.02, 0.22))
         Wt = self.S2
         self.gar = {
@@ -404,6 +414,21 @@ class Athlete:
         }
         if not m_:
             del self.gar["sock"]
+        # what the t-shirt needs to know about thighs that come up against the belly (see _settle)
+        front = mid(r)
+        self._front = (front, r[:, 2], hem, waist + 0.02 * S - hem, rise - 0.02 * S)
+        self._bare = 1 - front * ss(r[:, 2], hem - 0.002 * S, hem + 0.03 * S)       # (no belly muscles on the shorts)
+        zs = r[(np.abs(r[:, 0]) < 0.006 * S) & (r[:, 2] < z_hip) & (o2["arm"] < 0.05), 2].min()              # the seam between the legs
+        q = np.where((np.abs(r[:, 0]) < 0.012 * S) & (r[:, 2] < zs + 0.02 * S) & (o2["arm"] < 0.05))[0]
+        self._seam = (self.gar["bottom"].lap, ss(cKDTree(r[q]).query(r)[0], 0.09 * S, 0.03 * S), 40)
+        trunk = (o2["arm"] < 0.05) & (r[:, 2] > hem - 0.03 * S) & (r[:, 2] < waist + 0.24 * S)
+        self._belly = np.where(trunk & (r[:, 1] > yh - 0.03 * S))[0]
+        ring = np.where(trunk & (o2["leg"] < 0.05) & (r[:, 1] < yh + 0.02 * S))[0]        # the back of every height: a point inside the body
+        d = np.abs(r[self._belly, 2][:, None] - np.maximum(r[ring, 2], r[ring, 2].min() + 0.01 * S)[None])
+        w = np.where(d < 0.02 * S, 1.0, 0.0) + np.where(d <= d.min(1, keepdims=True) + 0.004 * S, 1.0, 0.0)
+        self._core = (ring, w / w.sum(1, keepdims=True))
+        self._thigh = [float(np.median(np.hypot(r[q, 0] - r[q, 0].mean(), r[q, 1] - r[q, 1].mean()))) for q in
+                       (np.where((o2["leg"] > 0.5) & (r[:, 0] > 0) & (np.abs(o2["tl"] - t_) < 0.03))[0] for t_ in (0.25, 0.85))]
         # ---- the skin: body faces that no garment hides
         bf = rig.faces
         ft, fb, fs = f_tee(v[:nb], ob), f_bot(v[:nb], ob), f_shoe(v[:nb], ob)
@@ -418,6 +443,79 @@ class Athlete:
         self.skin_faces = rb[bf[keep]]
         self._shoes(f_shoe, r, o2, F2, n2)
         self._make(ob)
+
+    def _dress(self, k, suit, D, Hp):
+        """One piece of clothing on the body of this frame."""
+        f = {"tee": self._settle, "bottom": self._seat}.get(k)
+        return self.gar[k].pose(suit, f and (lambda s, n, p: f(s, n, p, D, Hp)))
+
+    def _thighs(self, D, Hp):
+        """Both thighs: hip, knee, how far they are up (0 standing) and how far out to the side, in degrees."""
+        rg = self.rig
+        up, side = D[rg.bi("root")] @ np.array([0.0, 0, 1]), D[rg.bi("root")] @ np.array([1.0, 0, 0])
+        o = []
+        for q, sg in (("L", -1), ("R", 1)):
+            h, kn = np.asarray(Hp[rg.bi(f"upperleg01.{q}")], float), np.asarray(Hp[rg.bi(f"lowerleg01.{q}")], float)
+            u = (kn - h) / np.linalg.norm(kn - h)
+            o.append((h, kn, math.degrees(math.acos(max(-1.0, min(1.0, -float(u @ up))))), math.degrees(math.asin(max(-1.0, min(1.0, sg * float(u @ side)))))))
+        return o
+
+    def _seat(self, s, n, p, D, Hp):
+        """The shorts between the legs: with a thigh up, the seam that stays with the pelvis would hang down as a point."""
+        a = max(x[2] for x in self._thighs(D, Hp))
+        if a > 45:
+            lap, m, k = self._seam
+            if self.g == "m":            # (wide shorts; tights follow the body)
+                p = p + (0.034 * self.S * float(ss(a, 60, 125)) * m)[:, None] * (D[self.rig.bi("root")] @ np.array([0.0, 0, 1]))
+            m = m[:, None] * float(ss(a, 45, 85))
+            for _ in range(k):
+                p = p + (lap @ p - p) * m
+        return p
+
+    def _settle(self, s, n, p, D, Hp):
+        """The t-shirt when a thigh closes on the belly; cloth that only follows the bones would come out on the far side of the
+        thigh or between the legs.  The belly gives way to the thigh, and with both thighs up its edge goes under the shorts."""
+        S, legs = self.S, self._thighs(D, Hp)
+        if max(a for _, _, a, _ in legs) < 88:
+            return p
+        p = p.copy()
+        a = min(x[2] for x in legs)
+        w = 1 - float(ss(max(x[3] for x in legs), 8, 20))                        # (thighs that fall apart leave the shirt where it is)
+        k = w * (self._front[3] * float(ss(a, 88, 112)) + self._front[4] * float(ss(a, 106, 132)))
+        if k > 0:
+            f = self._front[0] * ss(self._front[2] + k - self._front[1], 0, 0.012 * S)
+            p += (s - n * 0.012 - p) * f[:, None]
+        # the way from inside the body to the cloth ends in the first thigh that it meets
+        p0 = p.copy()
+        i = self._belly
+        c = self._core[1] @ s[self._core[0]]
+        e, m = np.linspace(0, 1, 17), 0.014 * S
+        for h, kn, a, b in legs:
+            w = float(ss(a, 88, 100)) * (1 - float(ss(b, 22, 38)))
+            if w <= 0:
+                continue
+            o, ax = h + 0.22 * (kn - h), 0.66 * (kn - h)
+            L2 = float(ax @ ax)
+            v = p[i] - c
+            q = c[:, None] + v[:, None] * e[None, :, None] - o
+            t = np.clip(q @ ax / L2, 0, 1)
+            d = np.linalg.norm(q - t[..., None] * ax, axis=2) - (self._thigh[0] + (self._thigh[1] - self._thigh[0]) * t) + m
+            hit = d < 0
+            j = np.where(hit.any(1), hit.argmax(1), 0)
+            z = np.where(hit.any(1))[0]
+            z = z[j[z] > 0]
+            d0, d1 = d[z, j[z] - 1], d[z, j[z]]
+            g = w * ss(-d[z].min(1), 0, 0.03 * S)                                 # (a way that only grazes the thigh: a little)
+            p[i[z]] += (c[z] + v[z] * (e[j[z] - 1] + e[1] * d0 / (d0 - d1))[:, None] - p[i[z]]) * g[:, None]
+        m = np.linalg.norm(p - p0, axis=1)
+        if m.max() > 0.004:
+            lap = self.gar["tee"].lap
+            m = np.minimum(1.0, m / 0.01)
+            for _ in range(4):
+                m = np.maximum(m, lap @ m)
+            for _ in range(10):
+                p += (lap @ p - p) * m[:, None]
+        return p
 
     def _hang(self, r, o, hem, k):
         """How far the t-shirt hangs off the waist: around the body, cloth spans from the chest to the hips instead of
@@ -900,7 +998,7 @@ class Athlete:
             b, s = a[lay]
             self.attr(self.obs["skin"], lay, b[self.bu] * k)
             for nm, gm in self.gar.items():
-                self.attr(self.obs[nm], lay, gm.attr(s) * k)
+                self.attr(self.obs[nm], lay, gm.attr(s * self._bare if nm == "bottom" else s) * k)
 
     def scale_highlight(self, k):
         """The effort of a frame, without touching the maps (a value node of every material)."""
@@ -926,7 +1024,7 @@ class Athlete:
         hd = rg.bi("head")
         co = {"skin": (np.asarray(verts) + self.dv @ D[hd].T)[self.bu], "shoes": self._pose_shoes(D, Hp)}
         for k, gm in self.gar.items():
-            co[k] = gm.pose(suit)
+            co[k] = self._dress(k, suit, D, Hp)
         for k, p in co.items():
             me = self.obs[k].data
             me.vertices.foreach_set("co", p.astype(np.float32).ravel())

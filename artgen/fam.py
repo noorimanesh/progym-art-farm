@@ -904,12 +904,12 @@ def planted_ankle(c, leg, sd):
     return np.asarray(leg["ball"], float) - Rf @ (rot(X, h) @ (r.foot_rest[sd]["ball"] - toe) + toe - r.joint(f"foot.{sd}")), Rf
 
 
-def spider_leg(R0, s, k):
-    """In a plank the knee drives out to the elbow of its own side: the thigh swings out to the side at the height of the hips, the shin
-    trails it (k 0..1)."""
+def spider_leg(R0, s, k, low=0.12):
+    """In a plank the knee drives out to the elbow of its own side: the thigh swings out to the side at the height of the hips (low: or
+    below them, where the elbow is while the arms are long), the shin trails it (k 0..1)."""
     a, q = math.radians(118 * k), min(1.0, k / 0.4)
     q = q * q * (3 - 2 * q)                                              # the hip turns out first, so that the foot stays low
-    th = np.array([s * (0.03 + 0.95 * math.sin(a)), 0.12 * math.sin(a), -math.cos(a)])
+    th = np.array([s * (0.03 + 0.95 * math.sin(a)), low * math.sin(a), -math.cos(a)])
     return dict(thigh=R0 @ unit(th), knee=4 + 100 * k, kbend=R0 @ unit(np.array([s * 0.35 * k, -1.0 + 0.75 * q, -0.9 * q])), fdir=R0 @ unit(np.array([s * 0.5 * k, 0.35, -1.0])))
 
 

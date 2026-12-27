@@ -826,7 +826,7 @@ def mountain_climber(c, t, L, row):
 
     def leg(R0, k):
         if mode == "spider":
-            return fam.spider_leg(R0, s, k)
+            return fam.spider_leg(R0, s, k, 0.42)
         a = math.radians((118 if mode == "cross" else 100) * k)
         x_ = s * (-0.55 if mode == "cross" else 0.06 if not hh else -0.03) * k
         # knee drives toward the chest, under the body but clear of the floor
