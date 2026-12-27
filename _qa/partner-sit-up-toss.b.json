@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:palmL:61mm",
+  "frame:0.54"
+ ],
+ "grip_mm": 61.3,
+ "feet": {
+  "L": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.2,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.54,
+ "thumb": "0.45@0.45",
+ "pose_hash": "73d510323c7fc92b",
+ "view": [
+  -20.0,
+  22.0
+ ],
+ "key": "partner-sit-up-toss",
+ "name_en": "Partner Sit-up Toss",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 523.1,
+ "pose_seconds": 23.3,
+ "quality": 27,
+ "bytes": 185492,
+ "frames": 82,
+ "unique": 82
+}
