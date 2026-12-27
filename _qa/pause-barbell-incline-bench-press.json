@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:76mm"
+ ],
+ "grip_mm": 75.9,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.81,
+ "thumb": "0.40@0.40",
+ "pose_hash": "727ee30dc417bbca",
+ "bar_moved_mm": 2.6,
+ "view": [
+  38.0,
+  24.0
+ ],
+ "key": "pause-barbell-incline-bench-press",
+ "name_en": "Pause Barbell Incline Bench Press",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 650.6,
+ "pose_seconds": 11.8,
+ "quality": 27,
+ "bytes": 117333,
+ "frames": 70,
+ "unique": 70
+}

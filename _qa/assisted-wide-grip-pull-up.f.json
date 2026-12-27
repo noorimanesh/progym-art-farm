@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 756.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.56,
+ "thumb": "end@1.00",
+ "pose_hash": "d88c11fd77f67372",
+ "view": [
+  36,
+  10
+ ],
+ "key": "assisted-wide-grip-pull-up",
+ "name_en": "Assisted Wide Grip Pull-up",
+ "template": "assisted_pull_up",
+ "gender": "f",
+ "seconds": 153.0,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 62205,
+ "frames": 48,
+ "unique": 25
+}

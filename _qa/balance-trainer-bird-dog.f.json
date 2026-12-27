@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "b0e9ddb60c6454c9",
+ "view": [
+  70.0,
+  10.0
+ ],
+ "key": "balance-trainer-bird-dog",
+ "name_en": "Balance Trainer Bird Dog",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 255.9,
+ "pose_seconds": 3.8,
+ "quality": 27,
+ "bytes": 119746,
+ "frames": 48,
+ "unique": 25
+}

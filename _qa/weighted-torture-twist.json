@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.3,
+ "floor_mm": 365.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "163cf4673429a76a",
+ "view": [
+  30.0,
+  30.0
+ ],
+ "key": "weighted-torture-twist",
+ "name_en": "Weighted Torture Twist",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 293.2,
+ "pose_seconds": 18.9,
+ "quality": 27,
+ "bytes": 164781,
+ "frames": 48,
+ "unique": 25
+}
