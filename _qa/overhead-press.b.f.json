@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:94mm"
+ ],
+ "grip_mm": 94.0,
+ "feet": {
+  "L": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.8,
+ "thumb": "start@0.00",
+ "pose_hash": "7520ec72aeb8ce15",
+ "view": [
+  140.0,
+  22.0
+ ],
+ "key": "overhead-press",
+ "name_en": "Overhead Press",
+ "template": "overhead_press",
+ "gender": "f",
+ "seconds": 219.2,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 92741,
+ "frames": 48,
+ "unique": 25
+}

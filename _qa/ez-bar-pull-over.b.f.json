@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:92mm"
+ ],
+ "grip_mm": 91.5,
+ "feet": {
+  "L": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.1,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.82,
+ "thumb": "end@1.00",
+ "pose_hash": "383d92f29636012e",
+ "view": [
+  -74.0,
+  22.0
+ ],
+ "key": "ez-bar-pull-over",
+ "name_en": "EZ-Bar Pull Over",
+ "template": "pullover",
+ "gender": "f",
+ "seconds": 266.1,
+ "pose_seconds": 5.4,
+ "quality": 27,
+ "bytes": 95326,
+ "frames": 48,
+ "unique": 25
+}

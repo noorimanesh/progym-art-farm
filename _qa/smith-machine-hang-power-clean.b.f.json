@@ -1,0 +1,42 @@
+{
+ "issues": [],
+ "grip_mm": 3.2,
+ "feet": {
+  "L": {
+   "slide": 1.2566871346510768e-13,
+   "gap_min": -0.4700094163417818,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.2566871346510768e-13,
+   "gap_min": -0.4700094163417818,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [
+  "lowerarm01.L@0.48:61deg",
+  "lowerarm01.R@0.48:61deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.74@0.74",
+ "pose_hash": "dd353e24aa1d902d",
+ "bar_moved_mm": 3.2,
+ "view": [
+  224.0,
+  8.0
+ ],
+ "key": "smith-machine-hang-power-clean",
+ "name_en": "Smith Machine Hang Power Clean",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 351.2,
+ "pose_seconds": 11.9,
+ "quality": 27,
+ "bytes": 171794,
+ "frames": 82,
+ "unique": 42
+}

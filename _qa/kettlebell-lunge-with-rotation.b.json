@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.6653345369377348e-13,
+   "gap_min": -0.8555811531841756,
+   "gap_max": 1.7709333747625349
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.29@0.29",
+ "pose_hash": "380d59cf28c28e05",
+ "view": [
+  222.0,
+  8.0
+ ],
+ "key": "kettlebell-lunge-with-rotation",
+ "name_en": "Kettlebell Lunge with Rotation",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 291.1,
+ "pose_seconds": 8.5,
+ "quality": 27,
+ "bytes": 90561,
+ "frames": 62,
+ "unique": 62
+}
