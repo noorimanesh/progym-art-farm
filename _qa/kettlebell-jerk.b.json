@@ -1,0 +1,46 @@
+{
+ "issues": [
+  "grip:gripR:77mm"
+ ],
+ "grip_mm": 77.4,
+ "feet": {
+  "L": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.7813287973403928
+  },
+  "R": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.7813287973403928
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "wrist.R@0.42:140mm",
+  "lowerarm01.R@0.42:197mm",
+  "wrist.R@0.71:111mm"
+ ],
+ "twists": [
+  "lowerarm01.R@0.44:81deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.6@0.60",
+ "pose_hash": "bb7b76a45178e1b9",
+ "view": [
+  -40.0,
+  8.0
+ ],
+ "key": "kettlebell-jerk",
+ "name_en": "Kettlebell Jerk",
+ "template": "x54f",
+ "gender": "m",
+ "seconds": 276.2,
+ "pose_seconds": 7.2,
+ "quality": 27,
+ "bytes": 98426,
+ "frames": 62,
+ "unique": 62
+}
