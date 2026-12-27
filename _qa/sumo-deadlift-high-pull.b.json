@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:160mm"
+ ],
+ "grip_mm": 160.5,
+ "feet": {
+  "L": {
+   "slide": 1.942890293094024e-13,
+   "gap_min": 0.9699279740452765,
+   "gap_max": 1.7604345753788946
+  },
+  "R": {
+   "slide": 1.942890293094024e-13,
+   "gap_min": 0.9699279740452765,
+   "gap_max": 1.7604345753788946
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "0.74@0.74",
+ "pose_hash": "c7a8427751005f98",
+ "bar_moved_mm": 163.0,
+ "view": [
+  -135.0,
+  22.0
+ ],
+ "key": "sumo-deadlift-high-pull",
+ "name_en": "Sumo Deadlift High Pull",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 452.5,
+ "pose_seconds": 12.8,
+ "quality": 27,
+ "bytes": 158342,
+ "frames": 82,
+ "unique": 42
+}

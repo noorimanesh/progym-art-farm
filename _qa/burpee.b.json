@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:gripL:81mm"
+ ],
+ "grip_mm": 80.8,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.33@0.33",
+ "pose_hash": "cf6464382914d600",
+ "bar_moved_mm": 40.0,
+ "view": [
+  -45.0,
+  22.0
+ ],
+ "key": "burpee",
+ "name_en": "Burpee",
+ "template": "burpee",
+ "gender": "m",
+ "seconds": 687.3,
+ "pose_seconds": 21.9,
+ "quality": 27,
+ "bytes": 141989,
+ "frames": 82,
+ "unique": 82
+}
