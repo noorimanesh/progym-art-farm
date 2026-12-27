@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 7.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": ".17@0.17",
+ "pose_hash": "8176df14e6955dd0",
+ "view": [
+  75.0,
+  8.0
+ ],
+ "key": "pogo-hops",
+ "name_en": "Pogo Hops",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 162.2,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 80508,
+ "frames": 48,
+ "unique": 48
+}
