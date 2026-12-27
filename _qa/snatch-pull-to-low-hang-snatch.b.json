@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:141mm"
+ ],
+ "grip_mm": 140.8,
+ "feet": {
+  "L": {
+   "slide": 2.8609792490763984e-13,
+   "gap_min": 0.9736672341823577,
+   "gap_max": 1.7803723290562627
+  },
+  "R": {
+   "slide": 2.8609792490763984e-13,
+   "gap_min": 0.9736672341823577,
+   "gap_max": 1.7803723290562627
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.71,
+ "thumb": "0.74@0.74",
+ "pose_hash": "2daa80d194bf593f",
+ "bar_moved_mm": 141.1,
+ "view": [
+  224.0,
+  22.0
+ ],
+ "key": "snatch-pull-to-low-hang-snatch",
+ "name_en": "Snatch Pull to Low Hang Snatch",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 371.6,
+ "pose_seconds": 10.3,
+ "quality": 27,
+ "bytes": 219472,
+ "frames": 140,
+ "unique": 71
+}
