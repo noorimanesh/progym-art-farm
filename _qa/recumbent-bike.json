@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 267.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.73,
+ "thumb": "0.0@0.00",
+ "pose_hash": "52187d95568f64eb",
+ "view": [
+  98.0,
+  8.0
+ ],
+ "key": "recumbent-bike",
+ "name_en": "Recumbent Bike",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 290.1,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 105032,
+ "frames": 48,
+ "unique": 48
+}
