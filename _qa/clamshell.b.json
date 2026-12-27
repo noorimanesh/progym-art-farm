@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "651e58dd3b7a0161",
+ "view": [
+  190.0,
+  8.0
+ ],
+ "key": "clamshell",
+ "name_en": "Clamshell",
+ "template": "clam",
+ "gender": "m",
+ "seconds": 268.8,
+ "pose_seconds": 12.7,
+ "quality": 27,
+ "bytes": 75174,
+ "frames": 48,
+ "unique": 25
+}
