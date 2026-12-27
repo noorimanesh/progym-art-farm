@@ -233,7 +233,7 @@ def susp_ham_curl(c, t, L, row):
     """On the back with the heels in the cradles, hips up and the body straight: the knees bend and pull the heels toward the
     hips while the hips stay up."""
     k = L(0.0, 1.0)
-    ay, az = (0.98 - 0.36 * k) * c.S, 0.42
+    ay, az = (0.98 - (0.035 if c.g == "f" else 0.0) * (1 - k) - 0.36 * k) * c.S, 0.42
     a = np.array([0, 1.05 * c.S, 2.4])
     legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.09, ay, az]), fdir=np.array([0, 0.3, 1]), fup=np.array([0, -1, 0.3]), pole=np.array([0, 0.1, 1])) for sd in "LR"}
 
@@ -495,7 +495,7 @@ def prone_ytw(c, t, L, row):
 def prone_flutter(c, t, L, row):
     """Face down with the forehead on the hands: both straight legs are held just off the floor and flutter up and down, one against the other (cycle)."""
     u = math.sin(4 * math.pi * t)                        # two flutters per clip
-    legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.05, -1, 0.10 + 0.10 * (u if sd == "R" else -u)]), knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, -1.0, -0.1]), fup=np.array([0, 0.1, -1.0])) for sd in "LR"}
+    legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.05, -1, 0.17 + 0.08 * (u if sd == "R" else -u)]), knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, -1.0, -0.1]), fup=np.array([0, 0.1, -1.0])) for sd in "LR"}
     arms = fam.under_brow(c)
     return c.stand(legs, pz=0.15, pel=(90, 0, 0), arms=arms, neck=(-24, 0, 0), balance=None, reach=False, equip=[MAT(0.2)], settle=[("floor_part", c._region("noarms"), -0.002)], planted=())
 

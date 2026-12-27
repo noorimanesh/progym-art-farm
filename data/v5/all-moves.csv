@@ -103,7 +103,7 @@ pallof-press,Pallof Press,pallof_press,cable mid pulley + d-handle ; standing ; 
 v-up,V-up,v_up,mat ; supine,{},rep,con,,,end,abs,,ok,high
 hanging-pike,Hanging Pike,hanging_leg_raise,"pull-up bar ; hanging ; hanging ; pronated, slightly wider than shoulder","{""grip"": ""pro""}",rep,con,,,end,abs,upper_back;hamstrings,wrong_motion,high
 landmine-rotation,Landmine Rotation,standing_twist,landmine + barbell ; standing ; both hands overlapped on bar end,{},rep,even,"58,10",,end,obliques;abs,front_delts;glutes,ok,high
-medicine-ball-slam,Medicine Ball Slam,medball_slam,medicine ball (slam ball) ; standing ; both hands on ball,{},rep,even,"100,8",,end,quads;glutes;upper_back,abs;front_delts,ok,high
+medicine-ball-slam,Medicine Ball Slam,x54,medicine ball (slam ball) ; standing ; both hands on ball,"{""slow"": 1.3}",cycle,even,"100,8",,0.27,quads;glutes;upper_back,abs;front_delts,ok,high
 kettlebell-thruster,Kettlebell Thruster,thruster,"kettlebell pair (or x1) ; standing ; neutral, rack position","{""grip"": ""neutral""}",rep,con,"17,8",,end,quads;glutes;upper_back,front_delts;triceps;abs,ok,high
 turkish-get-up,Turkish Get-up,x54,"kettlebell single ; supine ; neutral, arm locked overhead","{""grip"": ""neutral"", ""slow"": 3.4}",cycle,con,"28,12",,0.24,quads;glutes;upper_back,front_delts;abs,wrong_motion,high
 power-clean,Power Clean,olympic,"barbell ; standing ; pronated, just outside shoulder","{""catch"": ""power"", ""grip"": ""pro"", ""implement"": ""barbell"", ""lift"": ""clean"", ""start"": ""floor"", ""slow"": 1.7}",rep,con,"44,8",,0.74,quads;glutes;upper_back,hamstrings;front_delts;abs,wrong_motion,high
@@ -347,10 +347,10 @@ brisk-walking,Brisk Walking,x54,standing,{},cycle,even,"62,7",,0.03,quads;glutes
 swimming,Swimming,superman,none (water) ; water ; prone,{},rep,con,,,end,lats;upper_back;front_delts,triceps;abs,wrong_support,medium
 sprint-intervals,Sprint Intervals,x54,none (treadmill shown) ; standing,{},cycle,even,"74,7",,0.22,quads;glutes;calves,hamstrings,ok,medium
 lateral-shuffle,Lateral Shuffle,x54,standing,{},cycle,even,"4,10",,0.30,quads;glutes;calves,abductors;adductors,stiff,medium
-plank-jack,Plank Jack,plank,plank_hands ; pronated,"{""grip"": ""pro""}",rep,even,"35,30",,end,quads;glutes;calves,abs;front_delts;abductors,wrong_camera,medium
+plank-jack,Plank Jack,x54,plank_hands ; pronated,"{""grip"": ""pro""}",rep,even,"35,30",,end,quads;glutes;calves,abs;front_delts;abductors,wrong_camera,medium
 dumbbell-thruster,Dumbbell Thruster,thruster,dumbbell pair ; standing ; neutral at shoulders,"{""grip"": ""neutral""}",rep,con,"65,16",,end,quads;front_delts,glutes;triceps;abs;side_delts,ok,high
 barbell-thruster,Barbell Thruster,thruster,barbell (front rack) ; standing ; pronated,"{""grip"": ""pro""}",rep,con,"49,8",,end,quads;front_delts,glutes;triceps;abs;upper_back,ok,high
-wall-ball,Wall Ball,thruster,medicine ball + wall ; standing ; both hands under ball,{},rep,con,"98,10",,end,quads;front_delts,glutes;triceps;abs,wrong_camera,high
+wall-ball,Wall Ball,x54,medicine ball + wall ; standing ; both hands under ball,"{""slow"": 1.25}",cycle,con,"98,10",,0.33,quads;front_delts,glutes;triceps;abs,wrong_camera,high
 man-maker,Man Maker,x54,dumbbell pair ; plank_hands ; neutral on dumbbells,"{""grip"": ""neutral"", ""slow"": 2.6}",cycle,even,"75,12",,0.32,mid_chest;upper_back;quads,front_delts;triceps;abs;glutes,wrong_implement,high
 devil-press,Devil Press,x54f,dumbbell pair ; plank_hands ; neutral on dumbbells,"{""grip"": ""neutral"", ""slow"": 2.0}",cycle,even,"75,12",,0.32,glutes;hamstrings;front_delts,mid_chest;triceps;upper_back;abs,wrong_implement,high
 dumbbell-snatch,Dumbbell Snatch,kb_clean,"dumbbell single ; standing ; pronated, one hand","{""grip"": ""pro""}",rep,con,"-15,8",,end,glutes;hamstrings;front_delts,quads;traps;upper_back;abs,wrong_sides,high
@@ -366,7 +366,7 @@ toes-to-bar,Toes-to-Bar,hanging_leg_raise,pull-up bar ; hanging ; hanging ; pron
 dragon-flag,Dragon Flag,x54,flat bench ; supine ; none (hands grip bench behind head),{},rep,ecc,,,end,abs,obliques;lats;glutes,wrong_support,high
 l-sit,L-Sit,l_sit,parallettes or dip bars ; seated (supported) ; neutral,"{""grip"": ""neutral""}",hold,even,,,end,abs,triceps;quads;front_delts,wrong_position,medium
 windshield-wipers,Windshield Wipers,windshield_wiper,mat ; supine,{},rep,even,"60,35",,end,obliques;abs,adductors,ok,high
-plank-up-down,Plank Up-Down,plank,mat ; plank_elbows,{},rep,even,,,end,abs,triceps;front_delts;obliques,wrong_motion,high
+plank-up-down,Plank Up-Down,x54,mat ; plank_elbows,"{""slow"": 1.7}",cycle,even,"65,12",,0.2,abs,triceps;front_delts;obliques,wrong_motion,high
 side-plank-hip-dip,Side Plank Hip Dip,x54,mat ; side_plank,{},rep,even,"20,8",,end,obliques,abs;abductors,wrong_exercise,high
 stir-the-pot,Stir the Pot,x54,stability ball ; ball ; plank_elbows,"{""slow"": 1.3}",cycle,even,"65,12",,0.0,abs,obliques;front_delts;lats,wrong_implement,high
 suitcase-carry,Suitcase Carry,x54,dumbbell single ; standing ; neutral,"{""grip"": ""neutral""}",cycle,even,"40,8",,0.30,obliques,abs;forearms;traps;abductors,wrong_implement,high
@@ -414,15 +414,15 @@ seated-dumbbell-calf-raise,Seated Dumbbell Calf Raise,seated_calf_raise,dumbbell
 pogo-hops,Pogo Hops,x54,standing,{},cycle,even,"75,8",,.17,calves,quads,ok,high
 thread-the-needle,Thread the Needle,cat_cow,mat ; quadruped,{},rep,even,,,end,upper_back,rear_delts;obliques,wrong_motion,medium
 couch-stretch,Couch Stretch,x54,wall or sofa ; half_kneeling,{},rep,even,"75,8",,end,quads,abs,wrong_support,high
-frog-stretch,Frog Stretch,butterfly_stretch,mat ; quadruped (forearms),{},rep,even,"55,30",,end,adductors,glutes,wrong_position,high
+frog-stretch,Frog Stretch,x54,mat ; quadruped (forearms),{},rep,even,"55,30",,end,adductors,glutes,wrong_position,high
 deep-squat-hold,Deep Squat Hold,x54,squat,{},rep,ecc,"24,8",,end,adductors;glutes,calves;lower_back,ok,high
 knee-to-wall-ankle-mobilization,Knee-to-Wall Ankle Mobilization,x54,wall ; half_kneeling or split_stance,{},rep,even,"80,8",,end,calves,,wrong_motion,medium
 sleeper-stretch,Sleeper Stretch,arm_stretch,mat ; side_lying,{},rep,even,"12,40",,end,rear_delts,upper_back,wrong_exercise,high
 kneeling-lat-stretch,Kneeling Lat Stretch,x54,bench ; flat bench (elbows on edge) ; kneeling ; none (palms together behind head),{},rep,even,"85,16",,end,lats,triceps;upper_back,wrong_exercise,high
 foam-roll-thoracic-spine,Foam Roll Thoracic Spine,x54,foam roller ; floor (roller under upper back) ; supine ; none (hands behind head),{},rep,even,"80,12",,end,upper_back,traps,wrong_position,high
-foam-roll-quads,Foam Roll Quads,foam_roll,foam roller ; plank_elbows,{},rep,even,,,end,quads,,ok,high
-foam-roll-glutes,Foam Roll Glutes,foam_roll,foam roller ; floor (seated on roller) ; seated,{},rep,even,,,end,glutes,abductors,wrong_position,medium
-foam-roll-calves,Foam Roll Calves,foam_roll,foam roller ; seated,{},rep,even,,,end,calves,,ok,high
+foam-roll-quads,Foam Roll Quads,x54,foam roller ; plank_elbows,{},rep,even,"80,10",,end,quads,,ok,high
+foam-roll-glutes,Foam Roll Glutes,x54,foam roller ; floor (seated on roller) ; seated,{},rep,even,"80,10",,end,glutes,abductors,wrong_position,medium
+foam-roll-calves,Foam Roll Calves,x54,foam roller ; seated,{},rep,even,"80,10",,end,calves,,ok,high
 seated-spinal-twist,Seated Spinal Twist,x54,mat ; seated,{},rep,even,"30,14",,end,upper_back;lower_back,obliques;glutes,wrong_position,medium
 supine-spinal-twist,Supine Spinal Twist,x54,mat ; supine,{},rep,even,"20,30",,end,lower_back,glutes;obliques;mid_chest,wrong_exercise,high
 shoulder-cars,Shoulder CARs,x54,standing ; none (fist),"{""slow"": 1.8}",cycle,even,"72,8",,0.46,front_delts;rear_delts,side_delts;upper_back,wrong_motion,high
@@ -485,7 +485,7 @@ side-plank-with-knees-bent,Side Plank With Knees Bent,x54,mat ; side_plank (knee
 band-side-plank-row,Band Side Plank Row,x54,band_low (in front) ; side_plank ; neutral,"{""grip"": ""neutral""}",rep,even,"35,10",,end,obliques,lats;upper_back;rear_delts,wrong_implement,high
 band-plank-row,Band Plank Row,plank,band_low (in front) ; plank_hands ; neutral,"{""grip"": ""neutral""}",rep,even,,,end,abs,lats;upper_back;obliques,wrong_implement,high
 plank-surrender,Plank Surrender,x54,mat ; plank_elbows to kneeling,"{""slow"": 1.8}",cycle,even,"70,10",,0.46,abs,triceps;front_delts,wrong_motion,medium
-plank-jack-on-elbows,Plank Jack on Elbows,plank,mat ; plank_elbows,{},rep,even,,,end,abs,abductors;front_delts,wrong_motion,high
+plank-jack-on-elbows,Plank Jack on Elbows,x54,mat ; plank_elbows,{},rep,even,"65,12",,end,abs,abductors;front_delts,wrong_motion,high
 quadruped-plank-with-leg-extensions,Quadruped Plank With Leg Extensions,x54,mat ; quadruped (knees hovering),{},rep,even,"66,10",,end,abs,glutes;front_delts;hamstrings,wrong_motion,high
 mini-band-around-the-world-plank,Mini Band Around the World Plank,x54,mini band_ankles ; plank_hands or plank_elbows,{},alt,even,"30,22",,end,abs;abductors,glutes;front_delts,wrong_motion,high
 balance-trainer-side-star-plank,Balance Trainer Side Star Plank,x54,bosu (dome down) ; bosu (flat side) ; side_plank,{},rep,even,"20,8",,end,obliques;abductors,side_delts,wrong_implement,high
@@ -526,7 +526,7 @@ medicine-ball-overhead-sit-up,Medicine Ball Overhead Sit-up,sit_up,medicine ball
 overhead-weighted-sit-up,Overhead Weighted Sit-up,x54,plate ; supine to seated ; neutral,"{""grip"": ""neutral""}",rep,con,"88,12",,end,abs,front_delts;triceps,wrong_implement,medium
 decline-overhead-weighted-sit-up,Decline Overhead Weighted Sit-up,x54,plate ; decline bench ; supine to seated ; neutral,"{""bench"": ""decline"", ""bench_angle"": 18, ""grip"": ""neutral""}",rep,con,"78,10",,end,abs,front_delts;triceps,wrong_implement,high
 glute-ham-raise-sit-up,Glute Ham Raise Sit-up,x54,glute_ham_developer ; ghd pad (hips) ; seated (face up) ; none (arms crossed),{},rep,con,"80,8",,end,abs,quads,wrong_support,high
-decline-sit-up-with-medicine-ball-toss,Decline Sit-up with Medicine Ball Toss,sit_up,medicine ball ; decline bench ; supine to seated,"{""bench"": ""decline"", ""bench_angle"": 18}",rep,con,,,end,abs,mid_chest;triceps;front_delts,ok,medium
+decline-sit-up-with-medicine-ball-toss,Decline Sit-up with Medicine Ball Toss,x54,medicine ball ; decline bench ; supine to seated,"{""bench"": ""decline"", ""bench_angle"": 18, ""slow"": 1.6}",cycle,even,"80,10",,0.6,abs,mid_chest;triceps;front_delts,ok,medium
 kettlebell-sit-up-and-press,Kettlebell Sit-up and Press,x54,kettlebell single ; supine to seated ; neutral (both hands),"{""grip"": ""neutral"", ""slow"": 1.7}",cycle,con,"80,10",,0.50,abs,front_delts;triceps,wrong_implement,high
 crab-reach,Crab Reach,reverse_plank,mat ; seated (crab),{},rep,even,,,end,glutes;front_delts,mid_chest;obliques;quads,wrong_motion,high
 stability-ball-roll-out,Stability Ball Roll Out,x54,stability ball ; kneeling,{},rep,ecc,"78,8",,end,abs,lats;front_delts,stiff,medium
@@ -799,7 +799,7 @@ airplane,Airplane,x54,"standing ; none, arms out like wings",{},rep,ecc,"28,16",
 reverse-bear-crawl,Reverse Bear Crawl,x54,mat ; quadruped,{},cycle,even,"58,12",,0.22,quads;front_delts,abs;glutes;mid_chest,stiff,high
 single-leg-cycles,Single-Leg Cycles,x54,standing ; one hand on wall,{},cycle,even,"85,8",,.02,quads;glutes;calves,hamstrings,wrong_exercise,high
 walking-front-kick,Walking Front Kick,x54,standing,{},alt,even,"75,8",,end,hamstrings,glutes,wrong_motion,high
-foam-roll-hamstrings,Foam Roll Hamstrings,foam_roll,foam roller ; seated ; hands on floor behind,{},rep,even,,,end,hamstrings,,contact,high
+foam-roll-hamstrings,Foam Roll Hamstrings,x54,foam roller ; seated ; hands on floor behind,{},rep,even,"80,10",,end,hamstrings,,contact,high
 partner-hamstring-stretch,Partner Hamstring Stretch,x54,mat ; supine,{},rep,even,"85,12",,end,hamstrings,calves,wrong_exercise,high
 kneeling-hamstring-stretch,Kneeling Hamstring Stretch,seated_forward_bend,mat ; half_kneeling ; hands on floor or thigh,{},hold,even,,,end,hamstrings,calves,wrong_exercise,high
 seated-forward-bend,Seated Forward Bend,seated_forward_bend,mat ; seated,{},hold,even,,,end,hamstrings,calves;lower_back,ok,high

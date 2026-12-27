@@ -605,7 +605,7 @@ def decline_obl(c, t, L, row):
 
     def build():
         spec, eq, ex = b0()
-        spec["spine"] = (34 * k, 0, -36 * k)
+        spec["spine"] = (42 * k, 0, -36 * k)
         D, Hp = c.torso(spec)
         spec["arm"], _, _ = c.hold("head", D, Hp)
         return spec, eq, ex

@@ -1339,6 +1339,7 @@ def band_crunch(c, t, L, row):
     fr = c.stand(legs, pz=T1 + 0.08, pel=(10 + 25 * k, 0, 0), spine=(40 * k, 0, 0), neck=(15 * k, 0, 0), arms=arms, balance=None,
                  reach=False, planted=(), equip=[MAT(0.0), E("wall", (0, anchor[1] + 0.1, 0), R=rz(180), eid="door")])
     fr.settle = [("floor", SKIN_FLOOR)]
+    fr.cons.append(("joint", "lowerleg01.R", 1, 0.0))                    # the knees stay
     return _with_eq(fr, [seg("bandL", anchor, ("gripL", (0, 0, 0)), 0.009, "band"), seg("bandR", anchor, ("gripR", (0, 0, 0)), 0.009, "band")])
 
 
@@ -1433,27 +1434,29 @@ def susp_lunge_knee(c, t, L, row):
 
 @x("lunge-to-hamstring-stretch")
 def lunge_ham(c, t, L, row):
-    """Low lunge with the back knee down and the hands beside the front foot: the hips shift forward (hip flexor),
-    then back as the front leg straightens with the toes up (hamstring) (cycle)."""
+    """Low lunge with the back knee down and the hands beside the front foot: the hips shift forward (hip flexor), then back over the knee
+    while the front leg straightens on its heel with the toes up (hamstring) (cycle).  The back knee and the front heel never move."""
+    from .tpl_x69 import _toes_up
     T1 = c.r.dims["R"]["T1"]
-    fy = 0.62 * c.S
-    K = [(0.0, dict(f=0.0)), (0.35, dict(f=1.0)), (0.75, dict(f=-1.0)), (1.0, dict(f=0.0))]
-    f = _interp(K, min(t, 0.9999))["f"]
+    f = _interp([(0.0, dict(f=0.0)), (0.30, dict(f=1.0)), (0.40, dict(f=1.0)), (0.72, dict(f=-1.0)), (0.84, dict(f=-1.0)), (1.0, dict(f=0.0))], min(t, 0.9999))["f"]
     fwd, back = max(0.0, f), max(0.0, -f)
-    py = 0.18 * c.S + 0.08 * fwd - 0.32 * back
-    pz = T1 * 0.85 - 0.05 * fwd + 0.06 * back
-    knee_r = np.array([c.hw * 0.4, py - 0.38 * c.S * (1 - 0.3 * back), 0.07])
-    front = dict(ball=np.array([-c.hw * 0.45, fy + c.ball_y, SOLE]), yaw=4, heel=-25 * back, surf=0.0)
-    hipR = np.array([c.hw * 0.45, py, pz])
-    d = unit(knee_r - hipR)
+    yk = -0.16 * c.S                                                      # the back knee
+    a = math.radians(50 + 7 * fwd - 66 * back)                            # the back thigh, from upright over the knee: forward +
+    d = np.array([-c.hw * 0.05, -math.sin(a), -math.cos(a)])
+    hy, hz = yk + T1 * math.sin(a), 0.05 + T1 * math.cos(a)
+    front = _toes_up(c, "L", -c.hw * 0.45, 4, 34 * back)
+    front["ball"] = np.asarray(front["ball"], float) + np.array([0.0, yk + (0.675 if c.g == "m" else 0.665) * c.S - c.heel_y, 0.0])
+    front["pole"] = np.array([-0.05, 0.6, 1.0])
     shin = np.array([0.0, -1.0, -0.03])
-    flex = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(d, shin))))))
+    flex = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(unit(d), unit(shin)))))))
     legs = {"L": front, "R": dict(thigh=d, knee=flex, kbend=shin, fdir=np.array([0, -1, -0.2]), fup=np.array([0, 0.2, 1]))}
-
-    arms = fam.tented(c, lambda D, Hp, c_, sd: np.array([-c.hw * 0.45 + SIDES[sd] * 0.20, fy - 0.02, 0.002]), None, to=(0.05, 0.42), pole=(0.5, -1.0, 0.2))
-    lean = fam.reach_by(c, lambda a: dict(pelvis=np.array([0.0, py, pz]), pel=(a, 0, 0)), lambda D, Hp, sd: arms[sd](D, Hp, c)["palm"], 30.0 + 26 * back, 95.0, k=0.97)
-    return fam.knee_down(c, c.stand(legs, pz=pz, py=py, pel=(lean, 0, 0), neck=(-25, 0, 0), arms=arms, balance=None, reach=False,
-                                    planted=("L",), equip=[MAT(0.2)]), "R")
+    hx = np.array([SIDES["R"] * 0.0, 0.0, 0.0])
+    fy = yk + 0.675 * c.S + 0.10 * c.S                                    # the hands beside the middle of the front foot
+    arms = fam.tented(c, lambda D, Hp, c_, sd: np.array([-c.hw * 0.45 + SIDES[sd] * 0.20, fy - 0.10 * c.S * back, 0.002]), None, to=(0.05, 0.42), pole=(0.5, -1.0, 0.2))
+    lean = fam.reach_by(c, lambda q: dict(pelvis=np.array([0.0, hy, hz]), pel=(q, 0, 0), spine=(14 * back, 0, 0)), lambda D, Hp, sd: arms[sd](D, Hp, c)["palm"], 30.0 + 16 * back, 100.0)
+    fr = c.stand(legs, pz=hz, py=hy, pel=(lean, 0, 0), spine=(14 * back, 0, 0), neck=(-25 + 15 * back, 0, 0), arms=arms, balance=None, reach=False, planted=("L",), equip=[MAT(0.2)])
+    fr.cons.append(("joint", "lowerleg01.R", 1, yk))
+    return fam.knee_down(c, fr, "R")
 
 
 @x("lunge-with-ankle-grab", "couch-stretch")
@@ -1467,9 +1470,8 @@ def lunge_ankle(c, t, L, row):
     py = 0.1 * c.S + 0.06 * k
     pz = T1 * 0.95 + 0.05
     knee_r = np.array([c.hw * 0.4, py - 0.18, 0.07])
-    if couch:                                                            # the knee stays in the corner, the hip comes forward over it
-        knee_r[1] = 0.1 * c.S - 0.18
-        pz = knee_r[2] + math.sqrt(T1 ** 2 - (py - knee_r[1]) ** 2) - 0.004
+    knee_r[1] = 0.1 * c.S - 0.18                                          # the knee stays where it is, the hip comes forward over it
+    pz = knee_r[2] + math.sqrt(T1 ** 2 - (py - knee_r[1]) ** 2) - 0.004
     hipR = np.array([c.hw * 0.45, py, pz])
     d = unit(knee_r - hipR)
     shin = unit(np.array([0.0, -0.02 if couch else -0.25, 1.0]))        # the shin rises behind (foot toward the glutes); against a wall it stands upright
@@ -1508,7 +1510,7 @@ def lunge_ankle(c, t, L, row):
         # both hands on the front knee: the left one a little higher on the thigh, the right one at the knee
         armL = arm_ik(on_thigh(0.17, -0.040), (1, 0.2, 0), (-0.5, -1, 0.1), key="palm", curl=0.10, fing=lie(0.1), sides="L")
         armR = arm_ik(on_thigh(0.05, 0.036), (-1, 0.1, 0), (0.7, -1, 0.1), key="palm", curl=0.12, fing=lie(-0.15), sides="R")
-    fr = c.stand(legs, pz=pz, py=py, pel=(L(22 if couch else 28, 2), 0, 0), spine=(L(8 if couch else 10, -6), 0, 0), arms=dict(armR, **armL), balance=None, reach=False,
+    fr = c.stand(legs, pz=pz, py=py, pel=(L(22 if couch else 18, 2), 0, 0), spine=(L(8 if couch else 4, -6), 0, 0), arms=dict(armR, **armL), balance=None, reach=False,
                  planted=("L",), equip=eq)
     return fam.knee_down(c, fr, "R")
 

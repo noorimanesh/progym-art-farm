@@ -305,7 +305,9 @@ def flutter(c, t, L, row):
     """On the back, straight legs about 15 cm off the floor, small quick kicks one against the other (cycle of three)."""
     u = math.sin(6 * math.pi * t)
     legs = {sd: legs_fk((0.06, 0.96, 0.20 + 0.11 * u * SIDES[sd]), knee=5 - 4 * u * SIDES[sd], kbend=(0, 0, -1), sides=sd, fdir=(0.0, 0.85, 0.5))[sd] for sd in "LR"}
-    return supine_legs(c, legs, arms=palms_floor(c, -0.12, w=0.26), spine=(10, 0, 0), neck=(15, 0, 0))
+    fr = supine_legs(c, legs, arms=palms_floor(c, -0.12, w=0.26), spine=(10, 0, 0), neck=(15, 0, 0))
+    fr.legs_free = True                                                   # (they never touch the floor)
+    return fr
 
 
 @x("extended-plank")

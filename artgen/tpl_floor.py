@@ -152,10 +152,14 @@ def decline_situp(c, t, L, row, crunch=False):
     lg = {sd: dict(thigh=np.array([SIDES[sd] * 0.12, 0.75, 0.62]), knee=100, kbend=np.array([0, -0.2, -1]),
                    fdir=np.array([0, 0.4, -1])) for sd in "LR"}
     sup = [("plane", np.array([0, 0, BENCH_H]), Rb @ Z, X, 0.14, Rb @ Y, 0.6, PAD_SINK)]
-    pitch = -90 - ang + (L(0, c.said.get("rise", 68)) if not crunch else L(0, 15))
+    pitch = -90 - ang + (L(0, c.said.get("rise", 68)) if not crunch else 0.0)
     eq = [E("bench", (0, 0.0, 0), eid="bench", decline=ang)] + fam.shin_pads(ang)
     if hold == "medball":
         eq.append(H("medball", "C", "ball", eid="mb"))
+    if crunch:                                                           # only the shoulders and the upper back come up, the loins stay on the bench
+        fr = c.stand(lg, pz=BENCH_H + 0.3, py=0.32, pel=(pitch, 0, 0), spine=(L(0, 46), 0, 0), neck=(L(0, 10), 0, 0), hold=hold, balance=None, reach=False, equip=eq, settle=sup, planted=())
+        fr.curl = True
+        return fr
     return c.stand(lg, pz=BENCH_H + 0.3, py=0.32, pel=(pitch, 0, 0), spine=(L(0, 25), 0, L(0, 25) if "oblique" in eqw(row) or "twist" in eqw(row) else 0),
                    hold=hold, balance=None, reach=False, equip=eq, settle=sup, planted=())
 
@@ -183,10 +187,11 @@ def leg_raise(c, t, L, row):
     if "hollow" in n or "hollow" in (row.get("name_en") or "").lower():
         # hollow body: low back pressed down, legs and shoulders just off the floor, arms reaching past the head
         b = L(0.0, 1.0)
-        legs = legs_fk((0.05, 0.96, 0.12 + 0.06 * b), knee=4, kbend=(0, 0, -1), fdir=(0, -0.1, 1))
-        arms = arm_fk((0.12, -1.0, 0.12 + 0.05 * b), elbow=6, thumb="up", world=True)
-        return fam.floor_body(c, pitch=-90, legs=legs, arms=arms, spine=(22 + 4 * b, 0, 0), neck=(12, 0, 0),
-                              equip=[MAT(0.1)])
+        legs = legs_fk((0.05, 0.96, 0.24 + 0.07 * b), knee=4, kbend=(0, 0, -1), fdir=(0, -0.1, 1))
+        arms = arm_fk((0.12, -1.0, 0.30 + 0.06 * b), elbow=6, thumb="up", world=True)
+        fr = fam.floor_body(c, pitch=-90, legs=legs, arms=arms, spine=(30 + 5 * b, 0, 0), neck=(10, 0, 0), equip=[MAT(0.1)])
+        fr.legs_free = True                                           # (the legs stay in the air)
+        return fr
     if "ball" in n and "medicine" not in n:
         eq = [E("stability_ball", (0, 0.95, 0.0), eid="sb", dyn=True)]
     if "partner" in (row.get("name_en") or "").lower():
@@ -543,11 +548,15 @@ def hip_thrust(c, t, L, row):
 
 def trx_bridge(c, t, L, row):
     a = np.array([0, 1.1, 2.4])
-    legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.1, 0.95 * c.S, 0.5]), fdir=np.array([0, 0.3, 1]),
+    ay = 0.95 * c.S - (0.035 if c.g == "m" else 0.055)                  # near enough that the heels rest in the cradles all the time
+
+    def heel(sd):
+        return lambda p, D, Hp, cx: Hp[c.r.bi(f"foot.{sd}")] + np.array([0.0, 0.03, -0.03])
+    legs = {sd: dict(ankle=np.array([SIDES[sd] * 0.1, ay, 0.5]), fdir=np.array([0, 0.3, 1]),
                      fup=np.array([0, -1, 0.3]), pole=np.array([0, 0, 1])) for sd in "LR"}
     eq = [E("trx_anchor", a * [1, 1, 0], eid="trx", h=a[2]),
-          seg("strapL", a, np.array([-0.1, 0.95 * c.S, 0.5]), 0.012, "strap"),
-          seg("strapR", a, np.array([0.1, 0.95 * c.S, 0.5]), 0.012, "strap")]
+          seg("strapL", a, heel("L"), 0.012, "strap"),
+          seg("strapR", a, heel("R"), 0.012, "strap")]
     return fam.floor_body(c, pitch=L(-90, -112), legs=legs, arms=palms_floor(c, -0.3), equip=[MAT(0.1)] + eq,
                           cons=[("joint", "upperarm01.R", 1, -0.36 * c.S)])
 
@@ -819,7 +828,8 @@ def mountain_climber(c, t, L, row):
         x_ = s * (-0.55 if mode == "cross" else 0.06 if not hh else -0.03) * k
         # knee drives toward the chest, under the body but clear of the floor
         th = unit(np.array([x_, (1.0 if mode == "cross" else 0.3) * math.sin(a), -math.cos(a)]))
-        return dict(thigh=R0 @ th, knee=4 + 106 * k, fdir=R0 @ np.array([0, 0.3, -1]))
+        hang = 22 * math.sin(math.pi * k) if mode == "cross" else 0.0      # (the foot passes over the floor, not along it)
+        return dict(thigh=R0 @ th, knee=4 + 106 * k + hang, fdir=R0 @ np.array([0, 0.3, -1]))
 
     def build():
         spec, eq, ex = b0()
@@ -1256,7 +1266,7 @@ def superman(c, t, L, row):
     if "reverse leg raise" in nm and "band" in n:
         # prone, forehead on the stacked hands; one straight leg lifts a few cm
         # against a band looped round the ankle and anchored low behind the feet
-        legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.06, -1, -0.1 + (0.24 * lift if sd == "R" else 0.0)]),
+        legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.06, -1, 0.02 + (0.27 * lift if sd == "R" else 0.0)]),
                          knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, -1.0, -0.3])) for sd in "LR"}
         arms = fam.under_brow(c)
         post_y = -1.3 * c.S        # a heavy kettlebell on the floor behind the feet holds the band
