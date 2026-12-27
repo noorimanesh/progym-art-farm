@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "pop:lowerarm01.L@0.00:18mm,wrist.L@0.02:35mm"
+ ],
+ "grip_mm": 0.9,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [
+  "lowerarm01.L@0.00:18mm",
+  "wrist.L@0.02:35mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "0307d1b1693efaf4",
+ "view": [
+  40.0,
+  18.0
+ ],
+ "key": "reach-behind-and-open",
+ "name_en": "Reach Behind and Open",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 195.1,
+ "pose_seconds": 35.2,
+ "quality": 27,
+ "bytes": 132612,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "528d86494045e8a3",
+ "view": [
+  72.0,
+  16.0
+ ],
+ "key": "mini-band-scissor-kick",
+ "name_en": "Mini Band Scissor Kick",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 160.2,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 142974,
+ "frames": 48,
+ "unique": 25
+}
