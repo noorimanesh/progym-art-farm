@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.17@0.17",
+ "pose_hash": "297b26b96d49a654",
+ "view": [
+  128.0,
+  8.0
+ ],
+ "key": "carioca",
+ "name_en": "Carioca",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 354.7,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 105930,
+ "frames": 48,
+ "unique": 48
+}

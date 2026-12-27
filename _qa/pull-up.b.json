@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 354.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "end@1.00",
+ "pose_hash": "2bf13251eae64814",
+ "view": [
+  135.0,
+  8.0
+ ],
+ "key": "pull-up",
+ "name_en": "Pull-up",
+ "template": "pull_up",
+ "gender": "m",
+ "seconds": 177.2,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 65735,
+ "frames": 48,
+ "unique": 25
+}
