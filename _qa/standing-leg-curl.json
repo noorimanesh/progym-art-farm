@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "fa98b296000b61dd",
+ "view": [
+  66.0,
+  8.0
+ ],
+ "key": "standing-leg-curl",
+ "name_en": "Standing Leg Curl",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 191.1,
+ "pose_seconds": 7.0,
+ "quality": 27,
+ "bytes": 60493,
+ "frames": 48,
+ "unique": 25
+}

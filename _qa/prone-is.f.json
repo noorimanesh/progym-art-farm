@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "support:-22mm",
+  "floor:-24mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -22.2,
+ "floor_mm": -24.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "93b964458105d657",
+ "view": [
+  72.0,
+  14.0
+ ],
+ "key": "prone-is",
+ "name_en": "Prone I's",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 188.7,
+ "pose_seconds": 8.6,
+ "quality": 27,
+ "bytes": 58978,
+ "frames": 48,
+ "unique": 25
+}
