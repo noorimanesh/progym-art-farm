@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.7894008272968644e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.7894008272968644e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "88bad0d0ea1efa09",
+ "view": [
+  18.0,
+  30.0
+ ],
+ "key": "frog-pump",
+ "name_en": "Frog Pump",
+ "template": "glute_bridge",
+ "gender": "m",
+ "seconds": 301.2,
+ "pose_seconds": 3.1,
+ "quality": 27,
+ "bytes": 170655,
+ "frames": 48,
+ "unique": 25
+}
