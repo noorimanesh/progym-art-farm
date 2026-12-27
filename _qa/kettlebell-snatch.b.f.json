@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:gripR:10mm"
+ ],
+ "grip_mm": 9.9,
+ "feet": {
+  "L": {
+   "slide": 1.1188630228279524e-13,
+   "gap_min": 0.1779265999794005,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1188630228279524e-13,
+   "gap_min": 0.1779265999794005,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 7.2,
+ "pops": [],
+ "twists": [
+  "lowerarm01.R@0.83:73deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "d121a8c2c94ce30c",
+ "view": [
+  245.0,
+  8.0
+ ],
+ "key": "kettlebell-snatch",
+ "name_en": "Kettlebell Snatch",
+ "template": "kb_clean",
+ "gender": "f",
+ "seconds": 147.6,
+ "pose_seconds": 4.9,
+ "quality": 27,
+ "bytes": 110140,
+ "frames": 82,
+ "unique": 42
+}
