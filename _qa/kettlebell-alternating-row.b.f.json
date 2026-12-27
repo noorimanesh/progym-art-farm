@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:113mm"
+ ],
+ "grip_mm": 113.2,
+ "feet": {
+  "L": {
+   "slide": 9.126689985681992e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 9.126689985681992e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "8cf9fb96da8235ed",
+ "bar_moved_mm": 134.7,
+ "view": [
+  233.0,
+  22.0
+ ],
+ "key": "kettlebell-alternating-row",
+ "name_en": "Kettlebell Alternating Row",
+ "template": "db_row",
+ "gender": "f",
+ "seconds": 214.4,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 82850,
+ "frames": 48,
+ "unique": 25
+}

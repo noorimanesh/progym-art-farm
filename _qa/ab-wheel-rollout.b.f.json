@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:22mm"
+ ],
+ "grip_mm": 21.8,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.8,
+ "thumb": "end@1.00",
+ "pose_hash": "3178a258908a1d45",
+ "view": [
+  0.0,
+  8.0
+ ],
+ "key": "ab-wheel-rollout",
+ "name_en": "Ab Wheel Rollout",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 247.9,
+ "pose_seconds": 10.0,
+ "quality": 27,
+ "bytes": 103946,
+ "frames": 48,
+ "unique": 25
+}

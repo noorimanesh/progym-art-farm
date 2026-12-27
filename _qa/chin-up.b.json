@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 348.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.76,
+ "thumb": "end@1.00",
+ "pose_hash": "a7e27a3ef4c43a7f",
+ "view": [
+  -135.0,
+  8.0
+ ],
+ "key": "chin-up",
+ "name_en": "Chin-up",
+ "template": "pull_up",
+ "gender": "m",
+ "seconds": 179.5,
+ "pose_seconds": 6.9,
+ "quality": 27,
+ "bytes": 60326,
+ "frames": 48,
+ "unique": 25
+}

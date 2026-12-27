@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:72mm"
+ ],
+ "grip_mm": 71.9,
+ "feet": {
+  "L": {
+   "slide": 6.206335383118183e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.721958498152797e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "start@0.00",
+ "pose_hash": "a849e51fa003014f",
+ "view": [
+  -20.0,
+  8.0
+ ],
+ "key": "single-arm-cable-press",
+ "name_en": "Single-Arm Cable Press",
+ "template": "chest_press_standing",
+ "gender": "f",
+ "seconds": 183.9,
+ "pose_seconds": 4.6,
+ "quality": 27,
+ "bytes": 57316,
+ "frames": 48,
+ "unique": 25
+}
