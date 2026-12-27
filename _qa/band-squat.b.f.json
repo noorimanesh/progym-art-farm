@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.0103182026100663e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.0103182026100663e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "f10323e56d6f04c2",
+ "line_moved_mm": 90.8,
+ "view": [
+  -38.0,
+  8.0
+ ],
+ "key": "band-squat",
+ "name_en": "Band Squat",
+ "template": "squat",
+ "gender": "f",
+ "seconds": 152.7,
+ "pose_seconds": 6.6,
+ "quality": 27,
+ "bytes": 105605,
+ "frames": 48,
+ "unique": 25
+}

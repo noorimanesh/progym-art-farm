@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 380.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.71,
+ "thumb": "end@1.00",
+ "pose_hash": "14dc4de0ad6489aa",
+ "view": [
+  220.0,
+  22.0
+ ],
+ "key": "wide-grip-pull-up",
+ "name_en": "Wide Grip Pull-up",
+ "template": "pull_up",
+ "gender": "m",
+ "seconds": 202.4,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 61059,
+ "frames": 48,
+ "unique": 25
+}

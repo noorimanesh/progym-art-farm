@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:palmR:11mm"
+ ],
+ "grip_mm": 11.3,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.76,
+ "thumb": "0.50@0.50",
+ "pose_hash": "350f375826f76a71",
+ "bar_moved_mm": 11.3,
+ "view": [
+  -6.0,
+  8.0
+ ],
+ "key": "balance-trainer-hesitation-lunge",
+ "name_en": "Balance Trainer Hesitation Lunge",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 378.4,
+ "pose_seconds": 17.2,
+ "quality": 27,
+ "bytes": 90670,
+ "frames": 62,
+ "unique": 62
+}
