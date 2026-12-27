@@ -96,19 +96,26 @@ def band_superman(c, t, L, row):
         up = R0 @ Z            # towards the head
         s = SIDES[sd]
         sh = fam.shoulder(D, Hp, c, sd)
-        a = sh + X * s * 0.115 * c.S + up * 0.02 * c.S + Z * 0.005
+        a = sh + X * s * 0.2 * c.S + up * 0.05 * c.S + Z * 0.005          # beside the shoulders, the elbows by the ribs
         b = sh + X * s * 0.02 * c.S + up * c.Lh * 0.95 + Z * 0.02
         return a + (b - a) * k
-    arms = arm_ik(tgt, lambda D, Hp, c_, sd: -SIDES[sd] * X, lambda D, Hp, c_, sd: np.array([SIDES[sd] * 1.0, -0.75, 0.15]), curl=0.9, fing=(0, 0, -1))
+    arms = arm_ik(tgt, lambda D, Hp, c_, sd: -SIDES[sd] * X, lambda D, Hp, c_, sd: np.array([SIDES[sd] * (0.25 + 0.75 * k), -1.0 + 0.25 * k, 0.12]), curl=0.9, fing=lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ Z)      # (the fist goes on where the forearm points)
 
     def blade(sd):
         s = SIDES[sd]
 
         def f(p, D, Hp, cx):
             R0 = D[c.r.bi("spine01")]
-            return fam.shoulder(D, Hp, c, sd) + X * s * 0.015 * c.S - (R0 @ Y) * 0.085 * c.S - (R0 @ Z) * 0.05 * c.S
+            return fam.shoulder(D, Hp, c, sd) - X * s * 0.035 * c.S - (R0 @ Y) * 0.095 * c.S - (R0 @ Z) * 0.05 * c.S
         return f
-    eq = [seg("bandM", blade("L"), blade("R"), 0.008, "band")] + [seg(f"band{sd}", blade(sd), f"grip{sd}", 0.008, "band") for sd in "LR"]
+
+    def over(sd):                                  # with the arm folded the band lies over the sleeve on its way to the hand
+        def f(p, D, Hp, cx):
+            a, g = blade(sd)(p, D, Hp, cx), np.asarray(p[f"grip{sd}"], float)
+            return a + (g - a) * 0.3 + Z * 0.03 * c.S * max(0.0, 1 - k / 0.5) ** 2
+        return f
+    eq = [seg("bandM", blade("L"), blade("R"), 0.008, "band")]
+    eq += [seg(f"bandO{sd}", blade(sd), over(sd), 0.008, "band") for sd in "LR"] + [seg(f"band{sd}", over(sd), f"grip{sd}", 0.008, "band") for sd in "LR"]
     return _with_eq(_prone(c, arms, legs=legs, chest=16, neck=-12), eq)
 
 

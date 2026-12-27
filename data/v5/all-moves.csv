@@ -219,7 +219,7 @@ triceps-stretch,Triceps Stretch,x54,standing ; other hand on elbow,{},hold,even,
 knee-across-the-body-stretch,Knee Across the Body Stretch,x54,mat ; supine ; opposite hand on knee,{},hold,even,"30,32",,end,glutes,abs,wrong_motion,high
 standing-hip-circles,Standing Hip Circles,x54,standing ; hands on hips,"{""slow"": 1.25}",cycle,even,"24,10",,0.50,glutes,abs,wrong_exercise,high
 wall-calf-stretch,Wall Calf Stretch,calf_stretch,wall ; wall ; split_stance ; palms on wall,{},hold,even,"95,8",,end,calves,,ok,high
-inchworm,Inchworm,x54,standing ; pronated (hands on floor),"{""grip"": ""pro"", ""slow"": 2.2}",cycle,even,"78,8",,0.33,upper_back;lower_back,front_delts;hamstrings;abs;mid_chest,wrong_motion,high
+inchworm,Inchworm,x54,standing ; pronated (hands on floor),"{""grip"": ""pro"", ""slow"": 2.8}",cycle,even,"78,8",,0.33,upper_back;lower_back,front_delts;hamstrings;abs;mid_chest,wrong_motion,high
 bird-dog,Bird Dog,bird_dog,mat ; quadruped,{},rep,even,,,end,abs,upper_back;glutes,ok,high
 hollow-body-hold,Hollow Body Hold,leg_raise,mat ; supine ; arms by sides or overhead,{},hold,even,,,end,abs,,wrong_exercise,high
 plank-shoulder-tap,Plank Shoulder Tap,plank,plank_hands ; pronated,"{""grip"": ""pro""}",rep,even,"15,8",,end,abs,front_delts;mid_chest,wrong_motion,high
@@ -463,7 +463,7 @@ high-plank-arm-reach,High Plank Arm Reach,plank,mat ; plank_hands,{},rep,even,,,
 balance-trainer-up-and-down-plank,Balance Trainer Up and Down Plank,x54,bosu (dome down) ; bosu (flat side) ; plank_elbows to plank_hands ; neutral (edges),"{""grip"": ""neutral""}",rep,even,"65,12",,end,abs;triceps,front_delts;mid_chest,wrong_implement,high
 balance-trainer-walk-out-plank,Balance Trainer Walk Out Plank,walkout,bosu (dome down) ; bosu (flat side) ; bent_over_hinge to plank_hands ; neutral (edges),"{""slow"": 1.7}",rep,even,,,end,abs,front_delts;triceps;hamstrings,wrong_implement,high
 balance-trainer-star-plank-knee-to-elbow,Balance Trainer Star Plank Knee to Elbow,x54,bosu (dome down) ; bosu (flat side) ; side_plank,{},rep,even,"25,10",,end,obliques,abductors;side_delts,wrong_exercise,high
-balance-trainer-traveling-dome-plank,Balance Trainer Traveling Dome Plank,x54,bosu (dome up) ; bosu + floor ; plank_hands,{},cycle,even,"20,14",,0.75,abs,front_delts;triceps,wrong_position,high
+balance-trainer-traveling-dome-plank,Balance Trainer Traveling Dome Plank,x54,bosu (dome up) ; bosu + floor ; plank_hands,"{""slow"": 2.6}",cycle,even,"20,14",,0.25,abs,front_delts;triceps,wrong_position,high
 reverse-plank,Reverse Plank,reverse_plank,mat ; reverse plank,{},hold,even,,,end,glutes;hamstrings,lower_back;triceps;rear_delts,ok,high
 reverse-plank-on-elbows,Reverse Plank on Elbows,x54,mat ; reverse plank (elbows),{},hold,even,"82,10",,end,glutes;hamstrings,lower_back;rear_delts,ok,medium
 suspension-reverse-plank,Suspension Reverse Plank,reverse_plank,suspension straps trx ; floor (hands) + straps (heels) ; reverse plank,{},hold,even,,,end,glutes;hamstrings,lower_back;triceps,wrong_implement,high
@@ -645,7 +645,7 @@ band-y-raise,Band Y Raise,x54,band_low (crossed) ; standing ; neutral (thumbs up
 band-overhead-pull-apart,Band Overhead Pull Apart,x54,band (held) ; standing ; pronated,"{""grip"": ""pro""}",rep,con,"150,14",,end,upper_back;lats,rear_delts,wrong_exercise,high
 prone-is,Prone I's,x54,mat ; prone ; none (thumbs up),{},rep,con,"72,14",,end,upper_back;traps,rear_delts,wrong_motion,high
 foam-roll-lats,Foam Roll Lats,x54,foam roller ; side_lying,{},rep,even,"10,22",,end,lats,,wrong_position,high
-suspension-clock-pull,Suspension Clock Pull,inverted_row,suspension straps trx ; standing (leaning back) ; neutral,"{""grip"": ""neutral""}",cycle,con,"35,18",60,0.17,rear_delts;upper_back,traps;side_delts,wrong_motion,high
+suspension-clock-pull,Suspension Clock Pull,inverted_row,suspension straps trx ; standing (leaning back) ; neutral,"{""grip"": ""neutral"", ""slow"": 1.8}",cycle,con,"35,18",60,0.17,rear_delts;upper_back,traps;side_delts,wrong_motion,high
 suspension-swimmer-pull,Suspension Swimmer Pull,x54,suspension straps trx ; standing (leaning back) ; pronated,"{""grip"": ""pro""}",rep,con,"80,8",,end,lats,triceps;abs,wrong_exercise,high
 suspension-power-pull,Suspension Power Pull,inverted_row,suspension straps trx ; standing (leaning back) ; neutral,"{""grip"": ""neutral""}",rep,con,"35,18",60,end,lats;upper_back,obliques;biceps,wrong_sides,high
 balance-trainer-squat,Balance Trainer Squat,squat,bosu ; bosu (dome up) ; standing,{},rep,ecc,"15,8",,end,quads;glutes,hamstrings;calves;abs,ok,high
@@ -708,8 +708,8 @@ exercise-ball-push-up,Exercise Ball Push-up,x54,stability ball ; floor (hands) +
 hand-release-push-up,Hand Release Push-up,x54,plank_hands to prone ; pronated,"{""grip"": ""pro"", ""slow"": 1.25}",cycle,ecc,"74,10",,0.50,mid_chest;upper_chest;lower_chest,triceps;front_delts;upper_back,wrong_motion,medium
 triceps-push-up,Triceps Push-up,push_up,plank_hands ; pronated narrow (under shoulders),"{""grip"": ""pro"", ""width"": ""close""}",rep,ecc,,,end,triceps;mid_chest,front_delts,ok,high
 single-arm-push-up,Single-Arm Push-up,push_up,plank_hands (wide feet) ; pronated,"{""grip"": ""pro""}",rep,ecc,"15,8",,end,mid_chest;triceps,front_delts;obliques;abs,wrong_sides,high
-rotation-push-up,Rotation Push-up,x54,plank_hands to side_plank ; pronated,"{""grip"": ""pro"", ""slow"": 1.7}",cycle,ecc,"15,8",,.365,mid_chest;obliques,triceps;front_delts,wrong_motion,high
-walkout-to-push-up,Walkout to Push-up,x54,standing to plank_hands ; pronated,"{""grip"": ""pro"", ""slow"": 2.2}",cycle,even,"75,10",,0.51,mid_chest;hamstrings,triceps;front_delts;abs,wrong_motion,high
+rotation-push-up,Rotation Push-up,x54,plank_hands to side_plank ; pronated,"{""grip"": ""pro"", ""slow"": 2.2}",cycle,ecc,"15,8",,.365,mid_chest;obliques,triceps;front_delts,wrong_motion,high
+walkout-to-push-up,Walkout to Push-up,x54,standing to plank_hands ; pronated,"{""grip"": ""pro"", ""slow"": 2.8}",cycle,even,"75,10",,0.5,mid_chest;hamstrings,triceps;front_delts;abs,wrong_motion,high
 suspension-push-up,Suspension Push-up,push_up,suspension straps trx ; floor (hands) + straps (feet) ; plank_hands ; pronated,"{""grip"": ""pro""}",rep,ecc,,,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_implement,high
 suspension-push-up-plus,Suspension Push-up Plus,x54,"suspension straps trx ; straps (hands) ; plank (angled, standing) ; pronated","{""grip"": ""pro""}",rep,ecc,"80,8",,end,mid_chest;front_delts,triceps;abs,wrong_implement,high
 balance-trainer-push-up,Balance Trainer Push-up,push_up,bosu (dome down) ; bosu (flat side) ; plank_hands ; neutral (edges),"{""grip"": ""neutral""}",rep,ecc,,,end,mid_chest;upper_chest;lower_chest,triceps;front_delts;abs,wrong_support,medium
@@ -827,7 +827,7 @@ fire-hydrant-circle,Fire Hydrant Circle,fire_hydrant,mat ; quadruped,{},rep,con,
 dumbbell-fire-hydrant-circle,Dumbbell Fire Hydrant Circle,x54,"dumbbell single;mat ; quadruped ; none, dumbbell tucked behind the knee","{""slow"": 1.3}",cycle,con,"50,14",,0.29,abductors;glutes,abs,wrong_motion,high
 mini-band-fire-hydrant-circle,Mini Band Fire Hydrant Circle,fire_hydrant,mini band_knees;mat ; quadruped,{},rep,con,,,end,abductors;glutes,abs,wrong_motion,high
 prone-hip-circle,Prone Hip Circle,fire_hydrant,mat ; prone ; forearms on the floor,{},rep,con,,,end,glutes;adductors,abductors;lower_back,wrong_position,medium
-hurdle-step-over,Hurdle Step Over,x54,hurdle_or_cone ; standing,"{""slow"": 1.4}",cycle,even,"8,8",,0.12,abductors;adductors,glutes;quads,wrong_implement,high
+hurdle-step-over,Hurdle Step Over,x54,hurdle_or_cone ; standing,"{""slow"": 1.8}",cycle,even,"8,8",,0.12,abductors;adductors,glutes;quads,wrong_implement,high
 standing-hip-flexor-stretch,Standing Hip Flexor Stretch,hip_flexor_stretch,"split_stance ; none, hands on hips",{},hold,even,,,end,quads,abs,ok,high
 shin-box-hip-flexor,Shin Box Hip Flexor,x54,mat ; seated ; hands on floor to help,{},rep,even,"20,14",,end,quads;glutes,lower_back,wrong_position,high
 seated-point-and-flex,Seated Point And Flex,x54,band;mat ; seated ; band ends in both hands,{},rep,even,"70,12",,end,calves,,wrong_exercise,high
@@ -956,7 +956,7 @@ lateral-box-jump,Lateral Box Jump,x54,box ; standing,"{""dir"": ""lat"", ""slow"
 reverse-box-jump,Reverse Box Jump,x54,box ; standing,"{""dir"": ""back"", ""slow"": 1.5}",cycle,even,"80,8",,0.29,quads;glutes,calves;hamstrings,wrong_motion,high
 high-depth-jump,High Depth Jump,x54,box ; box ; standing,"{""slow"": 1.7}",cycle,even,"80,8",,0.42,quads;glutes,calves;hamstrings,wrong_exercise,high
 2-box-depth-jump,2-Box Depth Jump,x54,box pair ; box ; standing,"{""slow"": 1.8}",cycle,even,"84,8",,0.285,quads;glutes,calves;hamstrings,wrong_exercise,high
-broad-depth-jump,Broad Depth Jump,x54,box ; box ; standing,{},cycle,even,"82,8",,0.28,glutes;quads,hamstrings;calves,wrong_exercise,high
+broad-depth-jump,Broad Depth Jump,x54,box ; box ; standing,"{""slow"": 1.7}",cycle,even,"82,8",,0.28,glutes;quads,hamstrings;calves,wrong_exercise,high
 lateral-box-shuffle,Lateral Box Shuffle,x54f,box ; standing,"{""slow"": 1.15}",cycle,even,"8,6",,0.0,quads;glutes;calves,adductors,wrong_implement,high
 box-shuffle,Box Shuffle,x54f,box ; standing,"{""slow"": 1.6}",cycle,even,"48,8",,0.0,quads;glutes;calves,,wrong_implement,high
 bulgarian-split-jump,Bulgarian Split Jump,bulgarian_split_squat,bench ; flat bench ; split_stance,{},rep,ecc,,,end,quads;glutes,calves;hamstrings;abs,wrong_motion,high

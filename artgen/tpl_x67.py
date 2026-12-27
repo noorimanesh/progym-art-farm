@@ -405,7 +405,7 @@ def cuban_rotation(c, t, L, row):
 def _hold_rail(c, fr, sd="R", x_=0.45, y=0.13, h=1.0, pole=(1.0, -0.6, -0.5)):
     """The hand on the side of the standing leg holds a rail beside the body."""
     h = h * c.S
-    A = arm_ik(lambda D, Hp, c_, s: np.array([SIDES[sd] * x_, y, h]), (0, 1, 0), pole, curl=0.9, fing=(-0.75, 0, -0.65), sides=sd)[sd]
+    A = arm_ik(lambda D, Hp, c_, s: np.array([SIDES[sd] * x_, y, h]), (0, 1, 0), pole, curl=0.9, fing=(0.65, 0, -0.75), sides=sd)[sd]          # the heel of the hand on the rail, the fingers over its far side
     b0 = fr.build
 
     def build():
@@ -1075,12 +1075,12 @@ def _walk_out(c, t, push=False, feet_in=False):
     hy = -p0["fR"][1]
     feet = dict(fL=(-w, 0, 0), fR=(w, 0, 0))
 
-    def vee(d):
+    def vee(d, soft=0.0):                                                # soft: that much lower, so that the hand that is far out reaches the floor without a dip of the hips
         k = key_of(c, pike(c, 0.0, lambda a, b: a, {"name_en": "", "equipment": ""}, walk=True, dist=d * S, heel=max(0.0, 60 * (d - 0.8))))
-        return dict(k, py=k["py"] - k["fR"][1], fL=(-w, 0, 0), fR=(w, 0, 0))
+        return dict(k, py=k["py"] - k["fR"][1], pz=k["pz"] - soft * S, fL=(-w, 0, 0), fR=(w, 0, 0))
     off = c.ball_y
     plank = _plank_key(c, hy, 0.0, w=c.sw * 1.2, fw=1.6 * w)
-    P_ = [(0.50 * S + off, dict(vee(0.50), neck=20.0)), (0.80 * S + off, dict(vee(0.80), neck=12.0)), (1.12 * S + off, dict(vee(1.12), neck=2.0)), (hy, dict(plank, neck=-15.0))]
+    P_ = [(0.72 * S + off, dict(vee(0.72, 0.012), neck=15.0)), (0.90 * S + off, dict(vee(0.90, 0.028), neck=9.0)), (1.12 * S + off, dict(vee(1.12, 0.028), neck=2.0)), (hy, dict(plank, neck=-15.0))]      # (0.72: the shoulders are over the hands, so the wrists are not bent back too far)
     d0 = P_[0][0]
 
     def pose(d):                                                         # the body for the hands d in front of the feet
@@ -1096,11 +1096,18 @@ def _walk_out(c, t, push=False, feet_in=False):
                 q = min(1.0, (t - a) / (b - a))
                 y, z = u + (v - u) * q * q * (3 - 2 * q), math.sin(math.pi * q) ** 1.4
         return y, z
-    A0, A1 = (0.155, 0.41) if push else (0.155, 0.45)                    # the walk out
+
+    def glide(t, sq, a, b, w):                                           # the middle of both, without the stops of the single steps
+        w = min(w, t - a, b - t)
+        if w <= 1e-6:
+            return 0.5 * (steps(t, sq["L"])[0] + steps(t, sq["R"])[0])
+        g_ = [(1 + math.cos(math.pi * x), t + w * x) for x in np.linspace(-0.9, 0.9, 11)]
+        return sum(k * 0.5 * (steps(x, sq["L"])[0] + steps(x, sq["R"])[0]) for k, x in g_) / sum(k for k, _ in g_)
+    A0, A1 = (0.18, 0.40) if push else (0.18, 0.45)                      # the walk out
     n = (A1 - A0) / 6.0
     g = [d0, d0 + 0.30 * (hy - d0), d0 + 0.66 * (hy - d0), hy]
     out = {"R": [(A0 + 2 * i * n, A0 + 2 * i * n + 1.25 * n, g[i], g[i + 1]) for i in range(3)], "L": [(A0 + (2 * i + 1) * n, A0 + (2 * i + 1) * n + 1.25 * n - 0.25 * n * (i == 2), g[i], g[i + 1]) for i in range(3)]}
-    B0, B1 = (0.61, 0.86) if push else (0.53, 0.85)                      # the walk back
+    B0, B1 = (0.60, 0.82) if push else (0.51, 0.82)                      # the walk back
     m = (B1 - B0) / 6.0
     down = 0.0
     stand = dict(feet, pz=c.pz * 0.97, py=0.0, pitch=3)
@@ -1109,8 +1116,8 @@ def _walk_out(c, t, push=False, feet_in=False):
     F = hy - d0
     track = 0.0
     if t <= A0 or t >= B1:
-        touch = dict(fold, palm=0.0)                                     # the fingertips reach the floor, then the palms lie down (and the other way round)
-        K = [(0.0, stand), (A0 - 0.075, up), (A0 - 0.045, touch), (A0, fold), (B1, fold), (B1 + 0.045, touch), (B1 + 0.075, up), (1.0, stand)]
+        touch = dict(fold, palm=0.45)                                    # the open hands reach the floor with the fingers, then the palms lie down (and the other way round)
+        K = [(0.0, stand), (0.012, stand), (A0 - 0.070, up), (A0 - 0.042, touch), (A0 - 0.015, fold), (B1 + 0.015, fold), (B1 + 0.042, touch), (B1 + 0.070, up), (0.988, stand), (1.0, stand)]
         kv = _interp(_mirror_u(_seq_defaults(K, c)), t)
         if feet_in and t >= B1:
             track = F
@@ -1118,18 +1125,20 @@ def _walk_out(c, t, push=False, feet_in=False):
     else:
         h = {sd: steps(t, out[sd]) for sd in "LR"}
         f = {"L": (0.0, 0.0), "R": (0.0, 0.0)}
+        mh, mf = glide(t, out, A0, A1, 1.6 * n), 0.0
         if t >= B0 and not feet_in:
             r = [hy, d0 + 0.66 * (hy - d0), d0 + 0.30 * (hy - d0), d0]
             back = {"R": [(B0 + 2 * i * m, B0 + 2 * i * m + 1.25 * m, r[i], r[i + 1]) for i in range(3)], "L": [(B0 + (2 * i + 1) * m, B0 + (2 * i + 1) * m + m, r[i], r[i + 1]) for i in range(3)]}
             h = {sd: steps(t, back[sd]) for sd in "LR"}
+            mh = glide(t, back, B0, B1, 1.6 * m)
         if t >= B0 and feet_in:
             q = [F * i / 3.0 for i in range(4)]
             go = {"R": [(B0 + 2 * i * m, B0 + 2 * i * m + 1.2 * m, q[i], q[i + 1]) for i in range(3)], "L": [(B0 + (2 * i + 1) * m, B0 + (2 * i + 1) * m + m, q[i], q[i + 1]) for i in range(3)]}
             f = {sd: steps(t, go[sd]) for sd in "LR"}
-        mf = 0.5 * (f["L"][0] + f["R"][0])
-        kv = pose(0.5 * (h["L"][0] + h["R"][0]) - mf)
+            mf = glide(t, go, B0, B1, 1.6 * m)
+        kv = pose(mh - mf)
         if push:                                                         # the push-up between the walks
-            down = _ez(0.425, 0.51, t) - _ez(0.51, 0.595, t)
+            down = _ez(0.41, 0.50, t) - _ez(0.50, 0.59, t)
             if down > 0:
                 lo = _plank_key(c, hy, 0.95, w=c.sw * 1.2, fw=1.6 * w)
                 top = _plank_key(c, hy, 0.0, w=c.sw * 1.2, fw=1.6 * w)

@@ -274,7 +274,8 @@ class Rig:
         for sd, A in arms.items():
             cu = A.get("curl", 0.0)
             if "palm" in A and cu < 0.15:
-                cu = -0.14  # flat hand on a surface: fingers straight, not curled into it
+                q = min(1.0, max(0.0, (cu - 0.12) / 0.03))          # (a hand that comes off its surface: the fingers bend without a snap)
+                cu = -0.14 + 0.29 * q * q * (3 - 2 * q)             # flat hand on a surface: fingers straight, not curled into it
             self._curl(sd, cu, D, Dloc, A.get("thumb_curl", -0.7 if "palm" in A else None))
         for sd, L in legs.items():
             pass

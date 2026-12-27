@@ -480,7 +480,8 @@ class Ctx:
             elif not any(sd2 in fr.planted for sd2 in spec["leg"]) and fr.settle:
                 continue
             m = self._foot_mask(sd)
-            if verts[m, 2].min() >= 0.004 or verts[:, 2].min() < -0.5:
+            clr = max(0.004, float(getattr(fr, "free_clear", 0.0)))          # (a drawing may ask for more room under a foot that swings through)
+            if verts[m, 2].min() >= clr or verts[:, 2].min() < -0.5:
                 continue
             k0 = Lg.get("knee", 0)
             lo, hi = 0.0, 70.0
@@ -489,7 +490,7 @@ class Ctx:
                 Lg["knee"] = k0 + mid
                 D, Hp, info = r.solve(spec)
                 verts = r.skin(D, Hp)
-                if verts[m, 2].min() < 0.004:
+                if verts[m, 2].min() < clr:
                     lo = mid
                 else:
                     hi = mid

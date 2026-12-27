@@ -411,7 +411,7 @@ def hip_adduction_standing(c, t, L, row, prev):
     if not (cable or band):
         return prev(c, t, L, row)
     from .tpl_lower import one_leg_stand
-    leg = dict(thigh=np.array([-L(0.38, -0.14), 0.1, -1]), knee=4, kbend=np.array([0, -1, 0]),
+    leg = dict(thigh=np.array([-L(0.38, -0.17), L(0.10, 0.34), -1]), knee=4, kbend=np.array([0, -1, 0]),
                fdir=np.array([0.1, 1, -0.2]))
     if cable:
         pul = np.array([-0.62, 0.0, 0.14])
@@ -423,7 +423,7 @@ def hip_adduction_standing(c, t, L, row, prev):
               [seg(f"tb{q}", gp + Z * z_, np.array([up[0], gp[1], gp[2] + z_]), 0.013, "frame") for q, z_ in enumerate((-0.10, 0.10))]
         arms = arm_ik(lambda D, Hp, c_, sd: gp, (0, 0, 1), (0.3, -1, -0.5), curl=0.9, sides="L")
         arms.update(fam.hand_on_hip(c, sides="R"))
-        fr = one_leg_stand(c, t, L, row, leg, hold="none", arms=arms, pel=(2, L(-4, 0), 0), equip=eq)
+        fr = one_leg_stand(c, t, L, row, leg, hold="none", arms=arms, pel=(2, L(-4, 0), 0), equip=eq, clear=0.028)
         return fr
     anchor = np.array([-0.85, 0.05, 0.2])
 
@@ -435,7 +435,7 @@ def hip_adduction_standing(c, t, L, row, prev):
     eq = [E("band_post", (anchor[0] - 0.05, anchor[1], 0), eid="bpost", h=float(anchor[2]), dyn=True),
           dict(kind="ankle_cuff", M=np.eye(4), id="bcuff", shape={}, bone="lowerleg02.L", bone_pt=None, _ankle="L"),
           seg("bband", anchor, ring, 0.008, "band")]
-    return one_leg_stand(c, t, L, row, leg, hold="hips", pel=(2, L(-4, 0), 0), equip=eq)
+    return one_leg_stand(c, t, L, row, leg, hold="hips", pel=(2, L(-4, 0), 0), equip=eq, clear=0.028)
 
 
 # ================================================================== cable wrist curl

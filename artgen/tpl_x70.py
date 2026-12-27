@@ -837,20 +837,23 @@ def rotation_push_up(c, t, L, row):
     t = t % 1.0
     h, up_sd = (t * 2.0) % 1.0, "L" if t < 0.5 else "R"                  # up_sd: the arm that goes to the ceiling
     wave = lambda a, b: 0.5 - 0.5 * math.cos(2 * math.pi * min(1.0, max(0.0, (h - a) / (b - a))))
-    dn, k = 0.9 * wave(0.0, 0.46), wave(0.46, 1.0)
+    dn = 0.9 * wave(0.0, 0.44)
+    ez = lambda a, b: (lambda q: q * q * (3 - 2 * q))(min(1.0, max(0.0, (h - a) / (b - a))))
+    k = ez(0.44, 0.66) * (1.0 - ez(0.78, 1.0))                           # a short stop in the side plank
     hw, s, on = c.sw * 1.15, SIDES[up_sd], "R" if up_sd == "L" else "L"
     way = math.pi * k                                                    # the arm sweeps past the front of the chest, nearly straight, up to the ceiling
     d_ = unit(np.array([s * math.sin(way), 0.0, -math.cos(way)]))
-    open_ = min(1.0, k / 0.22) ** 2 * (3 - 2 * min(1.0, k / 0.22))       # the hand leaves the floor and comes in line with the forearm
+    open_ = min(1.0, max(0.0, k - 0.05) / 0.32)                          # the hand leaves the floor and then comes in line with the forearm
+    open_ = open_ * open_ * (3 - 2 * open_)
 
     def arm_up(D, Hp, c_, sd):
         flo = np.array([s * hw / 2, 0.0, 0.004])
         sh = fam.shoulder(D, Hp, c, up_sd)
-        w = min(1.0, k / 0.30)
+        w = min(1.0, k / 0.24)
         w = w * w * (3 - 2 * w)
         v = flo - sh
         r0 = float(np.linalg.norm(v))
-        return sh + unit(unit(v) * (1 - w) + d_ * w) * (min(r0, c.Lpf * 0.985) * (1 - w) + c.Lpf * 0.965 * w - 0.03 * math.sin(math.pi * w))
+        return sh + unit(unit(v) * (1 - w) + d_ * w) * (r0 * (1 - w) + c.Lpf * 0.965 * w - 0.05 * math.sin(math.pi * w))
     f_, t_ = fam.hand_between(c, up_sd, (Y, np.array([-s, 0.15, 0.0])), (d_, Y), open_)
     free = arm_ik(arm_up, lambda D, Hp, c_, sd: t_, lambda D, Hp, c_, sd: np.array([s * 0.3, -1.0, 0.3 - 0.5 * k]),
                   curl=0.05 + 0.15 * k, key="palm", sides=up_sd, fing=lambda D, Hp, c_, sd: f_)

@@ -695,7 +695,7 @@ def greatest(c, t, L, row):
         return sh + d * (l0 * (1 - k) + c.Lp * 0.985 * k)
     arms = fam.palm_stays(arm_ik(left, (-1, 0.2, 0), (0.3, -1, 0.3), key="palm", curl=0.05, fing=(0, 1, 0), sides="L"))
     fg, th = unit(np.array([0.0, 1.0, 0.0]) * (1 - k) + np.array([0.25, 0.0, 1.0]) * k), unit(np.array([-1.0, 0.2, 0.0]) * (1 - k) + np.array([0.0, 1.0, 0.0]) * k)
-    arms.update(arm_ik(right, tuple(th), (0.6, -1, 0.1), key="palm", curl=0.05 + 0.1 * k, fing=tuple(fg), sides="R"))
+    arms.update(arm_ik(right, tuple(th), (0.6, -1, 0.1), key="palm", curl=0.05 + 0.08 * k, fing=tuple(fg), sides="R"))
     fr = c.stand(legs, pz=0.50 * c.S, py=-0.05 * c.S, px=-0.08 * c.S, pel=(68, 0, 14 * k), spine=(10, 0, 50 * k), neck=(-14, 0, 30 * k), arms=arms, balance=None, reach=False)
     fr.cons.append(("reach_arms", -Z, ["L"] if k > 0.0 else ["L", "R"]))           # the hips sink until the hands are on the floor
     return fr

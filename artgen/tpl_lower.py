@@ -632,14 +632,18 @@ def seated_calf_raise(c, t, L, row):
 
 
 # ================================================================ standing hip
-def one_leg_stand(c, t, L, row, leg, arms=None, hold="hips", equip=(), pel=(2, 0, 0), spine=(0, 0, 0), px=0.0):
+def one_leg_stand(c, t, L, row, leg, arms=None, hold="hips", equip=(), pel=(2, 0, 0), spine=(0, 0, 0), px=0.0, clear=0.0):
+    """clear: the free foot swings through at least this high over the floor (it leaves the floor in the first fifth of the way)."""
     leg = dict(leg)
     leg.setdefault("fdir", np.array([0, 1, -0.35]))
     leg["knee"] = max(leg.get("knee", 0), 14)
     legs = {"R": c.foot(c.hw * 0.25, 0, 8), "L": leg}
     legs, peq = platform(c, row, legs)
-    return c.stand(legs, hk=0.99, px=px, pel=pel, spine=spine, hold=hold, arms=arms, equip=list(equip) + peq,
-                   planted=("R",), balance="com")
+    fr = c.stand(legs, hk=0.99, px=px, pel=pel, spine=spine, hold=hold, arms=arms, equip=list(equip) + peq,
+                 planted=("R",), balance="com")
+    q = min(1.0, max(0.0, L(0.0, 1.0) / 0.2))
+    fr.free_clear = clear * q * q * (3 - 2 * q)
+    return fr
 
 
 def ankle_cable(c, side, pulley):
@@ -655,14 +659,14 @@ def hip_abduction_standing(c, t, L, row):
     eq = []
     if has(row, "cable", "band"):
         eq = [seg("band", np.array([0.35, 0.0, 0.08]), np.array([-0.2, 0.0, 0.1]), 0.0, "band")]
-    return one_leg_stand(c, t, L, row, leg, pel=(2, L(0, -6), 0), hold="hips", equip=[])
+    return one_leg_stand(c, t, L, row, leg, pel=(2, L(0, -6), 0), hold="hips", equip=[], clear=0.014)
 
 
 @tpl("hip_adduction_standing", "front")
 def hip_adduction_standing(c, t, L, row):
-    leg = dict(thigh=np.array([-L(0.35, -0.12), 0.08, -1]), knee=4, kbend=np.array([0, -1, 0]),
-               fdir=np.array([0.1, 1, -0.2]))
-    return one_leg_stand(c, t, L, row, leg, hold="hips", pel=(2, L(-4, 0), 0))
+    leg = dict(thigh=np.array([-L(0.35, -0.16), L(0.08, 0.34), -1]), knee=4, kbend=np.array([0, -1, 0]),
+               fdir=np.array([0.1, 1, -0.2]))                             # across in front of the standing foot, clear of the floor
+    return one_leg_stand(c, t, L, row, leg, hold="hips", pel=(2, L(-4, 0), 0), clear=0.028)
 
 
 @tpl("standing_kickback", "side")
@@ -688,7 +692,7 @@ def standing_knee_raise(c, t, L, row):
     leg = dict(thigh=np.array([-0.05, L(0.0, 1.0), L(-1, 0.0)]), knee=L(5, 95), kbend=np.array([0, -1, 0]))
     n = eqw(row)
     if "crunch" in n or "elbow" in n:
-        return one_leg_stand(c, t, L, row, leg, hold="head", spine=(L(0, 25), 0, L(0, 25)))
+        return one_leg_stand(c, t, L, row, leg, hold="head", spine=(L(0, 25), 0, L(0, 25)), clear=0.032)
     if "wall" in (row.get("name_en") or "").lower():
         # body leaning into a wall on straight arms; the left knee drives up toward the chest
         wall_y = 0.78 * c.S
@@ -700,7 +704,7 @@ def standing_knee_raise(c, t, L, row):
                      equip=[E("wall", (0, wall_y, 0), R=fam.rz(180), eid="wall")])
         fr.cons.append(("reach_arms", Y, ["L", "R"]))
         return fr
-    return one_leg_stand(c, t, L, row, leg, hold="hips")
+    return one_leg_stand(c, t, L, row, leg, hold="hips", clear=0.032)
 
 
 @tpl("leg_swing", "side")

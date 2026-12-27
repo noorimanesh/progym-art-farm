@@ -228,11 +228,14 @@ def _seq_arms(c, kv, dbs=False, sides=False):
                                     + 0.038 * c.S * min(1.0, 9.0 * (1 - q)) * min(1.0, 2.0 * q)])        # (and the thumb hangs under the palm until it lies flat)
             if q > 0.955 and m > 0.98:
                 return dict(palm=pt, thumb=np.array([-s, 0.15, 0]), fing=Y, pole=np.array([s * 0.25, -1, 0.25]), curl=0.05)
-            if q > 0.005 and m > 0.98:                       # the fist opens and lies down on the surface
-                return dict(grip=pt, flat=q, thumb=np.array([-s, 0.15 * q, 1e-3]), fing=unit(unit(pt - sh) * (1 - q) + Y * q), pole=unit(np.array([s * 0.4, -1, 0.2]) * (1 - q) + np.array([s * 0.25, -1, 0.25]) * q), curl=0.9 - 0.85 * q, wrist_to=60.0 + 34.0 * q, wrist_max=66.0 + 34.0 * q)
             p = air * (1 - m) + pt * m
             d = p - sh
-            p = sh + unit(d) * min(np.linalg.norm(d), c.Lh * 0.97)
+            p = sh + unit(d) * min(np.linalg.norm(d), c.Lh * (0.97 + 0.03 * min(1.0, max(0.0, (m - 0.9) / 0.08))))
+            if not dbs and not sides and q > 0.005:          # the hand opens on its way down and lies down on the surface (and the other way round)
+                pole = unit(np.array([s * 0.4, -1, 0.2]) * (1 - q) + np.array([s * 0.25, -1, 0.25]) * q)
+                fa = unit(p - fam.elbow_at(c, sh, p, pole, sd))          # (a closed hand goes on where the forearm points)
+                return dict(grip=p, flat=q, thumb=unit(np.array([-s * m, (1 - m) + 0.15 * q, 1e-3])), fing=unit(fa * (1 - q) + Y * q), pole=pole,
+                            curl=(0.4 * (1 - m) + 0.5) * (1 - q) + 0.05 * q, wrist_to=60.0 + 34.0 * q, wrist_max=66.0 + 34.0 * q)
             if dbs or sides:
                 w = min(1.0, max(0.0, (0.96 - r) / 0.6)) * (1 - m)      # at the shoulder the forearm stands upright, the elbow below the hand
                 v = unit(unit(p - sh) * (1 - w) + Z * w)

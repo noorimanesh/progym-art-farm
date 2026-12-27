@@ -305,6 +305,8 @@ def apply(ctx, pose, row):
                 pts.append(_grip(ctx, pose, sd))
         c = np.mean(pts, axis=0)
         anchor = np.array([c[0], c[1] + (0.0 if feet else 0.0), 2.45])
+        if feet and row.get("template") in ("pike", "mountain_climber"):      # the anchor stays where it is, the straps swing with the feet
+            anchor = np.array([0.0, (-1.19 if row["template"] == "pike" else -1.26) * ctx.S, 2.45])
         if not feet and c[2] < 1.6:
             # straps lean toward the anchor in front / behind of the body's line
             anchor = np.array([c[0], c[1], 2.45])
@@ -340,6 +342,8 @@ def apply(ctx, pose, row):
             behind = "behind" in w
             c = np.mean(grips, axis=0)
             anchor = np.array([0.0, c[1] + (-0.9 if behind else 0.9), z])
+            if row.get("template") == "plank":                            # (the post does not follow the hand that rows)
+                anchor[1] = 0.94 * ctx.S
             add.append(dict(kind="band_anchor", M=Mx(anchor * np.array([1, 1, 0]) + np.array([0, 0.04 if not behind else -0.04, 0])),
                             id="ov_post", shape=dict(h=z)))
             one_arm = any(k in name for k in ("single-arm", "one-arm", "single arm", "one arm"))

@@ -295,7 +295,7 @@ def calf_high_pull(c, t, L, row):
         p = a + (b - a) * k
         return p + R0 @ Y * 0.03 * math.sin(math.pi * k)
     arms = arm_ik(tgt, (-1, 0, 0), lambda D, Hp, c_, sd: np.array([SIDES[sd] * 1.0, -0.25 + 0.15 * k, -0.5 + 1.0 * k]), curl=0.9, fing=(0, 0.08, -1))
-    return c.stand(_toes(c, heel=28 * k), hk=0.985, pz=None if k < 1e-6 else c.pz * 0.985 + c.ankle_rise(28 * k), pel=(3, 0, 0), arms=arms, equip=[H("dumbbell", "L"), H("dumbbell", "R")], balance=None, reach=False)
+    return c.stand(_toes(c, heel=28 * k), hk=0.985, pz=c._upright(_toes(c, heel=0.0), 0.985, (3, 0, 0), 0.0, ("L", "R")) + c.ankle_rise(28 * k), pel=(3, 0, 0), arms=arms, equip=[H("dumbbell", "L"), H("dumbbell", "R")], balance=None, reach=False)
 
 
 @x("dumbbell-toe-walk")

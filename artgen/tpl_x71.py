@@ -781,3 +781,50 @@ def decline_toss(c, t, L, row):
         u = (t - HIT) / (GET - HIT)
         p = w * (1 - u) + b * u + Z * 0.05 * 4 * u * (1 - u)
     return _with_eq(fr, [E("medball", p, eid="mb", dyn=True), wall])
+
+
+# ================================================================== a plank that travels over the dome
+@x("balance-trainer-traveling-dome-plank")
+def travel_dome(c, t, L, row):
+    """A straight-arm plank beside the dome, which stays where it is: the near hand steps onto the dome, the other one next to it, the first one
+    steps down on the far side and the other follows, the feet shuffle along in small steps; then back the same way (cycle)."""
+    from .tpl_x54b import _dome_z
+    S = c.S
+    s = 1.0 - abs(2.0 * (t % 1.0) - 1.0)                                  # there and back
+    hw, D_, on = 0.55 * c.sw, 0.62 * S, 0.105
+
+    def go(a, b):
+        q = min(1.0, max(0.0, (s - a) / (b - a)))
+        return q * q * (3 - 2 * q), math.sin(math.pi * q)
+    (r1, ur1), (l1, ul1), (r2, ur2), (l2, ul2) = go(0.05, 0.21), go(0.27, 0.46), go(0.54, 0.73), go(0.79, 0.95)
+    hx = {"R": hw - D_ + (on + D_ - hw) * r1 + (D_ + hw - on) * r2, "L": -hw - D_ + (D_ + hw - on) * l1 + (on + D_ - hw) * l2}
+    top = _dome_z(on)
+    hz = {"R": 0.004 + (top - 0.004) * (r1 - r2) + 0.085 * max(ur1, ur2), "L": 0.004 + (top - 0.004) * (l1 - l2) + 0.085 * max(ul1, ul2)}
+    way = lambda q: -D_ * math.cos(math.pi * min(1.0, q))                 # the body
+    b = way(s)
+    foot, up = {}, {}
+    for sd, s0 in (("R", 0.04), ("L", 0.16)):                             # four steps each
+        at = [-D_] + [way(s0 + 0.24 * (k + 1)) for k in range(4)]
+        x_, u_ = at[0], 0.0
+        for k in range(4):
+            e, h = go(s0 + 0.24 * k, s0 + 0.24 * k + 0.10)
+            x_ += (at[k + 1] - at[k]) * e
+            u_ = max(u_, h)
+        foot[sd], up[sd] = x_ + SIDES[sd] * 0.14 * S, 0.040 * S * u_
+    rise = 0.80 * (top - 0.004) * (go(0.24, 0.46)[0] - go(0.54, 0.76)[0])      # the shoulders go up when the second hand comes onto the dome
+    arms = fam.palm_stays(arm_ik(lambda D, Hp, c_, sd: np.array([hx[sd], 0.0, hz[sd]]), (-1, 0.15, 0), (0.25, -1.0, 0.25), curl=0.05, key="palm", fing=(0, 1, 0)), 110.0)
+    fr = fam.plank(c, down=0.0, hand_w=2 * hw, hands_h=round(rise, 3), feet_w=0.28 * S, arms_over=arms, hands_on=True, lock=-1.0, equip=[E("bosu", (0, 0, 0), eid="bt")], neck=(-10, 0, 0))
+    fr.cons = [q for q in fr.cons if q[0] != "reach_arms"]
+    b0 = fr.build
+
+    def build():
+        spec, eq, ex = b0()
+        spec["pelvis"] = np.asarray(spec["pelvis"], float) + X * b
+        for sd in "LR":
+            l = spec["leg"][sd]
+            p = np.array(l["ball"], float)
+            spec["leg"][sd] = dict(l, ball=np.array([foot[sd], p[1] + 0.035 * S, p[2] + up[sd]]), surf=float(l.get("surf") or 0.0) + up[sd])
+        return spec, eq, ex
+    fr.build = build
+    fr.planted = [sd for sd in "LR" if up[sd] < 1e-6]
+    return fr

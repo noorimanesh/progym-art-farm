@@ -81,23 +81,26 @@ ARMS_DOWN = dict(ua=(0.12, 0.1, -1), el=15)
 # ================================================================== hurdle
 @x("hurdle-step-over")
 def hurdle_step_over(c, t, L, row):
-    """Standing beside a low hurdle: the right knee lifts high and out, the leg steps over and lands on the
-    far side, the left leg follows; then back the same way (cycle, front view)."""
+    """Standing beside a low hurdle: the right knee lifts high, the leg steps over and lands far enough on the other side, the left leg
+    follows and lands next to it; then back the same way (cycle, front view).  A foot that carries never slides."""
     hh = 0.42 * c.S
     w = c.hw * 0.6
-    d = 0.32 * c.S                    # each foot lands this far from the hurdle
+    d, e = 0.20 * c.S, 1.5 * w        # the near foot stands this far from the hurdle, the other one that much farther
     z = c.pz * 0.97
     up = dict(pitch=4, ua=(0.25, 0.0, -0.9), el=60)
+    over = (0.05, hh + 0.12)
+    A = dict(fL=(-d - e, 0, 0), fR=(-d, 0, 0), pz=z, px=-d - e / 2, **up)
+    B = dict(fL=(d, 0, 0), fR=(d + e, 0, 0), pz=z, px=d + e / 2, **up)
     K = _keys([
-        (0.00, dict(fL=(-d - 2 * w, 0, 0), fR=(-d, 0, 0), pz=z, px=-d - w, **up)),
-        (0.12, dict(fL=(-d - 2 * w, 0, 0), fR=(-0.02, 0.05, hh + 0.12), gR=0, pz=z - 0.02, px=-d - w * 0.7, **up)),
-        (0.25, dict(fL=(-d - 2 * w, 0, 0), fR=(d, 0, 0), pz=z - 0.08, px=-w * 0.3, **up)),
-        (0.37, dict(fL=(0.02, 0.05, hh + 0.12), fR=(d, 0, 0), gL=0, pz=z - 0.02, px=d - w * 0.3, **up)),
-        (0.50, dict(fL=(d, 0, 0), fR=(d + 2 * w, 0, 0), pz=z, px=d + w, **up)),
-        (0.62, dict(fL=(-0.02 + 0.0, 0.05, hh + 0.12), fR=(d + 2 * w, 0, 0), gL=0, pz=z - 0.02, px=d + w * 0.7, **up)),
-        (0.75, dict(fL=(-d, 0, 0), fR=(d + 2 * w, 0, 0), pz=z - 0.08, px=w * 0.3, **up)),
-        (0.87, dict(fL=(-d, 0, 0), fR=(-0.02, 0.05, hh + 0.12), gR=0, pz=z - 0.02, px=-d + w * 0.3, **up)),
-        (1.00, dict(fL=(-d - 2 * w, 0, 0), fR=(-d, 0, 0), pz=z, px=-d - w, **up)),
+        (0.00, A), (0.02, A),
+        (0.14, dict(A, fR=(-0.02, *over), gR=0, pz=z - 0.025, px=-d - e * 0.75)),
+        (0.26, dict(A, fR=(d + e, 0, 0), pz=z - 0.05, px=0.0)),
+        (0.375, dict(B, fL=(0.02, *over), gL=0, pz=z - 0.025, px=d + e * 0.75)),
+        (0.485, B), (0.52, B),
+        (0.635, dict(B, fL=(0.02, *over), gL=0, pz=z - 0.025, px=d + e * 0.75)),
+        (0.755, dict(B, fL=(-d - e, 0, 0), pz=z - 0.05, px=0.0)),
+        (0.87, dict(A, fR=(-0.02, *over), gR=0, pz=z - 0.025, px=-d - e * 0.75)),
+        (0.985, A), (1.00, A),
     ])
     kv = _interp(K, min(t, 0.9999))
     return keyed_stand(c, kv, equip=[E("hurdle", (0, 0.02, 0), R=rz(90), eid="hurdle", h=hh)])

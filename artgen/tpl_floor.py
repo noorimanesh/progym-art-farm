@@ -818,7 +818,7 @@ def mountain_climber(c, t, L, row):
     s = SIDES[side]
     rise = 0.015 + (0.08 if mode != "spider" else 0.02) * kk
     fr = fam.plank(c, down=0.02, lock=-1.2 if mode == "cross" else 0, equip=[MAT(-0.4)] + seq, spine=((14 if mode != "spider" else 4) * kk, (9 * s * kk if mode == "spider" else 0), (-10 * s * kk if mode == "cross" else 0)),
-                   hands_h=hh, feet_h=fh, hand_w=hw, hands_on=bool(seq) or None, hip_raise=rise * (0.3 if hh or fh else 1.0))
+                   hands_h=hh, feet_h=fh, hand_w=hw, hands_on=bool(seq) or None, hip_raise=rise * (0.3 if (hh or fh) and "trx" not in n else 1.0))
     b0 = fr.build
 
     def leg(R0, k):
@@ -837,7 +837,13 @@ def mountain_climber(c, t, L, row):
         spec, eq, ex = b0()
         D, Hp = c.torso(spec)
         R0 = D[c.r.bi("root")]
-        if "ball" in spec["leg"][side]:
+        if "trx" in n:                  # the foot stays in its cradle: it swings about the anchor on a strap that keeps its length
+            a0, Rf = fam.planted_ankle(c, spec["leg"][side], side)
+            top = np.array([0.0, -1.26 * c.S, 2.45])
+            y = a0[1] + (-0.66 * c.S - a0[1]) * kk
+            z = top[2] - math.sqrt(max(0.01, float(np.sum((a0 - top)[1:] ** 2)) - (y - top[1]) ** 2))
+            spec["leg"][side] = dict(ankle=np.array([a0[0], y, z]), fdir=unit(Rf @ Y * (1 - kk) + np.array([0.0, -0.55, -1.0]) * kk), pole=np.array([s * 0.05, 0.55 + 0.45 * (1 - kk) * 0, -1.0]))
+        elif "ball" in spec["leg"][side]:
             spec["leg"][side] = fam.leave_floor(c, D, Hp, spec["leg"][side], side, lambda q: leg(R0, q), kk)
         else:
             spec["leg"][side] = leg(R0, kk)
@@ -1013,14 +1019,21 @@ def reverse_plank(c, t, L, row):
             d = _turn(d0, m, u / 0.45) if u < 0.45 else _turn(m, d1, (u - 0.45) / 0.55)
             q = l0 * (1 - u) + c.Lp * 0.975 * u
             if d[2] < -0.05:
-                q = min(q, (sh[2] - 0.05 - 0.10 * min(1.0, u / 0.12)) / -d[2])      # clear of the floor as soon as it leaves
+                w = min(1.0, u / 0.16)
+                q = min(q, (sh[2] - 0.004 - 0.146 * w * w * (3 - 2 * w)) / -d[2])      # it rises from the floor as it leaves
             return sh + d * q
         rp = lambda D, Hp, c_, sd: np.array([0.55, -0.8 * (1 - u) - 0.2 * u, -0.45 * u])
 
         def tb(D, Hp, c_, sd):
             v = np.array([-1.0, 0, 0]) * (1 - u) + fam.easy_thumb(c, D, Hp, "R", reach_t(D, Hp, c, "R"), rp(D, Hp, c, "R"), 0.6) * u
             return unit(v)
-        far = arm_ik(reach_t, tb, rp, key="palm", curl=0.05 + 0.10 * u, fing=(0.35, 1, 0) if u < 0.04 else None, sides="R")["R"]
+
+        def fg(D, Hp, c_, sd):              # fingers on the floor towards the feet, then in line with the forearm
+            w = min(1.0, max(0.0, u - 0.01) / 0.24)
+            w = w * w * (3 - 2 * w)
+            p = reach_t(D, Hp, c, "R")
+            return unit(unit(np.array([0.35, 1.0, 0.0])) * (1 - w) + unit(p - fam.elbow_at(c, fam.shoulder(D, Hp, c, "R"), p, rp(D, Hp, c, "R"), "R")) * w)
+        far = arm_ik(reach_t, tb, rp, key="palm", curl=0.05 + 0.10 * u, fing=fg, sides="R")["R"]
         arms["R"] = far
         spine = (0, 0, -16 * u)
     return c.stand(legs, pz=pz, py=0.0, pel=(pitch, 0, 0), arms=arms, balance=None, reach=False, spine=spine,

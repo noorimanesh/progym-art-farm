@@ -881,7 +881,7 @@ def _plank_supports(row, c):
     if any(k in w for k in ("straps (feet", "straps (toes", "straps (heels", "straps (shins")) or \
             (("suspension" in w or "trx" in w) and "plank_hands" in w and "floor (feet)" not in w
              and "on handles" not in w):
-        fh = 0.45                     # feet in the suspension cradles (straps drawn by the overlay)
+        fh = 0.30                     # feet in the suspension cradles, 30 cm off the floor as the steps say (straps drawn by the overlay)
     bosu = "bosu" in w or "balance trainer" in w or "balance_trainer" in w
     hands_on = "plank" in w and "(feet" not in w and "feet on" not in w and "(lifted" not in w
     flat = any(k in w for k in ("bosu (flat side)", "dome down", "bosu (hands)", "edges", "platform"))
@@ -2172,10 +2172,12 @@ def _legs_dir(a_deg, side_deg, knee, spread=0.04, **kw):
     """Both legs pointing the same world direction (legs_fk mirrors x for
     the left leg, so a sideways swing is undone per leg), a little apart."""
     out = {}
+    a, s = math.radians(a_deg), math.radians(side_deg)
     for sd in "LR":
         d = list(_leg_dir(a_deg, side_deg))
         d[0] = d[0] * SIDES[sd] + spread
-        out.update(legs_fk(tuple(d), knee=knee, kbend=(0, -1, 0), sides=sd, **kw))
+        kb = (math.cos(a) * math.sin(s) * SIDES[sd], -math.cos(a) * math.cos(s), -math.sin(a))      # the shin folds under the thigh wherever the thigh points
+        out.update(legs_fk(tuple(d), knee=knee, kbend=kb, sides=sd, **kw))
     return out
 
 
@@ -2320,7 +2322,7 @@ def _suspension_stand(c, t, L, row, kind):
     if kind == "clock":
         ph = (t * 3.0) % 1.0 if t < 1.0 - 1e-9 else 0.0
         idx = min(2, int(t * 3.0 + 1e-9))
-        op = math.sin(math.pi * ph)
+        op = math.sin(math.pi * ph) ** 2                                 # (every pull starts and ends at rest)
         lean = lean0 - 14 * op
     else:
         u = L(0, 1)
@@ -2352,7 +2354,7 @@ def _suspension_stand(c, t, L, row, kind):
             o, v = math.radians(ang[0] * op), math.radians(ang[1] * op)
             w = unit(d * math.cos(o) * math.cos(v) + side * math.sin(o) * math.cos(v) + up * math.sin(v))
             return sh + w * reach
-        arms = arm_ik(tgt, lambda D, Hp, c_, sd: Z, lambda D, Hp, c_, sd: -Z * 0.5 - Y * 0.5, curl=0.9)
+        arms = arm_ik(tgt, lambda D, Hp, c_, sd: D[c.r.bi("spine01")] @ unit(np.array([0.0, -0.6, 1.0])), lambda D, Hp, c_, sd: -Z * 0.5 - Y * 0.5, curl=0.9)      # (thumbs up in front, back over the head)
         return c.stand(legs, pz=pel[2], py=pel[1], pel=(-lean, 0, 0), neck=(lean * 0.5, 0, 0), arms=arms,
                        equip=_strap_eq(anchor), balance=None, reach=False, planted=())
     if kind == "row":
