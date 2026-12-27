@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmL:67mm"
+ ],
+ "grip_mm": 67.0,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": 251.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "end@1.00",
+ "pose_hash": "570bb5fc4b5c37ab",
+ "view": [
+  -72.0,
+  22.0
+ ],
+ "key": "decline-overhead-weighted-sit-up",
+ "name_en": "Decline Overhead Weighted Sit-up",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 281.7,
+ "pose_seconds": 9.4,
+ "quality": 27,
+ "bytes": 99538,
+ "frames": 48,
+ "unique": 25
+}
