@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000262020686268,
+   "gap_max": 1.0000262020686268
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.84,
+ "thumb": "end@1.00",
+ "pose_hash": "c6c76b92c11b9c7b",
+ "view": [
+  0.0,
+  8.0
+ ],
+ "key": "barbell-step-up",
+ "name_en": "Barbell Step-up",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 173.2,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 95419,
+ "frames": 48,
+ "unique": 25
+}

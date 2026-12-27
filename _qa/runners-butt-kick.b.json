@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.36@0.35",
+ "pose_hash": "910ff979e541ed77",
+ "view": [
+  -76.0,
+  8.0
+ ],
+ "key": "runners-butt-kick",
+ "name_en": "Runners Butt Kick",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 247.0,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 135323,
+ "frames": 48,
+ "unique": 48
+}
