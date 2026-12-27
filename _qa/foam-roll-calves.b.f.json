@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "0c65d61666560198",
+ "view": [
+  -70.0,
+  22.0
+ ],
+ "key": "foam-roll-calves",
+ "name_en": "Foam Roll Calves",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 458.2,
+ "pose_seconds": 98.3,
+ "quality": 27,
+ "bytes": 110425,
+ "frames": 48,
+ "unique": 25
+}

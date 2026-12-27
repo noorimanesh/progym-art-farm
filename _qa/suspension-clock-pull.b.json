@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:61mm"
+ ],
+ "grip_mm": 60.8,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -0.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.73,
+ "thumb": "0.17@0.17",
+ "pose_hash": "465c23384f440e2a",
+ "view": [
+  215.0,
+  8.0
+ ],
+ "key": "suspension-clock-pull",
+ "name_en": "Suspension Clock Pull",
+ "template": "inverted_row",
+ "gender": "m",
+ "seconds": 632.5,
+ "pose_seconds": 30.4,
+ "quality": 27,
+ "bytes": 156796,
+ "frames": 86,
+ "unique": 86
+}

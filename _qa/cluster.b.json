@@ -1,0 +1,43 @@
+{
+ "issues": [
+  "grip:gripR:111mm"
+ ],
+ "grip_mm": 111.4,
+ "feet": {
+  "L": {
+   "slide": 2.3592239273284576e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.776506409049034
+  },
+  "R": {
+   "slide": 2.3592239273284576e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.776506409049034
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [
+  "wrist.R@0.50:60deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.68,
+ "thumb": "end@1.00",
+ "pose_hash": "16f34ce6b87cdfa6",
+ "bar_moved_mm": 111.5,
+ "view": [
+  232.0,
+  22.0
+ ],
+ "key": "cluster",
+ "name_en": "Cluster",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 623.6,
+ "pose_seconds": 19.2,
+ "quality": 27,
+ "bytes": 193951,
+ "frames": 144,
+ "unique": 73
+}

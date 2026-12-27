@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 7.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.93,
+ "thumb": "0.28@0.27",
+ "pose_hash": "57b4b1fda8de1383",
+ "view": [
+  128.0,
+  8.0
+ ],
+ "key": "lateral-cone-hop",
+ "name_en": "Lateral Cone Hop",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 354.5,
+ "pose_seconds": 3.4,
+ "quality": 27,
+ "bytes": 113898,
+ "frames": 48,
+ "unique": 48
+}
