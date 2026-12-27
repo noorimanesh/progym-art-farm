@@ -189,11 +189,12 @@ def feather(im, rs, px=28):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA")
 
 
-def _border_points(poses, pts):
+def _border_points(poses, pts, whole=False):
     """Everything that may show in the frame (all equipment too), so the
-    render region never cuts an object that is inside the picture."""
+    render region never cuts an object that is inside the picture.
+    whole: a close view was fitted to a part of the athlete, the rest of the body is drawn as far as the picture goes."""
     from .render import equip_points
-    extra = []
+    extra = [p.verts[::3] for p in poses[:: max(1, len(poses) // 8)]] if whole else []
     for p in poses[:: max(1, len(poses) // 4)]:
         for e in p.equip:
             if e["kind"] == "_seg":
@@ -387,6 +388,14 @@ def fit_view(poses, row, tpl, rig=None, gender="m"):
     lens = float(row.get("lens") or tpl.lens)
     m_row = float((row.get("_p") or {}).get("fit_margin") or 0.0)      # a row may ask for a wider free border
     cam, tgt = fit_camera(pts, *view, lens=lens, margin=max(FIT_MARGIN_H, m_row), margin_v=max(FIT_MARGIN, m_row))
+    if foc and rig is not None:
+        # a face that is in a close view is shown with the whole head and its hair; a head that is outside stays outside
+        from .scene import bun_points, crown_points
+        hair = np.concatenate([(bun_points if gender == "f" else crown_points)(rig, p.D, p.Hp) for p in poses])
+        face = np.array([np.asarray(p.Hp[rig.bi("head")]) + p.D[rig.bi("head")] @ np.array([0, 0.09, 0.07]) for p in poses])
+        if project(face, cam, tgt, lens)[1].max() < 1.0 < project(hair, cam, tgt, lens)[1].max():
+            pts = np.concatenate([pts, hair])
+            cam, tgt = fit_camera(pts, *view, lens=lens, margin=max(FIT_MARGIN_H, m_row), margin_v=max(FIT_MARGIN, m_row))
     if not foc:
         far = SUPPORT_MAX * float(np.linalg.norm(cam - tgt))
         for q in sorted(support_points(poses), key=len):
@@ -1063,7 +1072,7 @@ def main():
             row["_view"] = view
         pts, cam, tgt, lens = fit_view(both, row, tpl, ctx.r, args.gender)
         scene.set_camera(cam, tgt, lens)
-        set_border_np(bpy, _border_points(both, pts), cam, tgt, lens)
+        set_border_np(bpy, _border_points(both, pts, bool((row.get("_p") or {}).get("focus"))), cam, tgt, lens)
         bpy.data.objects["floor"].location = (float(pts[:, 0].mean()), float(pts[:, 1].mean()), 0.0)
         made = left["made"] = {}
         imgs = []
