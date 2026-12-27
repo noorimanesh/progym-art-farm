@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 146.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.25@0.25",
+ "pose_hash": "ba8da4a58e3ad880",
+ "bar_moved_mm": 47.8,
+ "view": [
+  140.0,
+  22.0
+ ],
+ "key": "treadmill",
+ "name_en": "Treadmill",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 290.8,
+ "pose_seconds": 2.9,
+ "quality": 27,
+ "bytes": 116567,
+ "frames": 48,
+ "unique": 48
+}
