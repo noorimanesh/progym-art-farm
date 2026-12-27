@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.3947004136484322e-13,
+   "gap_min": -1.881570339202881,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.93,
+ "thumb": "end@1.00",
+ "pose_hash": "ce272f8a8976dbd1",
+ "view": [
+  238.0,
+  8.0
+ ],
+ "key": "medicine-ball-overhead-lunge",
+ "name_en": "Medicine Ball Overhead Lunge",
+ "template": "forward_lunge",
+ "gender": "f",
+ "seconds": 83.3,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 71811,
+ "frames": 48,
+ "unique": 25
+}

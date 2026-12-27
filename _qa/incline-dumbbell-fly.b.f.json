@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.570092458683775e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.570092458683775e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "start@0.00",
+ "pose_hash": "c718e1abaf227ed7",
+ "view": [
+  -55.0,
+  22.0
+ ],
+ "key": "incline-dumbbell-fly",
+ "name_en": "Incline Dumbbell Fly",
+ "template": "db_fly",
+ "gender": "f",
+ "seconds": 134.9,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 85523,
+ "frames": 48,
+ "unique": 25
+}

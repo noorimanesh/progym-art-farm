@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:palmL:41mm",
+  "foot_slideL:71mm",
+  "foot_floatL:45mm"
+ ],
+ "grip_mm": 41.5,
+ "feet": {
+  "R": {
+   "slide": 1.8319205572553518e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "L": {
+   "slide": 70.90199920534258,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 45.48183757066727
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "4c6879c21b2da43e",
+ "view": [
+  -60.0,
+  8.0
+ ],
+ "key": "cossack-squat",
+ "name_en": "Cossack Squat",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 96.2,
+ "pose_seconds": 0.9,
+ "quality": 27,
+ "bytes": 90085,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 6.938893903907228e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 6.938893903907228e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.66@0.66",
+ "pose_hash": "b3b2e19d7406bccb",
+ "bar_moved_mm": 84.9,
+ "view": [
+  -21.0,
+  8.0
+ ],
+ "key": "dumbbell-hammer-pause-curl",
+ "name_en": "Dumbbell Hammer Pause Curl",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 209.1,
+ "pose_seconds": 4.6,
+ "quality": 27,
+ "bytes": 94131,
+ "frames": 70,
+ "unique": 70
+}
