@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.8,
+ "thumb": "end@1.00",
+ "pose_hash": "8a5b690d1f65b137",
+ "view": [
+  225.0,
+  8.0
+ ],
+ "key": "partner-band-jump",
+ "name_en": "Partner Band Jump",
+ "template": "x54f",
+ "gender": "m",
+ "seconds": 266.9,
+ "pose_seconds": 4.9,
+ "quality": 27,
+ "bytes": 119726,
+ "frames": 48,
+ "unique": 25
+}

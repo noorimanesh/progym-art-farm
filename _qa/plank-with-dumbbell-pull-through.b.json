@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:28mm"
+ ],
+ "grip_mm": 27.5,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": -2.5132491886615753,
+   "gap_max": -2.5132491886615753
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "24b3153cbb0c2bbe",
+ "view": [
+  -85.0,
+  8.0
+ ],
+ "key": "plank-with-dumbbell-pull-through",
+ "name_en": "Plank With Dumbbell Pull Through",
+ "template": "plank",
+ "gender": "m",
+ "seconds": 278.0,
+ "pose_seconds": 10.3,
+ "quality": 27,
+ "bytes": 74981,
+ "frames": 48,
+ "unique": 25
+}
