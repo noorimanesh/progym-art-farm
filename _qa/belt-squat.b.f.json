@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.559322466582485e-13,
+   "gap_min": 0.9999983310699512,
+   "gap_max": 0.9999983310699512
+  },
+  "R": {
+   "slide": 1.559322466582485e-13,
+   "gap_min": 0.9999983310699512,
+   "gap_max": 0.9999983310699512
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 308.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "end@1.00",
+ "pose_hash": "9ddd5379ee76714d",
+ "view": [
+  -20.0,
+  8.0
+ ],
+ "key": "belt-squat",
+ "name_en": "Belt Squat",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 145.0,
+ "pose_seconds": 3.7,
+ "quality": 27,
+ "bytes": 93279,
+ "frames": 48,
+ "unique": 25
+}

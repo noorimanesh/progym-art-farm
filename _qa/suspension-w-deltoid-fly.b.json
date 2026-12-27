@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:61mm"
+ ],
+ "grip_mm": 61.4,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -0.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.61,
+ "thumb": "end@1.00",
+ "pose_hash": "a1c4e81e4982b57f",
+ "view": [
+  210.0,
+  22.0
+ ],
+ "key": "suspension-w-deltoid-fly",
+ "name_en": "Suspension W Deltoid Fly",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 144.0,
+ "pose_seconds": 2.4,
+ "quality": 27,
+ "bytes": 85492,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,33 @@
+{
+ "issues": [
+  "floor:-10mm",
+  "pop:foot.L@0.43:54mm,foot.R@0.43:54mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -9.7,
+ "pops": [
+  "foot.L@0.43:54mm",
+  "foot.R@0.43:54mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "f7350b93d7cb9d80",
+ "view": [
+  206.0,
+  22.0
+ ],
+ "key": "tuck-crunch",
+ "name_en": "Tuck Crunch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 289.8,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 168527,
+ "frames": 48,
+ "unique": 25
+}
