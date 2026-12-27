@@ -1,0 +1,38 @@
+{
+ "issues": [
+  "pop:lowerarm01.L@0.98:20mm,lowerarm01.R@0.98:20mm",
+  "range:elbowL:165,elbowL:167,elbowR:165,elbowR:167"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -0.3,
+ "pops": [
+  "lowerarm01.L@0.98:20mm",
+  "lowerarm01.R@0.98:20mm"
+ ],
+ "twists": [],
+ "ranges": [
+  "elbowL:165",
+  "elbowL:167",
+  "elbowR:165",
+  "elbowR:167"
+ ],
+ "athlete_frac": 0.6,
+ "thumb": "end@1.00",
+ "pose_hash": "e7cf7a4ca2c8186c",
+ "view": [
+  -160.0,
+  8.0
+ ],
+ "key": "australian-chin-up",
+ "name_en": "Australian Chin-up",
+ "template": "inverted_row",
+ "gender": "m",
+ "seconds": 235.5,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 104560,
+ "frames": 48,
+ "unique": 25
+}
