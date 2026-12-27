@@ -1052,6 +1052,25 @@ def floor_body(c, pitch=-90, roll=0.0, yaw=0.0, legs=None, arms=None, spine=(0, 
     return fr
 
 
+def knee_down(c, fr, sd="R", level=-0.002):
+    """The body comes down (or up) until the knee or the shin of that side lies on the floor."""
+    r = c.r
+    memo = c.__dict__.setdefault("_kd", {})
+    if sd not in memo:
+        W = np.asarray(r.W.todense() if hasattr(r.W, "todense") else r.W)
+        near = np.linalg.norm(np.asarray(r.verts, float) - r.joint(f"lowerleg01.{sd}"), axis=1) < 0.10
+        cols = [i for i, n in enumerate(r.names) if n.startswith("lowerleg") and n.endswith("." + sd)]
+        side = [i for i, n in enumerate(r.names) if n.startswith("upperleg02") and n.endswith("." + sd)]
+        memo[sd] = np.where((W[:, cols].sum(1) > 0.5) | (near & (W[:, side].sum(1) > 0.5)))[0]
+    ix = memo[sd]
+
+    def f(spec, D, Hp, info, extra):
+        e = level - float(r.skin(D, Hp)[ix, 2].min())
+        return np.array([0.0, 0.0, e]) if abs(e) > 4e-4 else np.zeros(3)
+    fr.cons.append(("call", f))
+    return fr
+
+
 def knees_floor(c, D, sides="LR", spread=0.1, shin_back=True):
     """Kneeling leg spec: thighs straight down from the hips, shins back on
     the floor (evaluated with the pelvis frame)."""

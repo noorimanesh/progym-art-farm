@@ -913,7 +913,7 @@ def dead_bug(c, t, L, row, prev):
 
 
 # ================================================================== balance trainer (dome down) under the hands
-def _pike_hands_up(c, hand_y, hz, feet_y, heel, guess, straight=0.99, up=0.0):
+def _pike_hands_up(c, hand_y, hz, feet_y, heel, guess, straight=0.99, up=0.0, ank=None):
     """Pitch and pelvis with straight legs (ankles at feet_y on the floor)
     and straight arms to palms at (hand_y, hz): for each pitch the hip joint
     lies where a leg-length circle around the ankle meets an arm-length
@@ -926,6 +926,8 @@ def _pike_hands_up(c, hand_y, hz, feet_y, heel, guess, straight=0.99, up=0.0):
     leg = np.linalg.norm(hj_r - an_r) * straight
     a_h = math.radians(heel)
     A = np.array([feet_y + c.ball_y * 0 - c.ball_y * math.cos(a_h) + c.ball_y, an_r[2] * math.cos(a_h) + c.ball_y * math.sin(a_h)])
+    if ank is not None:                                  # (where the ankles really are)
+        A = np.asarray(ank, float)
     best = None
     for pitch in np.linspace(60, 175, 231):
         R = body_rot(pitch, 0, 0)
@@ -983,12 +985,17 @@ def _bosu_walkout(c, t, L, row, _up):
         lift[sd] = lf
     feet_y = 0.5 * (fy["L"] + fy["R"])
     heel = 30 - 10 * t
-    pitch, pel = _pike_hands_up(c, hand_y, hz, feet_y + c.ball_y * 0, heel, 128 - 52 * _smooth(t), 0.972, _up)
     hw = 0.42
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * hw / 2, hand_y, hz + 0.004]), (-1, 0.2, 0),
                   (0.2, -0.3, 1.0), key="palm", curl=0.35, fing=(0, 1, 0))
     back = {sd: (feet_y - fy[sd]) / c.S for sd in "LR"}                  # the foot further back is higher on its toes, the other one flatter
     legs = {sd: c.foot(SIDES[sd] * 0.1 * c.S, fy[sd] - c.ball_y, 0, min(62.0, max(8.0, heel + 230.0 * back[sd] + 260.0 * lift[sd])), lift[sd]) for sd in "LR"}
+    an = {sd: fam.planted_ankle(c, legs[sd], sd)[0] for sd in "LR"}      # the hips are a leg's length from the feet
+    sol = {sd: _pike_hands_up(c, hand_y, hz, feet_y, heel, 128 - 66 * _smooth(t), 0.978, _up, ank=an[sd][[1, 2]]) for sd in "LR"}
+    z0 = min(float(q[1][2]) for q in sol.values())                       # (and no further from the other one: the lower place holds for both)
+    m = {sd: math.exp(-(float(sol[sd][1][2]) - z0) / 0.016) for sd in "LR"}
+    pitch = (sol["L"][0] * m["L"] + sol["R"][0] * m["R"]) / (m["L"] + m["R"])
+    pel = (sol["L"][1] * m["L"] + sol["R"][1] * m["R"]) / (m["L"] + m["R"])
     eq = [E("bosu", (0, hand_y, hz), R=fam.rx(180), eid="bosu", dyn=True), E("mat", (0, -0.6, 0), eid="mat")]
     return c.stand(legs, pz=pel[2], py=pel[1], pel=(pitch, 0, 0), arms=arms, balance=None, reach=False,
                    equip=eq, neck=(20, 0, 0), planted=["L", "R"])

@@ -1890,10 +1890,10 @@ def seated_forward_bend(c, t, L, row):
     from .tpl_floor import MAT, SKIN_FLOOR
     T1 = c.r.dims["R"]["T1"]
     u = L(0.0, 1.0)
-    legs = {"L": dict(thigh=unit(np.array([-0.08, -0.25 * u, -1.0])), knee=92 - 10 * u, kbend=np.array([0, -1, 0.0]),
+    back = unit(np.array([-0.08, -0.25 * u, -1.0]))
+    legs = {"L": dict(thigh=back, knee=math.degrees(math.acos(float(back @ unit(np.array([0.0, -1.0, 0.02]))))), kbend=np.array([0, -1, 0.0]),
                       fdir=np.array([0, -1, -0.2]), fup=np.array([0, 0.2, 1])),
-            "R": dict(thigh=unit(np.array([0.06, 0.8, -0.6])), knee=4, kbend=np.array([0, 0, -1]),
-                      fdir=np.array([0, 0.25, 1]), fup=np.array([0, -1, 0.25]))}
+            "R": dict(ankle=np.array([0.10 * c.S, -0.12 * u + (0.705 - 0.02 * u) * c.S, 0.072]), fdir=np.array([0, 0.25, 1]), fup=np.array([0, -1, 0.25]), pole=np.array([0.05, 0.4, 1.0]))}       # on its heel
 
     def palm(D, Hp, c_, sd):
         # both hands slide down the front shin as far as they reach
@@ -1916,9 +1916,9 @@ def seated_forward_bend(c, t, L, row):
             v = lo
         return at(v)
     arms = {sd: (lambda q: lambda D, Hp, c_: palm(D, Hp, c_, q))(sd) for sd in "LR"}
-    return c.stand(legs, pz=T1 + 0.08 - 0.06 * u, py=-0.12 * u, pel=(32 + 28 * u, 0, 0), spine=(8 + 18 * u, 0, 0),
-                   neck=(10, 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.0)],
-                   settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)], planted=())
+    fr = c.stand(legs, pz=T1 + 0.08 - 0.06 * u, py=-0.12 * u, pel=(32 + 28 * u, 0, 0), spine=(8 + 18 * u, 0, 0),
+                 neck=(10, 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.0)], planted=())
+    return fam.knee_down(c, fr, "L")
 
 
 # ================================================================== carioca

@@ -1042,6 +1042,14 @@ def hand_release(c, t, L, row):
                 spec["arm"][sd] = A
         return spec, eq, ex
     fr.build = build
+    w = _ez(0.72, 0.98, down)                                            # at the bottom the chest, the hips and the thighs lie on the mat
+    if w > 0:
+        from .poses import SKIN_FLOOR
+        legs = np.zeros(len(c.r.verts), bool)
+        for sd in "LR":
+            legs[c._shin_mask(sd)] = True
+        fr.settle = [("floor_part", c._region("noarms") & ~legs, SKIN_FLOOR)]
+        fr.settle_w, fr.flat = w, True
     return fr
 
 

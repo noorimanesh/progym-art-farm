@@ -752,29 +752,34 @@ def side_plank(c, t, L, row):
     S = np.array([0.0, 0.0, sz])
     pel = S - R @ (sh_r - c.r.pc_rest) + np.array([0, 0, elev])
     arms = {"R": arm_fk((0.0, 0.0, -1), elbow=90, bend=(0, 1, 0), thumb="up", curl=0.3, world=True, sides="R")["R"]}
-    arms["R"] = lambda D, Hp, c_: dict(ua=-Z, elbow=88, bend=Y, thumb=Z, curl=0.3, fing=Y + X * 0.3)
+    arms["R"] = lambda D, Hp, c_: dict(ua=-Z, elbow=94.5, bend=Y, thumb=Z, curl=0.3, fing=Y + X * 0.3)
     arms.update(arm_fk((0.05, 0.0, 1.0), elbow=5, thumb="fwd", world=False, sides="L") if straight else
                 fam.hand_on_hip(c))
-    lg = {}
-    for sd in "LR":
-        lg[sd] = dict(thigh=None)
+    from .tpl_x54 import SP_MAT
 
     def lfk(sd):
         def f(D):
             R0 = D[c.r.bi("root")]
             lift = (L(0.0, 0.5) if ("leg" in n and "lift" in n) or "star" in n else 0.0) if sd == "L" else 0.0
             lift += math.tan(math.radians(drop * SP_LEG[c.g]))
+            d = R0 @ -Z
             return dict(thigh=unit(R0 @ np.array([0.0 - lift, 0.0, -1])),
-                        knee=90 if knees else 3, kbend=R0 @ -Y, fdir=R0 @ (Y * 0.6 - Z * 0.8))
+                        knee=90 if knees else 3, kbend=R0 @ -Y, fdir=unit(np.array([d[0], d[1], 0.0]) * 0.75 - Y * 0.65) if knees else R0 @ (Y * 0.6 - Z * 0.8))
         return f
     fr = c.stand({}, pz=pel[2], py=pel[1], px=pel[0], pel=(0, roll, 0), arms=arms, balance=None, reach=False,
-                 equip=[MAT(0.0)], planted=())
+                 equip=[SP_MAT(c)], planted=())
     b0 = fr.build
+    down = {}
 
     def build():
         spec, eq, ex = b0()
         D, Hp = c.torso(spec)
         spec["leg"] = {sd: lfk(sd)(D) for sd in "LR"}
+        from .tpl_x54 import _leg_down, _turned_y                    # the lower foot (or knee) comes down to the floor the forearm lies on
+        if "a" not in down:
+            down["a"] = _leg_down(c, spec, knees)
+        for sd in "LR":
+            spec["leg"][sd] = _turned_y(spec["leg"][sd], down["a"])
         return spec, eq, ex
     fr.build = build
     fr.settle = [("floor", SKIN_FLOOR)]
@@ -1188,7 +1193,21 @@ def child_pose(c, t, L, row):
     sh_r = c.r.joint("upperarm01.R")
     d = np.linalg.norm((sh_r - c.r.pc_rest)[[1, 2]])
     p0 = 90 - math.degrees(math.asin(max(-0.9, min(0.9, (c.straight(k=1.08) - T1 - 0.06) / d))))   # all-fours start
-    return c.stand(legs, pz=0.065 + T1 * math.cos(a), py=-T1 * math.sin(a), pel=(L(p0, 82), 0, 0), spine=(24 * k, 0, 0),
+    pitch = L(p0, 82)
+    if k > 0.3:                                      # the forehead comes to rest on the mat while the shins stay on it
+        shin = np.concatenate([c._shin_mask(sd) for sd in "LR"])
+
+        def gap(p):
+            D, Hp, _ = c.r.solve(dict(pelvis=np.array([0.0, 0.0, 0.5]), pel=(p, 0, 0), spine=(24 * k, 0, 0), neck=(6 * k, 0, 0), leg=legs))
+            z = c.r.skin(D, Hp)[:, 2]
+            return float(z[c._parts()[2]].min() - z[shin].min())
+        if gap(pitch) < 0.002:
+            lo, hi = 40.0, pitch
+            for _ in range(13):
+                m = 0.5 * (lo + hi)
+                lo, hi = (m, hi) if gap(m) > 0.002 else (lo, m)
+            pitch = 0.5 * (lo + hi)
+    return c.stand(legs, pz=0.065 + T1 * math.cos(a), py=-T1 * math.sin(a), pel=(pitch, 0, 0), spine=(24 * k, 0, 0),
                    neck=(6 * k, 0, 0), arms=arms, balance=None, reach=False, equip=[MAT(0.1)],
                    settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)], planted=())
 

@@ -241,9 +241,8 @@ def iso_neck_side(c, t, L, row):
 @x("supine-chin-tuck-head-lift")
 def tuck_lift(c, t, L, row):
     """On the back with the knees bent: the chin tucks in and the head lifts a few centimetres off the mat."""
-    legs = legs_fk((0.1, 0.62, 0.78), knee=112, kbend=(0, 0.3, -1), fdir=(0, 1, -0.05))
-    arms = arm_fk((0.3, 0.02, -1), elbow=8, thumb="up")
-    return fam.floor_body(c, pitch=-90, legs=legs, arms=arms, neck=(L(2, 34), 0, 0), equip=[MAT(0)])
+    from .tpl_floor import supine_knees, palms_floor
+    return supine_knees(c, t, L, row, arms=palms_floor(c, 0.02, w=0.25), neck=(L(0, 34), 0, 0))
 
 
 @x("lying-neck-flexion")

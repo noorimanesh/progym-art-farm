@@ -261,78 +261,144 @@ class Ctx:
         return self._pt
 
     def _lie(self, fr):
-        """How a body that lies on its back (floor, bench, or with the hips lifted off them) comes to rest: (neck, trunk) in degrees.
-        The upper back is on the mat, not only the seat; the head rests on it as well.  With the hips up the neck bends (neck > 0) until head
-        and shoulders are down together - nobody stands on the back of the head; lying flat the head slides back (neck < 0) onto the mat."""
+        """How a body that lies on its back or on its front comes to rest: ((neck, trunk) in degrees, {side: turn of a leg}).
+        On the back (floor, bench, or with the hips lifted off them) the upper back is on the mat, not only the seat; the head rests on it as
+        well.  With the hips up the neck bends (neck > 0) until head and shoulders are down together - nobody stands on the back of the head;
+        lying flat the head slides back (neck < 0) onto the mat.  Face down the hips are on the mat with the chest and the head is held just
+        clear of it.  Straight legs that the drawing does not lift lie on the floor too."""
         sup = next((s for s in fr.settle if s[0] in ("floor", "floor_part", "plane")), None)
         fixed = getattr(fr, "lies", None)                     # (a drawing without a support tells how high its floor is)
         if sup is None and fixed is None:
-            return None
+            return None, {}
         n = unit(np.asarray(sup[2], float)) if sup is not None and sup[0] == "plane" else Z.copy()
         if n[2] < 0.6:
-            return None
+            return None, {}
         r = self.r
         self.adj = np.zeros(3)
+        self._drop = {}
         spec, _, _ = fr.build()
         base = {k: spec[k] for k in ("pelvis", "pel", "spine", "neck", "clav", "twist") if k in spec}
 
-        def at(q, d):
+        def at(q, d, legs=None):
             r.lay = (q, d)
-            D, Hp, _ = r.solve(base)
+            D, Hp, _ = r.solve(dict(base, leg=legs) if legs else base)
             return D, Hp
         D, Hp = at(0.0, 0.0)
-        if float((D[r.bi("spine01")] @ Y) @ n) < 0.70 or float((D[r.bi("root")] @ Y) @ n) < 0.40:
-            return None                                       # (not on the back)
+        up1, up2 = float((D[r.bi("spine01")] @ Y) @ n), float((D[r.bi("root")] @ Y) @ n)
+        back = up1 >= 0.0 and up2 >= 0.40
+        front = up1 <= -0.45 and up2 <= -0.70 and sup is not None and sup[0] != "plane"
+        if not back and not front:
+            return None, {}
         i = r.bi("head")
         if sup is not None and sup[0] == "plane" and fixed is None:
             v = Hp[i] + D[i] @ np.array([0.0, 0.0, 0.06]) - np.asarray(sup[1], float)
             if abs(float(v @ unit(np.asarray(sup[5], float)))) > sup[6] + 0.05 or abs(float(v @ unit(np.asarray(sup[3], float)))) > sup[4]:
-                return None                                   # the head is not over the pad
+                return None, {}                               # the head is not over the pad
         up_, lo_, hd_ = self._parts()
 
         def low(D, Hp):
             h = r.skin(D, Hp) @ n
             return float(h[up_].min()), float(h[lo_].min()), float(h[hd_].min())
         s0, k0 = float(spec.get("spine", (0, 0, 0))[0]), float(spec.get("neck", (0, 0, 0))[0])
+        tilt = abs(math.degrees(math.asin(max(-1.0, min(1.0, float((D[r.bi("root")] @ Z) @ n))))))
         hu, hl, hh = low(D, Hp)
         d = 0.0
-        w = _fall(abs(math.degrees(math.asin(max(-1.0, min(1.0, float((D[r.bi("root")] @ Z) @ n)))))), 1.5, 5.0) * _fall(max(0.0, s0), 2.0, 8.0) * _fall(max(0.0, -s0), 4.0, 12.0)
-        if w > 0 and hu - hl > 0.002 and fixed is None:
+        sg = -1.0 if back else 1.0                            # (which end of the trunk has to come down: the shoulders, the hips)
+        fade = float(getattr(fr, "settle_w", 1.0))
+        w = fade * (1.0 if getattr(fr, "flat", False) else _fall(tilt, 1.5, 18.0)) * (_fall(max(0.0, s0), 2.0, 24.0) * _fall(max(0.0, -s0), 4.0, 12.0) if back else 1.0)
+        gap = lambda: (hu - hl) if back else (hl - hu)
+        if w > 0 and gap() > 0.002 and fixed is None:
             span = 0.42 * self.S
-            for _ in range(3):
-                d = max(-6.0, min(0.0, d - math.degrees((hu - hl) / span)))
+            for _ in range(4):
+                d = max(-9.0, min(9.0, d + sg * math.degrees(gap() / span) * (1.0 if back else -1.0)))
+                d = min(0.0, d)
                 D, Hp = at(0.0, d)
                 hu, hl, hh = low(D, Hp)
             d *= w
             D, Hp = at(0.0, d)
             hu, hl, hh = low(D, Hp)
-        goal = (min(hu, hl) if fixed is None else float(fixed)) + REST[self.g]
+        if back and s0 > 0.5 and fixed is None and sup[0] != "plane":
+            # curling up the pelvis rolls back and the loins stay on the mat: the body rests on them, not on the tail bone alone
+            d -= 0.32 * min(s0, 46.0) * fade * _fall(tilt, 2.0, 34.0)
+            D, Hp = at(0.0, d)
+            hu, hl, hh = low(D, Hp)
+        trunk = min(hu, hl)
+        goal = (trunk if fixed is None else float(fixed)) + REST[self.g]
+        hands = max(self._behind_head(A, D, Hp) for A in spec["arm"].values()) if back and spec.get("arm") else 0.0
+        goal += 0.036 * self.S * hands                        # (the hands lie between the head and the mat)
         q, e = 0.0, hh - goal
-        w = _fall(max(0.0, s0), 1.0, 8.0) * _fall(max(0.0, k0), 2.0, 9.0) if e > 0 else 1.0
-        if w <= 0 or abs(e) < 0.0008:
-            return (0.0, d) if d else None
-        a, fa = 0.0, e
-        b = max(-20.0, min(50.0, -e / 0.0031))
-        for _ in range(6):
-            fb = low(*at(b, d))[2] - goal
-            if abs(fb) < 0.0008 or abs(fb - fa) < 1e-6 or b == a:
-                break
-            a, fa, b = b, fb, max(-20.0, min(50.0, b - fb * (b - a) / (fb - fa)))
-        q = b * w
-        return (q, d)
+        if back:
+            w = _fall(max(0.0, s0), 1.0, 24.0) * _fall(max(0.0, k0), 2.0, 14.0) * _fall(e, 0.055, 0.13) * (1.0 - hands) if e > 0 else 1.0        # (a head that is lifted on purpose stays up)
+        else:
+            w = 1.0 if e < 0 else 0.0                         # (the face is not in the mat)
+        if w > 0 and abs(e) >= 0.0008:
+            a, fa = 0.0, e
+            b = max(-20.0, min(50.0, -e / 0.0031 if back else e / 0.0031))
+            for _ in range(6):
+                fb = low(*at(b, d))[2] - goal
+                if abs(fb) < 0.0008 or abs(fb - fa) < 1e-6 or b == a:
+                    break
+                a, fa, b = b, fb, max(-20.0, min(50.0 if back else 0.0, b - fb * (b - a) / (fb - fa)))
+            q = b * w * fade
+        # straight legs that lie down with the body
+        drop = {}
+        if fixed is None and sup[0] != "plane" and tilt < 12.0 and not getattr(fr, "legs_free", False):
+            for sd, L in (spec.get("leg") or {}).items():
+                if not isinstance(L, dict) or L.get("thigh") is None or float(L.get("knee") or 0.0) > 12.0:
+                    continue
+                th = unit(np.asarray(L["thigh"], float))
+                w = fade * _fall(abs(float(th[2])), 0.02, 0.32) * _fall(tilt, 2.0, 12.0)
+                if w <= 0 or abs(float(th[0])) > 0.5:
+                    continue
+                ix, ih = self._shin_mask(sd), self._leg_mask(sd)
+                m, (lo, hi) = 0.0, (-12.0, 12.0)              # (turned about the hip: + lifts it)
+                for _ in range(13):
+                    m = 0.5 * (lo + hi)
+                    D, Hp = at(q, d, {sd: self._leg_turned(L, m)})
+                    h = r.skin(D, Hp) @ n
+                    if min(float(h[ix].min()), float(h[ih].min()) + 0.012) < trunk:          # knee or foot on the floor (the thigh gives a little)
+                        lo = m
+                    else:
+                        hi = m
+                drop[sd] = 0.5 * (lo + hi) * w
+        return ((q, d) if q or d else None), drop
+
+    def _behind_head(self, A, D, Hp):
+        """How much (0..1) this is the arm of a hand that lies behind the head."""
+        p = A.get("palm", A.get("grip")) if isinstance(A, dict) else None
+        if p is None:
+            return 0.0
+        i = self.r.bi("head")
+        v = D[i].T @ (np.asarray(p, float) - Hp[i])
+        return _fall(float(np.linalg.norm(v)), 0.15, 0.20) * _fall(float(v[1]), -0.05, -0.01)
+
+    @staticmethod
+    def _leg_turned(L, a):
+        """An FK leg turned about its hip in its own upright plane (degrees, + = up)."""
+        th = np.asarray(L["thigh"], float)
+        ax = unit(np.cross(np.array([th[0], th[1], 0.0]), Z))
+        return {k: (rot(ax, a) @ np.asarray(v, float) if k in ("thigh", "kbend", "fdir", "fup") and v is not None and not isinstance(v, str) else v) for k, v in L.items()}
+
+    def _built(self, fr):
+        spec, equip, extra = fr.build()
+        for sd, a in (self.__dict__.get("_drop") or {}).items():
+            L = (spec.get("leg") or {}).get(sd)
+            if isinstance(L, dict) and L.get("thigh") is not None:
+                spec["leg"][sd] = self._leg_turned(L, a)
+        return spec, equip, extra
 
     def run(self, fr, iters=7, warm=None):
         """One pose of a frame."""
         r = self.r
-        kept = r.__dict__.get("lay")
-        r.lay = None
+        kept, drop = r.__dict__.get("lay"), self.__dict__.get("_drop")
+        r.lay, self._drop = None, {}
         try:
-            r.lay = self._lie(fr)
+            r.lay, self._drop = self._lie(fr)
             p = self._run(fr, iters, warm)
             p.info["spec"]["lay"] = p.info["lay"] = r.lay
             return p
         finally:
-            r.lay = kept
+            r.lay, self._drop = kept, drop
 
     def _run(self, fr, iters=7, warm=None):
         r = self.r
@@ -348,7 +414,7 @@ class Ctx:
         lock = getattr(fr, "lock", not any(cn[0] == "reach_arms" for cn in fr.cons))      # (hands on a fixed bar stay where they are)
         for outer in range(10 if fr.settle else 1):
             for it in range(iters):
-                spec, equip, extra = fr.build()
+                spec, equip, extra = self._built(fr)
                 spec["lock"] = lock
                 D, Hp, info = r.solve(spec)
                 delta = np.zeros(3)
@@ -383,7 +449,7 @@ class Ctx:
                     self.adj = (a if v < 0.6 * tried[0][0] else tried[0][1]).copy()
                     break
             self.adj = self.adj + delta
-        spec, equip, extra = fr.build()
+        spec, equip, extra = self._built(fr)
         spec["lock"] = lock
         D, Hp, info = r.solve(spec)
         verts = r.skin(D, Hp)
@@ -499,6 +565,14 @@ class Ctx:
         if k not in self.__dict__:
             r = self.r
             cols = [i for i, n in enumerate(r.names) if n.startswith(("upperleg02", "lowerleg", "foot", "toe")) and n.endswith("." + sd)]
+            self.__dict__[k] = np.where(np.asarray(r.W[:, cols].sum(1)).ravel() > 0.5)[0]
+        return self.__dict__[k]
+
+    def _shin_mask(self, sd):
+        k = f"_sm{sd}"
+        if k not in self.__dict__:
+            r = self.r
+            cols = [i for i, n in enumerate(r.names) if n.startswith(("lowerleg", "foot", "toe")) and n.endswith("." + sd)]
             self.__dict__[k] = np.where(np.asarray(r.W[:, cols].sum(1)).ravel() > 0.5)[0]
         return self.__dict__[k]
 

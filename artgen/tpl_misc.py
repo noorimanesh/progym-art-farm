@@ -660,16 +660,21 @@ def seated_forward_bend(c, t, L, row):
 
 @tpl("butt_scoot", (60, 10))
 def butt_scoot(c, t, L, row):
-    """Seated on the floor, legs long: one hip and knee drive forward while the
-    other side pulls back, arms swinging like running (alternates each half)."""
-    def leg(sd, a):           # a = 1: this side drives (knee bends, hip forward)
+    """Seated on the floor, legs long, the heels on the mat: one hip and leg push forward while the other side pulls back with a bent
+    knee, arms swinging like running (alternates each half)."""
+    S = c.S
+    fw = {"R": L(-1.0, 1.0), "L": L(1.0, -1.0)}                          # which side is in front
+    yaw = 9.0 * L(-1.0, 1.0)                                             # (that hip goes with it)
+    q = math.radians(yaw)
+    legs = {}
+    for sd in "LR":
         s = SIDES[sd]
-        return dict(thigh=np.array([s * 0.07, 1.0, 0.12 * a]), knee=5 + 40 * a, kbend=np.array([0, 0, -1]),
-                    fdir=np.array([0, 0.15, 1]))
-    legs = {"R": leg("R", L(1, 0)), "L": leg("L", L(0, 1))}
-    arms = {"R": arm_fk((0.12, L(-0.55, 0.45), -0.8), elbow=90, bend=(0, 1, 0.2), thumb="in", sides="R")["R"],
-            "L": arm_fk((0.12, L(0.45, -0.55), -0.8), elbow=90, bend=(0, 1, 0.2), thumb="in", sides="L")["L"]}
-    return fam.floor_body(c, pitch=-8, yaw=L(8, -8), roll=L(3, -3), legs=legs, arms=arms, spine=(4, 0, L(-6, 6)),
+        reach = (0.815 + 0.045 * fw[sd]) * (c.r.dims["R"]["T1"] + c.r.dims["R"]["T2"])
+        hipx, hipy = s * 0.5 * c.r.hip_w * math.cos(q), s * 0.5 * c.r.hip_w * math.sin(q)
+        legs[sd] = dict(ankle=np.array([hipx + s * 0.03, hipy + reach, 0.072]), fdir=np.array([s * 0.08, 0.22, 1.0]), fup=np.array([0.0, -1.0, 0.2]), pole=np.array([s * 0.15, 0.2, 1.0]))
+    arms = {"R": arm_fk((0.12, L(0.45, -0.55), -0.8), elbow=90, bend=(0, 1, 0.2), thumb="in", sides="R")["R"],
+            "L": arm_fk((0.12, L(-0.55, 0.45), -0.8), elbow=90, bend=(0, 1, 0.2), thumb="in", sides="L")["L"]}
+    return fam.floor_body(c, pitch=-8, yaw=yaw, roll=L(3, -3), legs=legs, arms=arms, spine=(4, 0, L(6, -6)),
                           equip=[MAT(0.2)])
 
 
