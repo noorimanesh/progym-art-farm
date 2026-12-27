@@ -1,0 +1,36 @@
+{
+ "issues": [
+  "foot_sinkR:-41mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 0.005005541223415316,
+   "gap_min": -41.01947796344757,
+   "gap_max": 1.1062537431716923
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 118.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "end@1.00",
+ "pose_hash": "18479e5682ea544a",
+ "bar_moved_mm": 37.8,
+ "view": [
+  -142.0,
+  22.0
+ ],
+ "key": "deficit-calf-stretch",
+ "name_en": "Deficit Calf Stretch",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 96.1,
+ "pose_seconds": 3.3,
+ "quality": 27,
+ "bytes": 66884,
+ "frames": 48,
+ "unique": 25
+}
