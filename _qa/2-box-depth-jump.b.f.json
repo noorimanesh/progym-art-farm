@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "pop:lowerleg01.L@0.70:84mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.2,
+ "pops": [
+  "lowerleg01.L@0.70:84mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "0.285@0.29",
+ "pose_hash": "1626f487fa81cef9",
+ "bar_moved_mm": 25.5,
+ "view": [
+  234.0,
+  8.0
+ ],
+ "key": "2-box-depth-jump",
+ "name_en": "2-Box Depth Jump",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 726.4,
+ "pose_seconds": 11.3,
+ "quality": 27,
+ "bytes": 153670,
+ "frames": 86,
+ "unique": 86
+}

@@ -1,0 +1,38 @@
+{
+ "issues": [
+  "pop:foot.L@0.10:59mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000082207791694,
+   "gap_max": 1.0000082207791694
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.3,
+ "pops": [
+  "foot.L@0.10:59mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "end@1.00",
+ "pose_hash": "f5eeb25ac37d7b60",
+ "bar_moved_mm": 70.1,
+ "view": [
+  -6.0,
+  8.0
+ ],
+ "key": "step-up-with-knee-raise",
+ "name_en": "Step-up with Knee Raise",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 137.5,
+ "pose_seconds": 3.8,
+ "quality": 27,
+ "bytes": 72211,
+ "frames": 48,
+ "unique": 25
+}

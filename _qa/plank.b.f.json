@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.2800019830856617,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7367614842951298
+  },
+  "R": {
+   "slide": 0.2800019830856617,
+   "gap_min": -2.7853113301098347,
+   "gap_max": -2.7367614842951298
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "486101376a12cfe9",
+ "view": [
+  -15.0,
+  22.0
+ ],
+ "key": "plank",
+ "name_en": "Plank",
+ "template": "plank",
+ "gender": "f",
+ "seconds": 361.4,
+ "pose_seconds": 1.7,
+ "quality": 27,
+ "bytes": 109640,
+ "frames": 48,
+ "unique": 25
+}
