@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "grip:gripR:111mm"
+ ],
+ "grip_mm": 111.3,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.6,
+ "pops": [],
+ "twists": [
+  "wrist.R@0.50:60deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.77,
+ "thumb": "end@1.00",
+ "pose_hash": "4776adbfe11e242c",
+ "bar_moved_mm": 111.5,
+ "view": [
+  52.0,
+  8.0
+ ],
+ "key": "clean-and-jerk",
+ "name_en": "Clean and Jerk",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 469.2,
+ "pose_seconds": 13.4,
+ "quality": 27,
+ "bytes": 246666,
+ "frames": 144,
+ "unique": 73
+}

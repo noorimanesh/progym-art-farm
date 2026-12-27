@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:112mm"
+ ],
+ "grip_mm": 111.8,
+ "feet": {
+  "L": {
+   "slide": 1.5959455978986625e-13,
+   "gap_min": -0.4743423946201803,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.5959455978986625e-13,
+   "gap_min": -0.4743423946201803,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.79,
+ "thumb": "0.74@0.75",
+ "pose_hash": "fa6b540a29bc554a",
+ "bar_moved_mm": 112.0,
+ "view": [
+  56.0,
+  8.0
+ ],
+ "key": "power-clean-to-front-squat",
+ "name_en": "Power Clean to Front Squat",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 436.9,
+ "pose_seconds": 10.3,
+ "quality": 27,
+ "bytes": 233342,
+ "frames": 120,
+ "unique": 61
+}
