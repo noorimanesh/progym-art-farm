@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.85,
+ "thumb": "end@1.00",
+ "pose_hash": "5e06e23086483833",
+ "view": [
+  -105.0,
+  22.0
+ ],
+ "key": "underhand-rear-delt-raise",
+ "name_en": "Underhand Rear Delt Raise",
+ "template": "rear_delt_raise",
+ "gender": "m",
+ "seconds": 111.1,
+ "pose_seconds": 1.3,
+ "quality": 27,
+ "bytes": 82986,
+ "frames": 48,
+ "unique": 25
+}

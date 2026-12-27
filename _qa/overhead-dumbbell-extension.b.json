@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:palmL:101mm"
+ ],
+ "grip_mm": 100.6,
+ "feet": {
+  "L": {
+   "slide": 7.850462293418876e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 7.850462293418876e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "bcd0ffe5a993963a",
+ "view": [
+  0.0,
+  8.0
+ ],
+ "key": "overhead-dumbbell-extension",
+ "name_en": "Overhead Dumbbell Extension",
+ "template": "overhead_triceps_extension",
+ "gender": "m",
+ "seconds": 64.6,
+ "pose_seconds": 2.1,
+ "quality": 27,
+ "bytes": 57197,
+ "frames": 48,
+ "unique": 25
+}
