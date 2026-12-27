@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "support:-23mm",
+  "floor:-25mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -22.7,
+ "floor_mm": -24.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "2081d1de86208f56",
+ "view": [
+  90,
+  16
+ ],
+ "key": "crunch",
+ "name_en": "Crunch",
+ "template": "crunch",
+ "gender": "f",
+ "seconds": 228.0,
+ "pose_seconds": 17.8,
+ "quality": 27,
+ "bytes": 98344,
+ "frames": 48,
+ "unique": 25
+}

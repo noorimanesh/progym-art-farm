@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:14mm"
+ ],
+ "grip_mm": 13.9,
+ "feet": {
+  "L": {
+   "slide": 9.71445146547012e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 9.71445146547012e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "18d967053dd8d44e",
+ "view": [
+  42.0,
+  9.0
+ ],
+ "key": "trap-bar-bent-over-row",
+ "name_en": "Trap Bar Bent Over Row",
+ "template": "barbell_row",
+ "gender": "f",
+ "seconds": 224.3,
+ "pose_seconds": 1.9,
+ "quality": 27,
+ "bytes": 118472,
+ "frames": 48,
+ "unique": 25
+}
