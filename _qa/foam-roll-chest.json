@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.8,
+ "feet": {
+  "L": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.4,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "c1fc5a8ddbd9dc3f",
+ "view": [
+  58.0,
+  22.0
+ ],
+ "key": "foam-roll-chest",
+ "name_en": "Foam Roll Chest",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 173.1,
+ "pose_seconds": 1.8,
+ "quality": 27,
+ "bytes": 76633,
+ "frames": 48,
+ "unique": 25
+}
