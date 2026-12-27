@@ -1358,7 +1358,7 @@ def build(kind, name, **shape):
         bpy.context.scene.collection.objects.link(ob)
         ob.parent = root
         me.materials.append(flat_material(mat[0], mat[1], rough=mat[2], metal=mat[3]))
-        if shape.get("shadow") is False:      # large flat props (a wall seen edge-on) would darken the floor
+        if shape.get("shadow") is False or kind == "wall":      # a wall beside the athlete would stand in the light and leave him in the dark
             ob.visible_shadow = False
     return root
 
