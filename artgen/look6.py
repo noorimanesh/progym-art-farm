@@ -417,7 +417,7 @@ class Athlete:
         # what the t-shirt needs to know about thighs that come up against the belly (see _settle)
         front = mid(r)
         self._front = (front, r[:, 2], hem, waist + 0.02 * S - hem, rise - 0.02 * S)
-        self._bare = 1 - front * ss(r[:, 2], hem - 0.002 * S, hem + 0.03 * S)       # (no belly muscles on the shorts)
+        self._bare = 1 - front * ss(r[:, 2], hem - 0.002 * S, hem + 0.03 * S)       # (no colour on the part that the t-shirt hides)
         zs = r[(np.abs(r[:, 0]) < 0.006 * S) & (r[:, 2] < z_hip) & (o2["arm"] < 0.05), 2].min()              # the seam between the legs
         q = np.where((np.abs(r[:, 0]) < 0.012 * S) & (r[:, 2] < zs + 0.02 * S) & (o2["arm"] < 0.05))[0]
         self._seam = (self.gar["bottom"].lap, ss(cKDTree(r[q]).query(r)[0], 0.09 * S, 0.03 * S), 40)
@@ -986,19 +986,21 @@ class Athlete:
     def set_highlight(self, keys, weights=None, k=1.0):
         a = {}
         for lay in ("hl", "hs"):
-            a[lay] = (np.zeros(self.nb), np.zeros(len(self.r2)))
+            a[lay] = (np.zeros(self.nb), np.zeros(len(self.r2)), np.zeros(len(self.r2)))       # skin, clothes, shorts
         for i, key in enumerate(keys):
             w = 1.0 if weights is None else weights[i]
             t = a["hs" if w < 0.99 else "hl"]
             np.maximum(t[0], self.mus_body[key], out=t[0])
             np.maximum(t[1], self.mus[key], out=t[1])
-        for j in (0, 1):
+            if key not in ("abs", "obliques"):           # (the belly ends at the waistband)
+                np.maximum(t[2], self.mus[key] * self._bare, out=t[2])
+        for j in (0, 1, 2):
             a["hs"][j][a["hl"][j] > 0.3] = 0
         for lay in ("hl", "hs"):
-            b, s = a[lay]
+            b, s, q = a[lay]
             self.attr(self.obs["skin"], lay, b[self.bu] * k)
             for nm, gm in self.gar.items():
-                self.attr(self.obs[nm], lay, gm.attr(s * self._bare if nm == "bottom" else s) * k)
+                self.attr(self.obs[nm], lay, gm.attr(q if nm == "bottom" else s) * k)
 
     def scale_highlight(self, k):
         """The effort of a frame, without touching the maps (a value node of every material)."""
