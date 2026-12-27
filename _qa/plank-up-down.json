@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -4.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.2@0.20",
+ "pose_hash": "3ae43d00737dd6fe",
+ "view": [
+  65.0,
+  12.0
+ ],
+ "key": "plank-up-down",
+ "name_en": "Plank Up-Down",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 595.8,
+ "pose_seconds": 16.4,
+ "quality": 27,
+ "bytes": 186476,
+ "frames": 82,
+ "unique": 82
+}

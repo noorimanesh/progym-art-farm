@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "ce3cacee24d57f42",
+ "view": [
+  78.0,
+  8.0
+ ],
+ "key": "hamstring-slide",
+ "name_en": "Hamstring Slide",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 142.6,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 108479,
+ "frames": 48,
+ "unique": 25
+}
