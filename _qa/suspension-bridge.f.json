@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.4,
+ "floor_mm": -2.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "1d51922397639b71",
+ "view": [
+  90,
+  7
+ ],
+ "key": "suspension-bridge",
+ "name_en": "Suspension Bridge",
+ "template": "glute_bridge",
+ "gender": "f",
+ "seconds": 254.9,
+ "pose_seconds": 6.5,
+ "quality": 27,
+ "bytes": 84284,
+ "frames": 48,
+ "unique": 25
+}
