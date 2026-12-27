@@ -1228,8 +1228,8 @@ def child_pose(c, t, L, row):
 def cobra(c, t, L, row):
     """Prone, chest lifts on straight arms (cobra / up-dog)."""
     lift = L(0, 1)
-    legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.05, -1, L(0.0, 0.1)]), knee=3, kbend=np.array([0, 0, 1]),
-                     fdir=np.array([0, -0.3, -1]) * -1 * -1, fup=np.array([0, -1, 0.3])) for sd in "LR"}
+    legs = {sd: dict(thigh=np.array([SIDES[sd] * 0.05, -1, -0.10 if c.g == "m" else -0.06]), knee=5, kbend=np.array([0, 0, 1]),
+                     fdir=np.array([0, -1, -0.45])) for sd in "LR"}                   # (the tops of the feet on the floor)
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * c.sw * 0.6, 0.42 * c.S, 0.004]), (-1, 0, 0),
                   (0.1, -1, 0.2), key="palm", curl=0.05, fing=(0, 1, 0))
     return fam.floor_body(c, pitch=L(90, 85), legs=legs, arms=arms, spine=(L(0, -58), 0, 0), neck=(L(0, -25), 0, 0),

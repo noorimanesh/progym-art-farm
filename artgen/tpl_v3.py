@@ -2107,10 +2107,9 @@ def fire_hydrant(c, t, L, row):
     a = 2 * math.pi * (t % 1.0)
     rx_ = 0.9 * (0.5 - 0.5 * math.cos(a))
     rz_ = 0.2 + 0.25 * math.sin(a)
-    legs = {"L": dict(thigh=np.array([-0.06, -1, 0.02]), knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, 0.2, 1]),
-                      fup=np.array([0, -1, 0.3])),
-            "R": dict(thigh=unit(np.array([0.06 + rx_, -1, rz_])), knee=90, kbend=np.array([0, 0, 1]),
-                      fdir=np.array([0, 0.2, 1]))}
+    out = unit(np.array([0.06 + rx_, -1.0, 0.0]))
+    legs = {"L": dict(thigh=np.array([-0.06, -1, 0.02]), knee=4, kbend=np.array([0, 0, 1]), fdir=np.array([0, -1, -0.45])),
+            "R": dict(thigh=unit(np.array([0.06 + rx_, -1, rz_])), knee=90, kbend=np.array([0, 0, 1]), fdir=0.8 * out + 0.6 * Z)}
     arms = arm_fk((0.3, 0.25, -1.0), elbow=95, bend=(0, 1, 0), thumb="up", world=True)
     fr = fam.floor_body(c, pitch=69, legs=legs, arms=arms, spine=(-9, 0, 0), neck=(-12, 0, 0), equip=[MAT(0.0)])
     fr.settle = [("floor_part", c._region("noarms"), s[1]) if s[0] == "floor" else s for s in fr.settle]

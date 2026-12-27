@@ -725,9 +725,9 @@ def rev_leg_crossover(c, t, L, row):
     """Face down with the arms out to the sides: the right knee bends and the hips turn so the right foot swings
     behind the body toward the left hand, then back (alternating legs)."""
     k = L(0.0, 1.0)
-    legs = legs_fk((0.06, -1.0, 0.0), knee=4, kbend=(0, 0, 1), fdir=(0, -0.2, -1))
+    legs = legs_fk((0.06, -1.0, 0.0), knee=4, kbend=(0, 0, 1), fdir=(0, -1, -0.45))
     legs["R"] = dict(thigh=unit(np.array([0.06 - 0.71 * k, -1.0 + 0.4 * k, 0.60 * k])), knee=4 + 86 * k,
-                     kbend=unit(np.array([-0.2 * k, 0, 1.0])), fdir=np.array([-0.5 * k, -0.2 - 0.1 * k, -1 + 0.2 * k]))
+                     kbend=unit(np.array([-0.2 * k, 0, 1.0])), fdir=np.array([-0.5 * k, -1 + 0.7 * k, -0.45 - 0.35 * k]))
     arms = arm_fk((1.0, 0.0, -0.05), elbow=5, thumb="fwd", world=True)
     return fam.floor_body(c, pitch=90, roll=L(0, 28), legs=legs, arms=arms, neck=(-8, 0, L(0, 20)), equip=[MAT(0.1)])
 

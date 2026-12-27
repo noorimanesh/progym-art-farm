@@ -406,9 +406,9 @@ def bosu(**_):
     return g
 
 
-def foam_roller(**_):
+def foam_roller(length=0.9, **_):
     g = Geo()
-    g.cyl(RUBBER, (-0.45, 0, 0.075), (0.45, 0, 0.075), 0.075, n=28)
+    g.cyl(RUBBER, (-length / 2, 0, 0.075), (length / 2, 0, 0.075), 0.075, n=28)
     return g
 
 

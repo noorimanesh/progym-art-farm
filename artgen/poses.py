@@ -275,7 +275,7 @@ class Ctx:
             return None, {}
         r = self.r
         self.adj = np.zeros(3)
-        self._drop = {}
+        self._drop, self._soft = {}, {}
         spec, _, _ = fr.build()
         base = {k: spec[k] for k in ("pelvis", "pel", "spine", "neck", "clav", "twist") if k in spec}
 
@@ -286,7 +286,7 @@ class Ctx:
         D, Hp = at(0.0, 0.0)
         up1, up2 = float((D[r.bi("spine01")] @ Y) @ n), float((D[r.bi("root")] @ Y) @ n)
         back = up1 >= (-0.35 if getattr(fr, "curl", False) else 0.0) and up2 >= 0.40
-        front = up1 <= -0.45 and up2 <= -0.70 and sup is not None and sup[0] != "plane"
+        front = up1 <= 0.35 and up2 <= -0.70 and sup is not None and sup[0] != "plane"          # (the hips face down; the chest may be up: a cobra)
         if not back and not front:
             return None, {}
         i = r.bi("head")
@@ -308,9 +308,9 @@ class Ctx:
         w = fade * (1.0 if getattr(fr, "flat", False) else _fall(tilt, 1.5, 18.0)) * (_fall(max(0.0, s0), 2.0, 24.0) * _fall(max(0.0, -s0), 4.0, 12.0) if back else 1.0)
         gap = lambda: (hu - hl) if back else (hl - hu)
         if w > 0 and gap() > 0.002 and fixed is None:
-            span = 0.42 * self.S
+            span, lax = 0.42 * self.S, 0.0 if back else 0.002         # (face down: nothing jumps when the chest starts to rise)
             for _ in range(4):
-                d = max(-9.0, min(9.0, d + sg * math.degrees(gap() / span) * (1.0 if back else -1.0)))
+                d = max(-9.0, min(9.0, d + sg * math.degrees((gap() - lax) / span) * (1.0 if back else -1.0)))
                 d = min(0.0, d)
                 D, Hp = at(0.0, d)
                 hu, hl, hh = low(D, Hp)
@@ -373,6 +373,8 @@ class Ctx:
                         hi = m
                 m = 0.5 * (lo + hi)
                 drop[sd] = (m if back else m - al * _fall(al, 2.0, 6.0)) * w
+                if not back:
+                    self._soft[sd] = 0.050 * w                # (the hips and the chest lie on the mat, the thighs press into it)
         return ((q, d) if q or d else None), drop
 
     def _behind_head(self, A, D, Hp):
@@ -402,15 +404,15 @@ class Ctx:
     def run(self, fr, iters=7, warm=None):
         """One pose of a frame."""
         r = self.r
-        kept, drop = r.__dict__.get("lay"), self.__dict__.get("_drop")
-        r.lay, self._drop = None, {}
+        kept, drop, soft = r.__dict__.get("lay"), self.__dict__.get("_drop"), self.__dict__.get("_soft")
+        r.lay, self._drop, self._soft = None, {}, {}
         try:
             r.lay, self._drop = self._lie(fr)
             p = self._run(fr, iters, warm)
             p.info["spec"]["lay"] = p.info["lay"] = r.lay
             return p
         finally:
-            r.lay, self._drop = kept, drop
+            r.lay, self._drop, self._soft = kept, drop, soft
 
     def _run(self, fr, iters=7, warm=None):
         r = self.r
@@ -494,7 +496,7 @@ class Ctx:
             Lg["knee"] = k0 + hi
             D, Hp, info = r.solve(spec)
             verts = r.skin(D, Hp)
-        if verts[:, 2].min() < -0.008 and verts[:, 2].min() > -0.6 and not getattr(fr, "free_feet_ok", False):
+        if self._heights(verts).min() < -0.008 and verts[:, 2].min() > -0.6 and not getattr(fr, "free_feet_ok", False):
             D, Hp, info, verts = self._over_floor(spec, D, Hp, info, verts)
         equip = self._attach(self._follow(equip, spec, info), D, Hp)
         info["spec"] = spec
@@ -508,7 +510,7 @@ class Ctx:
     def _over_floor(self, spec, D, Hp, info, verts):
         """A foot, a knee, a hand or an elbow that would sink into the floor rests on it."""
         r = self.r
-        low = lambda v, m: float(v[m, 2].min())
+        low = lambda v, m: float(self._heights(v)[m].min())
         for sd, L in list(spec.get("leg", {}).items()):
             m = self._foot_mask(sd) if "thigh" not in L else self._leg_mask(sd)
             if low(verts, m) >= -0.008:
@@ -571,6 +573,24 @@ class Ctx:
                 else:
                     hi = a
         return D, Hp, info, verts
+
+    def _heights(self, verts):
+        """How high every point of the body is; the front of a thigh that lies on the mat gives a little."""
+        soft = self.__dict__.get("_soft")
+        if not soft:
+            return verts[:, 2]
+        z = verts[:, 2].copy()
+        for sd, e in soft.items():
+            z[self._thigh_mask(sd)] += e
+        return z
+
+    def _thigh_mask(self, sd):
+        k = f"_tm{sd}"
+        if k not in self.__dict__:
+            r = self.r
+            cols = [i for i, n in enumerate(r.names) if n.startswith("upperleg") and n.endswith("." + sd)]
+            self.__dict__[k] = np.where(np.asarray(r.W[:, cols].sum(1)).ravel() > 0.5)[0]
+        return self.__dict__[k]
 
     def _leg_mask(self, sd):
         k = f"_lm{sd}"
@@ -835,8 +855,7 @@ class Ctx:
             if isinstance(A, dict) and "ua" not in A:
                 m[self._arm_mask(sd)] = False
         ix = np.where(m)[0]
-        i = ix[int(verts[ix, 2].argmin())]
-        h = float(verts[i, 2]) - level
+        h = float(self._heights(verts)[ix].min()) - level
         if j not in rest:
             pull = max(0.0, h)
             if held and h > 0:

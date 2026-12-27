@@ -16,8 +16,8 @@ RR = 0.075                                                               # the r
 ROLL_SINK = -0.006                                                       # the flesh gives a little
 
 
-def roller(y=0.0, x_=0.0, turn=0.0):
-    return E("foam_roller", (x_, y, 0), R=fam.rz(turn) if turn else None, eid="fr", dyn=True)
+def roller(y=0.0, x_=0.0, turn=0.0, **k):
+    return E("foam_roller", (x_, y, 0), R=fam.rz(turn) if turn else None, eid="fr", dyn=True, **k)
 
 
 def roll_gap(c, D, Hp, at, axis=X, region="noarms", half=0.45):
@@ -148,9 +148,10 @@ def roll_flexor(c, t, L, row):
 
     def legs(hip, R0):
         th = unit(k0 - hip["L"])
-        return {"R": dict(thigh=unit(np.array([0.05, -1.0, -0.13])), knee=5, kbend=Z, fdir=np.array([0, -0.35, -1])),
+        fall = -(float(hip["R"][2]) - (0.118 if c.g == "m" else 0.108)) / (c.r.dims["R"]["T1"] + c.r.dims["R"]["T2"])          # the toes of the straight leg rest on the floor
+        return {"R": dict(thigh=unit(np.array([0.05, -1.0, fall])), knee=5, kbend=Z, fdir=np.array([0, -0.62, -0.78])),
                 "L": dict(thigh=th, knee=80, kbend=np.array([0.2, -1.0, 0.0]), fdir=unit(np.array([-0.3, -0.6, -0.5])))}
-    return prone_roll(c, s, legs, (0.12, y), equip=[roller(y, 0.12)])
+    return prone_roll(c, s, legs, (0.15, y), equip=[roller(y, 0.15, length=0.36)], half=0.18)          # (a short roller: the other thigh goes past it)
 
 
 @x("foam-roll-hip-adductors")
