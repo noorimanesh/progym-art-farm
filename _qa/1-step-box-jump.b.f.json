@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.83,
+ "thumb": "0.36@0.36",
+ "pose_hash": "115701c75957ea01",
+ "bar_moved_mm": 24.6,
+ "view": [
+  -40.0,
+  8.0
+ ],
+ "key": "1-step-box-jump",
+ "name_en": "1-Step Box Jump",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 382.0,
+ "pose_seconds": 6.6,
+ "quality": 27,
+ "bytes": 161604,
+ "frames": 96,
+ "unique": 96
+}

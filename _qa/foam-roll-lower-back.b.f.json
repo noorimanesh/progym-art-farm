@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 7.4,
+ "feet": {
+  "L": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": 5.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "9cea41ea0d8b34b3",
+ "view": [
+  198.0,
+  22.0
+ ],
+ "key": "foam-roll-lower-back",
+ "name_en": "Foam Roll Lower Back",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 188.5,
+ "pose_seconds": 1.4,
+ "quality": 27,
+ "bytes": 99096,
+ "frames": 48,
+ "unique": 25
+}
