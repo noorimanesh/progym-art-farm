@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:16mm"
+ ],
+ "grip_mm": 15.9,
+ "feet": {
+  "L": {
+   "slide": 2.3714374201337735e-13,
+   "gap_min": -7.550929605960849,
+   "gap_max": 1.781503736972806
+  },
+  "R": {
+   "slide": 2.3714374201337735e-13,
+   "gap_min": -7.550929605960849,
+   "gap_max": 1.781503736972806
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 68.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "end@1.00",
+ "pose_hash": "71ea2d68efaa3e59",
+ "bar_moved_mm": 15.9,
+ "view": [
+  90,
+  7
+ ],
+ "key": "seated-dumbbell-calf-raise",
+ "name_en": "Seated Dumbbell Calf Raise",
+ "template": "seated_calf_raise",
+ "gender": "m",
+ "seconds": 151.6,
+ "pose_seconds": 2.5,
+ "quality": 27,
+ "bytes": 72341,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:gripL:79mm"
+ ],
+ "grip_mm": 79.4,
+ "feet": {},
+ "support_mm": -0.2,
+ "floor_mm": 297.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.67,
+ "thumb": "start@0.00",
+ "pose_hash": "f5f6738b931c2d29",
+ "bar_moved_mm": 3.0,
+ "view": [
+  42.0,
+  30.0
+ ],
+ "key": "decline-barbell-bench-press",
+ "name_en": "Decline Barbell Bench Press",
+ "template": "bench_press",
+ "gender": "m",
+ "seconds": 230.7,
+ "pose_seconds": 3.8,
+ "quality": 27,
+ "bytes": 97353,
+ "frames": 48,
+ "unique": 25
+}
