@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:81mm"
+ ],
+ "grip_mm": 80.8,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 436.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.78,
+ "thumb": "end@1.00",
+ "pose_hash": "64ce858bcf6ad281",
+ "view": [
+  15.0,
+  8.0
+ ],
+ "key": "muscle-up",
+ "name_en": "Muscle-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 121.6,
+ "pose_seconds": 2.7,
+ "quality": 27,
+ "bytes": 85826,
+ "frames": 72,
+ "unique": 37
+}

@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "support:-22mm",
+  "floor:-24mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -22.2,
+ "floor_mm": -24.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "12868ddfb53bc25c",
+ "view": [
+  80,
+  10
+ ],
+ "key": "superman-with-scaption",
+ "name_en": "Superman with Scaption",
+ "template": "superman",
+ "gender": "f",
+ "seconds": 123.1,
+ "pose_seconds": 4.2,
+ "quality": 27,
+ "bytes": 93892,
+ "frames": 48,
+ "unique": 25
+}
