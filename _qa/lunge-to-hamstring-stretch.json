@@ -1,0 +1,36 @@
+{
+ "issues": [
+  "foot_slideL:38mm",
+  "foot_floatL:79mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 37.50564154615746,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 78.94845980405807
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.75@0.74",
+ "pose_hash": "9fe3adbc17f43dce",
+ "view": [
+  80.0,
+  10.0
+ ],
+ "key": "lunge-to-hamstring-stretch",
+ "name_en": "Lunge to Hamstring Stretch",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 1064.6,
+ "pose_seconds": 51.5,
+ "quality": 27,
+ "bytes": 176012,
+ "frames": 82,
+ "unique": 82
+}
