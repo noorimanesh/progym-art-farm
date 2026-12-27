@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "pop:lowerarm01.L@0.25:19mm,lowerarm01.R@0.25:19mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 103.3,
+ "pops": [
+  "lowerarm01.L@0.25:19mm",
+  "lowerarm01.R@0.25:19mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.79,
+ "thumb": "end@1.00",
+ "pose_hash": "24e2eaa3f14b0268",
+ "view": [
+  70.0,
+  10.0
+ ],
+ "key": "balance-trainer-braced-frog-kick",
+ "name_en": "Balance Trainer Braced Frog Kick",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 192.6,
+ "pose_seconds": 6.9,
+ "quality": 27,
+ "bytes": 113113,
+ "frames": 48,
+ "unique": 25
+}
