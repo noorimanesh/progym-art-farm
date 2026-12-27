@@ -1,0 +1,32 @@
+{
+ "issues": [
+  "pop:lowerleg01.L@0.57:52mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.3,
+ "pops": [
+  "lowerleg01.L@0.57:52mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "0.29@0.29",
+ "pose_hash": "6c749160820038e9",
+ "bar_moved_mm": 22.0,
+ "view": [
+  16.0,
+  10.0
+ ],
+ "key": "lateral-box-jump",
+ "name_en": "Lateral Box Jump",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 331.8,
+ "pose_seconds": 5.6,
+ "quality": 27,
+ "bytes": 134037,
+ "frames": 72,
+ "unique": 72
+}

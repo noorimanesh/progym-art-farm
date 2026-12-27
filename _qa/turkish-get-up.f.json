@@ -1,0 +1,36 @@
+{
+ "issues": [
+  "grip:gripR:53mm",
+  "support:+10mm"
+ ],
+ "grip_mm": 53.3,
+ "feet": {
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 10.0,
+ "floor_mm": -4.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.24@0.24",
+ "pose_hash": "df1d9346165df767",
+ "view": [
+  28.0,
+  12.0
+ ],
+ "key": "turkish-get-up",
+ "name_en": "Turkish Get-up",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 754.0,
+ "pose_seconds": 25.9,
+ "quality": 27,
+ "bytes": 219944,
+ "frames": 163,
+ "unique": 163
+}

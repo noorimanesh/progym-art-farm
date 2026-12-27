@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "floor:-9mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 3.37661150723213e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 3.37661150723213e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -7.2,
+ "floor_mm": -9.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "end@1.00",
+ "pose_hash": "e78b3f801b1251da",
+ "bar_moved_mm": 33.5,
+ "view": [
+  20.0,
+  34.0
+ ],
+ "key": "heel-touch",
+ "name_en": "Heel Touch",
+ "template": "crunch",
+ "gender": "m",
+ "seconds": 207.8,
+ "pose_seconds": 4.6,
+ "quality": 27,
+ "bytes": 122866,
+ "frames": 48,
+ "unique": 25
+}

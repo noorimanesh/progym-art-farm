@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 553.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.68,
+ "thumb": "end@1.00",
+ "pose_hash": "b9a99677c277e954",
+ "line_moved_mm": 62.6,
+ "view": [
+  140,
+  10
+ ],
+ "key": "band-chin-up",
+ "name_en": "Band Chin-up",
+ "template": "pull_up",
+ "gender": "f",
+ "seconds": 122.8,
+ "pose_seconds": 6.8,
+ "quality": 27,
+ "bytes": 62790,
+ "frames": 48,
+ "unique": 25
+}
