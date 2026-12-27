@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:palmL:60mm"
+ ],
+ "grip_mm": 60.1,
+ "feet": {},
+ "support_mm": -0.2,
+ "floor_mm": -2.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "8e276393e6bcad86",
+ "bar_moved_mm": 60.1,
+ "view": [
+  90.0,
+  8.0
+ ],
+ "key": "knee-across-the-body-stretch",
+ "name_en": "Knee Across the Body Stretch",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 323.5,
+ "pose_seconds": 12.8,
+ "quality": 27,
+ "bytes": 103107,
+ "frames": 48,
+ "unique": 25
+}

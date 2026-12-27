@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:26mm"
+ ],
+ "grip_mm": 26.1,
+ "feet": {
+  "L": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.003707553108401e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.66@0.66",
+ "pose_hash": "1713893219bc127a",
+ "bar_moved_mm": 26.1,
+ "view": [
+  -35.0,
+  22.0
+ ],
+ "key": "barbell-pause-curl",
+ "name_en": "Barbell Pause Curl",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 931.7,
+ "pose_seconds": 22.1,
+ "quality": 27,
+ "bytes": 151239,
+ "frames": 70,
+ "unique": 70
+}
