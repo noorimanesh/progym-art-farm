@@ -229,8 +229,8 @@ def set_border_np(bpy, pts, cam, tgt, lens, aspect=1.5):
 
 
 def camera_points(poses, rig=None, gender="m", fit_equip=()):
-    """The camera is fitted to the athlete over the whole loop (with the hair
-    bun) plus what the hands hold and moving parts attached to the body (bar,
+    """The camera is fitted to the athlete over the whole loop (with the hair)
+    plus what the hands hold and moving parts attached to the body (bar,
     dumbbells, sled, handles).  Benches, machines, towers, straps, cables and
     bands are not part of the fit: they may run out of the frame, the athlete
     stays large, unless the row names them in params "fit_equip" (ids or
@@ -238,9 +238,10 @@ def camera_points(poses, rig=None, gender="m", fit_equip=()):
     Equipment marked "fit" (a hanging athlete's bar station) is fitted whole."""
     from .render import equip_points
     body = [p.verts[::2] for p in poses]
-    if gender == "f" and rig is not None:
-        from .scene import bun_points
-        body += [bun_points(rig, p.D, p.Hp) for p in poses if p.D is not None]
+    if rig is not None:
+        from .scene import bun_points, crown_points
+        hair = bun_points if gender == "f" else crown_points
+        body += [hair(rig, D, Hp) for p in poses for D, Hp in getattr(p, "heads", [(p.D, p.Hp)]) if D is not None]
     body = np.concatenate(body)
     held = []
     for p in poses:
@@ -896,6 +897,7 @@ class _Both:
     def __init__(self, p, q):
         self.verts = np.concatenate([p.verts, q.verts]) if q is not None else p.verts
         self.D, self.Hp, self.info = p.D, p.Hp, p.info
+        self.heads = [(x.D, x.Hp) for x in (p, q) if x is not None]
         self.equip = list(p.equip) + (list(q.equip) if q is not None else [])
 
 
