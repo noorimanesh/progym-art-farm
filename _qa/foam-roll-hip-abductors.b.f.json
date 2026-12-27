@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:palmL:39mm"
+ ],
+ "grip_mm": 38.5,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "ea2943cc5b003c4b",
+ "bar_moved_mm": 38.5,
+ "view": [
+  134.0,
+  8.0
+ ],
+ "key": "foam-roll-hip-abductors",
+ "name_en": "Foam Roll Hip Abductors",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 313.8,
+ "pose_seconds": 16.3,
+ "quality": 27,
+ "bytes": 141947,
+ "frames": 48,
+ "unique": 25
+}
