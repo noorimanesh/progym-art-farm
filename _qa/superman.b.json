@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "floor:-11mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -8.7,
+ "floor_mm": -10.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "b2181beb8c96f590",
+ "view": [
+  260.0,
+  22.0
+ ],
+ "key": "superman",
+ "name_en": "Superman",
+ "template": "superman",
+ "gender": "m",
+ "seconds": 127.3,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 95273,
+ "frames": 48,
+ "unique": 25
+}
