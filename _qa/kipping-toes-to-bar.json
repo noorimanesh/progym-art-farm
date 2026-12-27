@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 6.1,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 380.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.73,
+ "thumb": "end@1.00",
+ "pose_hash": "b45952dc47d98b15",
+ "view": [
+  60,
+  8
+ ],
+ "key": "kipping-toes-to-bar",
+ "name_en": "Kipping Toes-to-Bar",
+ "template": "hanging_leg_raise",
+ "gender": "m",
+ "seconds": 255.7,
+ "pose_seconds": 5.7,
+ "quality": 27,
+ "bytes": 104661,
+ "frames": 82,
+ "unique": 42
+}

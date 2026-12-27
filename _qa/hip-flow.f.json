@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": -6.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "35ac1519491329da",
+ "view": [
+  20.0,
+  18.0
+ ],
+ "key": "hip-flow",
+ "name_en": "Hip Flow",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 519.9,
+ "pose_seconds": 9.2,
+ "quality": 27,
+ "bytes": 322562,
+ "frames": 104,
+ "unique": 53
+}
