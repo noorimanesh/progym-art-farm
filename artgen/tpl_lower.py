@@ -363,8 +363,19 @@ def lateral_lunge(c, t, L, row):
     top = an + math.sqrt(leg ** 2 - (0.5 * w - hx) ** 2) - up
     legs = {"L": c.foot(-w / 2, 0, 8), "R": c.foot(w / 2, 0, 8 + 8 * k)}
     h, load = squat_hold(c, row, default="clasp")
-    return c.stand(legs, pz=top + (low - top) * k, px=(side - 0.5 * w) * k, py=-0.10 * c.S * k, pel=(4 + 27 * k, -3 * k, 0), hold=h, load=load, neck=(-13 * k, 0, 0),
-                   balance=None, reach=False)
+    fr = c.stand(legs, pz=top + (low - top) * k, px=(side - 0.5 * w) * k, py=-0.10 * c.S * k, pel=(4 + 27 * k, -3 * k, 0), hold=h, load=load, neck=(-13 * k, 0, 0),
+                 balance=None, reach=False)
+    b0 = fr.build
+
+    def build():                        # the hips go just so far to the side that the left leg is straight
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        d = c.J(D, Hp, "upperleg01.L") - fam.planted_ankle(c, spec["leg"]["L"], "L")[0]
+        dx = math.sqrt(max(0.01, leg ** 2 - d[1] ** 2 - d[2] ** 2)) - float(d[0])
+        spec["pelvis"] = np.asarray(spec["pelvis"], float) + np.array([dx * k, 0.0, 0.0])
+        return spec, eq, ex
+    fr.build = build
+    return fr
 
 
 @tpl("curtsy_lunge", (40, 8))

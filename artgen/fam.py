@@ -354,6 +354,14 @@ def palm_stays(arms, most=114.0, **kw):
     return {sd: (lambda f: lambda D, Hp, c: dict(f(D, Hp, c), wrist_max=most, **kw))(f) for sd, f in arms.items()}
 
 
+def long(c, D, v, k=0.985, key="grip"):
+    """How far a hand is from its shoulder, as the drawing knows it, on a straight arm that points along v in the room: the shoulder girdle goes with
+    the arm (forward, up), so it is a little more than the arm itself.  key: "grip" a fist, "palm" an open hand in line with the arm, "flat" a palm on
+    the floor under the arm."""
+    v = np.asarray(v, float)
+    return (c.Lh if key == "grip" else c.Lp if key == "palm" else c.Lpf) * k + c.girdle(D[c.r.bi("spine01")].T @ (v / max(float(np.linalg.norm(v)), 1e-9)))
+
+
 def arm_share(p, c, sd="L"):
     """How long an arm of a solved pose is: shoulder to wrist as a share of the straight arm (0.985: the elbow at about 160 degrees)."""
     b = c.r.bi
@@ -369,7 +377,7 @@ def tune(c, key, make, lo, hi, target=0.985, measure=None, n=16):
     if ck in cache:
         return cache[ck]
     r = c.r
-    MR = ("_twist", "_swing", "_laid", "_phase_el", "_held_el", "_phase_lim", "_force_el", "_force_hand", "_force_foot", "_last", "sec_offsets")
+    MR = ("_twist", "_swing", "_laid", "_phase_el", "_held_el", "_phase_lim", "_force_el", "_force_hand", "_force_foot", "_force_lay", "_last", "sec_offsets")
     MC = ("_cache", "adj", "_settle_w", "_hold_spec")
     kr, kc = {k: r.__dict__[k] for k in MR if k in r.__dict__}, {k: c.__dict__[k] for k in MC if k in c.__dict__}
     measure = measure or (lambda p: arm_share(p, c))
@@ -894,6 +902,14 @@ def planted_ankle(c, leg, sd):
     Rf = rot(Z, leg.get("turn", 0.0)) @ rot(Z, -leg.get("yaw", 0.0) * SIDES[sd]) @ rot(X, -h)
     toe = r.joint(f"toe3-1.{sd}")
     return np.asarray(leg["ball"], float) - Rf @ (rot(X, h) @ (r.foot_rest[sd]["ball"] - toe) + toe - r.joint(f"foot.{sd}")), Rf
+
+
+def spider_leg(R0, s, k):
+    """In a plank the knee drives out to the elbow of its own side: the thigh swings out to the side at the height of the hips, the shin
+    trails it (k 0..1)."""
+    a = math.radians(118 * k)
+    th = np.array([s * (0.03 + 0.95 * math.sin(a)), 0.12 * math.sin(a), -math.cos(a)])
+    return dict(thigh=R0 @ unit(th), knee=4 + 100 * k, kbend=R0 @ unit(np.array([s * 0.35 * k, -1.0 + 0.75 * k, -0.9 * k])), fdir=R0 @ unit(np.array([s * 0.5 * k, 0.35, -1.0])))
 
 
 def leave_floor(c, D, Hp, leg0, sd, fk, k, over=0.5):

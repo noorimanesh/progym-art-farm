@@ -11,7 +11,7 @@ from .tpl_x63 import x
 from .tpl_x65 import _pch, _turn
 from .tpl_x54 import side_plank_x, _with_eq, DOME, X54
 from .tpl_x54b import _seq_defaults, _seq_arms, _mirror_u, _plank_key
-from .tpl_v3 import keyed_stand, key_of, _interp
+from .tpl_v3 import keyed_stand, key_of, _interp, swing_of, swing_dir
 from .tpl_floor import MAT, palms_floor, bridge_palms, supine_legs
 
 
@@ -76,6 +76,18 @@ def rollout(c, t, L, row):
         else:
             b = m
     pitch = 0.5 * (a + b)
+    for _ in range(3):                                                   # the arms are as long as they are with the shoulders that go with them
+        P, _s = frame(pitch)
+        lh = fam.long(c, c.torso(dict(pelvis=P, pel=(pitch, 0, 0), spine=sp, neck=nk, leg={}))[0], np.array([0.0, math.sin(be), -math.cos(be)]))
+        zs = wz + lh * math.cos(be)
+        a, b = 40.0, 112.0
+        for _ in range(20):
+            m = 0.5 * (a + b)
+            if frame(m)[1][2] > zs:
+                a = m
+            else:
+                b = m
+        pitch = 0.5 * (a + b)
     P, _s = frame(pitch)
     gw = 0.20 if bar else 0.125
 
@@ -276,7 +288,8 @@ def vsit_jab(c, t, L, row):
             sh = fam.shoulder(D, Hp, c, sd)
             Rt = D[c.r.bi("spine01")]
             guard = sh + Rt @ (np.array([-s * 0.015, 0.215, -0.045]) * c.S)
-            far = sh + unit(Rt @ np.array([-s * 0.42, 1.0, 0.02])) * c.Lh * 0.975
+            fv = Rt @ np.array([-s * 0.42, 1.0, 0.02])
+            far = sh + unit(fv) * fam.long(c, D, fv, 0.98)
             g = guard * (1 - q) + far * q + Rt @ np.array([s * 0.05, 0.0, 0.0]) * math.sin(math.pi * q)
             fdir = unit((g - sh) * q + Rt @ np.array([-s * 0.1, 0.55, 0.85]) * (1 - q))
             th = _turn(Rt @ np.array([-s * 0.45, -0.75, 0.35]), Rt @ np.array([-s * 1.0, -0.25, 0.25]), q)
@@ -921,7 +934,7 @@ def wall_drill(c, up, hop=0.0, lean=53.0):
     pel = hip - R0 @ (hip_r * [0, 1, 1])
     sh = pel + R0 @ (sh_r * [0, 1, 1])
     zh = float(sh[2]) + 0.03 * S
-    wall_y = float(sh[1]) + math.sqrt((c.Lpf * 0.985) ** 2 - (0.03 * S) ** 2) + 0.012
+    wall_y = float(sh[1]) + math.sqrt((c.Lpf * 0.985 + c.girdle(R0.T @ np.array([0.0, 1.0, 0.0]))) ** 2 - (0.03 * S) ** 2) + 0.012
     arms = arm_ik(lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.21, wall_y - 0.004, zh]), (-1, 0, 0), (0.4, -1, -0.5), key="palm", curl=0.0, fing=(0, 0.1, 1))
     fr = c.stand({sd: foot(sd) for sd in "LR"}, pz=float(pel[2]) + hop, py=float(pel[1]), pel=(90.0 - lean, 0, 0), neck=(-14, 0, 0), arms=arms, balance=None, reach=False,
                  planted=[sd for sd in "LR" if up[sd] < 1e-6], equip=[E("wall", (0, wall_y, 0), R=_rz(180), eid="wall", shadow=False)])
@@ -1225,11 +1238,12 @@ def _sequence(c, t, start, segs, P, pitch, heels, arm, equip, neck=0.6):
     kv["px"], kv["py"], kv["pz"] = float(p[0]), float(p[1]), float(p[2])
     kv["pitch"] = _pch(t, pitch)
     kv["neck"] = -neck * max(0.0, kv["pitch"] - 4.0)
-    a = _pch(t, arm)
-    return keyed_stand(c, dict(kv, ua=tuple(unit(np.array(a[:3]))), el=float(a[3])), equip=equip)
+    a = _pch(t, [(u, (*swing_of(v[:3]), v[3])) for u, v in arm])            # the arms swing round the shoulders
+    return keyed_stand(c, dict(kv, ua=tuple(unit(swing_dir(*a[:3]))), el=float(a[3])), equip=equip)
 
 
 HANG, BACK, FWD, REACH = (0.14, 0.05, -1.0, 14.0), (0.16, -0.62, -0.74, 14.0), (0.15, 0.95, 0.15, 26.0), (0.16, 0.82, -0.42, 34.0)
+DRAWN = (0.16, -0.48, -0.87, 14.0)                                       # the arms drawn back for a swing
 
 
 @x("box-jump", "reverse-box-jump", "lateral-box-jump", "1-step-box-jump")
@@ -1269,8 +1283,8 @@ def box_jump(c, t, L, row):
     body = [(T["dip"], P(0.0, 0.69 * z, lo)), (T["off"], P(0.08, 1.03 * z, 0.02 * ds)), (m, P(0.52, 1.0 * z + 0.80 * bh, -0.02)), (T["on"], P(0.97, 0.76 * z + bh, lo)), (T["low"], P(1.0, 0.67 * z + bh, lo)), (T["tall"], P(1.0, 0.985 * z + bh)),
             (T["r0"] + 0.02, P(0.97, 0.965 * z + bh)), (0.5 * (T["r0"] + T["r1"]) + 0.02, P(0.66, 0.90 * z + 0.62 * bh)), (T["r1"] + 0.01, P(0.24, 0.945 * z)), (T["l1"], P(0.03, 0.965 * z))]
     lean = [(T["dip"], 40.0 if not lat else 30.0), (T["off"], 12.0 if not back else 2.0), (m, 14.0 if not back else 20.0), (T["on"], 32.0 if not lat else 26.0), (T["low"], 38.0 if not lat else 30.0), (T["tall"], 3.0), (T["r1"], 13.0 if not back else 6.0), (T["l1"], 5.0)]
-    a0 = BACK if not back else REACH
-    arm = [(T["dip"], a0), (T["off"] + 0.01, FWD if not lat else (0.40, 0.70, 0.10, 40.0)), (m, FWD if not lat else (0.40, 0.70, -0.10, 40.0)), (T["low"], REACH), (T["tall"], HANG), (T["l1"], HANG)]
+    a0 = DRAWN if not back else REACH
+    arm = [(T["dip"], a0), (m, FWD if not lat else (0.40, 0.70, -0.10, 40.0)), (T["low"], REACH), (T["tall"], HANG), (T["l1"], HANG)]
     if step:
         body = [(0.0, P(0.0, 0.985 * z, y1)), (0.03, P(0.0, 0.985 * z, y1)), (0.17, P(0.0, 0.93 * z, -0.06 * S))] + body + [(0.80, P(0.0, 0.970 * z)), (0.93, P(0.0, 0.965 * z, 0.7 * y1)), (1.0, P(0.0, 0.985 * z, y1))]
         lean = [(0.0, 3.0), (0.16, 14.0)] + lean + [(0.90, 4.0), (1.0, 3.0)]
@@ -1302,7 +1316,7 @@ def depth_jump(c, t, L, row):
     body = [(0.0, P(1.0, 0.985 * z + bh)), (0.07, P(0.98, 0.975 * z + bh)), (0.15, P(0.60, 0.95 * z + 0.72 * bh)), (0.235, P(0.10, 0.88 * z, -0.02)), (0.278, P(0.02, 0.74 * z, -0.03)), (0.322, P(0.0, 1.03 * z)), (0.420, P(0.0, 1.0 * z + 0.33 * S)), (0.518, P(0.0, 0.93 * z)), (0.585, P(0.0, 0.72 * z, -0.045)),
             (0.695, P(0.0, 0.975 * z)), (0.79, P(0.20, 0.955 * z)), (0.875, P(0.72, 0.90 * z + 0.60 * bh)), (0.955, P(0.98, 0.965 * z + bh)), (1.0, P(1.0, 0.985 * z + bh))]
     lean = [(0.0, 3.0), (0.10, 5.0), (0.235, 16.0), (0.278, 32.0), (0.325, 4.0), (0.42, 0.0), (0.52, 10.0), (0.585, 34.0), (0.695, 4.0), (0.84, 18.0), (0.955, 6.0), (1.0, 3.0)]
-    arm = [(0.0, HANG), (0.12, HANG), (0.25, BACK), (0.325, (0.15, 0.85, 0.55, 14.0)), (0.42, (0.16, 0.22, 1.0, 10.0)), (0.52, FWD), (0.59, REACH), (0.70, HANG), (0.84, (0.14, 0.30, -0.95, 24.0)), (1.0, HANG)]
+    arm = [(0.0, HANG), (0.12, HANG), (0.25, DRAWN), (0.325, (0.15, 0.97, -0.26, 18.0)), (0.42, (0.16, 0.34, 0.94, 10.0)), (0.52, FWD), (0.59, REACH), (0.70, HANG), (0.84, (0.14, 0.30, -0.95, 24.0)), (1.0, HANG)]
     return _sequence(c, t, start, segs, body, lean, heels, arm, [E("plyo_box", (0, d - 0.02, 0), eid="box", size=(0.6, 0.5, bh))])
 
 
@@ -1431,12 +1445,12 @@ def two_box(c, t, L, row):
         a = 0.040 if sd == "R" else 0.085
         u, v = ((0.505, 0.605), (0.715, 0.820)) if sd == "R" else ((0.590, 0.690), (0.810, 0.915))
         start[sd] = a1
-        segs[sd] = [(a, 0.180, fl, 0.030 * S), (0.235, 0.345, a2, 0.110 * S), (u[0], u[1], fl, 0.045 * S), (v[0], v[1], a1, 0.060 * S)]
-        heels[sd] = [(0.0, 0.0), (a, 4.0), (0.170, 34.0), (0.205, 12.0), (0.235, 54.0), (0.290, 32.0), (0.345, 8.0), (0.39, 0.0), (u[0], 0.0), (u[0] + 0.03, 30.0), (u[1], 26.0), (u[1] + 0.03, 0.0), (v[0], 4.0), (v[0] + 0.05, 14.0), (v[1], 6.0), (0.95, 0.0), (1.0, 0.0)]
-    body = [(0.0, P(-d, 0.985 * z + bh)), (0.05, P(-0.98 * d, 0.975 * z + bh)), (0.115, P(-0.60 * d, 0.95 * z + 0.72 * bh)), (0.180, P(-0.08 * d, 0.87 * z)), (0.208, P(0.0, 0.74 * z, -0.03)), (0.238, P(0.07 * d, 1.02 * z)), (0.292, P(0.52 * d, 1.0 * z + 0.80 * bh)), (0.345, P(0.97 * d, 0.77 * z + bh, -0.04 * S)),
-            (0.385, P(d, 0.69 * z + bh, -0.045 * S)), (0.475, P(d, 0.985 * z + bh)), (0.525, P(0.97 * d, 0.965 * z + bh)), (0.565, P(0.66 * d, 0.90 * z + 0.62 * bh)), (0.610, P(0.24 * d, 0.945 * z)), (0.700, P(0.0, 0.970 * z)), (0.770, P(-0.16 * d, 0.955 * z)), (0.850, P(-0.68 * d, 0.90 * z + 0.62 * bh)), (0.925, P(-0.98 * d, 0.97 * z + bh)), (1.0, P(-d, 0.985 * z + bh))]
-    lean = [(0.0, 3.0), (0.08, 5.0), (0.180, 16.0), (0.208, 32.0), (0.240, 10.0), (0.292, 14.0), (0.345, 32.0), (0.385, 36.0), (0.475, 3.0), (0.610, 13.0), (0.700, 5.0), (0.820, 12.0), (0.925, 6.0), (1.0, 3.0)]
-    arm = [(0.0, HANG), (0.09, HANG), (0.190, BACK), (0.245, FWD), (0.292, FWD), (0.385, REACH), (0.475, HANG), (0.70, HANG), (0.85, (0.14, 0.20, -0.98, 20.0)), (1.0, HANG)]
+        segs[sd] = [(a, 0.180, fl, 0.030 * S), (0.250, 0.355, a2, 0.110 * S), (u[0], u[1], fl, 0.045 * S), (v[0], v[1], a1, 0.060 * S)]
+        heels[sd] = [(0.0, 0.0), (a, 4.0), (0.170, 34.0), (0.212, 12.0), (0.250, 54.0), (0.302, 32.0), (0.355, 8.0), (0.40, 0.0), (u[0], 0.0), (u[0] + 0.03, 30.0), (u[1], 26.0), (u[1] + 0.03, 0.0), (v[0], 4.0), (v[0] + 0.05, 14.0), (v[1], 6.0), (0.95, 0.0), (1.0, 0.0)]
+    body = [(0.0, P(-d, 0.985 * z + bh)), (0.05, P(-0.98 * d, 0.975 * z + bh)), (0.115, P(-0.60 * d, 0.95 * z + 0.72 * bh)), (0.180, P(-0.08 * d, 0.87 * z)), (0.214, P(0.0, 0.755 * z, -0.03)), (0.253, P(0.07 * d, 1.02 * z)), (0.303, P(0.52 * d, 1.0 * z + 0.80 * bh)), (0.355, P(0.97 * d, 0.77 * z + bh, -0.04 * S)),
+            (0.395, P(d, 0.69 * z + bh, -0.045 * S)), (0.480, P(d, 0.985 * z + bh)), (0.525, P(0.97 * d, 0.965 * z + bh)), (0.565, P(0.66 * d, 0.90 * z + 0.62 * bh)), (0.610, P(0.24 * d, 0.945 * z)), (0.700, P(0.0, 0.970 * z)), (0.770, P(-0.16 * d, 0.955 * z)), (0.850, P(-0.68 * d, 0.90 * z + 0.62 * bh)), (0.925, P(-0.98 * d, 0.97 * z + bh)), (1.0, P(-d, 0.985 * z + bh))]
+    lean = [(0.0, 3.0), (0.08, 5.0), (0.180, 16.0), (0.216, 27.0), (0.256, 10.0), (0.303, 14.0), (0.355, 32.0), (0.395, 36.0), (0.480, 3.0), (0.610, 13.0), (0.700, 5.0), (0.820, 12.0), (0.925, 6.0), (1.0, 3.0)]
+    arm = [(0.0, HANG), (0.09, HANG), (0.196, DRAWN), (0.256, (0.15, 0.87, -0.50, 22.0)), (0.310, FWD), (0.395, REACH), (0.480, HANG), (0.70, HANG), (0.85, (0.14, 0.20, -0.98, 20.0)), (1.0, HANG)]
     return _sequence(c, t, start, segs, body, lean, heels, arm, [E("plyo_box", (0, y_, 0), eid=f"box{i}", size=(0.6, 0.5, bh)) for i, y_ in enumerate((-d - 0.02, d + 0.04))])
 
 
@@ -1607,7 +1621,8 @@ def wrist_roller(c, t, L, row):
 
     def g(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, sd)
-        return sh + np.array([-SIDES[sd] * 0.05, c.Lh * 0.950, -0.035])
+        v = np.array([-SIDES[sd] * 0.05, c.Lh * 0.950, -0.035])
+        return sh + unit(v) * fam.long(c, D, v, 0.97)
     arms = arm_ik(g, lambda D, Hp, c_, sd: -SIDES[sd] * X, lambda D, Hp, c_, sd: np.array([SIDES[sd] * 0.4, -0.2, -1]), curl=0.88,
                   fing=lambda D, Hp, c_, sd: np.array([0, 1, 0.1 + 0.55 * math.cos(a + (0 if sd == "R" else math.pi))]), free=False)      # only the wrists work, the arms are still
     fr = _stand(c, t, L, arms=arms)
@@ -1847,7 +1862,8 @@ def ball_v_pass(c, t, L, row):
     def way(D, Hp):                                                      # middle of the ball on its way in the hands
         sh = fam.sh_mid(D, Hp, c)
         P = feet(D, Hp)
-        r1 = math.sqrt(max((c.Lpf * 0.965) ** 2 - (r * math.cos(grip(k)) - 0.5 * c.sw) ** 2, 0.01)) + r * math.sin(grip(k)) * (1.0 - _ez(0.45, 0.95, k))
+        far = fam.long(c, D, np.array([0.0, -1.0, 0.1]) * (1 - k) + np.array([0.0, 0.2, 1.0]) * k, 0.975, "palm")      # (over the head the shoulders go with the arms)
+        r1 = math.sqrt(max(far ** 2 - (r * math.cos(grip(k)) - 0.5 * c.sw) ** 2, 0.01)) + r * math.sin(grip(k)) * (1.0 - _ez(0.45, 0.95, k))
         lo = math.asin(max(-1.0, min(1.0, (r - sh[2]) / r1)))            # on the floor behind the head
         d = P - sh
         a0, a1 = math.pi - lo, math.atan2(d[2], d[1])

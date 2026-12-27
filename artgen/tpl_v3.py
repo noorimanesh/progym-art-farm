@@ -378,9 +378,35 @@ def preacher_curl(c, t, L, row):
 
 
 # ================================================================== key-framed full-body moves
+def swing_of(v):
+    """A direction of an arm as (sideways part, angle of the swing in degrees, part in the plane of the swing): 0 hangs down, 90 points
+    forward, 180 overhead, -40 is behind the body."""
+    f = math.degrees(math.atan2(float(v[1]), -float(v[2])))
+    return float(v[0]), f + 360.0 if f < -100.0 else f, math.hypot(float(v[1]), float(v[2]))
+
+
+def swing_dir(x, f, r):
+    f = math.radians(f)
+    return np.array([x, r * math.sin(f), -r * math.cos(f)])
+
+
+def turn_dir(a, b, w):
+    """The way of an arm from direction a to b: it swings round the shoulder.  A mix of the two directions would pass close to the shoulder
+    when they are nearly opposite, and the hand would whip."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    p, q = swing_of(a), swing_of(b)
+    if p[2] > 0.5 * np.linalg.norm(a) and q[2] > 0.5 * np.linalg.norm(b):
+        return swing_dir(*(m * (1 - w) + n * w for m, n in zip(p, q)))
+    na, nb = np.linalg.norm(a), np.linalg.norm(b)
+    an = math.acos(max(-1.0, min(1.0, float(a @ b) / max(na * nb, 1e-9))))
+    if an < 1e-3 or an > 3.0:
+        return a * (1 - w) + b * w
+    return (a / na * math.sin((1 - w) * an) + b / nb * math.sin(w * an)) / math.sin(an) * (na * (1 - w) + nb * w)
+
+
 def _interp(keys, u):
     """keys: list of (time, dict); values interpolated with ease between
-    neighbouring keys; u wraps for cyclic moves."""
+    neighbouring keys; u wraps for cyclic moves.  Arm directions (ua, uL, uR) turn instead of mixing."""
     from .motion import ease
     u = u % 1.0 if keys[-1][0] <= 1.0 else u
     for (t0, a), (t1, b) in zip(keys[:-1], keys[1:]):
@@ -389,7 +415,9 @@ def _interp(keys, u):
             out = {}
             for k in a:
                 va, vb = a[k], b.get(k, a[k])
-                if isinstance(va, (tuple, list, np.ndarray)):
+                if k in ("ua", "uL", "uR") and np.size(va) == 3:
+                    out[k] = turn_dir(va, vb, w)
+                elif isinstance(va, (tuple, list, np.ndarray)):
                     out[k] = np.asarray(va, float) * (1 - w) + np.asarray(vb, float) * w
                 else:
                     out[k] = va * (1 - w) + vb * w
@@ -591,6 +619,16 @@ def _mix(a, b, w, k, d=0.0):
     return va * (1 - w) + vb * w
 
 
+def _flow(K, t, k, d=0.0):
+    """A number of the keys as a smooth way through all of them: a lift does not stop at every key.  (A key that says nothing keeps the last value.)"""
+    from .motion import through
+    pts, last = [], d
+    for tk, q in K:
+        last = q.get(k, last)
+        pts.append((tk, last))
+    return through(t, pts)
+
+
 @tpl("olympic", (62, 8), fast=True)
 def olympic(c, t, L, row):
     """Clean / snatch family from the data: start (floor | hang | low_hang |
@@ -690,12 +728,14 @@ def olympic(c, t, L, row):
     a, b, wgt = _seg_of(K, t)
     hold_a, hold_b = a["hold"], b["hold"]
     split = _mix(a, b, wgt, "split")
-    heel = _mix(a, b, wgt, "heel")
+    heel = _flow(K, t, "heel")
     legs = c.feet(w=w, toe=30 if sumo else 12, split=split * c.S)
     for sd in legs:
         legs[sd]["heel"] = heel
         if split > 0.05 and sd == "L":
             legs[sd]["heel"] = 50 * split / 0.75
+        if 0.0 < split < 0.75 and (t_c is None or t <= t_c):              # the feet jump apart, just off the floor
+            legs[sd]["ball"] = legs[sd]["ball"] + np.array([0.0, 0.0, 0.045 * c.S * math.sin(math.pi * split / 0.75)])
     if t_c is not None and t > t_c:
         e_ = lambda a0, a1: min(1.0, max(0.0, (t - a0) / (a1 - a0)))
         g0 = t_c + 0.035
@@ -703,7 +743,7 @@ def olympic(c, t, L, row):
         uR, uL = e_(g0, g0 + w_), e_(g0 + w_, g0 + 2 * w_)
         sm = lambda q: q * q * (3 - 2 * q)
         for sd, u_, y0 in (("R", uR, 0.375 * c.S), ("L", uL, -0.375 * c.S)):
-            legs[sd]["ball"] = np.array([legs[sd]["ball"][0], y0 * (1 - sm(u_)), SOLE + 0.050 * c.S * math.sin(math.pi * u_)])
+            legs[sd]["ball"] = np.array([legs[sd]["ball"][0], y0 * (1 - sm(u_)) + c.ball_y, SOLE + 0.050 * c.S * math.sin(math.pi * u_)])
             legs[sd]["heel"] = 50 * (1 - sm(u_)) if sd == "L" else 14 * math.sin(math.pi * u_)
     clav = _mix(a, b, wgt, "clav")
 
@@ -712,14 +752,16 @@ def olympic(c, t, L, row):
     bz = None
     pz = None
     if "bar_z" in a and "bar_z" in b and t <= t_ext + 1e-6:
-        bz = _mix(a, b, wgt, "bar_z")
+        bz = _flow([(tk, d) for tk, d in K if tk <= t_ext + 1e-6 and "bar_z" in d], t, "bar_z")
         hk = None
     else:
-        za = a["pz"] if a.get("pz") is not None else c.pz * (a.get("hk") or 0.92)
-        zb = b["pz"] if b.get("pz") is not None else c.pz * (b.get("hk") or 0.92)
-        pz = za * (1 - wgt) + zb * wgt
+        pz = _flow([(tk, dict(z=d["pz"] if d.get("pz") is not None else c.pz * (d.get("hk") or 0.92))) for tk, d in K if start == "rack" or tk >= t_ext - 1e-6], t, "z")
         hk = None
-    arm_ang = _mix(a, b, wgt, "arm_ang", -4)
+    arm_ang = _flow(K, t, "arm_ang", -4)
+    lv = 1.0
+    if start != "rack":                  # (the height at the extension is what it is; the law of standing takes over by and by)
+        lv = min(1.0, max(0.0, (t - t_ext) / max(0.6 * (1.0 - t_ext), 1e-6)))
+        lv = lv * lv * (3 - 2 * lv)
 
     def H_(h):
         if h in ("bar_hang", "pvc_hang"):
@@ -729,8 +771,8 @@ def olympic(c, t, L, row):
         if h == "high_pull":
             return ("high_pull", dict(gw=gw))
         return h
-    fr = c.stand(legs, hk=hk, pz=pz, pel=(_mix(a, b, wgt, "pitch"), 0, 0), neck=(_mix(a, b, wgt, "neck"), 0, 0),
-                 hold=H_(hold_a), hold2=H_(hold_b), mix=wgt, load=0.4, bar_z=bz, level=True, com_y=com_y,
+    fr = c.stand(legs, hk=hk, pz=pz, pel=(_flow(K, t, "pitch"), 0, 0), neck=(_flow(K, t, "neck"), 0, 0),
+                 hold=H_(hold_a), hold2=H_(hold_b), mix=wgt, load=0.4, bar_z=bz, level=lv, com_y=com_y,
                  balance="bar" if bz is not None else "com", planted=() if split > 0.05 else ("L", "R"),
                  clav={"L": (clav, 0), "R": (clav, 0)} if clav else None)
     if start == "blocks":
@@ -936,13 +978,7 @@ def push_up(c, t, L, row):
     legs_over = None
     if "spiderman" in (row.get("name_en") or "").lower():
         k = L(0.0, 1.0)            # the right knee drives out toward the right elbow as the chest lowers
-        a = math.radians(95 * k)
-
-        def knee(D, k=k, a=a):
-            R0 = D[c.r.bi("root")]
-            return dict(thigh=unit(R0 @ np.array([0.45 * k, 0.3 * math.sin(a), -math.cos(a)])), knee=10 + 95 * k,
-                        kbend=R0 @ np.array([0, -1, 0]), fdir=R0 @ np.array([0.3, 0.3, -1]))
-        legs_over = {"R": knee}
+        legs_over = {}
     arms_over = None
     if any(e["kind"] == "bosu" and np.asarray(e["M"], float)[2, 2] > 0 for e in eq):       # the palms on the dome: close together on its top, or one on each side of it
         x = 0.105 if "close" in n or "narrow" in nm else 0.195
@@ -956,7 +992,16 @@ def push_up(c, t, L, row):
     fr = fam.plank(c, down=L(0, bot), hand_w=hw, hands_h=hh, feet_h=fh, equip=[E("mat", (0, -0.4, 0), eid="mat")] + extra,
                    neck=(-10, 0, 0), hands_on=True, legs_over=legs_over, arms_over=arms_over,
                    behind=0.125 * c.S if hh > 0.35 and not fh else 0.0)          # on a bench: its edge meets the lower chest, not the belly
-    if legs_over:
+    if legs_over is not None:           # the foot leaves the floor and comes back on to it without a jump
+        b0 = fr.build
+
+        def build():
+            spec, eq_, ex = b0()
+            D, Hp = c.torso(spec)
+            R0 = D[c.r.bi("root")]
+            spec["leg"]["R"] = fam.leave_floor(c, D, Hp, spec["leg"]["R"], "R", lambda q: fam.spider_leg(R0, 1.0, q), k)
+            return spec, eq_, ex
+        fr.build = build
         fr.planted = ["L"]
     return fr
 
@@ -1119,7 +1164,7 @@ def burpee(c, t, L, row):
     plank = dict(hw=1.0, ua=(0.1, 0.3, -1), el=5, neck=-15, **straight(0.0))        # one straight line from the head to the heels
     bottom = dict(plank, **straight(0.95))
     fb = plank["fR"][1]
-    jump = dict(fL=(-w, 0, 0.22), fR=(w, 0, 0.22), pz=c.pz + 0.26, py=0.0, pitch=-2, hw=0.0, ua=(0.15, 0.1, 1.0),
+    jump = dict(fL=(-w, 0, 0.22), fR=(w, 0, 0.22), pz=c.pz + 0.26, py=0.0, pitch=-2, hw=0.0, ua=(0.15, 0.34, 0.94),
                 el=8, neck=0, hL=45, hR=45, gL=0, gR=0)
     if high:                                        # knees towards the chest at the top
         jump = dict(jump, fL=(-w, 0.10, 0.66), fR=(w, 0.10, 0.66), pz=c.pz + 0.32, pitch=16, ua=(0.2, 0.95, -0.25), hL=25, hR=25)
@@ -1140,8 +1185,8 @@ def burpee(c, t, L, row):
         K += [(t_in - 0.06, mid), (t_in, in_), (t_in + 0.08, load), (t_in + 0.165, jump),
               (t_in + 0.235, dict(stand, pz=c.pz * 0.82, pitch=24, ua=(0.15, 0.4, -0.8))), (1.0, stand)]
     else:                                           # the arms swing up past the front, the feet leave the floor, a soft landing
-        off = dict(load, fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 1.03, py=0.0, pitch=5, ua=(0.15, 1.0, 0.12 if not high else -0.2), el=10, hL=30, hR=30)
-        land = dict(stand, pz=c.pz * 0.86, pitch=20, ua=(0.18, 0.95, -0.25), el=16)
+        off = dict(load, fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 1.03, py=0.0, pitch=5, ua=(0.15, 0.95, 0.30 if not high else -0.2), el=10, hL=30, hR=30)
+        land = dict(stand, pz=c.pz * 0.86, pitch=20, ua=(0.18, 0.85, 0.55), el=16)
         K += [(t_in - 0.06, mid), (t_in, in_), (t_in + 0.07, dict(load, ua=(0.15, -0.35, -0.9))), (t_in + 0.16, off), (t_in + 0.205, jump), (t_in + 0.255, land), (0.985, stand), (1.0, stand)]
     for _, d in K:
         for k in ("gL", "gR"):
@@ -2215,10 +2260,12 @@ def hanging_leg_raise(c, t, L, row):
     elif "pike" in name or "toes" in name:
         swing, kip = u, 0.0
         if "kipping" in name:
-            kip = math.sin(math.pi * min(1.0, u / 0.4))        # kip swing early in the rep
-            swing = max(0.0, (u - 0.2) / 0.8)
+            kip = math.sin(math.pi * min(1.0, u / 0.45)) ** 2  # kip swing early in the rep
+            swing = max(0.0, (u - 0.15) / 0.85)
+            swing = swing * swing * (2 - swing)
         legs = legs_fk(_leg_dir(4), knee=4, kbend=(0, -1, 0), fdir=(0, 0.4, -1))       # (_toes_on_bar gives the legs their way)
-        k = max(0.0, (u - 0.25) / 0.75)
+        k = max(0.0, (u - 0.12) / 0.88)
+        k = k * k * (2 - k)                                      # (the trunk joins in without a jerk)
         lean = ((-61 if c.g == "f" else -65) if "toes" in name else (-58 if c.g == "f" else -62)) * k + 14 * kip                          # chest through on the kip, then tip back
         spine = 22 * k - 8 * kip
         py = -0.03 + 0.2 * c.S * k - 0.08 * kip

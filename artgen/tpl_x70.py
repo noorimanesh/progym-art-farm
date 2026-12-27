@@ -567,7 +567,8 @@ def toe_touch(c, t, L, row):
         n = float(np.linalg.norm(v))
         rest = unit(np.array([SIDES[sd] * 0.05, 0.28, 1.0]))
         d = unit(rest * (1 - k) + v / n * k)
-        return sh + d * (c.Lp * 0.96 * (1 - k) + min(n - 0.088 * c.S, c.Lp * 0.985) * k)
+        far = fam.long(c, D, d, 0.985, "palm")
+        return sh + d * (far * 0.975 * (1 - k) + min(n - 0.088 * c.S, far) * k)
     arms = arm_ik(tgt, (0, -0.6, 1), (1, -0.4, 0.0), key="palm", curl=0.10, fing=(0, 0.45 - 0.05 * k, 1))
     return supine_legs(c, legs, arms=arms, pitch=-90 + 6 * k, spine=(52 * k, 0, 0), neck=(12 * k, 0, 0))
 

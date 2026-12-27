@@ -305,6 +305,12 @@ class Ctx:
         d = 0.0
         sg = -1.0 if back else 1.0                            # (which end of the trunk has to come down: the shoulders, the hips)
         fade = float(getattr(fr, "settle_w", 1.0))
+        if front:                                             # on the knees with the chest low: the hips are up on the thighs, not on the mat
+            for L in (spec.get("leg") or {}).values():
+                if isinstance(L, dict) and L.get("thigh") is not None:
+                    fade = min(fade, _fall(max(0.0, -float(unit(np.asarray(L["thigh"], float)) @ n)), 0.10, 0.30))
+            if fade <= 0:
+                return None, {}
         w = fade * (1.0 if getattr(fr, "flat", False) else _fall(tilt, 1.5, 18.0)) * (_fall(max(0.0, s0), 2.0, 24.0) * _fall(max(0.0, -s0), 4.0, 12.0) if back else 1.0)
         gap = lambda: (hu - hl) if back else (hl - hu)
         if w > 0 and gap() > 0.002 and fixed is None:
@@ -407,9 +413,14 @@ class Ctx:
         kept, drop, soft = r.__dict__.get("lay"), self.__dict__.get("_drop"), self.__dict__.get("_soft")
         r.lay, self._drop, self._soft = None, {}, {}
         try:
-            r.lay, self._drop = self._lie(fr)
+            known = r.__dict__.get("_force_lay")                          # how the body lies through the clip is already known (render3._calm_lay)
+            if known is None:
+                r.lay, self._drop = self._lie(fr)
+            else:
+                r.lay, self._drop, self._soft = known[0], dict(known[1]), dict(known[2])
             p = self._run(fr, iters, warm)
             p.info["spec"]["lay"] = p.info["lay"] = r.lay
+            p.info["laid"] = (r.lay, dict(self._drop), dict(self._soft))
             return p
         finally:
             r.lay, self._drop, self._soft = kept, drop, soft
@@ -1035,7 +1046,8 @@ class Ctx:
                     continue
                 spread = k.get("spread", 0.16)
                 p = sh[sd] + lat * s * spread * self.S - Z * self.Lh * 0.985 + fwd * k.get("fy", 0.0)
-                p = sh[sd] + unit(p - sh[sd]) * self.Lh * 0.975
+                v = unit(p - sh[sd])
+                p = sh[sd] + v * (self.Lh * 0.985 + self.girdle((Rt.T @ v) * np.array([s, 1.0, 1.0])))
                 th = fwd if name != "trap" else fwd
                 arms[sd] = dict(grip=p, thumb=th, pole=-fwd * 0.6 + lat * s * 0.4, curl=0.85, fing=-Z)
                 kind = {"db_side": "dumbbell", "kb_side": "kettlebell", "suitcase": "kettlebell", "trap": None}[name]
@@ -1052,6 +1064,7 @@ class Ctx:
             arm_ang = math.radians(k.get("arm_ang", 0.0))  # + = bar in front of shoulders
             horiz = Y * 1.0
             hd = math.sqrt(max(self.Lh ** 2 - max(w / 2 - self.sw / 2, 0) ** 2, 0.01)) * 0.99
+            hd += self.girdle(Rt.T @ (horiz * math.sin(arm_ang) - Z * math.cos(arm_ang)))      # (the weight pulls the shoulders along: long arms, no bent elbows)
             c = mid - Z * hd * math.cos(arm_ang) + horiz * hd * math.sin(arm_ang)
             c = c + k.get("bar_off", np.zeros(3))
             gtype = "sup" if name == "bar_hang_sup" else "pro"
@@ -1122,7 +1135,8 @@ class Ctx:
         FK leg specs.  pz: pelvis height (default from hk*standing).
         hold/hold2/mix: arm holds blended in hand space.  balance: 'com' keeps
         the centre of mass (with load) over the feet, 'shoulder' puts the
-        shoulders over mid-foot (bar path for pulls)."""
+        shoulders over mid-foot (bar path for pulls).  level: how much a given
+        height follows the law of standing (0..1)."""
         hk = 0.995 if hk is None and pz is None else hk
         z = pz if pz is not None else self._upright(legs, hk, pel, px, planted)
         if level and pz is not None and all(sd in legs and "ball" in legs[sd] and "ankle" not in legs[sd] for sd in "LR"):
@@ -1132,7 +1146,7 @@ class Ctx:
             if w > 0:
                 h0 = min(f[0][2], f[1][2]) - SOLE                        # seen from the foot that carries
                 up = self._upright(legs, (z - h0) / self.pz, pel, px, ("L", "R"), z=z) - z
-                z = z + up * w * (1.0 if up > 0 else _fall(abs(f[0][2] - f[1][2]), 0.0, 0.05))
+                z = z + up * w * float(level) * (1.0 if up > 0 else _fall(abs(f[0][2] - f[1][2]), 0.0, 0.05))
 
         def build():
             spec = dict(pelvis=self.P(px, py, z), pel=pel, spine=spine, neck=neck,
@@ -1238,7 +1252,11 @@ class Ctx:
             g = pa[0] * (1 - mix) + pb[0] * mix
             sh = self.J(D, Hp, f"upperarm01.{sd}")
             dg = g + loop - sh
-            g = sh + unit(dg) * min(np.linalg.norm(dg), self.Lh * 0.985)   # blended paths stay within reach
+            v, far = unit(dg), self.Lh * 0.985                             # blended paths stay within reach
+            more = float(np.linalg.norm(pa[0] - sh)) * (1 - mix) + float(np.linalg.norm(pb[0] - sh)) * mix - far
+            if more > 0:                                                   # (long arms take the shoulders along in both holds: here too)
+                far += min(more, 0.02 + self.girdle((D[self.r.bi("spine01")].T @ v) * np.array([SIDES[sd], 1.0, 1.0])))
+            g = sh + v * min(float(np.linalg.norm(dg)), far)
             o = dict(grip=g)
             o["thumb"] = unit(ta * (1 - mix) + tb * mix + 1e-6 * Y)
             o["pole"] = unit(np.asarray(A.get("pole", pa[1])) * (1 - mix) + np.asarray(B.get("pole", pb[1])) * mix)

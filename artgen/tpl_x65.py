@@ -2,6 +2,7 @@
 from .templates import tpl, E, H, seg, X, Y, Z, np, math, SIDES, REG
 from .poses import SOLE, SKIN_FLOOR, body_rot
 from .rig import unit
+from .motion import through as _pch
 from . import fam, kit
 from .fam import arm_fk, arm_ik, legs_fk, BENCH_H
 from .tpl_lower import eqw
@@ -12,30 +13,6 @@ from .tpl_x64 import _drop_gear, _at, _clasp, _legpts
 from .tpl_floor import MAT
 
 RACK = 110.0        # degrees a bell turns over the hand until it lies on the back of the forearm
-
-
-def _pch(u, keys):
-    """A smooth way through (time, value) keys that never overshoots a key; values are numbers or vectors."""
-    xs = [float(k[0]) for k in keys]
-    ys = np.array([np.atleast_1d(np.asarray(k[1], float)) for k in keys])
-    n = len(xs)
-    u = min(max(u, xs[0]), xs[-1])
-    i = max(0, min(n - 2, next((j for j in range(n - 1) if u <= xs[j + 1]), n - 2)))
-    hh = [xs[j + 1] - xs[j] for j in range(n - 1)]
-    dl = [(ys[j + 1] - ys[j]) / hh[j] for j in range(n - 1)]
-
-    def slope(j):
-        if j == 0 or j == n - 1:
-            return np.zeros_like(ys[0])
-        a, b = dl[j - 1], dl[j]
-        w1, w2 = 2 * hh[j] + hh[j - 1], hh[j] + 2 * hh[j - 1]
-        with np.errstate(divide="ignore", invalid="ignore"):
-            m = (w1 + w2) / (w1 / a + w2 / b)
-        return np.where(a * b > 0, np.nan_to_num(m), 0.0)
-    q = (u - xs[i]) / hh[i]
-    m0, m1 = slope(i), slope(i + 1)
-    r = (2 * q ** 3 - 3 * q ** 2 + 1) * ys[i] + (q ** 3 - 2 * q ** 2 + q) * hh[i] * m0 + (-2 * q ** 3 + 3 * q ** 2) * ys[i + 1] + (q ** 3 - q ** 2) * hh[i] * m1
-    return r if r.size > 1 else float(r[0])
 
 
 def _thumb_of(f, s, w):
@@ -63,8 +40,10 @@ def _way(c, u, rel, pole, palm, sides, lo=None, blend=0.22, curl=0.9, lies=False
                 b = _ez(0.0, blend, u)
                 if b < 1.0:
                     p = (np.asarray(lo(D, Hp, sd), float) - sh) * (1 - b) + p * b
-            n = float(np.linalg.norm(p))
-            p = p * min(1.0, c.Lh * (0.985 + 0.013 * (1 - _ez(0.0, 0.3, u)) * (lo is not None)) / max(n, 1e-6))
+            n = max(float(np.linalg.norm(p)), 1e-6)
+            full = c.Lh * (0.985 + 0.013 * (1 - _ez(0.0, 0.3, u)) * (lo is not None)) + c.girdle((D[c.r.bi("spine01")].T @ (p / n)) * m3)      # (the weight takes the shoulder along)
+            long = _ez(0.93, 0.965, n / c.Lh) * (1.0 if lo is None else _ez(0.0, blend, u))                                                     # meant to be long: as long as it is with the shoulder
+            p = p * (min(1.0, full / n) * (1 - long) + full / n * long)
             po = _pch(u, pole) * m3
             el = _elbow_of(c, sh, sh + p, po, sd)
             f_ = unit(sh + p - el)
@@ -101,7 +80,7 @@ def kb_clean(c, t, L, row):
     w0 = 1.0 if (not single and not snatch) or "neutral" in (row.get("equipment") or "") and not single else 0.0
     bell = [(0.0, 0.0), (1.0, 0.0)]
     P0 = 52 if kb else (40 if hang else 70)                              # from the floor: the hips as low as the knees, so that the hand reaches the bell
-    H0 = 0.80 if kb else (0.88 if hang else ((0.510, 0.555) if single else (0.490, 0.550))[c.g == "m"])
+    H0 = 0.80 if kb else (0.88 if hang else ((0.535, 0.581) if single else (0.537, 0.602))[c.g == "m"])
     low = ((-0.25, 0.75, 0.3) if kb else (-0.35, -1.0, 0.0)) if single else (0.7, -0.7, 0.0)            # between the legs the elbow stays inside the knee
     mid = (0.9, 0.35, 0.0) if single else (0.7, -0.7, 0.0)              # and passes in front of the hip
     ft = (xh, 0.10, -0.96 * R_)                                         # at full stretch: one dumbbell passes in front of the thighs
@@ -166,6 +145,8 @@ def _bend(c, D, Hp, sd, u0, f, th, curl=0.9, up=None):
     el = sh + u0 * L1
     g = el + f * (c.Lh - L1)
     d = unit(g - sh)
+    b_ = math.degrees(math.acos(float(np.clip(u0 @ f, -1.0, 1.0))))
+    g = g + d * c.girdle(D[c.r.bi("spine01")].T @ (d * np.array([SIDES[sd], 1.0, 1.0]))) * (1.0 - _ez(20.0, 75.0, b_))      # (a nearly straight arm takes the shoulder along)
     po = (el - sh) - d * float((el - sh) @ d)
     if np.linalg.norm(po) < 0.03:
         q = u0 - f if up is None else np.asarray(up, float)
@@ -415,7 +396,7 @@ def meadows(c, t, L, row):
         sh = fam.shoulder(D, Hp, c, "R")
         lo = np.array([sh[0] + 0.02, 0.48 * c.S, 0.0])
         v = lo - sh
-        lo[2] = sh[2] - math.sqrt(max((c.Lh * 0.985) ** 2 - v[0] ** 2 - v[1] ** 2, 0.02))
+        lo[2] = sh[2] - math.sqrt(max(fam.long(c, D, np.array([v[0], v[1], -0.45])) ** 2 - v[0] ** 2 - v[1] ** 2, 0.02))
         R0 = D[c.r.bi("spine01")]
         hi = sh + R0 @ (np.array([0.120, 0.215, -0.215]) * c.S)
         return lo + (hi - lo) * k
@@ -884,7 +865,7 @@ def get_up(c, t, L, row):
         return dict(palm=h, thumb=unit(np.array([0.35, 1.0, 0.0])), fing=fg, pole=_pch(u, [(0.0, (-0.2, -0.6, 0.4)), (0.08, (0.0, -0.6, -0.8)), (T[1], (0.25, -0.55, -0.9)), (T[2], (-0.4, -1.0, 0.0)), (0.7, (-0.6, -0.8, 0.0)), (1.0, (-0.6, -0.8, 0.0))]), curl=0.06 + 0.2 * free)
 
     def right(D, Hp, c_):
-        return dict(grip=fam.shoulder(D, Hp, c, "R") + Z * c.Lh * 0.975, thumb=unit(-X * 0.70 - Y * 0.70), fing=Z, pole=np.array([0.8, -0.3, -0.2]), curl=0.9)
+        return dict(grip=fam.shoulder(D, Hp, c, "R") + Z * fam.long(c, D, Z), thumb=unit(-X * 0.70 - Y * 0.70), fing=Z, pole=np.array([0.8, -0.3, -0.2]), curl=0.9)
     fr = c.stand(legs, pz=float(p[2]), px=float(p[0]), py=float(p[1]), pel=pel, spine=tuple(sp), neck=tuple(nk), arms={"R": right, "L": left}, balance=None, reach=False, planted=("R",),
                  equip=[MAT(0.1), H("kettlebell", "R", ("kbr", RACK))], settle=[("floor_part", c._region("noarms"), SKIN_FLOOR)])
     b0 = fr.build

@@ -479,6 +479,7 @@ def solve_loop(tpl, ctx, tl, row, mirror):
         for q in phs[-max(4, len(phs) // 9):]:
             ctx.r.note_elbows(tpl.pose(ctx, q, dict(r0, _phase=q), warm=warm), step[0], fast)
     memo = {}                                                  # what the arms remembered before each picture
+    lays = {}
     for again in (False, True):
         done = 0
         for i in order:
@@ -492,12 +493,20 @@ def solve_loop(tpl, ctx, tl, row, mirror):
             r["_side"] = side or "R"
             r["_phase"] = ph
             memo[i] = {k: dict(ctx.r.__dict__.get(k) or {}) for k in ("_swing", "_laid", "_twist")}
-            p = tpl.pose(ctx, ph, r, warm=warm)
+            p = _posed(tpl, ctx, ph, r, warm, lays.get(i))
             warm = p.info.get("adj")
             ctx.r.note_elbows(p, step[done], fast)
             done += 1
             poses[i] = p
             solved[(side or "R", round(ph, 6))] = p
+        if not again:
+            lays = _calm_lay(ctx, tl, order, poses)
+            if lays:                                           # the body leaves the mat little by little: once more with that
+                warm = _posed(tpl, ctx, tl.unique[order[0]][1], r0, None, lays.get(order[0])).info.get("adj")
+                if tl.kind != "cycle":
+                    ctx.r._swing, ctx.r._laid, ctx.r._twist = {}, {}, {}
+                    ctx.r._phase_el, ctx.r._held_el = None, set()
+                continue
         if again or tl.kind != "cycle" or len(order) < 12:
             break
         # the elbows went round and came back on another side: once more, from where they ended
@@ -515,6 +524,52 @@ def solve_loop(tpl, ctx, tl, row, mirror):
         row["_view"] = (-float(v[0]),) + tuple(v[1:])
         poses = [mirror.pose(p) for p in poses]
     return poses
+
+
+def _posed(tpl, ctx, ph, row, warm, lay=None):
+    """A picture of the clip; lay: how the body lies in it, when that is already known."""
+    ctx.r._force_lay = lay
+    try:
+        return tpl.pose(ctx, ph, row, warm=warm)
+    finally:
+        ctx.r._force_lay = None
+
+
+def _calm_lay(ctx, tl, order, poses):
+    """A head, a back or a leg that lies on the mat and is drawn on its way up leaves the mat over several pictures, not all at once when it
+    is clear of it: how much of the lying is left goes down evenly.  -> {picture: ((neck, trunk), turns of the legs, how soft they lie)}"""
+    r = ctx.r
+    ks = [i for i in order if tl.unique[i][2] != "L"]
+    n, cyc = len(ks), tl.kind == "cycle"
+    L = [poses[i].info.get("laid") for i in ks]
+    if n < 12 or any(x is None for x in L) or not any(x[0] or x[1] for x in L):
+        return {}
+    X = np.array([[*(x[0] or (0.0, 0.0)), *(float(x[1].get(sd, 0.0)) for sd in "LR"), *(float(x[2].get(sd, 0.0)) for sd in "LR")] for x in L], float)
+    at = (lambda j: j % n) if cyc else (lambda j: -j if j < 0 else (2 * (n - 1) - j if j > n - 1 else j))
+    J = [r.bi(q) for q in ("head", "spine01", "foot.L", "foot.R")]
+    H = np.array([[float(np.asarray(poses[i].Hp[j], float)[2]) for j in J] for i in ks])
+    hard = False
+    for k in range(n):
+        jerk = np.abs(H[at(k + 1)] - 2 * H[k] + H[at(k - 1)])
+        Y = X[[at(j) for j in range(k - 2, k + 3)]]
+        moved = (Y.max(axis=0) - Y.min(axis=0))[:4]
+        hard = hard or (jerk[0] > 0.028 and moved[:2].max() > 3.0) or (jerk[1] > 0.022 and moved[:2].max() > 2.0) or (jerk[2:].max() > 0.040 and moved[2:4].max() > 2.0)
+    if not hard:
+        return {}
+    sig = 2.3 * max(1.0, (n - 1) / (24.0 if not cyc else 48.0))
+    w = np.array([math.exp(-0.5 * (d / sig) ** 2) for d in range(-int(3 * sig), int(3 * sig) + 1)])
+    w /= w.sum()
+    m = len(w) // 2
+    S = np.array([sum(w[d + m] * X[at(k + d)] for d in range(-m, m + 1)) for k in range(n)])
+    if not cyc:                                                # at the ends the body lies as it is drawn to lie
+        for k in range(n):
+            e = min(1.0, min(k, n - 1 - k) / (1.5 * sig))
+            S[k] = X[k] + (S[k] - X[k]) * e
+    out = {}
+    for k, i in enumerate(ks):
+        q, d, a, b, sa, sb = (float(v) for v in S[k])
+        out[i] = ((q, d) if abs(q) > 1e-3 or abs(d) > 1e-3 else None, {sd: v for sd, v in (("L", a), ("R", b)) if abs(v) > 1e-3}, {sd: v for sd, v in (("L", sa), ("R", sb)) if v > 1e-4})
+    return out
 
 
 def _calm_elbows(tpl, ctx, tl, row, mirror, order, poses, fast, memo):
@@ -583,7 +638,7 @@ def _calm_elbows(tpl, ctx, tl, row, mirror, order, poses, fast, memo):
             for name, was in memo[i].items():
                 setattr(r, name, dict(was))
             try:
-                poses[i] = tpl.pose(ctx, tl.unique[i][1], q, warm=warm)
+                poses[i] = _posed(tpl, ctx, tl.unique[i][1], q, warm, poses[i].info.get("laid"))
             finally:
                 r._force_el = None
     done = {round(tl.unique[i][1], 6): poses[i] for i in ks}
@@ -759,7 +814,7 @@ def _calm_turns(tpl, ctx, tl, row, mirror, order, poses, memo):
         for name, was in memo[i].items():
             setattr(r, name, dict(was))
         try:
-            poses[i] = tpl.pose(ctx, tl.unique[i][1], q, warm=poses[i].info.get("adj"))
+            poses[i] = _posed(tpl, ctx, tl.unique[i][1], q, poses[i].info.get("adj"), poses[i].info.get("laid"))
         finally:
             r._force_el = r._force_hand = r._force_foot = None
     done = {round(tl.unique[i][1], 6): poses[i] for i in ks}

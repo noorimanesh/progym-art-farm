@@ -315,10 +315,10 @@ def hack_squat_bar(c, t, L, row):
     def tgt(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, sd)
         y = c.heel_y - 0.085 * c.S + 0.02 * k
-        z = 0.245 + (c.pz * 0.985 - 0.10 * c.S - 0.245) * k
+        z = 0.245 + (c.pz * 0.985 - 0.135 * c.S - 0.245) * k
         p = np.array([SIDES[sd] * c.sw * 0.66, y, z])
         d = p - sh
-        return sh + d * min(1.0, c.Lh * 0.985 / np.linalg.norm(d))
+        return sh + d * min(1.0, fam.long(c, D, d) / np.linalg.norm(d))
     arms = arm_ik(tgt, lambda D, Hp, c_, sd: SIDES[sd] * X * -1.0, (0.6, -1, 0.1), curl=0.9)
     return c.stand(legs, pz=c.pz * (0.395 + 0.59 * k), level=True, py=-0.03 * (1 - k), pel=(41 * (1 - k) - 2 * k, 0, 0), neck=(-22 * (1 - k), 0, 0), arms=arms,
                    equip=[H("barbell", "C", "bar", eid="bar")], balance=None, load=0.4)

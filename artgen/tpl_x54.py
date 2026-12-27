@@ -1121,12 +1121,13 @@ def cuban(c, t, L, row):
         def f(D, Hp, c_):
             Rb = D[c.r.bi("spine01")]
             s = SIDES[sd]
-            if p > 0:
-                ua = unit(np.array([s * (0.9 - 0.6 * p), 0.0, 0.1 + 0.9 * p]))
-                return dict(ua=Rb @ ua, elbow=90 * (1 - p) + 6, bend=Rb @ unit(np.array([-s * 0.2 * (1 - p), 0, 1])), thumb=Rb @ -X * s, curl=0.85)
+            if p > 0:                                                    # the forearms stay upright while the elbows go up and straighten
+                ua = unit(np.array([s * (0.9 - 0.6 * p), 0.05 * (1 - p), p]))
+                return dict(ua=Rb @ ua, elbow=90 - 82 * p, bend=Rb @ unit(np.array([-s * 0.25 * p, 0, 1])), thumb=Rb @ -X * s, curl=0.85)
             ua = unit(np.array([s * (0.15 + 0.75 * r), 0.05, -1 + 1.0 * r]))
-            # forearm: hanging down (rows) or turned up (externally rotated)
-            bend = unit(np.array([0, 0.3 * (1 - e), -1 + 2 * e]))
+            # forearm: hanging down (rows), turned up round the upper arm past the front
+            a = math.radians(-73 + 163 * e)
+            bend = np.array([0, math.cos(a), math.sin(a)])
             return dict(ua=Rb @ ua, elbow=8 + 82 * r, bend=Rb @ bend, thumb=Rb @ (-X * s), curl=0.85)
         return f
     return _stand(c, t, L, arms={"L": arm("L"), "R": arm("R")}, equip=[H("dumbbell", "L"), H("dumbbell", "R")])
@@ -1658,7 +1659,7 @@ def _row_one(c, t, L, stance, src, palm_up=False, kneel=False):
 
     def g(D, Hp, c_, sd):
         sh = fam.shoulder(D, Hp, c, "R")
-        reach = sh + unit(src - sh) * c.Lh * 0.98
+        reach = sh + unit(src - sh) * fam.long(c, D, src - sh)
         Rb = D[c.r.bi("spine01")]
         rowed = sh + Rb @ (np.array([0.075, 0.075, -0.315]) * c.S)
         return reach * (1 - u) + rowed * u

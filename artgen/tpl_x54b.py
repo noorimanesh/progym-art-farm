@@ -367,19 +367,26 @@ def man_maker(c, t, L, row):
     rowR = dict(plank, pR=(dbp["R"][0] + 0.03, hy - 0.22, 0.42), mR=1.0)
     rowL = dict(plank, pL=(dbp["L"][0] - 0.03, hy - 0.22, 0.42), mL=1.0)
     squat = dict(fL=(-w, 0, 0), fR=(w, 0, 0), neck=-25, hL=20, hR=20, **on, **_over(c, hy, 62, 0.11 + c.straight(k=0.91)))
-    mid = dict(plank, fL=(-w * 0.9, fb * 0.5, 0.12), fR=(w * 0.9, fb * 0.5, 0.12), gL=0, gR=0, hL=50, hR=50)
-    mid["pz"] += 0.12
     rack = dict(fL=(-w, 0, 0), fR=(w, 0, 0), pz=c.pz * 0.97, py=0.0, pitch=3, uL=(0.30, 0.95, 0.40), uR=(0.30, 0.95, 0.40),
                 mL=0.0, mR=0.0, r=0.27)
     deep = dict(rack, pz=c.pz * 0.6, pitch=28, neck=-10)
     half = dict(rack, uL=(0.28, 0.40, 1.0), uR=(0.28, 0.40, 1.0), r=0.50)
     press = dict(rack, uL=(0.12, 0.05, 1.0), uR=(0.12, 0.05, 1.0), r=0.96)
-    K = [(0.0, plank), (0.08, bottom), (0.16, plank), (0.22, rowR), (0.28, plank), (0.34, rowL), (0.40, plank), (0.46, mid),
+    K = [(0.0, plank), (0.08, bottom), (0.16, plank), (0.22, rowR), (0.28, plank), (0.34, rowL), (0.40, plank),
          (0.52, squat), (0.60, rack), (0.68, deep), (0.735, half), (0.78, press), (0.80, press), (0.835, half), (0.87, rack), (0.93, squat), (1.0, plank)]
     for _, d in K:
         d.setdefault("r", 0.96)
     K = _mirror_u(_seq_defaults(K, c))
     kv = _interp(K, t)
+    hop = next(((a, b, y0, y1) for a, b, y0, y1 in ((0.425, 0.505, fb, 0.0), (0.935, 0.990, 0.0, fb)) if a < t < b), None)      # both feet jump in, and at the end back to the plank
+    q = (t - hop[0]) / (hop[1] - hop[0]) if hop else 0.0
+    yf = hop[2] + (hop[3] - hop[2]) * (0.35 * q + 0.65 * q * q * (3 - 2 * q)) if hop else (0.0 if 0.5 < t < 0.95 else fb)
+    air = math.sin(math.pi * q) if hop else 0.0
+    for sd in "LR":
+        kv["f" + sd] = (float(kv["f" + sd][0]), yf, 0.095 * S * air)
+        kv["h" + sd] = float(kv.get("h" + sd, 0.0)) * (1 - air) + 48.0 * air
+        kv["g" + sd], kv["s" + sd] = 0.0 if hop else 1.0, 0.0
+    kv["pz"] += 0.075 * S * air
     fr = keyed_stand(c, kv, arms=_seq_arms(c, kv, dbs=True), equip=[H("dumbbell", "L"), H("dumbbell", "R"),
                                                                      E("mat", (0, -0.25, 0), eid="mat")])
     if kv["mL"] > 0.3 and kv["mR"] > 0.3:

@@ -664,18 +664,32 @@ def butt_scoot(c, t, L, row):
     knee, arms swinging like running (alternates each half)."""
     S = c.S
     fw = {"R": L(-1.0, 1.0), "L": L(1.0, -1.0)}                          # which side is in front
-    yaw = 9.0 * L(-1.0, 1.0)                                             # (that hip goes with it)
+    yaw = 13.0 * L(-1.0, 1.0)                                             # (that hip goes with it)
     q = math.radians(yaw)
     legs = {}
     for sd in "LR":
         s = SIDES[sd]
-        reach = (0.815 + 0.045 * fw[sd]) * (c.r.dims["R"]["T1"] + c.r.dims["R"]["T2"])
+        reach = (0.966 + 0.016 * fw[sd]) * (c.r.dims["R"]["T1"] + c.r.dims["R"]["T2"])
         hipx, hipy = s * 0.5 * c.r.hip_w * math.cos(q), s * 0.5 * c.r.hip_w * math.sin(q)
         legs[sd] = dict(ankle=np.array([hipx + s * 0.03, hipy + reach, 0.072]), fdir=np.array([s * 0.08, 0.22, 1.0]), fup=np.array([0.0, -1.0, 0.2]), pole=np.array([s * 0.15, 0.2, 1.0]))
     arms = {"R": arm_fk((0.30, L(0.45, -0.55), -0.8), elbow=90, bend=(0, 1, 0.2), thumb="in", sides="R")["R"],
             "L": arm_fk((0.30, L(-0.55, 0.45), -0.8), elbow=90, bend=(0, 1, 0.2), thumb="in", sides="L")["L"]}
-    return fam.floor_body(c, pitch=-8, yaw=yaw, roll=L(3, -3), legs=legs, arms=arms, spine=(4, 0, L(6, -6)),
-                          equip=[MAT(0.2)])
+    fr = fam.floor_body(c, pitch=-8, yaw=yaw, roll=L(3, -3), legs=legs, arms=arms, spine=(4, 0, L(6, -6)),
+                        equip=[MAT(0.2)])
+    b0 = fr.build
+
+    def build():                        # the legs stay long: each heel goes with its hip
+        spec, eq, ex = b0()
+        D, Hp = c.torso(spec)
+        dm = c.r.dims["R"]
+        for sd in "LR":
+            hip, an = c.J(D, Hp, f"upperleg01.{sd}"), np.array(spec["leg"][sd]["ankle"], float)
+            far = (0.974 + 0.012 * fw[sd]) * (dm["T1"] + dm["T2"])
+            an[1] = hip[1] + math.sqrt(far ** 2 - (hip[2] - an[2]) ** 2 - (hip[0] - an[0]) ** 2)
+            spec["leg"][sd] = dict(spec["leg"][sd], ankle=an)
+        return spec, eq, ex
+    fr.build = build
+    return fr
 
 
 def _knee_of(hip, ank, pole, a, b):

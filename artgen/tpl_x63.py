@@ -440,7 +440,10 @@ def cable_abduct(c, t, L, row):
     arms = dict(hold, **fam.hand_on_hip(c, sides="R"))
     base, R = kit.tower_at(pul, np.array([1.0, 0.0, 0.0]))
     grab = [seg("tg", gp - Z * 0.11, gp + Z * 0.11, 0.0165, "rubber")] + [seg(f"tb{q}", gp + Z * z_, gp + Z * z_ - X * 0.13 * c.S, 0.013, "frame") for q, z_ in enumerate((-0.10, 0.10))]
-    return c.stand(legs, hk=0.99, px=-0.05, pel=(2, 2 * k, 0), arms=arms, balance=None, planted=("L",), equip=grab + [E("cable_tower", base, R=R, eid="tower", pulley_h=float(pul[2]))] + kit.ankle_cable(pul, "R"))
+    fr = c.stand(legs, hk=0.99, px=-0.05, pel=(2, 3.5 + 1.5 * k, 0), arms=arms, balance=None, planted=("L",), equip=grab + [E("cable_tower", base, R=R, eid="tower", pulley_h=float(pul[2]))] + kit.ankle_cable(pul, "R"))
+    q = min(1.0, max(0.0, k / 0.2))                                      # the hip is hitched a little, so that the straight leg clears the floor
+    fr.free_clear = 0.014 * q * q * (3 - 2 * q)
+    return fr
 
 
 # ================================================================== on the floor

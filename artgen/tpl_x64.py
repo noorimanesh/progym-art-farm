@@ -372,7 +372,7 @@ def smith_tib(c, t, L, row):
 
 
 # ================================================================== deadlifts with bells
-def _bell_deadlift(c, t, L, row, w, toe, sides, x0, both=False):
+def _bell_deadlift(c, t, L, row, w, toe, sides, x0, both=False, _up=None):
     k = L(0.0, 1.0)        # 0 = bell on the floor, 1 = standing
     legs = c.feet(w=w, toe=toe)
     d = 1 - k
@@ -384,7 +384,7 @@ def _bell_deadlift(c, t, L, row, w, toe, sides, x0, both=False):
         hi = sh + unit(np.array([s * (x0 - c.sw / 2) / (c.Lh), (0.27 if both else 0.22) if x0 < 0.2 else 0.03, -1.0])) * c.Lh * 0.985
         p = lo * d + hi * k
         v = p - sh
-        return sh + unit(v) * min(float(np.linalg.norm(v)), c.Lh * (0.985 + 0.012 * d))
+        return sh + unit(v) * (min(float(np.linalg.norm(v)), fam.long(c, D, v, 0.985 + 0.012 * d)) * (1 - k * k) + fam.long(c, D, v) * k * k)
     th = (-1, 0, 0) if both or x0 < 0.2 else (0, 1, 0)
     arms = arm_ik(tgt, th, (0.7, -1.0, 0.1) if not both and sides != "R" else (0.7 * k - 0.25 * d, -1.0, 0.1 * k) if both else (0.9 * k - 0.35 * d, 0.45 * k - 1.0 * d, 0.0), curl=0.9, sides=sides)
     if sides == "R":
@@ -392,9 +392,13 @@ def _bell_deadlift(c, t, L, row, w, toe, sides, x0, both=False):
     eq = [H("kettlebell", "C", "kb_hang", eid="kb")] if both else [H("kettlebell", q, "kb_hang") for q in sides]
     wide = w > c.hw * 2.3
     hinge = (both or sides == "R") and not wide      # the hips go far back, the arms hang straight between the knees
-    hk = (0.985 if not wide else 0.955) - ((0.250 if c.g == "f" else 0.235) if hinge else 0.40 if not wide else 0.45 if c.g == "f" or not both else 0.41) * d
-    fr = c.stand(legs, hk=hk, pel=(2 + (69 if hinge else 52 if not wide else 39) * d, 0, 0), spine=(4 * d, 0, 0), neck=(-24 * d, 0, 0), arms=arms, equip=eq, balance="com", load=0.2)
-    return fr
+    deep = (0.250 if c.g == "f" else 0.235) if hinge else 0.40 if not wide else 0.45 if c.g == "f" or not both else 0.41
+
+    def body(q, d, a):
+        return c.stand(legs, hk=(0.985 if not wide else 0.955) - (deep - q) * d, pel=(2 + (69 if hinge else 52 if not wide else 39) * d, 0, 0), spine=(4 * d, 0, 0), neck=(-24 * d, 0, 0), arms=a, equip=eq, balance="com", load=0.2)
+    if _up is None:                                   # as low as the straight arms reach the handle
+        _up = fam.tune(c, ("bell", sides, both, round(w, 3), round(x0, 3)), lambda x: _bell_deadlift(c, 0.0, lambda a, b: a, row, w, toe, sides, x0, both, _up=x), -0.02, 0.12, target=0.978, measure=lambda p: fam.arm_share(p, c, "R"))
+    return body(_up, d, arms)
 
 
 @x("kettlebell-suitcase-deadlift")

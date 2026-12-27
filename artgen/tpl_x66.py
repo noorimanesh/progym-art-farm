@@ -313,6 +313,10 @@ def _jumps(c, t, st, low=0.80, apex=0.10, t0=0.36, t1=0.80, lean=(24, 6), ua=((0
         kv["h" + sd] = _pch(h, [(0.0, ha), (0.5 * t0, ha + 3.0), (t0, max(ha, 44.0)), (0.5 * (t0 + t1), max(30.0, 0.5 * (ha + hb))), (t1, max(hb, 20.0)), (t1 + 0.45 * (1 - t1), hb), (1.0, hb)]) if edge != "soft" else \
             _pch(h, [(0.0, ha), (0.5 * t0, ha + 0.40 * max(0.0, 26.0 - ha)), (t0, max(ha, 26.0)), (0.5 * (t0 + t1), 30.0), (t1, max(hb, 18.0)), (1.0, hb)])      # light on the toes all the time
         kv["g" + sd] = 1.0 if h <= t0 or h >= t1 else 0.0
+    far = min(float(kv["f" + sd][2]) + c.ankle_rise(kv["h" + sd]) for sd in "LR") + 0.998 * c.pz          # the legs never lock in the air
+    q = (kv["pz"] - (far - 0.025)) / 0.025
+    if q > 0:
+        kv["pz"] = far - 0.025 + 0.025 * q / (1.0 + q)
     k = _pch(h, [(0.0, 0.0), (t0, 0.72), (0.5 * (t0 + t1), 1.0), (t1, 0.62), (1.0, 0.0)])
     kv["ua"], kv["el"] = _turn(ua[0], ua[1], k), el[0] + (el[1] - el[0]) * k
     return keyed_stand(c, kv, equip=list(equip), arms=arms)
@@ -336,7 +340,7 @@ def bt_lateral_jump(c, t, L, row):
     """Both feet jump sideways onto the dome, off it to the other side and back the same way (cycle)."""
     d, w = 0.52 * c.S, c.hw * 0.55
     st = [dict(fL=(x_ - w, 0, z_), fR=(x_ + w, 0, z_), p=(x_, 0.0)) for x_, z_ in ((-d, 0.0), (0.0, DOME), (d, 0.0), (0.0, DOME))]
-    return _jumps(c, t, st, apex=0.09, equip=[E("bosu", (0, 0.05, 0), eid="bosu")])
+    return _jumps(c, t, st, apex=0.09, ua=((0.15, -0.25, -0.95), (0.15, 0.75, -0.50)), equip=[E("bosu", (0, 0.05, 0), eid="bosu")])
 
 
 @x("balance-trainer-front-back-cross-jump")
@@ -344,7 +348,7 @@ def bt_front_back(c, t, L, row):
     """Both feet jump forward onto the dome, on over it to the floor and back the same way (cycle, side view)."""
     d, w = 0.50 * c.S, c.hw * 0.55
     st = [dict(fL=(-w, y_, z_), fR=(w, y_, z_), p=(0.0, y_ - 0.01)) for y_, z_ in ((-d, 0.0), (0.0, DOME), (d, 0.0), (0.0, DOME))]
-    return _jumps(c, t, st, apex=0.09, equip=[E("bosu", (0, 0.05, 0), eid="bosu")])
+    return _jumps(c, t, st, apex=0.09, ua=((0.15, -0.25, -0.95), (0.15, 0.75, -0.50)), equip=[E("bosu", (0, 0.05, 0), eid="bosu")])
 
 
 @x("balance-trainer-toe-tap")
@@ -936,7 +940,7 @@ def pogo(c, t, L, row):
     f = min(1.0, max(0.0, (h - T0) / (T1 - T0)))
     fly = 0.105 * S * 4 * f * (1 - f)
     heel = _pch(h, [(0.0, 17.0), (T0, 48.0), (0.52, 40.0), (T1, 32.0), (1.0, 17.0)])
-    kn = _pch(h, [(0.0, 0.962), (T0, 0.985), (0.52, 0.982), (T1, 0.982), (1.0, 0.962)])
+    kn = _pch(h, [(0.0, 0.987), (T0, 1.006), (0.52, 1.009), (T1, 1.005), (1.0, 0.987)])                  # (over the raised heels)
     a = 0.5 - 0.5 * math.cos(2 * math.pi * h)
     arms = arm_fk((0.20, 0.10 + 0.12 * a, -0.95), elbow=74 + 10 * a, thumb="up", curl=0.5)
     return c.stand({sd: c.foot(SIDES[sd] * w, 0.0, 6, heel, fly) for sd in "LR"}, pz=c.pz * kn + c.ankle_rise(heel) + fly, py=0.055 * S, pel=(4, 0, 0), arms=arms, balance=None, reach=False, planted=() if T0 < h < T1 else ("L", "R"))

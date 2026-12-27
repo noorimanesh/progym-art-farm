@@ -5,6 +5,7 @@ from .poses import SOLE, SKIN_FLOOR, body_rot
 from .rig import unit
 from . import fam
 from .fam import arm_fk, arm_ik, legs_fk
+from .tpl_v3 import turn_dir
 from .tpl_x54 import x, _with_eq
 from .tpl_x54b import partner, local, joint
 from .tpl_x61 import _ez, _cyc
@@ -206,17 +207,19 @@ def _p_handstand(c, t, L, row):
 @x("partner-band-jump")
 def p_band_jump(c, t, L, row):
     """A band round the waist, held by the partner behind: a dip with the arms back, then a jump forward and up."""
+    from .tpl_x65 import _pch
     k = L(0.0, 1.0)
     air = max(0.0, (k - 0.55) / 0.45)
-    jz, fy = 0.17 * air, 0.16 * air
+    jz, fy = 0.17 * (1 - (1 - air) ** 2), 0.16 * air                     # (the body keeps the speed of the take-off, then slows down)
+    heel = _pch(k, [(0.0, 0.0), (0.34, 3.0), (0.58, 45.0), (1.0, 40.0)])
     legs = c.feet(w=c.hw * 1.2, toe=10, y=fy)
     for sd in legs:
         legs[sd]["ball"] = legs[sd]["ball"] + Z * jz
-        legs[sd]["heel"] = 45 * min(1.0, jz / 0.08)
+        legs[sd]["heel"] = heel
         legs[sd]["surf"] = jz
-    up = min(1.0, k / 0.55)
-    arms = arm_fk((0.18, L(-0.75, 0.75), L(-0.7, 0.35)), elbow=L(15, 25), thumb="neutral")
-    return c.stand(legs, pz=c.pz * min(0.60 + 0.40 * up, 0.995) + jz, py=fy * 1.1, pel=(L(42, 8), 0, 0), neck=(L(-26, -4), 0, 0), arms=arms, balance=None, reach=False,
+    leg = _pch(k, [(0.0, 0.60), (0.30, 0.79), (0.56, 0.985), (1.0, 0.985)])
+    arms = arm_fk(tuple(turn_dir((0.18, -0.62, -0.78), (0.18, 0.80, 0.25), k)), elbow=L(15, 25), thumb="neutral")
+    return c.stand(legs, pz=c.pz * leg + c.ankle_rise(heel) + jz, py=fy * 1.1, pel=(L(42, 8), 0, 0), neck=(L(-26, -4), 0, 0), arms=arms, balance=None, reach=False,
                    planted=() if jz > 0 else ("L", "R"))
 
 

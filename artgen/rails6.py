@@ -99,8 +99,14 @@ def on_rails(ctx, tpl, fr, row, t=0.0):
                     a = D[ctx.r.bi("spine01")] @ np.array([0.0, 0.0, 1.0])
                     g[2] += t * (y - g[1]) / max(a[1], 0.3) * a[2]
                 g[1] = y
-                R2 = (ctx.Lh * 0.991) ** 2 - (g[0] - sh[0]) ** 2 - (y - sh[1]) ** 2
+                full = ctx.Lh * 0.991
+                if up < 0:                                   # (a hanging weight takes the shoulders along)
+                    v = np.array([0.0, y - sh[1], -math.sqrt(max(full ** 2 - (y - sh[1]) ** 2, 0.01))])
+                    full = ctx.Lh * 0.985 + ctx.girdle(D[ctx.r.bi("spine01")].T @ v)
+                R2 = full ** 2 - (g[0] - sh[0]) ** 2 - (y - sh[1]) ** 2
                 far = math.sqrt(max(R2, 0.0004))
+                if key == "smith-machine-stiff-leg-deadlift":      # straight arms all the way down
+                    g[2] = sh[2] - far
                 if key == "smith-machine-bent-over-row":      # and it hangs on straight arms at the bottom
                     q = 1.0 - min(1.0, max(0.0, t))
                     g[2] += (sh[2] - far - g[2]) * q * q
