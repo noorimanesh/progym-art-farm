@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.81,
+ "thumb": "end@1.00",
+ "pose_hash": "06111e13690768ca",
+ "view": [
+  -55.0,
+  8.0
+ ],
+ "key": "stability-ball-plank",
+ "name_en": "Stability Ball Plank",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 255.8,
+ "pose_seconds": 10.7,
+ "quality": 27,
+ "bytes": 79219,
+ "frames": 48,
+ "unique": 25
+}
