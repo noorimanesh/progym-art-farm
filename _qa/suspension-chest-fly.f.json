@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:gripL:37mm",
+  "frame:0.51"
+ ],
+ "grip_mm": 36.7,
+ "feet": {
+  "L": {
+   "slide": 2.7755575615628914e-13,
+   "gap_min": -1.4885182194411757,
+   "gap_max": -1.4885182194411757
+  },
+  "R": {
+   "slide": 2.7755575615628914e-13,
+   "gap_min": -1.4885182194411757,
+   "gap_max": -1.4885182194411757
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 5.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.51,
+ "thumb": "end@1.00",
+ "pose_hash": "5aeedfc201522151",
+ "line_moved_mm": 82.5,
+ "view": [
+  48.0,
+  10.0
+ ],
+ "key": "suspension-chest-fly",
+ "name_en": "Suspension Chest Fly",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 211.3,
+ "pose_seconds": 17.8,
+ "quality": 27,
+ "bytes": 95241,
+ "frames": 48,
+ "unique": 25
+}

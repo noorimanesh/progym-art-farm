@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:128mm"
+ ],
+ "grip_mm": 128.0,
+ "feet": {
+  "L": {
+   "slide": 2.1688900131555367e-13,
+   "gap_min": -0.4464781545102598,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.1688900131555367e-13,
+   "gap_min": -0.4464781545102598,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.93,
+ "thumb": "0.74@0.74",
+ "pose_hash": "7e160e063010da45",
+ "bar_moved_mm": 129.0,
+ "view": [
+  62,
+  8
+ ],
+ "key": "dowel-snatch",
+ "name_en": "Dowel Snatch",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 223.1,
+ "pose_seconds": 7.2,
+ "quality": 27,
+ "bytes": 147944,
+ "frames": 82,
+ "unique": 42
+}

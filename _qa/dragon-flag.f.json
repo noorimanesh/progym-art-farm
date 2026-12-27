@@ -1,0 +1,38 @@
+{
+ "issues": [
+  "pop:lowerarm01.L@0.20:35mm,lowerarm01.R@0.20:35mm,lowerleg01.L@0.20:127mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": 386.0,
+ "pops": [
+  "lowerarm01.L@0.20:35mm",
+  "lowerarm01.R@0.20:35mm",
+  "lowerleg01.L@0.20:127mm",
+  "lowerleg01.R@0.20:127mm",
+  "head@0.20:52mm",
+  "upperarm01.L@0.20:80mm",
+  "upperarm01.R@0.20:80mm",
+  "root@0.20:114mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.76,
+ "thumb": "end@1.00",
+ "pose_hash": "28eeee0752d04926",
+ "view": [
+  80,
+  8
+ ],
+ "key": "dragon-flag",
+ "name_en": "Dragon Flag",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 175.2,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 77563,
+ "frames": 48,
+ "unique": 25
+}
