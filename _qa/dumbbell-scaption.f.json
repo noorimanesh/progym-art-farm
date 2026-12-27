@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:14mm"
+ ],
+ "grip_mm": 13.5,
+ "feet": {
+  "L": {
+   "slide": 4.85722573273506e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 4.85722573273506e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "47eb1f2eb9660938",
+ "bar_moved_mm": 13.5,
+ "view": [
+  18.0,
+  10.0
+ ],
+ "key": "dumbbell-scaption",
+ "name_en": "Dumbbell Scaption",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 137.8,
+ "pose_seconds": 2.2,
+ "quality": 27,
+ "bytes": 88694,
+ "frames": 48,
+ "unique": 25
+}
