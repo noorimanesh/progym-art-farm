@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:gripR:31mm"
+ ],
+ "grip_mm": 30.8,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.33@0.33",
+ "pose_hash": "8a60987c817f8eea",
+ "bar_moved_mm": 12.3,
+ "view": [
+  78.0,
+  8.0
+ ],
+ "key": "inchworm",
+ "name_en": "Inchworm",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 1287.1,
+ "pose_seconds": 58.1,
+ "quality": 27,
+ "bytes": 210423,
+ "frames": 134,
+ "unique": 134
+}

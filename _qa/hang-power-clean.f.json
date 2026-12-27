@@ -1,0 +1,44 @@
+{
+ "issues": [
+  "grip:gripL:117mm"
+ ],
+ "grip_mm": 117.2,
+ "feet": {
+  "L": {
+   "slide": 1.3256738189514616e-13,
+   "gap_min": -0.46900824457407014,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.3256738189514616e-13,
+   "gap_min": -0.46900824457407014,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [
+  "upperarm01.L@0.44:39mm",
+  "upperarm01.R@0.44:39mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.93,
+ "thumb": "0.74@0.74",
+ "pose_hash": "bde6326e1e43860a",
+ "bar_moved_mm": 117.5,
+ "view": [
+  44.0,
+  8.0
+ ],
+ "key": "hang-power-clean",
+ "name_en": "Hang Power Clean",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 464.6,
+ "pose_seconds": 9.7,
+ "quality": 27,
+ "bytes": 193055,
+ "frames": 82,
+ "unique": 42
+}
