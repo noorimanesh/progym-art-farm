@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "frame:0.52"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 0.2232998200739133,
+   "gap_min": -2.862572193145785,
+   "gap_max": -2.7853245735168786
+  },
+  "R": {
+   "slide": 0.2232998200739133,
+   "gap_min": -2.862572193145785,
+   "gap_max": -2.7853245735168786
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.52,
+ "thumb": "end@1.00",
+ "pose_hash": "d8bf98c1a476400f",
+ "view": [
+  255.0,
+  8.0
+ ],
+ "key": "partner-wheelbarrow-push-up",
+ "name_en": "Partner Wheelbarrow Push-up",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 235.7,
+ "pose_seconds": 6.0,
+ "quality": 27,
+ "bytes": 86414,
+ "frames": 48,
+ "unique": 25
+}
