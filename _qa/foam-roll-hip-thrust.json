@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "pop:head@0.20:17mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000221729278558,
+   "gap_max": 1.0000221729278558
+  },
+  "R": {
+   "slide": 2.2377260456559047e-13,
+   "gap_min": 1.0000221729278558,
+   "gap_max": 1.0000221729278558
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 158.0,
+ "pops": [
+  "head@0.20:17mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.74,
+ "thumb": "end@1.00",
+ "pose_hash": "c0d45c8970dfb538",
+ "view": [
+  84.0,
+  10.0
+ ],
+ "key": "foam-roll-hip-thrust",
+ "name_en": "Foam Roll Hip Thrust",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 267.8,
+ "pose_seconds": 4.3,
+ "quality": 27,
+ "bytes": 124220,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "pop:lowerleg01.R@0.50:29mm,root@0.50:29mm",
+  "range:kneeL:176"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [
+  "lowerleg01.R@0.50:29mm",
+  "root@0.50:29mm"
+ ],
+ "twists": [],
+ "ranges": [
+  "kneeL:176"
+ ],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "361fc9b0558e2127",
+ "view": [
+  90,
+  7
+ ],
+ "key": "hip-lift-march",
+ "name_en": "Hip Lift March",
+ "template": "glute_bridge",
+ "gender": "m",
+ "seconds": 242.3,
+ "pose_seconds": 4.7,
+ "quality": 27,
+ "bytes": 132451,
+ "frames": 48,
+ "unique": 25
+}

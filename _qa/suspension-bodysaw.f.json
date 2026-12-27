@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 3.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "85254f255eeb4f07",
+ "view": [
+  80.0,
+  10.0
+ ],
+ "key": "suspension-bodysaw",
+ "name_en": "Suspension Bodysaw",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 211.0,
+ "pose_seconds": 6.2,
+ "quality": 27,
+ "bytes": 97042,
+ "frames": 48,
+ "unique": 25
+}
