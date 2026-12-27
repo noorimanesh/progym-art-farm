@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.82,
+ "thumb": "start@0.00",
+ "pose_hash": "73ddbeb41fae5246",
+ "view": [
+  -170.0,
+  24.0
+ ],
+ "key": "dumbbell-fly",
+ "name_en": "Dumbbell Fly",
+ "template": "db_fly",
+ "gender": "f",
+ "seconds": 278.4,
+ "pose_seconds": 3.1,
+ "quality": 27,
+ "bytes": 116130,
+ "frames": 48,
+ "unique": 25
+}
