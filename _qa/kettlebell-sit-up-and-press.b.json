@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:124mm"
+ ],
+ "grip_mm": 124.5,
+ "feet": {
+  "L": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.2,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.94,
+ "thumb": "0.50@0.50",
+ "pose_hash": "23aa5e427d023a09",
+ "view": [
+  -70.0,
+  22.0
+ ],
+ "key": "kettlebell-sit-up-and-press",
+ "name_en": "Kettlebell Sit-up and Press",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 597.7,
+ "pose_seconds": 9.8,
+ "quality": 27,
+ "bytes": 193807,
+ "frames": 82,
+ "unique": 82
+}

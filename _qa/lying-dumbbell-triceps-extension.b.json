@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 5.551115123125783e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "0e4dabb94806e02f",
+ "bar_moved_mm": 22.8,
+ "view": [
+  -90.0,
+  22.0
+ ],
+ "key": "lying-dumbbell-triceps-extension",
+ "name_en": "Lying Dumbbell Triceps Extension",
+ "template": "skull_crusher",
+ "gender": "m",
+ "seconds": 194.1,
+ "pose_seconds": 2.3,
+ "quality": 27,
+ "bytes": 97912,
+ "frames": 48,
+ "unique": 25
+}

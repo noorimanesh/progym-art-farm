@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.9,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "5d55937e208c5b72",
+ "line_moved_mm": 86.6,
+ "view": [
+  250.0,
+  8.0
+ ],
+ "key": "mini-band-fire-hydrant-circle",
+ "name_en": "Mini Band Fire Hydrant Circle",
+ "template": "fire_hydrant",
+ "gender": "m",
+ "seconds": 192.2,
+ "pose_seconds": 14.3,
+ "quality": 27,
+ "bytes": 119244,
+ "frames": 48,
+ "unique": 25
+}
