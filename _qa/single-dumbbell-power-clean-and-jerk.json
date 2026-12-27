@@ -1,0 +1,43 @@
+{
+ "issues": [
+  "grip:gripR:245mm"
+ ],
+ "grip_mm": 245.1,
+ "feet": {
+  "L": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.7802708148956297
+  },
+  "R": {
+   "slide": 1.3877787807814457e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.7802708148956297
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.R@0.37:98mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.93,
+ "thumb": "end@1.00",
+ "pose_hash": "736391ad4df1240b",
+ "bar_moved_mm": 252.2,
+ "view": [
+  15.0,
+  8.0
+ ],
+ "key": "single-dumbbell-power-clean-and-jerk",
+ "name_en": "Single Dumbbell Power Clean and Jerk",
+ "template": "kb_clean",
+ "gender": "m",
+ "seconds": 181.4,
+ "pose_seconds": 5.9,
+ "quality": 27,
+ "bytes": 172292,
+ "frames": 116,
+ "unique": 59
+}
