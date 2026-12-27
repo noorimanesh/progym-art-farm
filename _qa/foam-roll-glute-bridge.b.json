@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": 1.7017327547073358,
+   "gap_max": 1.7017327547073358
+  },
+  "R": {
+   "slide": 2.2247786310271854e-13,
+   "gap_min": 1.7017327547073358,
+   "gap_max": 1.7017327547073358
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.81,
+ "thumb": "end@1.00",
+ "pose_hash": "a8accc8c6c15a1a5",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "foam-roll-glute-bridge",
+ "name_en": "Foam Roll Glute Bridge",
+ "template": "glute_bridge",
+ "gender": "m",
+ "seconds": 348.8,
+ "pose_seconds": 4.4,
+ "quality": 27,
+ "bytes": 125692,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:palmL:38mm"
+ ],
+ "grip_mm": 37.8,
+ "feet": {},
+ "support_mm": 0.5,
+ "floor_mm": 317.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.65,
+ "thumb": "0.6@0.60",
+ "pose_hash": "01bfc03849f95625",
+ "view": [
+  260.0,
+  22.0
+ ],
+ "key": "decline-sit-up-with-medicine-ball-toss",
+ "name_en": "Decline Sit-up with Medicine Ball Toss",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 1020.4,
+ "pose_seconds": 18.4,
+ "quality": 27,
+ "bytes": 147834,
+ "frames": 77,
+ "unique": 77
+}
