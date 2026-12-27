@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.4304896245381992e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.4304896245381992e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.31@0.31",
+ "pose_hash": "2516892cdf559437",
+ "view": [
+  230.0,
+  8.0
+ ],
+ "key": "pause-squat",
+ "name_en": "Pause Squat",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 530.1,
+ "pose_seconds": 7.9,
+ "quality": 27,
+ "bytes": 134936,
+ "frames": 70,
+ "unique": 70
+}
