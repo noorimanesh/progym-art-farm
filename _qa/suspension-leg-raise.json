@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "grip:gripL:36mm"
+ ],
+ "grip_mm": 36.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "2f5c709685373f04",
+ "view": [
+  80.0,
+  12.0
+ ],
+ "key": "suspension-leg-raise",
+ "name_en": "Suspension Leg Raise",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 193.3,
+ "pose_seconds": 4.2,
+ "quality": 27,
+ "bytes": 154965,
+ "frames": 48,
+ "unique": 25
+}
