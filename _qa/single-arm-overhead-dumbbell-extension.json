@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "1e2aefba30ebfd75",
+ "bar_moved_mm": 20.3,
+ "view": [
+  60,
+  8
+ ],
+ "key": "single-arm-overhead-dumbbell-extension",
+ "name_en": "Single-Arm Overhead Dumbbell Extension",
+ "template": "overhead_triceps_extension",
+ "gender": "m",
+ "seconds": 157.8,
+ "pose_seconds": 3.2,
+ "quality": 27,
+ "bytes": 59747,
+ "frames": 48,
+ "unique": 25
+}
