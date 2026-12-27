@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:palmL:11mm"
+ ],
+ "grip_mm": 11.3,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -3.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.25@0.25",
+ "pose_hash": "b26f25da64969a99",
+ "bar_moved_mm": 99.3,
+ "view": [
+  2.0,
+  8.0
+ ],
+ "key": "walking-lunge",
+ "name_en": "Walking Lunge",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 333.0,
+ "pose_seconds": 14.6,
+ "quality": 27,
+ "bytes": 137725,
+ "frames": 77,
+ "unique": 77
+}

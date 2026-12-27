@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "frame:0.53"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.6,
+ "floor_mm": 236.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.53,
+ "thumb": "0.44@0.43",
+ "pose_hash": "b4e0361e05ef71cb",
+ "view": [
+  240.0,
+  8.0
+ ],
+ "key": "rowing-machine",
+ "name_en": "Rowing Machine",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 515.7,
+ "pose_seconds": 8.7,
+ "quality": 27,
+ "bytes": 126969,
+ "frames": 60,
+ "unique": 60
+}

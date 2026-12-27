@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 556.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.68,
+ "thumb": "end@1.00",
+ "pose_hash": "a6c49dc17fbd594f",
+ "line_moved_mm": 63.1,
+ "view": [
+  135.0,
+  8.0
+ ],
+ "key": "band-assisted-pull-up",
+ "name_en": "Band-Assisted Pull-up",
+ "template": "pull_up",
+ "gender": "f",
+ "seconds": 143.2,
+ "pose_seconds": 5.7,
+ "quality": 27,
+ "bytes": 62218,
+ "frames": 48,
+ "unique": 25
+}

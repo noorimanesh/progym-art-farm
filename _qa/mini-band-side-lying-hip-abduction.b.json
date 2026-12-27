@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.5,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "cabd47ddaac9e971",
+ "view": [
+  -140.0,
+  8.0
+ ],
+ "key": "mini-band-side-lying-hip-abduction",
+ "name_en": "Mini Band Side-Lying Hip Abduction",
+ "template": "side_leg_raise",
+ "gender": "m",
+ "seconds": 264.9,
+ "pose_seconds": 12.7,
+ "quality": 27,
+ "bytes": 105348,
+ "frames": 48,
+ "unique": 25
+}
