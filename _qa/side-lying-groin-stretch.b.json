@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "grip:palmR:76mm"
+ ],
+ "grip_mm": 75.8,
+ "feet": {},
+ "support_mm": -0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "2b74fc11557bb18c",
+ "bar_moved_mm": 75.8,
+ "view": [
+  -40.0,
+  8.0
+ ],
+ "key": "side-lying-groin-stretch",
+ "name_en": "Side-Lying Groin Stretch",
+ "template": "butterfly_stretch",
+ "gender": "m",
+ "seconds": 357.3,
+ "pose_seconds": 13.6,
+ "quality": 27,
+ "bytes": 149881,
+ "frames": 48,
+ "unique": 25
+}
