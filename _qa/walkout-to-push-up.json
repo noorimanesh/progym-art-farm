@@ -1,0 +1,43 @@
+{
+ "issues": [
+  "grip:gripR:40mm",
+  "pop:lowerarm01.L@0.81:61mm"
+ ],
+ "grip_mm": 40.1,
+ "feet": {
+  "L": {
+   "slide": 1.184486219816554,
+   "gap_min": -2.5132491886615753,
+   "gap_max": 3.1192928850650787
+  },
+  "R": {
+   "slide": 1.184486219816554,
+   "gap_min": -2.5132491886615753,
+   "gap_max": 3.1192928850650787
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [
+  "lowerarm01.L@0.81:61mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "0.5@0.50",
+ "pose_hash": "12ec595598640443",
+ "view": [
+  75.0,
+  10.0
+ ],
+ "key": "walkout-to-push-up",
+ "name_en": "Walkout to Push-up",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 717.9,
+ "pose_seconds": 29.3,
+ "quality": 27,
+ "bytes": 231783,
+ "frames": 134,
+ "unique": 134
+}

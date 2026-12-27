@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "support:-20mm",
+  "floor:-22mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -20.3,
+ "floor_mm": -22.3,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.5@0.50",
+ "pose_hash": "3dad8fd65e9aa25f",
+ "view": [
+  40.0,
+  34.0
+ ],
+ "key": "reverse-snow-angel",
+ "name_en": "Reverse Snow Angel",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 174.4,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 128201,
+ "frames": 48,
+ "unique": 25
+}
