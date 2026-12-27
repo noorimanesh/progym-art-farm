@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -3.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.81,
+ "thumb": "0.38@0.38",
+ "pose_hash": "e12d736977573128",
+ "view": [
+  -22.0,
+  8.0
+ ],
+ "key": "balance-trainer-rear-lunge-kick",
+ "name_en": "Balance Trainer Rear Lunge Kick",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 292.3,
+ "pose_seconds": 3.6,
+ "quality": 27,
+ "bytes": 100642,
+ "frames": 48,
+ "unique": 48
+}
