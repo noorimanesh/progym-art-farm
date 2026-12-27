@@ -1,0 +1,46 @@
+{
+ "issues": [
+  "grip:gripL:70mm",
+  "pop:lowerarm01.L@0.93:15mm,lowerarm01.R@0.93:15mm",
+  "frame:0.53"
+ ],
+ "grip_mm": 69.7,
+ "feet": {
+  "L": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.L@0.93:15mm",
+  "lowerarm01.R@0.93:15mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.53,
+ "thumb": "start@0.00",
+ "pose_hash": "8323cad6c6020e2c",
+ "bar_moved_mm": 13.0,
+ "view": [
+  -172.0,
+  8.0
+ ],
+ "key": "close-grip-bench-press",
+ "name_en": "Close-Grip Bench Press",
+ "template": "bench_press",
+ "gender": "f",
+ "seconds": 145.0,
+ "pose_seconds": 3.1,
+ "quality": 27,
+ "bytes": 98961,
+ "frames": 48,
+ "unique": 25
+}
