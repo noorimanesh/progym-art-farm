@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.1188630228279524e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1188630228279524e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": -2.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "f4526e85b6bb471b",
+ "view": [
+  90,
+  7
+ ],
+ "key": "glute-bridge",
+ "name_en": "Glute Bridge",
+ "template": "glute_bridge",
+ "gender": "f",
+ "seconds": 217.6,
+ "pose_seconds": 4.3,
+ "quality": 27,
+ "bytes": 102979,
+ "frames": 48,
+ "unique": 25
+}

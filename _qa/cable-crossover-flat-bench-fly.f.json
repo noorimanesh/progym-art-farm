@@ -1,0 +1,38 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.220446049250313e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.6,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.94,
+ "thumb": "start@0.00",
+ "pose_hash": "2d8bbe7414db2c57",
+ "view": [
+  38.0,
+  14.0
+ ],
+ "key": "cable-crossover-flat-bench-fly",
+ "name_en": "Cable Crossover Flat Bench Fly",
+ "template": "db_fly",
+ "gender": "f",
+ "seconds": 273.6,
+ "pose_seconds": 4.3,
+ "quality": 27,
+ "bytes": 94588,
+ "frames": 48,
+ "unique": 25
+}
