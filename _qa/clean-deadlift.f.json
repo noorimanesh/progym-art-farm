@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:gripL:169mm",
+  "equip_floor:-10mm"
+ ],
+ "grip_mm": 169.2,
+ "feet": {
+  "L": {
+   "slide": 1.80944215311192e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.80944215311192e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.78,
+ "thumb": "start@0.00",
+ "pose_hash": "37995e0ee219c86b",
+ "bar_moved_mm": 169.9,
+ "view": [
+  54.0,
+  8.0
+ ],
+ "key": "clean-deadlift",
+ "name_en": "Clean Deadlift",
+ "template": "deadlift",
+ "gender": "f",
+ "seconds": 244.2,
+ "pose_seconds": 5.9,
+ "quality": 27,
+ "bytes": 108621,
+ "frames": 48,
+ "unique": 25
+}

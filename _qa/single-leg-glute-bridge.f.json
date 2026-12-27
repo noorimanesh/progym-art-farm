@@ -1,0 +1,33 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "R": {
+   "slide": 1.1443916996305594e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.6,
+ "floor_mm": -2.1,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.89,
+ "thumb": "end@1.00",
+ "pose_hash": "e34a701caa3d4678",
+ "view": [
+  90,
+  7
+ ],
+ "key": "single-leg-glute-bridge",
+ "name_en": "Single-Leg Glute Bridge",
+ "template": "glute_bridge",
+ "gender": "f",
+ "seconds": 278.1,
+ "pose_seconds": 6.1,
+ "quality": 27,
+ "bytes": 95928,
+ "frames": 48,
+ "unique": 25
+}
