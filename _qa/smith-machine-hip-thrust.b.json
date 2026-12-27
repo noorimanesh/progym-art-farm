@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:9mm"
+ ],
+ "grip_mm": 8.6,
+ "feet": {
+  "L": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.288783399261119e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.81,
+ "thumb": "end@1.00",
+ "pose_hash": "247d462da5b27eb2",
+ "bar_moved_mm": 8.6,
+ "view": [
+  -64.0,
+  22.0
+ ],
+ "key": "smith-machine-hip-thrust",
+ "name_en": "Smith Machine Hip Thrust",
+ "template": "hip_thrust",
+ "gender": "m",
+ "seconds": 366.9,
+ "pose_seconds": 8.4,
+ "quality": 27,
+ "bytes": 132555,
+ "frames": 48,
+ "unique": 25
+}

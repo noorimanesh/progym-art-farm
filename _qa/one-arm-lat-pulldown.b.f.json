@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:87mm"
+ ],
+ "grip_mm": 86.7,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "a1b3c7ec6d0400d2",
+ "view": [
+  218.0,
+  8.0
+ ],
+ "key": "one-arm-lat-pulldown",
+ "name_en": "One-Arm Lat Pulldown",
+ "template": "lat_pulldown",
+ "gender": "f",
+ "seconds": 214.0,
+ "pose_seconds": 8.7,
+ "quality": 27,
+ "bytes": 56737,
+ "frames": 48,
+ "unique": 25
+}
