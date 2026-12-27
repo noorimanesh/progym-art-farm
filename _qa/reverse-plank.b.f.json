@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -3.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.88,
+ "thumb": "end@1.00",
+ "pose_hash": "ed1dd77e3490be81",
+ "view": [
+  230.0,
+  8.0
+ ],
+ "key": "reverse-plank",
+ "name_en": "Reverse Plank",
+ "template": "reverse_plank",
+ "gender": "f",
+ "seconds": 225.5,
+ "pose_seconds": 4.8,
+ "quality": 27,
+ "bytes": 164801,
+ "frames": 48,
+ "unique": 25
+}
