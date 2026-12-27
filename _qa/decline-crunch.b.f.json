@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -0.6,
+ "floor_mm": 320.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.78,
+ "thumb": "end@1.00",
+ "pose_hash": "bb30c2376723e962",
+ "view": [
+  270.0,
+  22.0
+ ],
+ "key": "decline-crunch",
+ "name_en": "Decline Crunch",
+ "template": "crunch",
+ "gender": "f",
+ "seconds": 271.7,
+ "pose_seconds": 10.8,
+ "quality": 27,
+ "bytes": 83645,
+ "frames": 48,
+ "unique": 25
+}
