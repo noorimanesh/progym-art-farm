@@ -1,0 +1,37 @@
+{
+ "issues": [
+  "pop:lowerleg01.R@0.95:21mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 1.942890293094024e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": -7.9,
+ "pops": [
+  "lowerleg01.R@0.95:21mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": ".70@0.70",
+ "pose_hash": "082c9cd1740c2ed6",
+ "view": [
+  75.0,
+  8.0
+ ],
+ "key": "mini-band-lunge-kickback",
+ "name_en": "Mini Band Lunge Kickback",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 292.6,
+ "pose_seconds": 5.9,
+ "quality": 27,
+ "bytes": 122864,
+ "frames": 60,
+ "unique": 60
+}

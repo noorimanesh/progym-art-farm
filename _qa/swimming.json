@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "floor:-10mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -7.7,
+ "floor_mm": -9.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "2608aa721402e7e2",
+ "view": [
+  80,
+  10
+ ],
+ "key": "swimming",
+ "name_en": "Swimming",
+ "template": "superman",
+ "gender": "m",
+ "seconds": 120.2,
+ "pose_seconds": 5.6,
+ "quality": 27,
+ "bytes": 90868,
+ "frames": 48,
+ "unique": 25
+}

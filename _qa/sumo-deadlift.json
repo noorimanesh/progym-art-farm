@@ -1,0 +1,42 @@
+{
+ "issues": [
+  "grip:gripL:122mm",
+  "equip_floor:-11mm"
+ ],
+ "grip_mm": 122.3,
+ "feet": {
+  "L": {
+   "slide": 0.04931279819852974,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.2431901246309278
+  },
+  "R": {
+   "slide": 0.04931279819852974,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.2431901246309278
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.86,
+ "thumb": "start@0.00",
+ "pose_hash": "e760ddf7af34d0e0",
+ "bar_moved_mm": 122.5,
+ "view": [
+  15.0,
+  10.0
+ ],
+ "key": "sumo-deadlift",
+ "name_en": "Sumo Deadlift",
+ "template": "deadlift",
+ "gender": "m",
+ "seconds": 169.4,
+ "pose_seconds": 4.2,
+ "quality": 27,
+ "bytes": 122931,
+ "frames": 48,
+ "unique": 25
+}
