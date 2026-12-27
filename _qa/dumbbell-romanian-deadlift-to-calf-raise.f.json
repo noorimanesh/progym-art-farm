@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:24mm"
+ ],
+ "grip_mm": 24.1,
+ "feet": {
+  "L": {
+   "slide": 2.0816681711721685e-13,
+   "gap_min": -0.4753407724201681,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.0816681711721685e-13,
+   "gap_min": -0.4753407724201681,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.74@0.74",
+ "pose_hash": "a4507e2ff23dd56b",
+ "bar_moved_mm": 29.5,
+ "view": [
+  90.0,
+  8.0
+ ],
+ "key": "dumbbell-romanian-deadlift-to-calf-raise",
+ "name_en": "Dumbbell Romanian Deadlift to Calf Raise",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 504.8,
+ "pose_seconds": 14.8,
+ "quality": 27,
+ "bytes": 107531,
+ "frames": 82,
+ "unique": 82
+}

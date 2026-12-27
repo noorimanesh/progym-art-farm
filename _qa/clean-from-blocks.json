@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:119mm"
+ ],
+ "grip_mm": 119.1,
+ "feet": {
+  "L": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 0.995803840458393,
+   "gap_max": 1.768736384809017
+  },
+  "R": {
+   "slide": 1.2412670766236365e-13,
+   "gap_min": 0.995803840458393,
+   "gap_max": 1.768736384809017
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.85,
+ "thumb": "0.74@0.74",
+ "pose_hash": "054f3299fb6a5673",
+ "bar_moved_mm": 119.3,
+ "view": [
+  30.0,
+  10.0
+ ],
+ "key": "clean-from-blocks",
+ "name_en": "Clean from Blocks",
+ "template": "olympic",
+ "gender": "m",
+ "seconds": 555.5,
+ "pose_seconds": 12.3,
+ "quality": 27,
+ "bytes": 236969,
+ "frames": 100,
+ "unique": 51
+}
