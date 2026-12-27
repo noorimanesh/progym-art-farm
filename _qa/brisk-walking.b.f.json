@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 5.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.03@0.02",
+ "pose_hash": "e14d85cde85795c7",
+ "bar_moved_mm": 47.8,
+ "view": [
+  122.0,
+  8.0
+ ],
+ "key": "brisk-walking",
+ "name_en": "Brisk Walking",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 222.4,
+ "pose_seconds": 4.5,
+ "quality": 27,
+ "bytes": 113711,
+ "frames": 48,
+ "unique": 48
+}

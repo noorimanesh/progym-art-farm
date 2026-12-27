@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 4.443059973708341e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 4.443059973708341e-14,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "daae7fd829b53a4a",
+ "bar_moved_mm": 70.0,
+ "view": [
+  -20.0,
+  8.0
+ ],
+ "key": "dumbbell-drag-pause-curl",
+ "name_en": "Dumbbell Drag Pause Curl",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 119.9,
+ "pose_seconds": 3.0,
+ "quality": 27,
+ "bytes": 69835,
+ "frames": 48,
+ "unique": 25
+}

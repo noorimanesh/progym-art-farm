@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:122mm"
+ ],
+ "grip_mm": 122.2,
+ "feet": {
+  "L": {
+   "slide": 1.1877473149890302e-13,
+   "gap_min": -0.4744704514741899,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1877473149890302e-13,
+   "gap_min": -0.4744704514741899,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.71,
+ "thumb": "0.74@0.74",
+ "pose_hash": "1b8da99b2b1327f4",
+ "bar_moved_mm": 122.5,
+ "view": [
+  -118.0,
+  22.0
+ ],
+ "key": "snatch-high-pull",
+ "name_en": "Snatch High Pull",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 275.1,
+ "pose_seconds": 8.2,
+ "quality": 27,
+ "bytes": 133460,
+ "frames": 82,
+ "unique": 42
+}
