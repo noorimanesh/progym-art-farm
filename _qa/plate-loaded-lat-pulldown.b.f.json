@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:82mm"
+ ],
+ "grip_mm": 82.1,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.64,
+ "thumb": "end@1.00",
+ "pose_hash": "54cbcf712e7706b2",
+ "view": [
+  220.0,
+  22.0
+ ],
+ "key": "plate-loaded-lat-pulldown",
+ "name_en": "Plate-Loaded Lat Pulldown",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 199.9,
+ "pose_seconds": 2.0,
+ "quality": 27,
+ "bytes": 77624,
+ "frames": 48,
+ "unique": 25
+}

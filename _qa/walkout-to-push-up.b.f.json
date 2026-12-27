@@ -1,0 +1,53 @@
+{
+ "issues": [
+  "grip:gripL:32mm",
+  "pop:lowerarm01.L@0.28:68mm,lowerleg01.L@0.28:32mm,lowerleg01.R@0.28:32mm"
+ ],
+ "grip_mm": 32.3,
+ "feet": {
+  "L": {
+   "slide": 4.511992073342512,
+   "gap_min": -2.7853113301098347,
+   "gap_max": 9.194034367799759
+  },
+  "R": {
+   "slide": 4.511992073342512,
+   "gap_min": -2.7853113301098347,
+   "gap_max": 9.194034367799759
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 3.2,
+ "pops": [
+  "lowerarm01.L@0.28:68mm",
+  "lowerleg01.L@0.28:32mm",
+  "lowerleg01.R@0.28:32mm",
+  "lowerarm01.R@0.74:65mm",
+  "lowerleg01.L@0.74:44mm",
+  "lowerleg01.R@0.74:44mm",
+  "lowerleg01.L@0.94:31mm",
+  "lowerleg01.R@0.94:31mm",
+  "lowerleg01.L@0.97:59mm",
+  "lowerleg01.R@0.97:59mm"
+ ],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "0.51@0.51",
+ "pose_hash": "633092e5455191ab",
+ "bar_moved_mm": 22.7,
+ "view": [
+  -45.0,
+  8.0
+ ],
+ "key": "walkout-to-push-up",
+ "name_en": "Walkout to Push-up",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 725.8,
+ "pose_seconds": 42.1,
+ "quality": 27,
+ "bytes": 181301,
+ "frames": 106,
+ "unique": 106
+}

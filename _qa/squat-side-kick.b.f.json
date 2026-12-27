@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.4,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": ".255@0.26",
+ "pose_hash": "31e0a1215c979f71",
+ "view": [
+  -112.0,
+  22.0
+ ],
+ "key": "squat-side-kick",
+ "name_en": "Squat Side Kick",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 357.4,
+ "pose_seconds": 4.1,
+ "quality": 27,
+ "bytes": 129117,
+ "frames": 65,
+ "unique": 65
+}
