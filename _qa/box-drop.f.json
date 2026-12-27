@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 6.7,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "0.38@0.38",
+ "pose_hash": "31ead7fa9c263ef5",
+ "bar_moved_mm": 23.9,
+ "view": [
+  78.0,
+  8.0
+ ],
+ "key": "box-drop",
+ "name_en": "Box Drop",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 308.1,
+ "pose_seconds": 4.8,
+ "quality": 27,
+ "bytes": 119161,
+ "frames": 65,
+ "unique": 65
+}

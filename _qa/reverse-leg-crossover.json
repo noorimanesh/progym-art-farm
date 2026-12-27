@@ -1,0 +1,30 @@
+{
+ "issues": [
+  "support:-14mm",
+  "floor:-16mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": -14.0,
+ "floor_mm": -16.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "a2e2eb46c3712491",
+ "view": [
+  60.0,
+  30.0
+ ],
+ "key": "reverse-leg-crossover",
+ "name_en": "Reverse Leg Crossover",
+ "template": "x54",
+ "gender": "m",
+ "seconds": 357.6,
+ "pose_seconds": 4.9,
+ "quality": 27,
+ "bytes": 215470,
+ "frames": 88,
+ "unique": 45
+}
