@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "frame:0.53"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 910.6,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.53,
+ "thumb": "end@1.00",
+ "pose_hash": "a657592d11af3b6a",
+ "view": [
+  85,
+  8
+ ],
+ "key": "glute-ham-raise",
+ "name_en": "Glute-Ham Raise",
+ "template": "glute_ham_raise",
+ "gender": "f",
+ "seconds": 294.4,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 86565,
+ "frames": 72,
+ "unique": 37
+}

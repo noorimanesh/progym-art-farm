@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:101mm"
+ ],
+ "grip_mm": 100.8,
+ "feet": {
+  "L": {
+   "slide": 1.5328517645723045e-13,
+   "gap_min": -0.47018776461482065,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.5328517645723045e-13,
+   "gap_min": -0.47018776461482065,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.84,
+ "thumb": "0.74@0.74",
+ "pose_hash": "117e06215ef9664c",
+ "bar_moved_mm": 101.0,
+ "view": [
+  32.0,
+  8.0
+ ],
+ "key": "hang-snatch",
+ "name_en": "Hang Snatch",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 417.5,
+ "pose_seconds": 8.1,
+ "quality": 27,
+ "bytes": 208053,
+ "frames": 100,
+ "unique": 51
+}
