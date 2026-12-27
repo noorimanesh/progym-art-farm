@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:115mm"
+ ],
+ "grip_mm": 114.5,
+ "feet": {
+  "L": {
+   "slide": 2.0170589995134095e-13,
+   "gap_min": -0.470811750739813,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 2.0170589995134095e-13,
+   "gap_min": -0.470811750739813,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.73,
+ "thumb": "0.74@0.74",
+ "pose_hash": "0e37192983f2bc27",
+ "bar_moved_mm": 114.7,
+ "view": [
+  224.0,
+  22.0
+ ],
+ "key": "clean-pull-to-hang-clean",
+ "name_en": "Clean Pull to Hang Clean",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 582.9,
+ "pose_seconds": 14.2,
+ "quality": 27,
+ "bytes": 264221,
+ "frames": 140,
+ "unique": 71
+}
