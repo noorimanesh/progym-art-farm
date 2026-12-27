@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:palmL:32mm"
+ ],
+ "grip_mm": 31.9,
+ "feet": {
+  "L": {
+   "slide": 4.449557262054371e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 4.449557262054371e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "4ac4b9c511acf60f",
+ "view": [
+  90,
+  7
+ ],
+ "key": "medicine-ball-hip-thrust",
+ "name_en": "Medicine Ball Hip Thrust",
+ "template": "hip_thrust",
+ "gender": "f",
+ "seconds": 264.8,
+ "pose_seconds": 10.1,
+ "quality": 27,
+ "bytes": 124238,
+ "frames": 48,
+ "unique": 25
+}

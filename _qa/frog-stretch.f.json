@@ -1,0 +1,29 @@
+{
+ "issues": [
+  "floor:-10mm"
+ ],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -10.2,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "dfc57e748a596eef",
+ "view": [
+  55.0,
+  30.0
+ ],
+ "key": "frog-stretch",
+ "name_en": "Frog Stretch",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 260.8,
+ "pose_seconds": 10.9,
+ "quality": 27,
+ "bytes": 97705,
+ "frames": 48,
+ "unique": 25
+}
