@@ -1,0 +1,39 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {
+  "L": {
+   "slide": 8.694409141350493e-14,
+   "gap_min": -8.447383463382724,
+   "gap_max": 1.0806276202201814
+  },
+  "R": {
+   "slide": 8.694409141350493e-14,
+   "gap_min": -8.447383463382724,
+   "gap_max": 1.0806276202201814
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 69.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.87,
+ "thumb": "end@1.00",
+ "pose_hash": "c678cfae70d8d43f",
+ "bar_moved_mm": 18.9,
+ "view": [
+  -126.0,
+  8.0
+ ],
+ "key": "bodyweight-calf-raise",
+ "name_en": "Bodyweight Calf Raise",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 150.2,
+ "pose_seconds": 4.4,
+ "quality": 27,
+ "bytes": 58731,
+ "frames": 48,
+ "unique": 25
+}

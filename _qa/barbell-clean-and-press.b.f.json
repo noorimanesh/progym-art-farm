@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripL:112mm"
+ ],
+ "grip_mm": 111.6,
+ "feet": {
+  "L": {
+   "slide": 1.368563798628543e-13,
+   "gap_min": -0.4662305749952795,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.368563798628543e-13,
+   "gap_min": -0.4662305749952795,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 6.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.65,
+ "thumb": "end@1.00",
+ "pose_hash": "af4fbc8b0ff6b0f4",
+ "bar_moved_mm": 111.8,
+ "view": [
+  232.0,
+  22.0
+ ],
+ "key": "barbell-clean-and-press",
+ "name_en": "Barbell Clean and Press",
+ "template": "olympic",
+ "gender": "f",
+ "seconds": 598.9,
+ "pose_seconds": 14.2,
+ "quality": 27,
+ "bytes": 175658,
+ "frames": 134,
+ "unique": 68
+}

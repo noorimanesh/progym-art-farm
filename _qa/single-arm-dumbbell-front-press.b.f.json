@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripR:94mm"
+ ],
+ "grip_mm": 93.6,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.3,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "start@0.00",
+ "pose_hash": "07269861c3c26f7e",
+ "view": [
+  -40.0,
+  8.0
+ ],
+ "key": "single-arm-dumbbell-front-press",
+ "name_en": "Single-Arm Dumbbell Front Press",
+ "template": "db_shoulder_press",
+ "gender": "f",
+ "seconds": 192.3,
+ "pose_seconds": 6.6,
+ "quality": 27,
+ "bytes": 59571,
+ "frames": 48,
+ "unique": 25
+}

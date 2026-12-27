@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 4.8,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.9,
+ "thumb": "end@1.00",
+ "pose_hash": "17269a28c9f1ce48",
+ "view": [
+  230.0,
+  8.0
+ ],
+ "key": "foam-roll-glutes",
+ "name_en": "Foam Roll Glutes",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 484.3,
+ "pose_seconds": 139.7,
+ "quality": 27,
+ "bytes": 126744,
+ "frames": 48,
+ "unique": 25
+}
