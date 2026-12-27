@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:81mm"
+ ],
+ "grip_mm": 80.8,
+ "feet": {
+  "L": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": -0.5,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.91,
+ "thumb": "end@1.00",
+ "pose_hash": "4badd01a61e5fa7c",
+ "view": [
+  142.0,
+  10.0
+ ],
+ "key": "wide-grip-lat-pulldown",
+ "name_en": "Wide-Grip Lat Pulldown",
+ "template": "lat_pulldown",
+ "gender": "f",
+ "seconds": 179.8,
+ "pose_seconds": 2.8,
+ "quality": 27,
+ "bytes": 86712,
+ "frames": 48,
+ "unique": 25
+}

@@ -1,0 +1,40 @@
+{
+ "issues": [
+  "grip:gripL:94mm"
+ ],
+ "grip_mm": 94.0,
+ "feet": {
+  "L": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 0.0,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.2,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.95,
+ "thumb": "start@0.00",
+ "pose_hash": "ed1e7db686a1b8ce",
+ "view": [
+  70,
+  10
+ ],
+ "key": "machine-shoulder-press",
+ "name_en": "Machine Shoulder Press",
+ "template": "machine_chest_press",
+ "gender": "f",
+ "seconds": 200.7,
+ "pose_seconds": 1.5,
+ "quality": 27,
+ "bytes": 77052,
+ "frames": 48,
+ "unique": 25
+}

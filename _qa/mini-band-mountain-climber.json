@@ -1,0 +1,28 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.5,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "e2e5607ac31952cd",
+ "line_moved_mm": 119.8,
+ "view": [
+  70,
+  12
+ ],
+ "key": "mini-band-mountain-climber",
+ "name_en": "Mini Band Mountain Climber",
+ "template": "mountain_climber",
+ "gender": "m",
+ "seconds": 279.5,
+ "pose_seconds": 32.6,
+ "quality": 27,
+ "bytes": 184584,
+ "frames": 48,
+ "unique": 25
+}
