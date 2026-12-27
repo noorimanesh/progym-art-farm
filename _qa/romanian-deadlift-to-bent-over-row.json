@@ -1,0 +1,41 @@
+{
+ "issues": [
+  "grip:gripR:92mm"
+ ],
+ "grip_mm": 92.2,
+ "feet": {
+  "L": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  },
+  "R": {
+   "slide": 1.1102230246251565e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.0000003799796102
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.82,
+ "thumb": "0.74@0.74",
+ "pose_hash": "0b777a663e909271",
+ "bar_moved_mm": 90.2,
+ "view": [
+  52.0,
+  8.0
+ ],
+ "key": "romanian-deadlift-to-bent-over-row",
+ "name_en": "Romanian Deadlift to Bent-Over Row",
+ "template": "romanian_deadlift",
+ "gender": "m",
+ "seconds": 792.8,
+ "pose_seconds": 20.8,
+ "quality": 27,
+ "bytes": 175109,
+ "frames": 86,
+ "unique": 86
+}

@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": -2.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.68,
+ "thumb": "end@1.00",
+ "pose_hash": "1b8db48edaf70673",
+ "view": [
+  85.0,
+  12.0
+ ],
+ "key": "partner-hamstring-stretch",
+ "name_en": "Partner Hamstring Stretch",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 357.9,
+ "pose_seconds": 17.5,
+ "quality": 27,
+ "bytes": 97162,
+ "frames": 48,
+ "unique": 25
+}

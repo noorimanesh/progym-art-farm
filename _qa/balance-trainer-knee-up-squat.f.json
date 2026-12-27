@@ -1,0 +1,27 @@
+{
+ "issues": [],
+ "grip_mm": 0.0,
+ "feet": {},
+ "support_mm": 0.0,
+ "floor_mm": 218.0,
+ "pops": [],
+ "twists": [],
+ "ranges": [],
+ "athlete_frac": 0.78,
+ "thumb": "end@1.00",
+ "pose_hash": "bd867b49146a815f",
+ "view": [
+  30.0,
+  8.0
+ ],
+ "key": "balance-trainer-knee-up-squat",
+ "name_en": "Balance Trainer Knee Up Squat",
+ "template": "x54",
+ "gender": "f",
+ "seconds": 228.9,
+ "pose_seconds": 1.6,
+ "quality": 27,
+ "bytes": 127809,
+ "frames": 72,
+ "unique": 37
+}
