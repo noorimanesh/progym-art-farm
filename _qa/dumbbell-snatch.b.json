@@ -1,0 +1,45 @@
+{
+ "issues": [
+  "grip:gripR:30mm"
+ ],
+ "grip_mm": 30.1,
+ "feet": {
+  "L": {
+   "slide": 1.7772239894833365e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.7589183822274206
+  },
+  "R": {
+   "slide": 1.7772239894833365e-13,
+   "gap_min": 1.0000003799796102,
+   "gap_max": 1.7589183822274206
+  }
+ },
+ "support_mm": 0.0,
+ "floor_mm": 8.0,
+ "pops": [
+  "lowerarm01.R@0.80:202mm"
+ ],
+ "twists": [
+  "lowerarm01.R@0.83:81deg"
+ ],
+ "ranges": [],
+ "athlete_frac": 0.92,
+ "thumb": "end@1.00",
+ "pose_hash": "ccc2e72fb9e13ab9",
+ "bar_moved_mm": 30.2,
+ "view": [
+  -115.0,
+  22.0
+ ],
+ "key": "dumbbell-snatch",
+ "name_en": "Dumbbell Snatch",
+ "template": "kb_clean",
+ "gender": "m",
+ "seconds": 214.3,
+ "pose_seconds": 5.1,
+ "quality": 27,
+ "bytes": 111148,
+ "frames": 82,
+ "unique": 42
+}
